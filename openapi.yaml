@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.878.1",
+    "version": "1.879.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -42193,7 +42193,7 @@
               "null"
             ],
             "example": 0,
-            "description": "Accounts that started following from this post.\n\n- Reported for Instagram feed posts and stories (organic follows), Facebook Reels (Meta post_video_followers) and the TikTok business lane.\n- Null on Instagram Reels and non-Reels video, and on Facebook posts that are not Reels, where Meta does not expose this metric for the media.\n- 0 for other platforms."
+            "description": "Accounts that started following from this post.\n\n- Reported for Instagram feed posts and stories (organic follows), Facebook Reels (Meta post_video_followers), the TikTok business lane and LinkedIn personal posts.\n- Null on Instagram Reels and non-Reels video, and on Facebook posts that are not Reels, where Meta does not expose this metric for the media.\n- 0 for other platforms."
           },
           "igReelsAvgWatchTime": {
             "type": "integer",
@@ -42218,7 +42218,7 @@
           "profileViews": {
             "type": "integer",
             "example": 0,
-            "description": "Instagram feed posts (images and carousels; 0 on Reels and Stories) and TikTok accounts connected through the TikTok for Business app: profile views from users who reached the profile through this post (TikTok T+24-48h). 0 for other platforms."
+            "description": "Profile views from users who reached the profile through this post.\n\n- Instagram feed posts (images and carousels; 0 on Reels and Stories).\n- TikTok accounts connected through the TikTok for Business app (T+24-48h).\n- LinkedIn personal posts (0 on organization posts).\n- 0 for other platforms."
           },
           "websiteClicks": {
             "type": "integer",
@@ -42958,7 +42958,7 @@
               },
               "follows": {
                 "type": "integer",
-                "description": "Follows attributed to this post (Instagram feed and stories, Facebook Reels, TikTok business lane)"
+                "description": "Follows attributed to this post (Instagram feed and stories, Facebook Reels, TikTok business lane, LinkedIn personal posts; 0 on LinkedIn organization posts)"
               },
               "igReelsAvgWatchTime": {
                 "type": "integer",
@@ -42981,7 +42981,7 @@
               },
               "profileViews": {
                 "type": "integer",
-                "description": "Instagram feed posts (images and carousels; 0 on Reels and Stories) and TikTok business lane: profile views attributed to the post"
+                "description": "Instagram feed posts (images and carousels; 0 on Reels and Stories), TikTok business lane and LinkedIn personal posts: profile views attributed to the post"
               },
               "websiteClicks": {
                 "type": "integer",
@@ -85248,7 +85248,7 @@
                               "integer",
                               "null"
                             ],
-                            "description": "Follows attributed to the post on this date (Instagram feed and stories, Facebook Reels, TikTok business lane). Null on Instagram Reels and video and on Facebook posts that are not Reels, where Meta has no follows metric; 0 on other platforms."
+                            "description": "Follows attributed to the post on this date (Instagram feed and stories, Facebook Reels, TikTok business lane, LinkedIn personal posts). Null on Instagram Reels and video and on Facebook posts that are not Reels, where Meta has no follows metric; 0 on other platforms."
                           },
                           "completionRate": {
                             "type": "number",
@@ -85256,7 +85256,7 @@
                           },
                           "profileViews": {
                             "type": "integer",
-                            "description": "Instagram feed posts (images and carousels; 0 on Reels and Stories) and TikTok business lane: profile views attributed to the post on this date; 0 elsewhere"
+                            "description": "Instagram feed posts (images and carousels; 0 on Reels and Stories), TikTok business lane and LinkedIn personal posts: profile views attributed to the post on this date; 0 elsewhere"
                           },
                           "websiteClicks": {
                             "type": "integer",
@@ -116092,7 +116092,7 @@
           "Analytics"
         ],
         "summary": "Get LinkedIn post stats",
-        "description": "Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves and sends are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).",
+        "description": "Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves, sends, profile views and follows are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).",
         "parameters": [
           {
             "name": "accountId",
@@ -116175,7 +116175,15 @@
                         },
                         "clicks": {
                           "type": "integer",
-                          "description": "Clicks on the post (organization accounts only)"
+                          "description": "Organization accounts: all clicks on the post (LinkedIn clickCount). Personal accounts: clicks on links in the post."
+                        },
+                        "profileViews": {
+                          "type": "integer",
+                          "description": "Profile views that came from the post (personal accounts only; 0 for organization accounts)"
+                        },
+                        "follows": {
+                          "type": "integer",
+                          "description": "Follows gained from the post (personal accounts only; 0 for organization accounts)"
                         },
                         "views": {
                           "type": "integer",
@@ -116207,9 +116215,11 @@
                     "shares": 12,
                     "saves": 48,
                     "sends": 9,
-                    "clicks": 0,
+                    "clicks": 31,
+                    "profileViews": 14,
+                    "follows": 3,
                     "views": 1250,
-                    "engagementRate": 6.22
+                    "engagementRate": 5.15
                   },
                   "lastUpdated": "2025-01-15T10:30:00.000Z"
                 }
