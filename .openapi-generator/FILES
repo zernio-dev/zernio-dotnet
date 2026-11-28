@@ -776,6 +776,8 @@ docs/ConnectKlaviyoCredentialsRequest.md
 docs/ConnectLineCredentials200Response.md
 docs/ConnectLineCredentials200ResponseWebhook.md
 docs/ConnectLineCredentialsRequest.md
+docs/ConnectMailchimpCredentials200Response.md
+docs/ConnectMailchimpCredentialsRequest.md
 docs/ConnectOpenAIAdsCredentials200Response.md
 docs/ConnectOpenAIAdsCredentialsRequest.md
 docs/ConnectOutbrainAdsCredentials200Response.md
@@ -5180,6 +5182,8 @@ src/Zernio.Test/Model/ConnectKlaviyoCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectLineCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectLineCredentials200ResponseWebhookTests.cs
 src/Zernio.Test/Model/ConnectLineCredentialsRequestTests.cs
+src/Zernio.Test/Model/ConnectMailchimpCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectMailchimpCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectOpenAIAdsCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectOpenAIAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectOutbrainAdsCredentials200ResponseTests.cs
@@ -9536,6 +9540,8 @@ src/Zernio/Model/ConnectKlaviyoCredentialsRequest.cs
 src/Zernio/Model/ConnectLineCredentials200Response.cs
 src/Zernio/Model/ConnectLineCredentials200ResponseWebhook.cs
 src/Zernio/Model/ConnectLineCredentialsRequest.cs
+src/Zernio/Model/ConnectMailchimpCredentials200Response.cs
+src/Zernio/Model/ConnectMailchimpCredentialsRequest.cs
 src/Zernio/Model/ConnectOpenAIAdsCredentials200Response.cs
 src/Zernio/Model/ConnectOpenAIAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectOutbrainAdsCredentials200Response.cs
