@@ -1021,7 +1021,7 @@ No authorization required
 
 Start connecting a creator account
 
-Returns the URL that connects one of the creator's own social accounts, read-only, so their posts can be verified. Only the campaign's platforms are accepted.  `authUrl` opens the welcome screen in the campaign's brand, then the platform's sign-in.  The creator comes back to their participant page, or to the connect window's result screen when `windowUrl` is sent. 
+Returns the URL that connects one of the creator's own social accounts, read-only, so their posts can be verified. Only the campaign's platforms are accepted.  `authUrl` opens the welcome screen in the campaign's brand, then the platform's sign-in.  The creator comes back to their participant page, or to the connect window's result screen when `windowUrl` is sent.  With `returnUrl` the creator ends on your site instead, once the account is saved. We add `zernio_status` (`connected` or `failed`), `zernio_platform` and, on a failure, `zernio_error` (a short code such as `access_denied` or `connect_expired`).  Treat them as a hint for what to show: read the portal (`GET /public/creator-campaigns/{token}`) for the connected accounts. The origin is checked again at that moment, so a `returnUrl` whose origin you removed from the campaign ends on our participant page.  While the campaign's `hostedJoinPage` is false, a connect without `returnUrl` ends on the campaign's `creatorPortalUrl` with the same parameters. 
 
 ### Example
 ```csharp
@@ -1109,7 +1109,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Authorization URL. |  -  |
-| **400** | The platform or &#x60;windowUrl&#x60; is not accepted (&#x60;invalid_field_value&#x60;), the campaign allows no more connected accounts, or the campaign has ended (&#x60;invalid_resource_state&#x60;). |  -  |
+| **400** | The platform, &#x60;windowUrl&#x60; or &#x60;returnUrl&#x60; is not accepted (&#x60;invalid_field_value&#x60;), the campaign allows no more connected accounts, or the campaign has ended (&#x60;invalid_resource_state&#x60;). |  -  |
 | **404** | The token is malformed, unknown or expired. Every case answers the same, so a link can never be probed. |  -  |
 | **409** | The creator&#39;s participation was suspended or removed (&#x60;invalid_resource_state&#x60;). |  -  |
 
