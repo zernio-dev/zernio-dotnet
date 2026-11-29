@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **BrandName** | **string** |  | 
 **Economics** | [**CreatorCampaignEconomics**](CreatorCampaignEconomics.md) |  | 
-**Caps** | [**CreatorCampaignCaps**](CreatorCampaignCaps.md) | Omitted, the campaign starts with authenticityThreshold 40 and no other caps. | [optional] 
+**Caps** | [**CreatorCampaignCapsInput**](CreatorCampaignCapsInput.md) | Omitted, the campaign starts with authenticityThreshold 40 and no other caps. Sent without &#x60;authenticityThreshold&#x60;, that one starts at 40 too. | [optional] 
 **Platforms** | **List&lt;CreateCreatorCampaignRequest.PlatformsEnum&gt;** | Platforms creators may post on. At least one is needed to activate. &#x60;twitter&#x60; (X) needs usage-based billing: X reads are billed at cost, up to &#x60;caps.maxXReadSpendCents&#x60;, and X views are the post&#39;s impressions. &#x60;facebook&#x60; takes Page reels and videos only. | [optional] 
 **ContentRules** | **string** |  | [optional] 
 **StartsAt** | **DateTime?** |  | [optional] 

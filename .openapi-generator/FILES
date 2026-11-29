@@ -1243,6 +1243,7 @@ docs/CreatorCampaignAdResultsTotals.md
 docs/CreatorCampaignAutoPayout.md
 docs/CreatorCampaignBranding.md
 docs/CreatorCampaignCaps.md
+docs/CreatorCampaignCapsInput.md
 docs/CreatorCampaignCommissionTerms.md
 docs/CreatorCampaignEconomics.md
 docs/CreatorCampaignEconomicsAdPerformance.md
@@ -5644,6 +5645,7 @@ src/Zernio.Test/Model/CreatorCampaignAdResultsTests.cs
 src/Zernio.Test/Model/CreatorCampaignAdResultsTotalsTests.cs
 src/Zernio.Test/Model/CreatorCampaignAutoPayoutTests.cs
 src/Zernio.Test/Model/CreatorCampaignBrandingTests.cs
+src/Zernio.Test/Model/CreatorCampaignCapsInputTests.cs
 src/Zernio.Test/Model/CreatorCampaignCapsTests.cs
 src/Zernio.Test/Model/CreatorCampaignCommissionTermsTests.cs
 src/Zernio.Test/Model/CreatorCampaignEconomicsAdPerformanceTests.cs
@@ -10006,6 +10008,7 @@ src/Zernio/Model/CreatorCampaignAdResultsTotals.cs
 src/Zernio/Model/CreatorCampaignAutoPayout.cs
 src/Zernio/Model/CreatorCampaignBranding.cs
 src/Zernio/Model/CreatorCampaignCaps.cs
+src/Zernio/Model/CreatorCampaignCapsInput.cs
 src/Zernio/Model/CreatorCampaignCommissionTerms.cs
 src/Zernio/Model/CreatorCampaignEconomics.cs
 src/Zernio/Model/CreatorCampaignEconomicsAdPerformance.cs

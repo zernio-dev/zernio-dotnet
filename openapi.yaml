@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.881.1",
+    "version": "1.881.2",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -19660,11 +19660,8 @@
           }
         }
       },
-      "CreatorCampaignCaps": {
+      "CreatorCampaignCapsInput": {
         "type": "object",
-        "required": [
-          "authenticityThreshold"
-        ],
         "properties": {
           "maxParticipants": {
             "type": "integer",
@@ -19690,9 +19687,19 @@
             "type": "number",
             "minimum": 0,
             "maximum": 100,
-            "description": "A submission whose authenticity score falls below this is flagged `low_authenticity`. It is never rejected automatically. Defaults to 40 on create."
+            "description": "A submission whose authenticity score falls below this is flagged `low_authenticity`. It is never rejected automatically. Defaults to 40 on create, whether `caps` is left out or sent without it."
           }
         }
+      },
+      "CreatorCampaignCaps": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreatorCampaignCapsInput"
+          }
+        ],
+        "required": [
+          "authenticityThreshold"
+        ]
       },
       "CreatorCampaignBranding": {
         "type": "object",
@@ -20070,10 +20077,10 @@
           "caps": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/CreatorCampaignCaps"
+                "$ref": "#/components/schemas/CreatorCampaignCapsInput"
               }
             ],
-            "description": "Omitted, the campaign starts with authenticityThreshold 40 and no other caps."
+            "description": "Omitted, the campaign starts with authenticityThreshold 40 and no other caps. Sent without `authenticityThreshold`, that one starts at 40 too."
           },
           "platforms": {
             "type": "array",
