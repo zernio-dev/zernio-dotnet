@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **DisconnectReason** | **string** | Why the connection is broken or its token refresh is failing, from the most recent current cause. Null when the connection is healthy, including when the account is unhealthy for another reason (analytics, messaging restriction, missing analytics scopes, Meta phone status), or when no cause is stored. | [optional] 
 **DisconnectionType** | **string** | intentional: deliberately disconnected by the user or by Zernio (for example a plan downgrade), not a token failure. unintentional: token expired or revoked, or an auth failure. Null when disconnectReason is null. | [optional] 
 **UnhealthySince** | **DateTime?** | When the earliest current stored cause was recorded (the start of the outage); for an intentional disconnect, when it was disconnected. Null when the connection is healthy, including when the account is unhealthy for another reason (analytics, messaging restriction, missing analytics scopes, Meta phone status), or when unknown. | [optional] 
+**ProviderError** | [**AuthProviderError**](AuthProviderError.md) |  | [optional] 
 **AnalyticsSync** | [**GetAllAccountsHealth200ResponseAccountsInnerAnalyticsSync**](GetAllAccountsHealth200ResponseAccountsInnerAnalyticsSync.md) |  | [optional] 
 **AnalyticsOff** | [**AnalyticsOff**](AnalyticsOff.md) |  | [optional] 
 **InboundActivity** | [**InboundActivity**](InboundActivity.md) |  | [optional] 

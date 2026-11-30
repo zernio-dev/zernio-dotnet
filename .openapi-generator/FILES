@@ -297,6 +297,7 @@ docs/AttachNumberToSipTrunk200Response.md
 docs/AttachNumberToSipTrunkRequest.md
 docs/AudienceUploadUser.md
 docs/AudienceUploadUserConsent.md
+docs/AuthProviderError.md
 docs/AutoRecharge.md
 docs/AutocompleteContacts200Response.md
 docs/AutocompleteContacts200ResponseDataInner.md
@@ -782,6 +783,8 @@ docs/ConnectOpenAIAdsCredentials200Response.md
 docs/ConnectOpenAIAdsCredentialsRequest.md
 docs/ConnectOutbrainAdsCredentials200Response.md
 docs/ConnectOutbrainAdsCredentialsRequest.md
+docs/ConnectPaddleCredentials200Response.md
+docs/ConnectPaddleCredentialsRequest.md
 docs/ConnectShopifyWithToken200Response.md
 docs/ConnectShopifyWithToken200ResponseAccount.md
 docs/ConnectShopifyWithTokenRequest.md
@@ -1924,6 +1927,7 @@ docs/GetMessengerGreeting200Response.md
 docs/GetMessengerIceBreakers200Response.md
 docs/GetMessengerMenu200Response.md
 docs/GetMetaSavedAudience200Response.md
+docs/GetPaddleSettings200Response.md
 docs/GetPageWebhookSubscription200Response.md
 docs/GetPayoutBatch200Response.md
 docs/GetPendingOAuthData200Response.md
@@ -2907,6 +2911,7 @@ docs/OwnedPhoneNumber.md
 docs/OwnedPhoneNumberFeatures.md
 docs/OwnedPhoneNumberProfileId.md
 docs/OwnedPhoneNumberProfileIdOneOf.md
+docs/PaddleSettings.md
 docs/Pagination.md
 docs/PauseWorkflow200Response.md
 docs/PayoutBatch.md
@@ -3823,6 +3828,8 @@ docs/UpdateLinkedInOrganization200Response.md
 docs/UpdateLinkedInOrganizationRequest.md
 docs/UpdateOAuthAppRequest.md
 docs/UpdateOrgConnectionRequest.md
+docs/UpdatePaddleSettings200Response.md
+docs/UpdatePaddleSettingsRequest.md
 docs/UpdatePinterestBoardsRequest.md
 docs/UpdatePostMetadata200Response.md
 docs/UpdatePostMetadataRequest.md
@@ -4719,6 +4726,7 @@ src/Zernio.Test/Model/AttachNumberToSipTrunk200ResponseTests.cs
 src/Zernio.Test/Model/AttachNumberToSipTrunkRequestTests.cs
 src/Zernio.Test/Model/AudienceUploadUserConsentTests.cs
 src/Zernio.Test/Model/AudienceUploadUserTests.cs
+src/Zernio.Test/Model/AuthProviderErrorTests.cs
 src/Zernio.Test/Model/AutoRechargeTests.cs
 src/Zernio.Test/Model/AutocompleteContacts200ResponseDataInnerTests.cs
 src/Zernio.Test/Model/AutocompleteContacts200ResponseMetaSourcesInnerTests.cs
@@ -5191,6 +5199,8 @@ src/Zernio.Test/Model/ConnectOpenAIAdsCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectOpenAIAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectOutbrainAdsCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectOutbrainAdsCredentialsRequestTests.cs
+src/Zernio.Test/Model/ConnectPaddleCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectPaddleCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectShopifyWithToken200ResponseAccountTests.cs
 src/Zernio.Test/Model/ConnectShopifyWithToken200ResponseTests.cs
 src/Zernio.Test/Model/ConnectShopifyWithTokenRequestTests.cs
@@ -6313,6 +6323,7 @@ src/Zernio.Test/Model/GetMessengerGreeting200ResponseTests.cs
 src/Zernio.Test/Model/GetMessengerIceBreakers200ResponseTests.cs
 src/Zernio.Test/Model/GetMessengerMenu200ResponseTests.cs
 src/Zernio.Test/Model/GetMetaSavedAudience200ResponseTests.cs
+src/Zernio.Test/Model/GetPaddleSettings200ResponseTests.cs
 src/Zernio.Test/Model/GetPageWebhookSubscription200ResponseTests.cs
 src/Zernio.Test/Model/GetPayoutBatch200ResponseTests.cs
 src/Zernio.Test/Model/GetPendingOAuthData200ResponseOrganizationsInnerTests.cs
@@ -7283,6 +7294,7 @@ src/Zernio.Test/Model/OwnedPhoneNumberFeaturesTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberProfileIdOneOfTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberProfileIdTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberTests.cs
+src/Zernio.Test/Model/PaddleSettingsTests.cs
 src/Zernio.Test/Model/PaginationTests.cs
 src/Zernio.Test/Model/PauseWorkflow200ResponseTests.cs
 src/Zernio.Test/Model/PayoutBatchItemCreatorTests.cs
@@ -8181,6 +8193,8 @@ src/Zernio.Test/Model/UpdateLinkedInOrganization200ResponseTests.cs
 src/Zernio.Test/Model/UpdateLinkedInOrganizationRequestTests.cs
 src/Zernio.Test/Model/UpdateOAuthAppRequestTests.cs
 src/Zernio.Test/Model/UpdateOrgConnectionRequestTests.cs
+src/Zernio.Test/Model/UpdatePaddleSettings200ResponseTests.cs
+src/Zernio.Test/Model/UpdatePaddleSettingsRequestTests.cs
 src/Zernio.Test/Model/UpdatePinterestBoardsRequestTests.cs
 src/Zernio.Test/Model/UpdatePostMetadata200ResponseTests.cs
 src/Zernio.Test/Model/UpdatePostMetadataRequestTests.cs
@@ -9080,6 +9094,7 @@ src/Zernio/Model/AttachNumberToSipTrunk200Response.cs
 src/Zernio/Model/AttachNumberToSipTrunkRequest.cs
 src/Zernio/Model/AudienceUploadUser.cs
 src/Zernio/Model/AudienceUploadUserConsent.cs
+src/Zernio/Model/AuthProviderError.cs
 src/Zernio/Model/AutoRecharge.cs
 src/Zernio/Model/AutocompleteContacts200Response.cs
 src/Zernio/Model/AutocompleteContacts200ResponseDataInner.cs
@@ -9552,6 +9567,8 @@ src/Zernio/Model/ConnectOpenAIAdsCredentials200Response.cs
 src/Zernio/Model/ConnectOpenAIAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectOutbrainAdsCredentials200Response.cs
 src/Zernio/Model/ConnectOutbrainAdsCredentialsRequest.cs
+src/Zernio/Model/ConnectPaddleCredentials200Response.cs
+src/Zernio/Model/ConnectPaddleCredentialsRequest.cs
 src/Zernio/Model/ConnectShopifyWithToken200Response.cs
 src/Zernio/Model/ConnectShopifyWithToken200ResponseAccount.cs
 src/Zernio/Model/ConnectShopifyWithTokenRequest.cs
@@ -10674,6 +10691,7 @@ src/Zernio/Model/GetMessengerGreeting200Response.cs
 src/Zernio/Model/GetMessengerIceBreakers200Response.cs
 src/Zernio/Model/GetMessengerMenu200Response.cs
 src/Zernio/Model/GetMetaSavedAudience200Response.cs
+src/Zernio/Model/GetPaddleSettings200Response.cs
 src/Zernio/Model/GetPageWebhookSubscription200Response.cs
 src/Zernio/Model/GetPayoutBatch200Response.cs
 src/Zernio/Model/GetPendingOAuthData200Response.cs
@@ -11644,6 +11662,7 @@ src/Zernio/Model/OwnedPhoneNumber.cs
 src/Zernio/Model/OwnedPhoneNumberFeatures.cs
 src/Zernio/Model/OwnedPhoneNumberProfileId.cs
 src/Zernio/Model/OwnedPhoneNumberProfileIdOneOf.cs
+src/Zernio/Model/PaddleSettings.cs
 src/Zernio/Model/Pagination.cs
 src/Zernio/Model/PauseWorkflow200Response.cs
 src/Zernio/Model/PayoutBatch.cs
@@ -12542,6 +12561,8 @@ src/Zernio/Model/UpdateLinkedInOrganization200Response.cs
 src/Zernio/Model/UpdateLinkedInOrganizationRequest.cs
 src/Zernio/Model/UpdateOAuthAppRequest.cs
 src/Zernio/Model/UpdateOrgConnectionRequest.cs
+src/Zernio/Model/UpdatePaddleSettings200Response.cs
+src/Zernio/Model/UpdatePaddleSettingsRequest.cs
 src/Zernio/Model/UpdatePinterestBoardsRequest.cs
 src/Zernio/Model/UpdatePostMetadata200Response.cs
 src/Zernio/Model/UpdatePostMetadataRequest.cs

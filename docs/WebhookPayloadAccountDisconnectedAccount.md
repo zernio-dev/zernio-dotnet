@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Reason** | **string** | Human-readable reason for the disconnection | 
 **ReasonCode** | **string** | IMAP mailboxes: why polling stopped, or replaced when a Google or Microsoft account took over the mailbox. Shopify stores: app_uninstalled when the merchant uninstalled the Zernio app. | [optional] 
 **ReconnectUrl** | **string** | IMAP mailboxes only: a hosted link, valid seven days, that reconnects the same account in place. Send it to the user. | [optional] 
+**ProviderError** | [**AuthProviderError**](AuthProviderError.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
