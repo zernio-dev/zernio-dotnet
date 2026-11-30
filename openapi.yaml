@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.889.0",
+    "version": "1.889.1",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -216038,7 +216038,7 @@
           "meta"
         ],
         "summary": "Upload an ad video",
-        "description": "Uploads a video to a Meta ad account from a URL or file, so you can preview it or use it in ads before any ad exists.\n\nThis is a standalone ad-video upload (parallel to POST /v1/ads/images). A video creative can then be rendered via POST /v1/ads/preview or attached via `video.id` on POST /v1/ads/create before an ad exists.\n\n### Input\n\nExactly one is required:\n\n- `videoUrl`: an https URL we download server-side (SSRF-guarded).\n- `videoBase64`: raw bytes. Capped by Vercel's body limit, around 4.5 MB payload in practice, so larger videos must come via `videoUrl`.\n\n### Response\n\nReturns the Meta `video.id` (reusable wherever `video.id` is accepted) plus Meta's auto-generated poster URL when available.\n\nBy default the endpoint waits until Meta reports the video ready and answers 201. Chunked upload + transcode can take minutes; the handler runs up to 800 s.\n\n### Async mode\n\nSend `async: true` to get a 202 as soon as Meta has accepted the bytes, with `video.status: processing`. Then either:\n\n- poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`, or\n- subscribe to the `ad.video.processed` webhook.\n\nA create call that references the video while it is still processing waits up to 30 s, then answers 409 `invalid_resource_state` naming the status endpoint.\n\nWith `videoUrl` the download and byte transfer still happen inside the request; only Meta's transcode is skipped.\n",
+        "description": "Uploads a video to a Meta ad account from a URL or file, so you can preview it or use it in ads before any ad exists.\n\nThis is a standalone ad-video upload (parallel to POST /v1/ads/images). A video creative can then be rendered via POST /v1/ads/preview or attached via `video.id` on POST /v1/ads/create before an ad exists.\n\n### Input\n\nExactly one is required:\n\n- `videoUrl`: an https URL we download server-side (SSRF-guarded).\n- `videoBase64`: raw bytes. Capped by Vercel's body limit, around 4.5 MB payload in practice, so larger videos must come via `videoUrl`.\n\n### Response\n\nReturns the Meta `video.id` (reusable wherever `video.id` is accepted) plus Meta's auto-generated poster URL when available.\n\nBy default the endpoint waits until Meta reports the video ready and answers 201. Chunked upload + transcode can take minutes; the handler runs up to 800 s.\n\nWhen the transfer leaves too little of that time for Meta to finish processing, the endpoint answers 202 with `video.status: processing` and the video id instead of timing out. Then poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`. No `ad.video.processed` webhook fires for a video uploaded without `async: true`.\n\n### Async mode\n\nSend `async: true` to get a 202 as soon as Meta has accepted the bytes, with `video.status: processing`. Then either:\n\n- poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`, or\n- subscribe to the `ad.video.processed` webhook.\n\nA create call that references the video while it is still processing waits up to 30 s, then answers 409 `invalid_resource_state` naming the status endpoint.\n\nWith `videoUrl` the download and byte transfer still happen inside the request; only Meta's transcode is skipped.\n",
         "security": [
           {
             "bearerAuth": []
@@ -216130,7 +216130,7 @@
             }
           },
           "202": {
-            "description": "async: true. Meta accepted the upload and is processing it",
+            "description": "async: true, or the request ran out of time while Meta was still processing. Meta accepted the upload and is processing it",
             "content": {
               "application/json": {
                 "schema": {
