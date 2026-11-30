@@ -1968,7 +1968,7 @@ catch (ApiException e)
 
 Update an iMessage sender
 
-Display name (inbox and API responses) and the contact card (vCard) recipients see when they save the sender. The contact card is what a contactCard send shares.
+Updates what the sender shows and where its calls go:  - Display name, used in the inbox and API responses. - Contact card (vCard) recipients see when they save the sender. It is also what a contactCard send shares. - Call forwarding number. Available on phone senders ordered through Zernio (`callForwardingAvailable: true`); it must be in the same country as the sender. 
 
 ### Example
 ```csharp
@@ -2059,9 +2059,10 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Sender updated |  -  |
-| **400** | Invalid request |  -  |
+| **400** | Invalid body, a callForwardingNumber outside the sender&#39;s country (code: invalid_field_value), or call forwarding set on an email sender, a sender registered from your own provider account, or a canceled sender (code: imessage_call_forwarding_unavailable). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Sender not found |  -  |
+| **409** | callForwardingNumber was set while the sender is still being set up (code: imessage_sender_setting_up) |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.884.0",
+    "version": "1.885.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -12250,6 +12250,17 @@
               "null"
             ],
             "description": "The messaging account created at activation"
+          },
+          "callForwardingAvailable": {
+            "type": "boolean",
+            "description": "Whether callForwardingNumber can be set: true on phone senders ordered through Zernio, false on email senders and senders registered from your own provider account."
+          },
+          "callForwardingNumber": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "E.164 number that calls to this sender are forwarded to; null when forwarding is off."
           },
           "createdAt": {
             "type": "string",
@@ -149497,7 +149508,7 @@
       "patch": {
         "operationId": "updateImessageSender",
         "summary": "Update an iMessage sender",
-        "description": "Display name (inbox and API responses) and the contact card (vCard) recipients see when they save the sender. The contact card is what a contactCard send shares.",
+        "description": "Updates what the sender shows and where its calls go:\n\n- Display name, used in the inbox and API responses.\n- Contact card (vCard) recipients see when they save the sender. It is also what a contactCard send shares.\n- Call forwarding number. Available on phone senders ordered through Zernio (`callForwardingAvailable: true`); it must be in the same country as the sender.\n",
         "tags": [
           "iMessage"
         ],
@@ -149547,6 +149558,15 @@
                         "description": "Square image"
                       }
                     }
+                  },
+                  "callForwardingNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\+[1-9]\\d{6,14}$",
+                    "description": "E.164 number (leading +) that calls to this sender ring through to, in the same country as the sender. null turns forwarding off.",
+                    "example": "+12025550199"
                   }
                 }
               }
@@ -149573,13 +149593,23 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/BadRequest"
+            "description": "Invalid body, a callForwardingNumber outside the sender's country (code: invalid_field_value), or call forwarding set on an email sender, a sender registered from your own provider account, or a canceled sender (code: imessage_call_forwarding_unavailable).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "404": {
             "description": "Sender not found"
+          },
+          "409": {
+            "description": "callForwardingNumber was set while the sender is still being set up (code: imessage_sender_setting_up)"
           }
         }
       },
