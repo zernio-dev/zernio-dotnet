@@ -763,6 +763,8 @@ docs/ConnectAwinCredentials200Response.md
 docs/ConnectAwinCredentialsRequest.md
 docs/ConnectBlueskyCredentials200Response.md
 docs/ConnectBlueskyCredentialsRequest.md
+docs/ConnectChargebeeCredentials200Response.md
+docs/ConnectChargebeeCredentialsRequest.md
 docs/ConnectCustomDomain.md
 docs/ConnectCustomDomainRecordsInner.md
 docs/ConnectDiscordChannelRequest.md
@@ -2911,7 +2913,6 @@ docs/OwnedPhoneNumber.md
 docs/OwnedPhoneNumberFeatures.md
 docs/OwnedPhoneNumberProfileId.md
 docs/OwnedPhoneNumberProfileIdOneOf.md
-docs/PaddleSettings.md
 docs/Pagination.md
 docs/PauseWorkflow200Response.md
 docs/PayoutBatch.md
@@ -3205,6 +3206,7 @@ docs/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.md
 docs/RunGoogleAnalyticsReportRequest.md
 docs/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.md
 docs/SMSApi.md
+docs/SalesSettings.md
 docs/SalesforceSettings.md
 docs/SalesforceSettingsSyncIssue.md
 docs/SavedTargetingAudience.md
@@ -3726,6 +3728,7 @@ docs/UpdateCampaignTargetingRequestTargetingLocations.md
 docs/UpdateCampaignTargetingRequestTargetingLocationsOneOf.md
 docs/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInner.md
 docs/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.md
+docs/UpdateChargebeeSettingsRequest.md
 docs/UpdateCommentAutomation200Response.md
 docs/UpdateCommentAutomation200ResponseAutomation.md
 docs/UpdateCommentAutomationRequest.md
@@ -3877,6 +3880,7 @@ docs/UpdateWhatsAppTemplateById200Response.md
 docs/UpdateWhatsAppTemplateById200ResponseTemplate.md
 docs/UpdateWhatsAppTemplateByIdRequest.md
 docs/UpdateWhatsAppTemplateRequest.md
+docs/UpdateWhopSettingsRequest.md
 docs/UpdateWorkflow200Response.md
 docs/UpdateWorkflow200ResponseWorkflow.md
 docs/UpdateWorkflowRequest.md
@@ -5179,6 +5183,8 @@ src/Zernio.Test/Model/ConnectAwinCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectAwinCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectBlueskyCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectBlueskyCredentialsRequestTests.cs
+src/Zernio.Test/Model/ConnectChargebeeCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectChargebeeCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectCustomDomainRecordsInnerTests.cs
 src/Zernio.Test/Model/ConnectCustomDomainTests.cs
 src/Zernio.Test/Model/ConnectDiscordChannelRequestTests.cs
@@ -7294,7 +7300,6 @@ src/Zernio.Test/Model/OwnedPhoneNumberFeaturesTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberProfileIdOneOfTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberProfileIdTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberTests.cs
-src/Zernio.Test/Model/PaddleSettingsTests.cs
 src/Zernio.Test/Model/PaginationTests.cs
 src/Zernio.Test/Model/PauseWorkflow200ResponseTests.cs
 src/Zernio.Test/Model/PayoutBatchItemCreatorTests.cs
@@ -7577,6 +7582,7 @@ src/Zernio.Test/Model/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesIn
 src/Zernio.Test/Model/RunGoogleAnalyticsRealtimeReportRequestTests.cs
 src/Zernio.Test/Model/RunGoogleAnalyticsReportRequestAllOfDateRangesInnerTests.cs
 src/Zernio.Test/Model/RunGoogleAnalyticsReportRequestTests.cs
+src/Zernio.Test/Model/SalesSettingsTests.cs
 src/Zernio.Test/Model/SalesforceSettingsSyncIssueTests.cs
 src/Zernio.Test/Model/SalesforceSettingsTests.cs
 src/Zernio.Test/Model/SavedTargetingAudienceTests.cs
@@ -8091,6 +8097,7 @@ src/Zernio.Test/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfTests
 src/Zernio.Test/Model/UpdateCampaignTargetingRequestTargetingLocationsTests.cs
 src/Zernio.Test/Model/UpdateCampaignTargetingRequestTargetingTests.cs
 src/Zernio.Test/Model/UpdateCampaignTargetingRequestTests.cs
+src/Zernio.Test/Model/UpdateChargebeeSettingsRequestTests.cs
 src/Zernio.Test/Model/UpdateCommentAutomation200ResponseAutomationTests.cs
 src/Zernio.Test/Model/UpdateCommentAutomation200ResponseTests.cs
 src/Zernio.Test/Model/UpdateCommentAutomationRequestTests.cs
@@ -8242,6 +8249,7 @@ src/Zernio.Test/Model/UpdateWhatsAppTemplateById200ResponseTemplateTests.cs
 src/Zernio.Test/Model/UpdateWhatsAppTemplateById200ResponseTests.cs
 src/Zernio.Test/Model/UpdateWhatsAppTemplateByIdRequestTests.cs
 src/Zernio.Test/Model/UpdateWhatsAppTemplateRequestTests.cs
+src/Zernio.Test/Model/UpdateWhopSettingsRequestTests.cs
 src/Zernio.Test/Model/UpdateWorkflow200ResponseTests.cs
 src/Zernio.Test/Model/UpdateWorkflow200ResponseWorkflowTests.cs
 src/Zernio.Test/Model/UpdateWorkflowRequestTests.cs
@@ -9547,6 +9555,8 @@ src/Zernio/Model/ConnectAwinCredentials200Response.cs
 src/Zernio/Model/ConnectAwinCredentialsRequest.cs
 src/Zernio/Model/ConnectBlueskyCredentials200Response.cs
 src/Zernio/Model/ConnectBlueskyCredentialsRequest.cs
+src/Zernio/Model/ConnectChargebeeCredentials200Response.cs
+src/Zernio/Model/ConnectChargebeeCredentialsRequest.cs
 src/Zernio/Model/ConnectCustomDomain.cs
 src/Zernio/Model/ConnectCustomDomainRecordsInner.cs
 src/Zernio/Model/ConnectDiscordChannelRequest.cs
@@ -11662,7 +11672,6 @@ src/Zernio/Model/OwnedPhoneNumber.cs
 src/Zernio/Model/OwnedPhoneNumberFeatures.cs
 src/Zernio/Model/OwnedPhoneNumberProfileId.cs
 src/Zernio/Model/OwnedPhoneNumberProfileIdOneOf.cs
-src/Zernio/Model/PaddleSettings.cs
 src/Zernio/Model/Pagination.cs
 src/Zernio/Model/PauseWorkflow200Response.cs
 src/Zernio/Model/PayoutBatch.cs
@@ -11945,6 +11954,7 @@ src/Zernio/Model/RunGoogleAnalyticsRealtimeReportRequest.cs
 src/Zernio/Model/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.cs
 src/Zernio/Model/RunGoogleAnalyticsReportRequest.cs
 src/Zernio/Model/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.cs
+src/Zernio/Model/SalesSettings.cs
 src/Zernio/Model/SalesforceSettings.cs
 src/Zernio/Model/SalesforceSettingsSyncIssue.cs
 src/Zernio/Model/SavedTargetingAudience.cs
@@ -12459,6 +12469,7 @@ src/Zernio/Model/UpdateCampaignTargetingRequestTargetingLocations.cs
 src/Zernio/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOf.cs
 src/Zernio/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInner.cs
 src/Zernio/Model/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.cs
+src/Zernio/Model/UpdateChargebeeSettingsRequest.cs
 src/Zernio/Model/UpdateCommentAutomation200Response.cs
 src/Zernio/Model/UpdateCommentAutomation200ResponseAutomation.cs
 src/Zernio/Model/UpdateCommentAutomationRequest.cs
@@ -12610,6 +12621,7 @@ src/Zernio/Model/UpdateWhatsAppTemplateById200Response.cs
 src/Zernio/Model/UpdateWhatsAppTemplateById200ResponseTemplate.cs
 src/Zernio/Model/UpdateWhatsAppTemplateByIdRequest.cs
 src/Zernio/Model/UpdateWhatsAppTemplateRequest.cs
+src/Zernio/Model/UpdateWhopSettingsRequest.cs
 src/Zernio/Model/UpdateWorkflow200Response.cs
 src/Zernio/Model/UpdateWorkflow200ResponseWorkflow.cs
 src/Zernio/Model/UpdateWorkflowRequest.cs
