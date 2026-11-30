@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.887.1",
+    "version": "1.888.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -116680,7 +116680,7 @@
           "Analytics"
         ],
         "summary": "Get LinkedIn post stats",
-        "description": "Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves, sends, profile views and follows are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).",
+        "description": "Returns analytics for a specific LinkedIn post by URN. Works for both personal and organization accounts. Saves, sends, profile views, follows and premium custom button clicks are only populated for personal accounts (LinkedIn does not expose these metrics on the organization analytics endpoint).",
         "parameters": [
           {
             "name": "accountId",
@@ -116773,6 +116773,10 @@
                           "type": "integer",
                           "description": "Follows gained from the post (personal accounts only; 0 for organization accounts)"
                         },
+                        "premiumCtaClicks": {
+                          "type": "integer",
+                          "description": "Clicks on the author's LinkedIn Premium custom button from this post (personal accounts only; 0 for organization accounts)"
+                        },
                         "views": {
                           "type": "integer",
                           "description": "Video views (video posts only)"
@@ -116806,6 +116810,7 @@
                     "clicks": 31,
                     "profileViews": 14,
                     "follows": 3,
+                    "premiumCtaClicks": 2,
                     "views": 1250,
                     "engagementRate": 5.15
                   },
