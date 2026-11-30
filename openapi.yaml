@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.882.1",
+    "version": "1.883.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -46964,6 +46964,13 @@
               "type": "string"
             },
             "description": "LinkedIn B2B only. Function URN id fragments, or the full urn:li:function:* URN from /v1/ads/targeting/search?dimension=jobFunction."
+          },
+          "jobTitles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "LinkedIn B2B only. Job title id fragments, or the full urn:li:title:* URN from LinkedIn's adTargetingEntities typeahead on the titles facet. /v1/ads/targeting/search has no title dimension. Values are ORed. Cannot be combined with seniorities or jobFunctions: POST /v1/ads/create and /v1/ads/boost return 400 mutually_exclusive_fields, and on targeting updates LinkedIn rejects the combination."
           },
           "skills": {
             "type": "array",
@@ -209081,7 +209088,7 @@
                   },
                   "targeting": {
                     "type": "object",
-                    "description": "Same geo/demographic fields as the `TargetingSpec` used by /v1/ads/create. Geo keys (`regions`/`cities`/`zips`/`metros`) resolve via GET /v1/ads/targeting/search?dimension=geo.\n\n- Meta only: city radius and lat/lng `customLocations`. They preserve the boosted post's social proof (the ad references the existing post).\n- Reddit: the whole `TargetingSpec` applies, including `communities`, `excludedCommunities`, `conversationKeywords`, `excludedConversationKeywords`, `interests`, `audienceInclude` / `audienceExclude` and `excludedLocations`. Without any geo the ad targets the US.\n",
+                    "description": "Same geo/demographic fields as the `TargetingSpec` used by /v1/ads/create. Geo keys (`regions`/`cities`/`zips`/`metros`) resolve via GET /v1/ads/targeting/search?dimension=geo.\n\n- Meta only: city radius and lat/lng `customLocations`. They preserve the boosted post's social proof (the ad references the existing post).\n- LinkedIn: the B2B fields of `TargetingSpec` apply (`industries`, `companySizes`, `seniorities`, `jobFunctions`, `jobTitles`, `skills`).\n- Reddit: the whole `TargetingSpec` applies, including `communities`, `excludedCommunities`, `conversationKeywords`, `excludedConversationKeywords`, `interests`, `audienceInclude` / `audienceExclude` and `excludedLocations`. Without any geo the ad targets the US.\n",
                     "properties": {
                       "ageMin": {
                         "type": "integer",
