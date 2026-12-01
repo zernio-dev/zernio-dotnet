@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | **bool** |  | [optional] 
-**Id** | **string** | The SMS account ID (present when enabled). | [optional] 
+**Id** | **string** | The SMS account ID (present when enabled or pending). | [optional] 
 **PhoneNumber** | **string** |  | [optional] 
 **IsActive** | **bool** | False for US numbers until their registration is approved. | [optional] 
 **Country** | **string** |  | [optional] 
@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **MmsCapable** | **bool** |  | [optional] 
 **DomesticOnly** | **bool** |  | [optional] 
 **NotReady** | **bool** | Number is still provisioning at the carrier; retry shortly. | [optional] 
+**Pending** | **bool** | The carrier refused to enable messaging on the number for now. SMS turns on automatically once it allows it. | [optional] 
 **NeedsRegistration** | **bool** | US only; a carrier registration is required before delivery. | [optional] 
 **AlreadyRegistered** | **bool** | A prior non-rejected registration already covers this number; no re-submit needed. | [optional] 
 **RegistrationStatus** | **string** |  | [optional] 

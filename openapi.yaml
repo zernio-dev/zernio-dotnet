@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.893.1",
+    "version": "1.893.2",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -165464,7 +165464,7 @@
           "SMS"
         ],
         "summary": "Enable SMS on a number",
-        "description": "Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.\n\n### Carrier capability check\n\nThe number's real carrier capability is checked first:\n\n- `smsCapable: false`: the number type can't do SMS at all.\n- `notReady: true`: the number is still provisioning at the carrier; try again once provisioning finishes.\n\n### US registration\n\nUS numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:\n\n- `alreadyRegistered: true`: a prior registration still covers this number; SMS was reactivated.\n- `reusable` set: you have an approved registration this number can join in one click via `POST /v1/phone-numbers/{id}/sms/reuse-registration` (no new brand/campaign, no extra carrier fee).\n- `needsRegistration: true` and no `reusable`: start one via `POST /v1/sms/registrations`.\n",
+        "description": "Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.\n\n### Carrier capability check\n\nThe number's real carrier capability is checked first:\n\n- `smsCapable: false`: the number type can't do SMS at all.\n- `notReady: true`: the number is still provisioning at the carrier; try again once provisioning finishes.\n- `pending: true`: the carrier refused to enable messaging on the number for now. SMS stays off, and we keep retrying and turn it on automatically once the carrier allows it.\n\n### US registration\n\nUS numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:\n\n- `alreadyRegistered: true`: a prior registration still covers this number; SMS was reactivated.\n- `reusable` set: you have an approved registration this number can join in one click via `POST /v1/phone-numbers/{id}/sms/reuse-registration` (no new brand/campaign, no extra carrier fee).\n- `needsRegistration: true` and no `reusable`: start one via `POST /v1/sms/registrations`.\n",
         "security": [
           {
             "bearerAuth": []
@@ -165484,7 +165484,7 @@
         "responses": {
           "200": {
             "x-summary": "Check `enabled`: false means the number cannot do SMS or is not ready yet.",
-            "description": "Result. Check `enabled`: a 200 with `enabled: false` means the number can't do SMS (`smsCapable: false`) or isn't ready yet (`notReady: true`).",
+            "description": "Result. Check `enabled`: a 200 with `enabled: false` means the number can't do SMS (`smsCapable: false`), isn't ready yet (`notReady: true`) or is waiting on the carrier (`pending: true`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -165495,7 +165495,7 @@
                     },
                     "id": {
                       "type": "string",
-                      "description": "The SMS account ID (present when enabled)."
+                      "description": "The SMS account ID (present when enabled or pending)."
                     },
                     "phoneNumber": {
                       "type": "string"
@@ -165523,6 +165523,10 @@
                     "notReady": {
                       "type": "boolean",
                       "description": "Number is still provisioning at the carrier; retry shortly."
+                    },
+                    "pending": {
+                      "type": "boolean",
+                      "description": "The carrier refused to enable messaging on the number for now. SMS turns on automatically once it allows it."
                     },
                     "needsRegistration": {
                       "type": "boolean",

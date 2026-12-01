@@ -750,7 +750,7 @@ catch (ApiException e)
 
 Enable SMS on a number
 
-Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.  ### Carrier capability check  The number's real carrier capability is checked first:  - `smsCapable: false`: the number type can't do SMS at all. - `notReady: true`: the number is still provisioning at the carrier; try again once provisioning finishes.  ### US registration  US numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:  - `alreadyRegistered: true`: a prior registration still covers this number; SMS was reactivated. - `reusable` set: you have an approved registration this number can join in one click via `POST /v1/phone-numbers/{id}/sms/reuse-registration` (no new brand/campaign, no extra carrier fee). - `needsRegistration: true` and no `reusable`: start one via `POST /v1/sms/registrations`. 
+Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.  ### Carrier capability check  The number's real carrier capability is checked first:  - `smsCapable: false`: the number type can't do SMS at all. - `notReady: true`: the number is still provisioning at the carrier; try again once provisioning finishes. - `pending: true`: the carrier refused to enable messaging on the number for now. SMS stays off, and we keep retrying and turn it on automatically once the carrier allows it.  ### US registration  US numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:  - `alreadyRegistered: true`: a prior registration still covers this number; SMS was reactivated. - `reusable` set: you have an approved registration this number can join in one click via `POST /v1/phone-numbers/{id}/sms/reuse-registration` (no new brand/campaign, no extra carrier fee). - `needsRegistration: true` and no `reusable`: start one via `POST /v1/sms/registrations`. 
 
 ### Example
 ```csharp
@@ -838,7 +838,7 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Result. Check &#x60;enabled&#x60;: a 200 with &#x60;enabled: false&#x60; means the number can&#39;t do SMS (&#x60;smsCapable: false&#x60;) or isn&#39;t ready yet (&#x60;notReady: true&#x60;). |  -  |
+| **200** | Result. Check &#x60;enabled&#x60;: a 200 with &#x60;enabled: false&#x60; means the number can&#39;t do SMS (&#x60;smsCapable: false&#x60;), isn&#39;t ready yet (&#x60;notReady: true&#x60;) or is waiting on the carrier (&#x60;pending: true&#x60;). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The API key is scoped to profiles that do not include this number. |  -  |
 | **404** | Number not found |  -  |
