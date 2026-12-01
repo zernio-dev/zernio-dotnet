@@ -88,6 +88,7 @@ Name | Type | Description | Notes
 **DisableWebPagePreview** | **bool** | Disable link preview generation for URLs in the message | [optional] 
 **DisableNotification** | **bool** | Send the message silently (users will receive notification without sound) | [optional] 
 **ProtectContent** | **bool** | Protect message content from forwarding and saving | [optional] 
+**MessageThreadId** | **int** | Forum topic (message thread) id to post into, in a supergroup with topics. | [optional] 
 **Subreddit** | **string** | Target subreddit name (without \&quot;r/\&quot; prefix). Overrides the default. Use GET /v1/accounts/{id}/reddit-subreddits to list options. | [optional] 
 **Url** | **string** | URL for link posts. If provided (and forceSelf is not true), creates a link post instead of a text post. | [optional] 
 **ForceSelf** | **bool** | When true, creates a text-only self post and skips native media uploads, even when media is provided. For native video with body text, omit forceSelf and supply content plus a video mediaItem. | [optional] 
