@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261201.222907",
+    "version": "1.20261201.225828",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -25644,6 +25644,23 @@
               "noRenderableContent": {
                 "type": "boolean",
                 "description": "Instagram and Facebook Messenger only. Set when the sent message carries nothing an integrator can render: a `template` attachment with no text and no parseable content, a story reply with neither text nor attachments, or Meta's `is_unsupported` flag. Absence means not flagged, never checked and renderable."
+              },
+              "storyReply": {
+                "type": "object",
+                "description": "Instagram only. The story this outgoing message replies to, set when the account answered a story from the native Instagram app. Same shape as `storyReply` on message.received. `storyUrl` is a Meta CDN link that expires about 24 hours after the story posted.",
+                "required": [
+                  "storyId"
+                ],
+                "properties": {
+                  "storyId": {
+                    "type": "string",
+                    "description": "The Instagram story ID the reply answers."
+                  },
+                  "storyUrl": {
+                    "type": "string",
+                    "description": "Meta CDN URL for the story media. Expires about 24 hours after the story posted."
+                  }
+                }
               },
               "metaInteractive": {
                 "type": "object",

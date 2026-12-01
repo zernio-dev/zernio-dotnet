@@ -4235,6 +4235,7 @@ docs/WebhookPayloadMessageSentMessageAttachmentsInner.md
 docs/WebhookPayloadMessageSentMessageSender.md
 docs/WebhookPayloadMessageSentMetadata.md
 docs/WebhookPayloadMessageSentMetadataLocation.md
+docs/WebhookPayloadMessageSentMetadataStoryReply.md
 docs/WebhookPayloadMessageSentMetadataTemplateButtonsInner.md
 docs/WebhookPayloadMessageSentMetadataTemplateHeader.md
 docs/WebhookPayloadMessageSentMetadataUnsupported.md
@@ -8626,6 +8627,7 @@ src/Zernio.Test/Model/WebhookPayloadMessageSentMessageAttachmentsInnerTests.cs
 src/Zernio.Test/Model/WebhookPayloadMessageSentMessageSenderTests.cs
 src/Zernio.Test/Model/WebhookPayloadMessageSentMessageTests.cs
 src/Zernio.Test/Model/WebhookPayloadMessageSentMetadataLocationTests.cs
+src/Zernio.Test/Model/WebhookPayloadMessageSentMetadataStoryReplyTests.cs
 src/Zernio.Test/Model/WebhookPayloadMessageSentMetadataTemplateButtonsInnerTests.cs
 src/Zernio.Test/Model/WebhookPayloadMessageSentMetadataTemplateHeaderTests.cs
 src/Zernio.Test/Model/WebhookPayloadMessageSentMetadataTests.cs
@@ -13034,6 +13036,7 @@ src/Zernio/Model/WebhookPayloadMessageSentMessageAttachmentsInner.cs
 src/Zernio/Model/WebhookPayloadMessageSentMessageSender.cs
 src/Zernio/Model/WebhookPayloadMessageSentMetadata.cs
 src/Zernio/Model/WebhookPayloadMessageSentMetadataLocation.cs
+src/Zernio/Model/WebhookPayloadMessageSentMetadataStoryReply.cs
 src/Zernio/Model/WebhookPayloadMessageSentMetadataTemplateButtonsInner.cs
 src/Zernio/Model/WebhookPayloadMessageSentMetadataTemplateHeader.cs
 src/Zernio/Model/WebhookPayloadMessageSentMetadataUnsupported.cs
