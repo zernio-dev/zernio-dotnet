@@ -4,6 +4,8 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**ApprovePartnershipCreator**](AdCreativesApi.md#approvepartnershipcreator) | **POST** /v1/ads/partnership-approved-creators | Approve a creator |
+| [**CheckPartnershipApprovedCreators**](AdCreativesApi.md#checkpartnershipapprovedcreators) | **GET** /v1/ads/partnership-approved-creators | Check approved creators |
 | [**CreateAdCreative**](AdCreativesApi.md#createadcreative) | **POST** /v1/ads/creatives | Create a standalone creative |
 | [**DeleteAdCreative**](AdCreativesApi.md#deleteadcreative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative |
 | [**DeleteAdVideo**](AdCreativesApi.md#deleteadvideo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video |
@@ -18,10 +20,221 @@ All URIs are relative to *https://zernio.com/api*
 | [**ListAdsTikTokIdentities**](AdCreativesApi.md#listadstiktokidentities) | **GET** /v1/ads/tiktok-identities | List TikTok ad identities |
 | [**ListPartnershipAdContent**](AdCreativesApi.md#listpartnershipadcontent) | **GET** /v1/ads/partnership-content | List partnership ad content |
 | [**ListPartnershipAdPermissions**](AdCreativesApi.md#listpartnershipadpermissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions |
+| [**RemovePartnershipApprovedCreator**](AdCreativesApi.md#removepartnershipapprovedcreator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator |
 | [**SetPartnershipAdPermission**](AdCreativesApi.md#setpartnershipadpermission) | **POST** /v1/ads/partnership-permissions | Set partnership permission |
 | [**UpdateAdCreative**](AdCreativesApi.md#updateadcreative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative |
 | [**UploadAdImage**](AdCreativesApi.md#uploadadimage) | **POST** /v1/ads/images | Upload an ad image from base64 |
 | [**UploadAdVideo**](AdCreativesApi.md#uploadadvideo) | **POST** /v1/ads/videos | Upload an ad video |
+
+<a id="approvepartnershipcreator"></a>
+# **ApprovePartnershipCreator**
+> ApprovePartnershipCreator201Response ApprovePartnershipCreator (ApprovePartnershipCreatorRequest approvePartnershipCreatorRequest)
+
+Approve a creator
+
+Adds a creator to your Instagram account's approved creators list, so they can tag your brand in branded content (private beta).  Requires instagram_branded_content_brand permission. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ApprovePartnershipCreatorExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdCreativesApi(httpClient, config, httpClientHandler);
+            var approvePartnershipCreatorRequest = new ApprovePartnershipCreatorRequest(); // ApprovePartnershipCreatorRequest | 
+
+            try
+            {
+                // Approve a creator
+                ApprovePartnershipCreator201Response result = apiInstance.ApprovePartnershipCreator(approvePartnershipCreatorRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdCreativesApi.ApprovePartnershipCreator: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ApprovePartnershipCreatorWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Approve a creator
+    ApiResponse<ApprovePartnershipCreator201Response> response = apiInstance.ApprovePartnershipCreatorWithHttpInfo(approvePartnershipCreatorRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdCreativesApi.ApprovePartnershipCreatorWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **approvePartnershipCreatorRequest** | [**ApprovePartnershipCreatorRequest**](ApprovePartnershipCreatorRequest.md) |  |  |
+
+### Return type
+
+[**ApprovePartnershipCreator201Response**](ApprovePartnershipCreator201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The creator is approved. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The brand Instagram Business Account could not be resolved, or Instagram cannot find a professional account with that username. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="checkpartnershipapprovedcreators"></a>
+# **CheckPartnershipApprovedCreators**
+> CheckPartnershipApprovedCreators200Response CheckPartnershipApprovedCreators (string accountId, string creatorUsernames)
+
+Check approved creators
+
+Tells which of the given creators are on your Instagram account's approved creators list, the creators allowed to tag your brand in branded content (private beta).  Instagram answers only about the creators you name, so the whole list cannot be read. A creator Instagram cannot find (private, personal or nonexistent account) comes back with a null id. Requires instagram_branded_content_brand permission. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CheckPartnershipApprovedCreatorsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdCreativesApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | Zernio SocialAccount ID.
+            var creatorUsernames = "creatorUsernames_example";  // string | Comma-separated creator usernames, between 1 and 25.
+
+            try
+            {
+                // Check approved creators
+                CheckPartnershipApprovedCreators200Response result = apiInstance.CheckPartnershipApprovedCreators(accountId, creatorUsernames);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdCreativesApi.CheckPartnershipApprovedCreators: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CheckPartnershipApprovedCreatorsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Check approved creators
+    ApiResponse<CheckPartnershipApprovedCreators200Response> response = apiInstance.CheckPartnershipApprovedCreatorsWithHttpInfo(accountId, creatorUsernames);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdCreativesApi.CheckPartnershipApprovedCreatorsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | Zernio SocialAccount ID. |  |
+| **creatorUsernames** | **string** | Comma-separated creator usernames, between 1 and 25. |  |
+
+### Return type
+
+[**CheckPartnershipApprovedCreators200Response**](CheckPartnershipApprovedCreators200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The creators asked for and whether each is approved. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The brand Instagram Business Account could not be resolved. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="createadcreative"></a>
 # **CreateAdCreative**
@@ -1541,6 +1754,112 @@ catch (ApiException e)
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **422** | The advertiser Instagram Business Account could not be resolved. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="removepartnershipapprovedcreator"></a>
+# **RemovePartnershipApprovedCreator**
+> ApprovePartnershipCreator201Response RemovePartnershipApprovedCreator (string accountId, string creatorUsername)
+
+Remove an approved creator
+
+Removes a creator from your Instagram account's approved creators list (private beta).  Requires instagram_branded_content_brand permission. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class RemovePartnershipApprovedCreatorExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdCreativesApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | Zernio SocialAccount ID.
+            var creatorUsername = "creatorUsername_example";  // string | Username of the creator to remove.
+
+            try
+            {
+                // Remove an approved creator
+                ApprovePartnershipCreator201Response result = apiInstance.RemovePartnershipApprovedCreator(accountId, creatorUsername);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdCreativesApi.RemovePartnershipApprovedCreator: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the RemovePartnershipApprovedCreatorWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Remove an approved creator
+    ApiResponse<ApprovePartnershipCreator201Response> response = apiInstance.RemovePartnershipApprovedCreatorWithHttpInfo(accountId, creatorUsername);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdCreativesApi.RemovePartnershipApprovedCreatorWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | Zernio SocialAccount ID. |  |
+| **creatorUsername** | **string** | Username of the creator to remove. |  |
+
+### Return type
+
+[**ApprovePartnershipCreator201Response**](ApprovePartnershipCreator201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The creator is no longer approved. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The brand Instagram Business Account could not be resolved, or Instagram cannot find a professional account with that username. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

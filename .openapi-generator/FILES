@@ -272,6 +272,8 @@ docs/ApplyGoogleRecommendationsRequestRecommendationsInner.md
 docs/ApproveCampaignDraft200Response.md
 docs/ApproveCampaignSample200Response.md
 docs/ApproveCampaignSubmission200Response.md
+docs/ApprovePartnershipCreator201Response.md
+docs/ApprovePartnershipCreatorRequest.md
 docs/ApproveWhatsAppGroupJoinRequestsRequest.md
 docs/ArchiveLeadForm200Response.md
 docs/AskSupportQuestion202Response.md
@@ -643,6 +645,8 @@ docs/ChannelPicker.md
 docs/ChannelPickerChannelsInner.md
 docs/ChannelPickerTeam.md
 docs/ChannelType.md
+docs/CheckPartnershipApprovedCreators200Response.md
+docs/CheckPartnershipApprovedCreators200ResponseCreatorsInner.md
 docs/CheckPhoneNumberAvailability200Response.md
 docs/CheckPhoneNumberAvailability200ResponseAreaAvailability.md
 docs/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.md
@@ -4708,6 +4712,8 @@ src/Zernio.Test/Model/ApplyGoogleRecommendationsRequestTests.cs
 src/Zernio.Test/Model/ApproveCampaignDraft200ResponseTests.cs
 src/Zernio.Test/Model/ApproveCampaignSample200ResponseTests.cs
 src/Zernio.Test/Model/ApproveCampaignSubmission200ResponseTests.cs
+src/Zernio.Test/Model/ApprovePartnershipCreator201ResponseTests.cs
+src/Zernio.Test/Model/ApprovePartnershipCreatorRequestTests.cs
 src/Zernio.Test/Model/ApproveWhatsAppGroupJoinRequestsRequestTests.cs
 src/Zernio.Test/Model/ArchiveLeadForm200ResponseTests.cs
 src/Zernio.Test/Model/AskSupportQuestion202ResponseTests.cs
@@ -5070,6 +5076,8 @@ src/Zernio.Test/Model/ChannelPickerChannelsInnerTests.cs
 src/Zernio.Test/Model/ChannelPickerTeamTests.cs
 src/Zernio.Test/Model/ChannelPickerTests.cs
 src/Zernio.Test/Model/ChannelTypeTests.cs
+src/Zernio.Test/Model/CheckPartnershipApprovedCreators200ResponseCreatorsInnerTests.cs
+src/Zernio.Test/Model/CheckPartnershipApprovedCreators200ResponseTests.cs
 src/Zernio.Test/Model/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInnerTests.cs
 src/Zernio.Test/Model/CheckPhoneNumberAvailability200ResponseAreaAvailabilityOutOfStockInnerTests.cs
 src/Zernio.Test/Model/CheckPhoneNumberAvailability200ResponseAreaAvailabilityPreOrderInnerTests.cs
@@ -9083,6 +9091,8 @@ src/Zernio/Model/ApplyGoogleRecommendationsRequestRecommendationsInner.cs
 src/Zernio/Model/ApproveCampaignDraft200Response.cs
 src/Zernio/Model/ApproveCampaignSample200Response.cs
 src/Zernio/Model/ApproveCampaignSubmission200Response.cs
+src/Zernio/Model/ApprovePartnershipCreator201Response.cs
+src/Zernio/Model/ApprovePartnershipCreatorRequest.cs
 src/Zernio/Model/ApproveWhatsAppGroupJoinRequestsRequest.cs
 src/Zernio/Model/ArchiveLeadForm200Response.cs
 src/Zernio/Model/AskSupportQuestion202Response.cs
@@ -9445,6 +9455,8 @@ src/Zernio/Model/ChannelPicker.cs
 src/Zernio/Model/ChannelPickerChannelsInner.cs
 src/Zernio/Model/ChannelPickerTeam.cs
 src/Zernio/Model/ChannelType.cs
+src/Zernio/Model/CheckPartnershipApprovedCreators200Response.cs
+src/Zernio/Model/CheckPartnershipApprovedCreators200ResponseCreatorsInner.cs
 src/Zernio/Model/CheckPhoneNumberAvailability200Response.cs
 src/Zernio/Model/CheckPhoneNumberAvailability200ResponseAreaAvailability.cs
 src/Zernio/Model/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.cs

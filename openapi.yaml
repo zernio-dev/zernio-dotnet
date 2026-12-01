@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.896.0",
+    "version": "1.897.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -247443,6 +247443,318 @@
           },
           "422": {
             "description": "The advertiser Instagram Business Account could not be resolved."
+          }
+        }
+      }
+    },
+    "/v1/ads/partnership-approved-creators": {
+      "get": {
+        "x-resource-group": "ads",
+        "x-oauth-scopes": [
+          "ads:write",
+          "ads:read"
+        ],
+        "operationId": "checkPartnershipApprovedCreators",
+        "summary": "Check approved creators",
+        "description": "Tells which of the given creators are on your Instagram account's approved creators list, the creators allowed to tag your brand in branded content (private beta).\n\nInstagram answers only about the creators you name, so the whole list cannot be read. A creator Instagram cannot find (private, personal or nonexistent account) comes back with a null id. Requires instagram_branded_content_brand permission.\n",
+        "tags": [
+          "Ad Creatives"
+        ],
+        "x-platforms": [
+          "meta"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            },
+            "description": "Zernio SocialAccount ID."
+          },
+          {
+            "name": "creatorUsernames",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated creator usernames, between 1 and 25."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The creators asked for and whether each is approved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "creators": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "username": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Instagram account ID. Null when Instagram cannot find a professional account with that username."
+                          },
+                          "approved": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "creators": [
+                    {
+                      "username": "example_creator",
+                      "id": "17841400000000000",
+                      "approved": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "x-summary": "Ads access is missing or the account lacks private beta access for partnership operations.",
+            "description": "Ads access required. Partnership operations also require private beta access."
+          },
+          "404": {
+            "$ref": "#/components/responses/AccountUnavailable"
+          },
+          "409": {
+            "$ref": "#/components/responses/AccountConnectionRequired"
+          },
+          "422": {
+            "description": "The brand Instagram Business Account could not be resolved."
+          }
+        }
+      },
+      "post": {
+        "x-resource-group": "ads",
+        "x-oauth-scopes": [
+          "ads:write"
+        ],
+        "operationId": "approvePartnershipCreator",
+        "summary": "Approve a creator",
+        "description": "Adds a creator to your Instagram account's approved creators list, so they can tag your brand in branded content (private beta).\n\nRequires instagram_branded_content_brand permission.\n",
+        "tags": [
+          "Ad Creatives"
+        ],
+        "x-platforms": [
+          "meta"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "accountId",
+                  "creatorUsername"
+                ],
+                "properties": {
+                  "accountId": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{24}$"
+                  },
+                  "creatorUsername": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "example": {
+                "accountId": "507f1f77bcf86cd799439011",
+                "creatorUsername": "example_creator"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The creator is approved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Instagram account ID. Null when Instagram cannot find a professional account with that username."
+                        },
+                        "approved": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "creator": {
+                    "username": "example_creator",
+                    "id": "17841400000000000",
+                    "approved": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "x-summary": "Ads access is missing or the account lacks private beta access for partnership operations.",
+            "description": "Ads access required. Partnership operations also require private beta access."
+          },
+          "404": {
+            "$ref": "#/components/responses/AccountUnavailable"
+          },
+          "409": {
+            "$ref": "#/components/responses/AccountConnectionRequired"
+          },
+          "422": {
+            "description": "The brand Instagram Business Account could not be resolved, or Instagram cannot find a professional account with that username."
+          }
+        }
+      },
+      "delete": {
+        "x-resource-group": "ads",
+        "x-oauth-scopes": [
+          "ads:write"
+        ],
+        "operationId": "removePartnershipApprovedCreator",
+        "summary": "Remove an approved creator",
+        "description": "Removes a creator from your Instagram account's approved creators list (private beta).\n\nRequires instagram_branded_content_brand permission.\n",
+        "tags": [
+          "Ad Creatives"
+        ],
+        "x-platforms": [
+          "meta"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$"
+            },
+            "description": "Zernio SocialAccount ID."
+          },
+          {
+            "name": "creatorUsername",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Username of the creator to remove."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The creator is no longer approved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Instagram account ID. Null when Instagram cannot find a professional account with that username."
+                        },
+                        "approved": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "creator": {
+                    "username": "example_creator",
+                    "id": "17841400000000000",
+                    "approved": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "x-summary": "Ads access is missing or the account lacks private beta access for partnership operations.",
+            "description": "Ads access required. Partnership operations also require private beta access."
+          },
+          "404": {
+            "$ref": "#/components/responses/AccountUnavailable"
+          },
+          "409": {
+            "$ref": "#/components/responses/AccountConnectionRequired"
+          },
+          "422": {
+            "description": "The brand Instagram Business Account could not be resolved, or Instagram cannot find a professional account with that username."
           }
         }
       }
