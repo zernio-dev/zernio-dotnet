@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.908.0
+  version: 1.910.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -77219,6 +77219,18 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Meta only. Acts on this Facebook Page instead of the connection's\
+          \ default one, for a Facebook or Meta ads connection that manages several\
+          \ Pages (a business login, for example). Must be a Page the connection manages,\
+          \ else a 400. Omit it to use the default Page."
+        explode: true
+        in: query
+        name: pageId
+        required: false
+        schema:
+          pattern: "^[0-9]+$"
+          type: string
+        style: form
       - explode: true
         in: query
         name: limit
@@ -77369,6 +77381,18 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Meta only. Acts on this Facebook Page instead of the connection's\
+          \ default one, for a Facebook or Meta ads connection that manages several\
+          \ Pages (a business login, for example). Must be a Page the connection manages,\
+          \ else a 400. Omit it to use the default Page."
+        explode: true
+        in: query
+        name: pageId
+        required: false
+        schema:
+          pattern: "^[0-9]+$"
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -77420,6 +77444,18 @@ paths:
         name: accountId
         required: true
         schema:
+          type: string
+        style: form
+      - description: "Meta only. Acts on this Facebook Page instead of the connection's\
+          \ default one, for a Facebook or Meta ads connection that manages several\
+          \ Pages (a business login, for example). Must be a Page the connection manages,\
+          \ else a 400. Omit it to use the default Page."
+        explode: true
+        in: query
+        name: pageId
+        required: false
+        schema:
+          pattern: "^[0-9]+$"
           type: string
         style: form
       - description: |
@@ -77540,6 +77576,17 @@ paths:
         name: accountId
         required: true
         schema:
+          type: string
+        style: form
+      - description: "Meta only. Reads a form on this Facebook Page instead of the\
+          \ connection's default one, with that Page's token. Must be a Page the connection\
+          \ manages, else a 400, and the form must belong to it, else a 404."
+        explode: true
+        in: query
+        name: pageId
+        required: false
+        schema:
+          pattern: "^[0-9]+$"
           type: string
         style: form
       - explode: true
@@ -115083,7 +115130,7 @@ components:
           - campaign_submission.rejected
           type: string
         campaign:
-          $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+          $ref: "#/components/schemas/boostPost_request_targeting_interests_inner"
         participant:
           $ref: "#/components/schemas/WebhookPayloadCampaignSubmission_participant"
         creator:
@@ -115305,7 +115352,7 @@ components:
           - campaign_participant.removed
           type: string
         campaign:
-          $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+          $ref: "#/components/schemas/boostPost_request_targeting_interests_inner"
         participant:
           $ref: "#/components/schemas/WebhookPayloadCampaignParticipant_participant"
         creator:
@@ -115388,7 +115435,7 @@ components:
           - campaign_draft.rejected
           type: string
         campaign:
-          $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+          $ref: "#/components/schemas/boostPost_request_targeting_interests_inner"
         participant:
           $ref: "#/components/schemas/WebhookPayloadCampaignSubmission_participant"
         creator:
@@ -115480,7 +115527,7 @@ components:
           - campaign_sample.declined
           type: string
         campaign:
-          $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+          $ref: "#/components/schemas/boostPost_request_targeting_interests_inner"
         participant:
           $ref: "#/components/schemas/WebhookPayloadCampaignSubmission_participant"
         creator:
@@ -215572,18 +215619,20 @@ components:
           type: string
         type: array
       - $ref: "#/components/schemas/updateAd_request_targeting_locations_oneOf"
-    updateAd_request_targeting_interests_inner:
-      example:
-        name: name
-        id: id
+    updateAd_request_targeting_interests_inner_oneOf:
       properties:
         id:
+          minLength: 1
           type: string
         name:
           type: string
       required:
       - id
-      - name
+    updateAd_request_targeting_interests_inner:
+      oneOf:
+      - minLength: 1
+        type: string
+      - $ref: "#/components/schemas/updateAd_request_targeting_interests_inner_oneOf"
     updateAd_request_targeting_advantage_audience:
       description: "Meta only. Omit to preserve the existing setting on update. 0\
         \ or false = disabled, 1 or true = enabled (booleans are sent to Meta as 1/0).\
@@ -215600,7 +215649,7 @@ components:
 
         - Meta + TikTok: demographics/interests.
         - Google: keyword and device bid adjustment edits only.
-        - LinkedIn: locations, B2B facets, audiences.
+        - LinkedIn: locations, B2B facets, interests, behaviors, age, gender, languages, audiences. `interests` and `behaviors` take `{ id }` or a bare id; a malformed entry is a 400.
         - Pinterest / X: return 501.
 
         **Partial update** on Meta, TikTok and LinkedIn: every targeting setting you do not send is preserved.
@@ -215671,10 +215720,20 @@ components:
             type: string
           type: array
         interests:
-          description: Interest objects from /v1/ads/interests. Each must include
-            id and name.
+          description: "Interests from GET /v1/ads/targeting/search, as `{ id, name?\
+            \ }` or a bare id. Empty or null clears them. A malformed entry returns\
+            \ 400."
           items:
             $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+          nullable: true
+          type: array
+        behaviors:
+          description: "Behaviors from GET /v1/ads/targeting/search, as `{ id, name?\
+            \ }` or a bare id. Empty or null clears them. A malformed entry returns\
+            \ 400."
+          items:
+            $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+          nullable: true
           type: array
         advantage_audience:
           $ref: "#/components/schemas/updateAd_request_targeting_advantage_audience"
@@ -224273,6 +224332,18 @@ components:
       - latitude
       - longitude
       - radius
+    boostPost_request_targeting_interests_inner:
+      example:
+        name: name
+        id: id
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+      required:
+      - id
+      - name
     boostPost_request_targeting_advantage_audience:
       description: "Meta only. 0 or false = disabled (default), 1 or true = enabled\
         \ (booleans are sent to Meta as 1/0)."
@@ -224354,7 +224425,7 @@ components:
           description: Interest objects from /v1/ads/interests. Each must include
             id and name.
           items:
-            $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+            $ref: "#/components/schemas/boostPost_request_targeting_interests_inner"
           type: array
         advantage_audience:
           $ref: "#/components/schemas/boostPost_request_targeting_advantage_audience"
@@ -227479,7 +227550,7 @@ components:
             - Any other id returns 422 naming `targeting.interests`.
             - TikTok matches people who fit ANY selected interest, additional interest or behavior (one OR'd group). That group is ANDed with location, age, gender and the other dimensions.
           items:
-            $ref: "#/components/schemas/updateAd_request_targeting_interests_inner"
+            $ref: "#/components/schemas/boostPost_request_targeting_interests_inner"
           type: array
         zips:
           description: "Postal/ZIP geo targeting. `key` is the platform's postal location\
@@ -229165,6 +229236,13 @@ components:
             \ applies it later. Cannot be combined with `validateOnly`."
           type: boolean
         accountId:
+          type: string
+        pageId:
+          description: "Meta only. Acts on this Facebook Page instead of the connection's\
+            \ default one, for a Facebook or Meta ads connection that manages several\
+            \ Pages (a business login, for example). Must be a Page the connection\
+            \ manages (a 400 otherwise). Omit it to use the default Page."
+          pattern: "^[0-9]+$"
           type: string
         name:
           maxLength: 200

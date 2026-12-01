@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.908.0",
+    "version": "1.910.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -193163,7 +193163,7 @@
                   },
                   "targeting": {
                     "type": "object",
-                    "description": "Targeting update.\n\n- Meta + TikTok: demographics/interests.\n- Google: keyword and device bid adjustment edits only.\n- LinkedIn: locations, B2B facets, audiences.\n- Pinterest / X: return 501.\n\n**Partial update** on Meta, TikTok and LinkedIn: every targeting setting you do not send is preserved.\n\n- Meta: Advantage+ audience, placements, custom audiences, exclusions, interests, languages.\n- TikTok: languages, interest keywords, devices, behaviours.\n- LinkedIn: skills, member traits, interface locales, and any facet set in Campaign Manager.\n\nA field you send replaces its platform counterpart, and an empty or null value (for example `audienceInclude: []`, `industries: []` or `gender: \"all\"`) clears only that field.\n\nAny location field (countries, regions, cities, zips, ...) replaces the whole included location set; an update with no location keeps the current locations.\n",
+                    "description": "Targeting update.\n\n- Meta + TikTok: demographics/interests.\n- Google: keyword and device bid adjustment edits only.\n- LinkedIn: locations, B2B facets, interests, behaviors, age, gender, languages, audiences. `interests` and `behaviors` take `{ id }` or a bare id; a malformed entry is a 400.\n- Pinterest / X: return 501.\n\n**Partial update** on Meta, TikTok and LinkedIn: every targeting setting you do not send is preserved.\n\n- Meta: Advantage+ audience, placements, custom audiences, exclusions, interests, languages.\n- TikTok: languages, interest keywords, devices, behaviours.\n- LinkedIn: skills, member traits, interface locales, and any facet set in Campaign Manager.\n\nA field you send replaces its platform counterpart, and an empty or null value (for example `audienceInclude: []`, `industries: []` or `gender: \"all\"`) clears only that field.\n\nAny location field (countries, regions, cities, zips, ...) replaces the whole included location set; an update with no location keeps the current locations.\n",
                     "properties": {
                       "keywords": {
                         "type": "array",
@@ -193383,22 +193383,63 @@
                         "description": "Google only. The FULL new language set for the campaign, as Google language codes (ISO 639-1, plus variants such as `zh_CN`). An unknown code returns 400."
                       },
                       "interests": {
-                        "type": "array",
-                        "description": "Interest objects from /v1/ads/interests. Each must include id and name.",
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "description": "Interests from GET /v1/ads/targeting/search, as `{ id, name? }` or a bare id. Empty or null clears them. A malformed entry returns 400.",
                         "items": {
-                          "type": "object",
-                          "required": [
-                            "id",
-                            "name"
-                          ],
-                          "properties": {
-                            "id": {
-                              "type": "string"
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "name": {
-                              "type": "string"
+                            {
+                              "type": "object",
+                              "required": [
+                                "id"
+                              ],
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              }
                             }
-                          }
+                          ]
+                        }
+                      },
+                      "behaviors": {
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "description": "Behaviors from GET /v1/ads/targeting/search, as `{ id, name? }` or a bare id. Empty or null clears them. A malformed entry returns 400.",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "id"
+                              ],
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          ]
                         }
                       },
                       "advantage_audience": {
@@ -215112,6 +215153,16 @@
             "description": "LinkedIn only: the LinkedIn ad account id (used to resolve the owning organization). Required for LinkedIn."
           },
           {
+            "name": "pageId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "description": "Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page."
+          },
+          {
             "name": "limit",
             "in": "query",
             "schema": {
@@ -215213,6 +215264,11 @@
                   },
                   "accountId": {
                     "type": "string"
+                  },
+                  "pageId": {
+                    "type": "string",
+                    "pattern": "^[0-9]+$",
+                    "description": "Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages (a 400 otherwise). Omit it to use the default Page."
                   },
                   "name": {
                     "type": "string",
@@ -215753,6 +215809,16 @@
             "description": "Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).\n\n- Meta ads connection: resolves its Page through the Facebook account linked to the same profile.\n- Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile)."
           },
           {
+            "name": "pageId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "description": "Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page."
+          },
+          {
             "name": "fields",
             "in": "query",
             "schema": {
@@ -215847,6 +215913,16 @@
               "type": "string"
             },
             "description": "Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).\n\n- A Meta ads connection resolves its Page through the Facebook account linked to the same profile.\n- An Instagram account uses the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile."
+          },
+          {
+            "name": "pageId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "description": "Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page."
           }
         ],
         "responses": {
@@ -215922,6 +215998,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "pageId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "description": "Meta only. Reads a form on this Facebook Page instead of the connection's default one, with that Page's token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404."
           },
           {
             "name": "limit",

@@ -479,6 +479,7 @@ docs/BoostPostRequestTargeting.md
 docs/BoostPostRequestTargetingAdvantageAudience.md
 docs/BoostPostRequestTargetingCitiesInner.md
 docs/BoostPostRequestTargetingCustomLocationsInner.md
+docs/BoostPostRequestTargetingInterestsInner.md
 docs/BoostPostRequestTracking.md
 docs/BoostPostRequestTrackingUrlTagsInner.md
 docs/BrandedCallingAddress.md
@@ -3687,6 +3688,7 @@ docs/UpdateAdRequestTargetingAdvantageAudience.md
 docs/UpdateAdRequestTargetingDevicesInner.md
 docs/UpdateAdRequestTargetingDevicesInnerOneOf.md
 docs/UpdateAdRequestTargetingInterestsInner.md
+docs/UpdateAdRequestTargetingInterestsInnerOneOf.md
 docs/UpdateAdRequestTargetingKeywordsInner.md
 docs/UpdateAdRequestTargetingKeywordsInnerOneOf.md
 docs/UpdateAdRequestTargetingLocations.md
@@ -4936,6 +4938,7 @@ src/Zernio.Test/Model/BoostPostRequestSparkPostsInnerTests.cs
 src/Zernio.Test/Model/BoostPostRequestTargetingAdvantageAudienceTests.cs
 src/Zernio.Test/Model/BoostPostRequestTargetingCitiesInnerTests.cs
 src/Zernio.Test/Model/BoostPostRequestTargetingCustomLocationsInnerTests.cs
+src/Zernio.Test/Model/BoostPostRequestTargetingInterestsInnerTests.cs
 src/Zernio.Test/Model/BoostPostRequestTargetingTests.cs
 src/Zernio.Test/Model/BoostPostRequestTests.cs
 src/Zernio.Test/Model/BoostPostRequestTrackingTests.cs
@@ -8081,6 +8084,7 @@ src/Zernio.Test/Model/UpdateAdRequestCreativeTests.cs
 src/Zernio.Test/Model/UpdateAdRequestTargetingAdvantageAudienceTests.cs
 src/Zernio.Test/Model/UpdateAdRequestTargetingDevicesInnerOneOfTests.cs
 src/Zernio.Test/Model/UpdateAdRequestTargetingDevicesInnerTests.cs
+src/Zernio.Test/Model/UpdateAdRequestTargetingInterestsInnerOneOfTests.cs
 src/Zernio.Test/Model/UpdateAdRequestTargetingInterestsInnerTests.cs
 src/Zernio.Test/Model/UpdateAdRequestTargetingKeywordsInnerOneOfTests.cs
 src/Zernio.Test/Model/UpdateAdRequestTargetingKeywordsInnerTests.cs
@@ -9338,6 +9342,7 @@ src/Zernio/Model/BoostPostRequestTargeting.cs
 src/Zernio/Model/BoostPostRequestTargetingAdvantageAudience.cs
 src/Zernio/Model/BoostPostRequestTargetingCitiesInner.cs
 src/Zernio/Model/BoostPostRequestTargetingCustomLocationsInner.cs
+src/Zernio/Model/BoostPostRequestTargetingInterestsInner.cs
 src/Zernio/Model/BoostPostRequestTracking.cs
 src/Zernio/Model/BoostPostRequestTrackingUrlTagsInner.cs
 src/Zernio/Model/BrandedCallingAddress.cs
@@ -12484,6 +12489,7 @@ src/Zernio/Model/UpdateAdRequestTargetingAdvantageAudience.cs
 src/Zernio/Model/UpdateAdRequestTargetingDevicesInner.cs
 src/Zernio/Model/UpdateAdRequestTargetingDevicesInnerOneOf.cs
 src/Zernio/Model/UpdateAdRequestTargetingInterestsInner.cs
+src/Zernio/Model/UpdateAdRequestTargetingInterestsInnerOneOf.cs
 src/Zernio/Model/UpdateAdRequestTargetingKeywordsInner.cs
 src/Zernio/Model/UpdateAdRequestTargetingKeywordsInnerOneOf.cs
 src/Zernio/Model/UpdateAdRequestTargetingLocations.cs

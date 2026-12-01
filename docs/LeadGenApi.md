@@ -19,7 +19,7 @@ All URIs are relative to *https://zernio.com/api*
 
 <a id="archiveleadform"></a>
 # **ArchiveLeadForm**
-> ArchiveLeadForm200Response ArchiveLeadForm (string formId, string accountId, bool? stage = null)
+> ArchiveLeadForm200Response ArchiveLeadForm (string formId, string accountId, bool? stage = null, string? pageId = null)
 
 Archive a lead form
 
@@ -52,11 +52,12 @@ namespace Example
             var formId = "formId_example";  // string | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id).
             var accountId = "accountId_example";  // string | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - A Meta ads connection resolves its Page through the Facebook account linked to the same profile. - An Instagram account uses the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile.
             var stage = true;  // bool? | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. (optional) 
+            var pageId = "pageId_example";  // string? | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. (optional) 
 
             try
             {
                 // Archive a lead form
-                ArchiveLeadForm200Response result = apiInstance.ArchiveLeadForm(formId, accountId, stage);
+                ArchiveLeadForm200Response result = apiInstance.ArchiveLeadForm(formId, accountId, stage, pageId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -77,7 +78,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Archive a lead form
-    ApiResponse<ArchiveLeadForm200Response> response = apiInstance.ArchiveLeadFormWithHttpInfo(formId, accountId, stage);
+    ApiResponse<ArchiveLeadForm200Response> response = apiInstance.ArchiveLeadFormWithHttpInfo(formId, accountId, stage, pageId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -97,6 +98,7 @@ catch (ApiException e)
 | **formId** | **string** | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id). |  |
 | **accountId** | **string** | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - A Meta ads connection resolves its Page through the Facebook account linked to the same profile. - An Instagram account uses the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile. |  |
 | **stage** | **bool?** | Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. | [optional]  |
+| **pageId** | **string?** | Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional]  |
 
 ### Return type
 
@@ -748,7 +750,7 @@ catch (ApiException e)
 
 <a id="getleadform"></a>
 # **GetLeadForm**
-> GetLeadForm200Response GetLeadForm (string formId, string accountId, string? fields = null)
+> GetLeadForm200Response GetLeadForm (string formId, string accountId, string? pageId = null, string? fields = null)
 
 Get a lead form
 
@@ -780,12 +782,13 @@ namespace Example
             var apiInstance = new LeadGenApi(httpClient, config, httpClientHandler);
             var formId = "formId_example";  // string | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id).
             var accountId = "accountId_example";  // string | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile).
+            var pageId = "pageId_example";  // string? | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. (optional) 
             var fields = name,thank_you_page{title,body,button_type,website_url};  // string? | Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.  - Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400. - Unknown field names are rejected by Meta as a 400. - Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages.  (optional) 
 
             try
             {
                 // Get a lead form
-                GetLeadForm200Response result = apiInstance.GetLeadForm(formId, accountId, fields);
+                GetLeadForm200Response result = apiInstance.GetLeadForm(formId, accountId, pageId, fields);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -806,7 +809,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get a lead form
-    ApiResponse<GetLeadForm200Response> response = apiInstance.GetLeadFormWithHttpInfo(formId, accountId, fields);
+    ApiResponse<GetLeadForm200Response> response = apiInstance.GetLeadFormWithHttpInfo(formId, accountId, pageId, fields);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -825,6 +828,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **formId** | **string** | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id). |  |
 | **accountId** | **string** | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile). |  |
+| **pageId** | **string?** | Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional]  |
 | **fields** | **string?** | Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.  - Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400. - Unknown field names are rejected by Meta as a 400. - Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages.  | [optional]  |
 
 ### Return type
@@ -854,7 +858,7 @@ catch (ApiException e)
 
 <a id="listformleads"></a>
 # **ListFormLeads**
-> ListFormLeads200Response ListFormLeads (string formId, string accountId, int? limit = null, string? cursor = null, int? since = null)
+> ListFormLeads200Response ListFormLeads (string formId, string accountId, string? pageId = null, int? limit = null, string? cursor = null, int? since = null)
 
 List leads for a single form
 
@@ -886,6 +890,7 @@ namespace Example
             var apiInstance = new LeadGenApi(httpClient, config, httpClientHandler);
             var formId = "formId_example";  // string | 
             var accountId = "accountId_example";  // string | 
+            var pageId = "pageId_example";  // string? | Meta only. Reads a form on this Facebook Page instead of the connection's default one, with that Page's token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404. (optional) 
             var limit = 25;  // int? |  (optional)  (default to 25)
             var cursor = "cursor_example";  // string? | The pagination.cursor of the previous page. (optional) 
             var since = 56;  // int? | Unix seconds. (optional) 
@@ -893,7 +898,7 @@ namespace Example
             try
             {
                 // List leads for a single form
-                ListFormLeads200Response result = apiInstance.ListFormLeads(formId, accountId, limit, cursor, since);
+                ListFormLeads200Response result = apiInstance.ListFormLeads(formId, accountId, pageId, limit, cursor, since);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -914,7 +919,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List leads for a single form
-    ApiResponse<ListFormLeads200Response> response = apiInstance.ListFormLeadsWithHttpInfo(formId, accountId, limit, cursor, since);
+    ApiResponse<ListFormLeads200Response> response = apiInstance.ListFormLeadsWithHttpInfo(formId, accountId, pageId, limit, cursor, since);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -933,6 +938,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **formId** | **string** |  |  |
 | **accountId** | **string** |  |  |
+| **pageId** | **string?** | Meta only. Reads a form on this Facebook Page instead of the connection&#39;s default one, with that Page&#39;s token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404. | [optional]  |
 | **limit** | **int?** |  | [optional] [default to 25] |
 | **cursor** | **string?** | The pagination.cursor of the previous page. | [optional]  |
 | **since** | **int?** | Unix seconds. | [optional]  |
@@ -964,7 +970,7 @@ catch (ApiException e)
 
 <a id="listleadforms"></a>
 # **ListLeadForms**
-> ListLeadForms200Response ListLeadForms (string accountId, string? adAccountId = null, int? limit = null, string? cursor = null)
+> ListLeadForms200Response ListLeadForms (string accountId, string? adAccountId = null, string? pageId = null, int? limit = null, string? cursor = null)
 
 List lead forms
 
@@ -996,13 +1002,14 @@ namespace Example
             var apiInstance = new LeadGenApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | Connected Meta ads, Facebook, Instagram or LinkedIn ads account ID.  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile).
             var adAccountId = "adAccountId_example";  // string? | LinkedIn only: the LinkedIn ad account id (used to resolve the owning organization). Required for LinkedIn. (optional) 
+            var pageId = "pageId_example";  // string? | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. (optional) 
             var limit = 25;  // int? |  (optional)  (default to 25)
             var cursor = "cursor_example";  // string? |  (optional) 
 
             try
             {
                 // List lead forms
-                ListLeadForms200Response result = apiInstance.ListLeadForms(accountId, adAccountId, limit, cursor);
+                ListLeadForms200Response result = apiInstance.ListLeadForms(accountId, adAccountId, pageId, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1023,7 +1030,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List lead forms
-    ApiResponse<ListLeadForms200Response> response = apiInstance.ListLeadFormsWithHttpInfo(accountId, adAccountId, limit, cursor);
+    ApiResponse<ListLeadForms200Response> response = apiInstance.ListLeadFormsWithHttpInfo(accountId, adAccountId, pageId, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1042,6 +1049,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **accountId** | **string** | Connected Meta ads, Facebook, Instagram or LinkedIn ads account ID.  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile). |  |
 | **adAccountId** | **string?** | LinkedIn only: the LinkedIn ad account id (used to resolve the owning organization). Required for LinkedIn. | [optional]  |
+| **pageId** | **string?** | Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional]  |
 | **limit** | **int?** |  | [optional] [default to 25] |
 | **cursor** | **string?** |  | [optional]  |
 
