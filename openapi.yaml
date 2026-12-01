@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.895.0",
+    "version": "1.896.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -247162,19 +247162,11 @@
                           },
                           "hasPermissionForPartnershipAd": {
                             "type": "boolean",
-                            "description": "True when Meta reports the post as AD_READY or NEEDS_ATTENTION."
+                            "description": "True when Meta reports the post as AD_READY or NEEDS_ATTENTION, false for INELIGIBLE or EXCLUDED. Absent when Meta reports no eligibility for the post."
                           },
                           "adEligibility": {
                             "type": "string",
                             "description": "Meta's eligibility for the post: AD_READY, NEEDS_ATTENTION, INELIGIBLE or EXCLUDED."
-                          },
-                          "permissionType": {
-                            "type": "string",
-                            "description": "Meta's permission type for the post, passed through."
-                          },
-                          "permissionStatus": {
-                            "type": "string",
-                            "description": "Meta's permission status for the post, passed through."
                           },
                           "eligibilityErrors": {
                             "type": "array",
