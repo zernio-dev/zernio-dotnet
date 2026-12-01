@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.898.0",
+    "version": "1.899.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -18057,10 +18057,11 @@
                 "type": "string",
                 "enum": [
                   "ad_account_not_listed",
+                  "ad_account_inactive",
                   "sync_error",
                   "stale"
                 ],
-                "description": "ad_account_not_listed = the platform no longer returns the ad account to this\nconnection (access removed, or a platform-side change); sync_error = the platform\nreturned an error, see `error`; stale = no sync succeeded and no error was\nrecorded. New values may be added.\n"
+                "description": "Why the ad account stopped syncing. New values may be added.\n\n- `ad_account_not_listed`: the platform no longer returns the ad account to this connection (access removed, or a platform-side change).\n- `ad_account_inactive`: the platform still returns the ad account but reports it disabled, closed or restricted. Resolve it with the platform; a reconnect does not help.\n- `sync_error`: the platform returned an error, see `error`.\n- `stale`: no sync succeeded and no error was recorded.\n"
               },
               "error": {
                 "type": "string",
@@ -66534,7 +66535,7 @@
       "post": {
         "operationId": "onAccountAdsSyncFailed",
         "summary": "Ads sync failed event",
-        "description": "An ad account's ads stopped syncing: no success for 24 hours, or every live ad at the retry cap.\n\n### When it fires\n\nAn hourly check covers every ad account with live ads on a connected account, on any ads platform. Fires once per ad account until `account.ads.sync_recovered`.\n\n### Stale metrics\n\nMetrics for the ad account are stale in between. Use this signal to flag the numbers in your UI rather than to poll.\n\n### Payload notes\n\n`adAccount.platformAdAccountId` names the ad account (`act_*` on Meta). `account.accountId` names its connection, so one connection with several ad accounts reports each separately.\n\n### Sync fields\n\n`sync.lastSuccessfulSyncAt` is the last good sync and `sync.failureCount` the consecutive failed attempts.\n\n### Error categories\n\nBranch on `sync.errorCategory`: `ad_account_not_listed` (access removed or platform change; check permissions, reconnect), `sync_error` (see `sync.error`) or `stale` (no error recorded; retries usually clear it). New values may be added.\n\n### When it does not fire\n\nA disconnected connection gets `account.disconnected` instead, and no recovery event follows. An ad account that never synced successfully, or whose last good sync is over 3 days old, is not announced.\n",
+        "description": "An ad account's ads stopped syncing: no success for 24 hours, or every live ad at the retry cap.\n\n### When it fires\n\nAn hourly check covers every ad account with live ads on a connected account, on any ads platform. Fires once per ad account until `account.ads.sync_recovered`.\n\n### Stale metrics\n\nMetrics for the ad account are stale in between. Use this signal to flag the numbers in your UI rather than to poll.\n\n### Payload notes\n\n`adAccount.platformAdAccountId` names the ad account (`act_*` on Meta). `account.accountId` names its connection, so one connection with several ad accounts reports each separately.\n\n### Sync fields\n\n`sync.lastSuccessfulSyncAt` is the last good sync and `sync.failureCount` the consecutive failed attempts.\n\n### Error categories\n\nBranch on `sync.errorCategory`: `ad_account_not_listed` (access removed or platform change; check permissions, reconnect), `ad_account_inactive` (the platform disabled, closed or restricted the ad account; resolve it with the platform, a reconnect does not help), `sync_error` (see `sync.error`) or `stale` (no error recorded; retries usually clear it). New values may be added.\n\n### When it does not fire\n\nA disconnected connection gets `account.disconnected` instead, and no recovery event follows. An ad account that never synced successfully, or whose last good sync is over 3 days old, is not announced.\n",
         "tags": [
           "Webhook Events"
         ],
