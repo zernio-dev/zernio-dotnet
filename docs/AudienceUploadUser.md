@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Zip** | **string** |  | [optional] 
 **Country** | **string** | ISO 3166-1 alpha-2 code. | [optional] 
 **ExternalId** | **string** | Your own id for the person. Meta only. | [optional] 
+**XHandle** | **string** | The person&#39;s X @handle (with or without the @), or SHA-256 of it without the @ and lowercased. X only. | [optional] 
 **Region** | **string** | Where the person is (ISO country, or US-CA). With no granted consent, EEA, UK and CH people are dropped before upload. | [optional] 
 **Consent** | [**AudienceUploadUserConsent**](AudienceUploadUserConsent.md) |  | [optional] 
 
