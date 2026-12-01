@@ -1101,7 +1101,7 @@ catch (ApiException e)
 
 <a id="getadpreviews"></a>
 # **GetAdPreviews**
-> GetAdPreviews200Response GetAdPreviews (string adId, string? accountId = null, string? formats = null)
+> GetAdPreviews200Response GetAdPreviews (string adId, string? accountId = null, string? formats = null, string? productItemIds = null)
 
 Render previews of an existing ad
 
@@ -1134,11 +1134,12 @@ namespace Example
             var adId = "adId_example";  // string | Zernio ad id (24-char hex) or Meta platform ad id.
             var accountId = "accountId_example";  // string? | Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when `{adId}` is a Meta ad not in Zernio's synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries `synced: false`. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection's selected ad accounts: 403 `ad_account_not_selected`. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 `ad_not_found`. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 `ad_not_found`. Writes (PUT, DELETE, status) still need the ad in the store.  (optional) 
             var formats = "formats_example";  // string? | Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. (optional) 
+            var productItemIds = "productItemIds_example";  // string? | Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set. (optional) 
 
             try
             {
                 // Render previews of an existing ad
-                GetAdPreviews200Response result = apiInstance.GetAdPreviews(adId, accountId, formats);
+                GetAdPreviews200Response result = apiInstance.GetAdPreviews(adId, accountId, formats, productItemIds);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1159,7 +1160,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Render previews of an existing ad
-    ApiResponse<GetAdPreviews200Response> response = apiInstance.GetAdPreviewsWithHttpInfo(adId, accountId, formats);
+    ApiResponse<GetAdPreviews200Response> response = apiInstance.GetAdPreviewsWithHttpInfo(adId, accountId, formats, productItemIds);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1179,6 +1180,7 @@ catch (ApiException e)
 | **adId** | **string** | Zernio ad id (24-char hex) or Meta platform ad id. |  |
 | **accountId** | **string?** | Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when &#x60;{adId}&#x60; is a Meta ad not in Zernio&#39;s synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries &#x60;synced: false&#x60;. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection&#39;s selected ad accounts: 403 &#x60;ad_account_not_selected&#x60;. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 &#x60;ad_not_found&#x60;. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 &#x60;ad_not_found&#x60;. Writes (PUT, DELETE, status) still need the ad in the store.  | [optional]  |
 | **formats** | **string?** | Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. | [optional]  |
+| **productItemIds** | **string?** | Comma-separated Meta catalog product item ids or &#x60;catalog_id:base64url(retailer_id)&#x60; values (max 50) to render in a catalog ad, forwarded as Meta&#39;s &#x60;product_item_ids&#x60;. Without it Meta picks products from the ad&#39;s product set. | [optional]  |
 
 ### Return type
 
