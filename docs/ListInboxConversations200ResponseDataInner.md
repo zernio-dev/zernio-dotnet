@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **ParticipantId** | **string** |  | [optional] 
 **ParticipantName** | **string** |  | [optional] 
 **ContentNotRetained** | **bool** | True when this team does not retain content, so the content fields of this row are null. Identifiers and metadata stay. | [optional] 
-**ParticipantPicture** | **string** |  | [optional] 
+**ParticipantPicture** | **string** | Avatar URL, or null when none is known. Instagram serves a signed CDN link that expires after a few days. An expired or missing Instagram picture is re-fetched when the conversation is listed (at most every 6 hours per participant), so a refreshed link may appear on the next read. | [optional] 
 **ParticipantVerifiedType** | **string** | X verified badge type. Only present for X conversations. | [optional] 
 **BusinessScopedUserId** | **string** | WhatsApp only. Meta business-scoped user ID (BSUID), the stable identity anchor; present when Meta has sent it for this participant. | [optional] 
 **WhatsappUsername** | **string** | WhatsApp only. The participant&#39;s WhatsApp username (e.g. &#x60;jane.shop&#x60;, no leading @). Not a stable identifier, because users can change it: useful for display, not recommended as an identity anchor. Captured from inbound messages, so older threads fill in on their next inbound. | [optional] 

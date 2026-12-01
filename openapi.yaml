@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261201.210229",
+    "version": "1.20261201.222907",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -25549,7 +25549,7 @@
           },
           "metadata": {
             "type": "object",
-            "description": "Platform-specific context for the sent message: a quote-reply reference, a WhatsApp location pin, WhatsApp contact cards, WhatsApp template name, language, header, footer and buttons, Meta's reason a WhatsApp Business app echo has no renderable body, the TikTok message type, or outgoing Instagram/Facebook buttons, quick replies and template.\n\nThe key is present only when the send carried some context: it is never null and never an empty object. Read it to tell a location or contact-card message from a text one without a GET on the message.\n",
+            "description": "Platform-specific context for the sent message: a quote-reply reference, a WhatsApp location pin, WhatsApp contact cards, WhatsApp template name, language, header, footer and buttons, Meta's reason a WhatsApp Business app echo has no renderable body, the TikTok message type, or outgoing Instagram/Facebook buttons, quick replies, template and no-renderable-content flag.\n\nThe key is present only when the send carried some context: it is never null and never an empty object. Read it to tell a location or contact-card message from a text one without a GET on the message.\n",
             "properties": {
               "templateName": {
                 "type": "string",
@@ -25640,6 +25640,10 @@
                     "description": "Meta's name for the content WhatsApp could not deliver, e.g. unknown or album. Absent when Meta sends none."
                   }
                 }
+              },
+              "noRenderableContent": {
+                "type": "boolean",
+                "description": "Instagram and Facebook Messenger only. Set when the sent message carries nothing an integrator can render: a `template` attachment with no text and no parseable content, a story reply with neither text nor attachments, or Meta's `is_unsupported` flag. Absence means not flagged, never checked and renderable."
               },
               "metaInteractive": {
                 "type": "object",
@@ -135639,7 +135643,8 @@
                             "type": [
                               "string",
                               "null"
-                            ]
+                            ],
+                            "description": "Avatar URL, or null when none is known. Instagram serves a signed CDN link that expires after a few days. An expired or missing Instagram picture is re-fetched when the conversation is listed (at most every 6 hours per participant), so a refreshed link may appear on the next read."
                           },
                           "participantVerifiedType": {
                             "type": [
