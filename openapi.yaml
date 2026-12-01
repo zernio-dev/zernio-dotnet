@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.905.1",
+    "version": "1.906.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -33909,6 +33909,27 @@
           }
         }
       },
+      "TikTokAdsPlatformData": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "TikTok options for platformSpecificData on POST /v1/ads/boost and /v1/ads/create. Unknown keys are rejected, not dropped.",
+        "properties": {
+          "placements": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "PLACEMENT_TIKTOK",
+                "PLACEMENT_PANGLE",
+                "PLACEMENT_GLOBAL_APP_BUNDLE"
+              ]
+            },
+            "description": "The apps the new ad group delivers on (TikTok `placement_type: PLACEMENT_TYPE_NORMAL` with these `placements`). Omit it for automatic placements, the default.\n\n- `PLACEMENT_TIKTOK`: TikTok.\n- `PLACEMENT_PANGLE`: TikTok Ad Network (formerly Pangle). Leave it out to keep ads off third-party apps.\n- `PLACEMENT_GLOBAL_APP_BUNDLE`: News Feed App Series (CapCut, Fizzo).\n\nRules:\n\n- A 400 with `smartPlus: true` (Smart+ picks its own placements) and with `adSetId` (change an existing ad group with PUT /v1/ads/ad-sets/{adSetId}).\n- `targeting.behaviors` works only with TikTok as the sole placement, so it takes only `[\"PLACEMENT_TIKTOK\"]` (400 otherwise). Without this field, behaviors still pin the ad group to TikTok.\n- TikTok may refuse a placement for an objective (Product Sales runs on TikTok only); its error is returned as is.\n"
+          }
+        }
+      },
       "AppLovinAdsPlatformData": {
         "type": "object",
         "additionalProperties": false,
@@ -47396,6 +47417,33 @@
             }
           }
         }
+      },
+      "MetaMessageExtensions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "description": "Meta messaging add-on, sent as `asset_feed_spec.message_extensions`.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "whatsapp"
+              ],
+              "description": "The messaging app the add-on button opens."
+            }
+          }
+        },
+        "example": [
+          {
+            "type": "whatsapp"
+          }
+        ]
       },
       "MetaCreativeFeatures": {
         "type": "object",
@@ -186322,6 +186370,57 @@
             "$ref": "#/components/responses/Unauthorized"
           }
         }
+      },
+      "delete": {
+        "x-resource-group": "ads",
+        "x-oauth-scopes": [
+          "ads:write"
+        ],
+        "operationId": "deleteCampaignResultMetric",
+        "tags": [
+          "Ad Campaign Results"
+        ],
+        "x-platforms": [
+          "meta",
+          "google",
+          "tiktok",
+          "linkedin",
+          "pinterest",
+          "x",
+          "reddit"
+        ],
+        "summary": "Delete a formula",
+        "description": "Deletes a formula your team defined with `PUT /v1/ads/campaign-results/metrics/{key}`. It leaves the Campaigns table, reports and `GET /v1/ads/campaign-results`. Ad rules that read it get no value.\n\nIf the key is a built-in formula's (such as `cost_per_sale`), the built-in comes back with its default formula.\n\nA metric you send is not a formula and answers 404: its next upload would create it again.\n",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
       }
     },
     "/v1/ads/campaigns": {
@@ -191163,8 +191262,25 @@
                   },
                   "platformSpecificData": {
                     "type": "object",
-                    "description": "Platform-specific post-launch delivery settings. The platform is implied by the\n`platform` body param. Meta only; other platforms return 400. Unknown keys are rejected.\n",
+                    "description": "Platform-specific post-launch delivery settings. The platform is implied by the\n`platform` body param. Meta and TikTok (`placements` only); other platforms return 400. Unknown keys are rejected.\n",
                     "properties": {
+                      "placements": {
+                        "type": [
+                          "array",
+                          "null"
+                        ],
+                        "minItems": 1,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "PLACEMENT_TIKTOK",
+                            "PLACEMENT_PANGLE",
+                            "PLACEMENT_GLOBAL_APP_BUNDLE"
+                          ]
+                        },
+                        "description": "TikTok only. Changes the ad group's placements with TikTok's `/adgroup/update/`.\n\n- **A list:** the ad group delivers only on those apps (`placement_type: PLACEMENT_TYPE_NORMAL`). Send `[\"PLACEMENT_TIKTOK\", \"PLACEMENT_GLOBAL_APP_BUNDLE\"]` to drop TikTok Ad Network (Pangle).\n- **`null`:** returns the ad group to automatic placements.\n- **Omitted:** placements are left as they are.\n\nA 400 on a Smart+ ad group, which picks its own placements. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?live=true`.\n"
+                      },
                       "optimizationGoal": {
                         "type": "string",
                         "description": "Meta ad-set optimization_goal (e.g. OFFSITE_CONVERSIONS, LANDING_PAGE_VIEWS).\n\nMeta fixes an ad set's attribution window (`attribution_spec`) at creation. A goal that needs another window cannot be set here:\n\n- OFFSITE_CONVERSIONS to LANDING_PAGE_VIEWS needs a 1-day click window.\n- Meta answers subcode 1885560, and this returns 400 with `param: platformSpecificData.optimizationGoal`.\n- Instead, create a new ad set with POST /v1/ads/create, sending the new `optimizationGoal` and its `attributionSpec`, and pause this one.\n\n`attributionSpec` is not accepted here for the same reason (400 with `param: platformSpecificData.attributionSpec`).\n"
@@ -193203,6 +193319,10 @@
                       },
                       "creativeFeatures": {
                         "$ref": "#/components/schemas/MetaCreativeFeatures"
+                      },
+                      "messageExtensions": {
+                        "$ref": "#/components/schemas/MetaMessageExtensions",
+                        "description": "Meta only. Rebuilds the creative with this messaging add-on and repoints the ad at it. A rebuild that does not send it keeps the add-on the creative already has. Returns 400 with `existingCreativeId` or on another network."
                       },
                       "catalogFormat": {
                         "type": "string",
@@ -208491,10 +208611,11 @@
         ],
         "x-platforms": [
           "meta",
-          "tiktok"
+          "tiktok",
+          "pinterest"
         ],
         "summary": "Read an ad account's campaigns and ad sets live",
-        "description": "Reads an ad account's campaigns and ad sets straight from Meta or TikTok, so checks like budget limits see current values.\n\nIt reads one Meta ad account or TikTok advertiser **live from the platform**, so it is cheap enough to run before every write. For example, a per-ad-account spend ceiling that must see the current daily / lifetime budget rather than the synced copy.\n\n- Meta: a single Graph call per request (the account's `/campaigns` and `/adsets` edges, filtered by `effective_status`).\n- TikTok: one `campaign/get` and one `adgroup/get` page (TikTok ad groups are returned as `adSets`).\n\nOther platforms answer 501 rather than serving synced data.\n\n### Live vs synced\n\nGET /v1/ads/campaigns and GET /v1/ads/ad-sets serve Zernio's synced store, refreshed by background sync (typically 15 to 60 minutes behind Meta). Their `live=true` re-reads only the on/off switches of at most 20 objects.\n\nThis endpoint returns what Meta reports at `readAt`, for every matching campaign and ad set, and stores nothing.\n\n### Budgets\n\nBudgets and bid amounts are in whole units of `currency`, the same units as the synced rows (Meta's minor units are converted; TikTok already reports whole units).\n\nA campaign with a campaign budget (Meta Advantage+ campaign budget, TikTok campaign budget optimization) carries `budget`; otherwise each ad set carries its own.\n\n### Paging\n\nEach level returns at most `limit` rows. When more match, `paging.<level>.after` is a cursor: pass it back as `after` together with `level` to read the next page of that level only.\n\nTikTok pages by number, so a TikTok cursor must be sent with the same `limit` that produced it (another `limit` is a 400).\n\n### TikTok specifics\n\n`status` maps to TikTok's `primary_status` filter, which takes one value:\n\n- ACTIVE = delivering (`STATUS_DELIVERY_OK`)\n- PAUSED = switched off (`STATUS_DISABLE`)\n- DELETED = `STATUS_DELETE`\n- omitted = every status except deleted (`STATUS_NOT_DELETE`, which includes enabled entities that are not delivering, such as an ad group in review)\n\nSeveral values, or IN_PROCESS, WITH_ISSUES, CAMPAIGN_PAUSED and ARCHIVED, are a 400.\n\nResponse fields on TikTok:\n\n- `budgetRemaining` and `spendCap` are always null (TikTok reports neither).\n- Campaign `bidStrategy` is null (TikTok bids per ad group).\n- Ad set `bidStrategy` is normalized to the Meta vocabulary like GET /v1/ads.\n- `promotedObject` is `{ pixelId, customEventType, applicationId, customConversionId }` (the keys TikTok has set, as POST /v1/ads/create takes them).\n- `targeting` holds TikTok's targeting fields verbatim.\n",
+        "description": "Reads an ad account's campaigns and ad sets straight from Meta, TikTok or Pinterest, so checks like budget limits see current values.\n\nIt reads one Meta ad account, TikTok advertiser or Pinterest ad account **live from the platform**, so it is cheap enough to run before every write. For example, a per-ad-account spend ceiling that must see the current daily / lifetime budget rather than the synced copy.\n\n- Meta: a single Graph call per request (the account's `/campaigns` and `/adsets` edges, filtered by `effective_status`).\n- TikTok: one `campaign/get` and one `adgroup/get` page (TikTok ad groups are returned as `adSets`).\n- Pinterest: one page of the ad account's `/campaigns` and `/ad_groups` (Pinterest ad groups are returned as `adSets`), plus the ad account for its currency.\n\nOther platforms answer 501 rather than serving synced data.\n\n### Live vs synced\n\nGET /v1/ads/campaigns and GET /v1/ads/ad-sets serve Zernio's synced store, refreshed by background sync (typically 15 to 60 minutes behind Meta). Their `live=true` re-reads only the on/off switches of at most 20 objects.\n\nThis endpoint returns what Meta reports at `readAt`, for every matching campaign and ad set, and stores nothing.\n\n### Budgets\n\nBudgets and bid amounts are in whole units of `currency`, the same units as the synced rows (Meta's minor units and Pinterest's micro-currency units are converted; TikTok already reports whole units).\n\nA campaign with a campaign budget (Meta Advantage+ campaign budget, TikTok or Pinterest campaign budget optimization) carries `budget`; otherwise each ad set carries its own.\n\n### Paging\n\nEach level returns at most `limit` rows. When more match, `paging.<level>.after` is a cursor: pass it back as `after` together with `level` to read the next page of that level only.\n\nTikTok pages by number, so a TikTok cursor must be sent with the same `limit` that produced it (another `limit` is a 400).\n\nPinterest returns at most 250 rows per page, so a `limit` above 250 returns 250 and a cursor for the rest.\n\n### TikTok specifics\n\n`status` maps to TikTok's `primary_status` filter, which takes one value:\n\n- ACTIVE = delivering (`STATUS_DELIVERY_OK`)\n- PAUSED = switched off (`STATUS_DISABLE`)\n- DELETED = `STATUS_DELETE`\n- omitted = every status except deleted (`STATUS_NOT_DELETE`, which includes enabled entities that are not delivering, such as an ad group in review)\n\nSeveral values, or IN_PROCESS, WITH_ISSUES, CAMPAIGN_PAUSED and ARCHIVED, are a 400.\n\nResponse fields on TikTok:\n\n- `budgetRemaining` and `spendCap` are always null (TikTok reports neither).\n- Campaign `bidStrategy` is null (TikTok bids per ad group).\n- Ad set `bidStrategy` is normalized to the Meta vocabulary like GET /v1/ads.\n- `promotedObject` is `{ pixelId, customEventType, applicationId, customConversionId }` (the keys TikTok has set, as POST /v1/ads/create takes them).\n- `targeting` holds TikTok's targeting fields verbatim.\n\n### Pinterest specifics\n\n`status` maps to Pinterest's `entity_statuses` filter: ACTIVE, PAUSED and ARCHIVED, several allowed. Omitted, it reads ACTIVE and PAUSED. IN_PROCESS, WITH_ISSUES, CAMPAIGN_PAUSED and DELETED are a 400.\n\nResponse fields on Pinterest:\n\n- `platformCampaignStatus` / `platformAdSetStatus` are Pinterest's `summary_status` (RUNNING, PAUSED, NOT_STARTED, COMPLETED, ADVERTISER_DISABLED, ARCHIVED...); `configuredStatus` is its `status` (ACTIVE, PAUSED, ARCHIVED).\n- `status` (Zernio) follows `summary_status` when the entity no longer delivers: COMPLETED = completed, ADVERTISER_DISABLED = paused, ARCHIVED = cancelled; otherwise it follows `configuredStatus`.\n- Campaign `budget` is set only under campaign budget optimization (`daily_spend_cap`, else `lifetime_spend_cap`). Without it, that cap is a spending limit returned as `spendCap`, and each ad set carries its own `budget` (`budget_in_micro_currency` with `budget_type`).\n- Campaign `schedule` holds the campaign's own start and end dates.\n- `budgetRemaining`, campaign `bidStrategy` and `promotedObject` are always null.\n- Ad set `bidStrategy` is `bid_strategy_type` normalized to the Meta vocabulary (AUTOMATIC_BID = LOWEST_COST_WITHOUT_CAP, MAX_BID = LOWEST_COST_WITH_BID_CAP, TARGET_AVG = COST_CAP); `optimizationGoal` is the conversion event the ad group optimizes for; `targeting` is `targeting_spec` verbatim.\n\n### Errors\n\nA failed platform read is an error, never an empty list: 401 `reconnect_required` when the platform rejects the connection's token, 429 on its rate limit, and `platform_api_error` with the platform's own message and payload otherwise (its 4xx status, or 502).\n",
         "security": [
           {
             "bearerAuth": []
@@ -208517,7 +208638,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Meta ad account id (act_<n>) or TikTok advertiser id (digits)."
+            "description": "Meta ad account id (act_<n>), TikTok advertiser id (digits) or Pinterest ad account id (digits)."
           },
           {
             "name": "status",
@@ -208527,7 +208648,7 @@
               "type": "string",
               "example": "ACTIVE"
             },
-            "description": "Comma-separated Meta `effective_status` values to keep: ACTIVE, PAUSED, IN_PROCESS,\nWITH_ISSUES, DELETED, ARCHIVED, and CAMPAIGN_PAUSED (ad sets only; the campaigns level\nignores it). Defaults to every status except DELETED and ARCHIVED. An unknown value is a 400.\nTikTok takes a single value: ACTIVE, PAUSED or DELETED (see the description)."
+            "description": "Comma-separated Meta `effective_status` values to keep: ACTIVE, PAUSED, IN_PROCESS,\nWITH_ISSUES, DELETED, ARCHIVED, and CAMPAIGN_PAUSED (ad sets only; the campaigns level\nignores it). Defaults to every status except DELETED and ARCHIVED. An unknown value is a 400.\n\nTikTok takes a single value: ACTIVE, PAUSED or DELETED. Pinterest takes ACTIVE, PAUSED\nand ARCHIVED (see the description)."
           },
           {
             "name": "level",
@@ -208582,7 +208703,8 @@
                       "type": "string",
                       "enum": [
                         "facebook",
-                        "tiktok"
+                        "tiktok",
+                        "pinterest"
                       ]
                     },
                     "currency": {
@@ -208679,14 +208801,32 @@
                               "number",
                               "null"
                             ],
-                            "description": "Campaign spending limit (Meta `spend_cap`) in whole units of `currency`. Null when none is set, and always on TikTok."
+                            "description": "Campaign spending limit in whole units of `currency` (Meta `spend_cap`; Pinterest's spend cap on a campaign without campaign budget optimization). Null when none is set, and always on TikTok."
                           },
                           "bidStrategy": {
                             "type": [
                               "string",
                               "null"
                             ],
-                            "description": "Meta `bid_strategy`, set on campaigns with a campaign budget. Null on TikTok."
+                            "description": "Meta `bid_strategy`, set on campaigns with a campaign budget. Null on TikTok and Pinterest."
+                          },
+                          "schedule": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "description": "Pinterest only: the campaign's run dates. Null when Pinterest reports none; absent on Meta and TikTok, where the dates live on the ad sets.",
+                            "properties": {
+                              "startDate": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "endDate": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "Absent when the campaign runs until it is stopped."
+                              }
+                            }
                           }
                         }
                       }
@@ -208905,7 +209045,7 @@
           },
           "501": {
             "x-summary": "This platform has no bulk live read: use the synced campaigns and ad sets endpoints instead.",
-            "description": "The platform has no bulk live read (Meta and TikTok today). Use the synced GET /v1/ads/campaigns and GET /v1/ads/ad-sets there."
+            "description": "The platform has no bulk live read (Meta, TikTok and Pinterest today). Use the synced GET /v1/ads/campaigns and GET /v1/ads/ad-sets there."
           },
           "502": {
             "description": "The platform did not return the ad account or its currency (for example a deleted ad account)."
@@ -210185,13 +210325,16 @@
                     "description": "Deprecated: send it inside `platformSpecificData` instead (Meta today; TikTok's nested shape is planned). The flat field keeps working during the deprecation window; sending both shapes returns a 400.\n\nMinimum ROAS as a decimal multiplier (e.g. 2.0 = 2.0x ROAS). Required when\n`bidStrategy` is `LOWEST_COST_WITH_MIN_ROAS`. Sent to Meta as\n`bid_constraints.roas_average_floor` × 10000 (Meta uses fixed-point integers).\n"
                   },
                   "platformSpecificData": {
-                    "description": "Platform-specific options. The platform is derived from `accountId`;\nsending options for a different platform returns a 400. LinkedIn\n(campaign bidding and delivery controls) and Meta (the bid trio)\nhave options today.\n\n**Meta**: `bidStrategy`, `bidAmount` and `roasAverageFloor` may be\nsent here instead of at the root, which is the preferred home going forward.\nSending the bid fields in BOTH places returns a 400\n(`mutually_exclusive_fields`).\n",
+                    "description": "Platform-specific options. The platform is derived from `accountId`;\nsending options for a different platform returns a 400. LinkedIn\n(campaign bidding and delivery controls), Meta (the bid trio) and\nTikTok (`placements`) have options today.\n\n**Meta**: `bidStrategy`, `bidAmount` and `roasAverageFloor` may be\nsent here instead of at the root, which is the preferred home going forward.\nSending the bid fields in BOTH places returns a 400\n(`mutually_exclusive_fields`).\n",
                     "oneOf": [
                       {
                         "$ref": "#/components/schemas/LinkedInAdsPlatformData"
                       },
                       {
                         "$ref": "#/components/schemas/MetaAdsPlatformData"
+                      },
+                      {
+                        "$ref": "#/components/schemas/TikTokAdsPlatformData"
                       }
                     ]
                   },
@@ -211756,6 +211899,10 @@
                         }
                       }
                     }
+                  },
+                  "messageExtensions": {
+                    "$ref": "#/components/schemas/MetaMessageExtensions",
+                    "description": "Meta only. Adds a messaging add-on to each new creative, for example a WhatsApp button on a website or traffic ad (Meta's `asset_feed_spec.message_extensions`). The Page must have a WhatsApp number connected. Returns 400 with `existingCreativeId` or on another network."
                   },
                   "multiAdvertiser": {
                     "type": "string",
@@ -213424,7 +213571,7 @@
                     "description": "Meta only (facebook, instagram; other platforms return 400). Optional when\nattaching, and requires `valueRuleSetId`. `false` is REJECTED here with 400:\na newly created ad set has nothing to detach, so detaching lives on\n`PUT /v1/ads/ad-sets/{adSetId}`.\n"
                   },
                   "platformSpecificData": {
-                    "description": "Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400. LinkedIn (campaign bidding and delivery controls), Meta (the bid trio) Amazon Ads (required: the ad product, products, creative and targeting) and AppLovin (the campaign and creative set) have options today.\n\n**Amazon Ads**: see `AmazonAdsPlatformData`. Amazon has no dry run, so `validateOnly` returns a 501.\n\n**AppLovin**\n\n- Not available yet: AppLovin has not given Zernio access to its Campaign Management API, so an AppLovin create or change answers 403 `platform_not_available_yet`.\n- A new campaign needs `campaignType` (`APP` or `WEB`), the goal and, for an app, `os`, `packageName` and `tracking`. With `existingCampaignId`, only the creative set fields (`assets`, `languages`, `brandInfo`) apply.\n- Zernio checks every documented AppLovin rule (goal value limits, ROAS day targets, US-only regions and metros, the asset combination, brand info lengths) before calling AppLovin, because 100 refused calls in five minutes lock the AppLovin account for a day. `validateOnly` runs those checks and calls nothing.\n\n**Meta**\n\n- `bidStrategy`, `bidAmount` and `roasAverageFloor` may be sent here instead of at the root (the preferred home going forward). Sending them in BOTH places returns a 400 (`mutually_exclusive_fields`).\n- Sending any bid field in `adSetId` attach mode is a 400 (the ad set already has its bid).\n- `dailyMinSpendTarget` / `lifetimeMinSpendTarget` set the new ad set's minimum spend and live here only; also rejected in `adSetId` attach mode.\n",
+                    "description": "Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400. LinkedIn (campaign bidding and delivery controls), Meta (the bid trio), Amazon Ads (required: the ad product, products, creative and targeting), AppLovin (the campaign and creative set) and TikTok (`placements`, see `TikTokAdsPlatformData`) have options today.\n\n**Amazon Ads**: see `AmazonAdsPlatformData`. Amazon has no dry run, so `validateOnly` returns a 501.\n\n**AppLovin**\n\n- Not available yet: AppLovin has not given Zernio access to its Campaign Management API, so an AppLovin create or change answers 403 `platform_not_available_yet`.\n- A new campaign needs `campaignType` (`APP` or `WEB`), the goal and, for an app, `os`, `packageName` and `tracking`. With `existingCampaignId`, only the creative set fields (`assets`, `languages`, `brandInfo`) apply.\n- Zernio checks every documented AppLovin rule (goal value limits, ROAS day targets, US-only regions and metros, the asset combination, brand info lengths) before calling AppLovin, because 100 refused calls in five minutes lock the AppLovin account for a day. `validateOnly` runs those checks and calls nothing.\n\n**Meta**\n\n- `bidStrategy`, `bidAmount` and `roasAverageFloor` may be sent here instead of at the root (the preferred home going forward). Sending them in BOTH places returns a 400 (`mutually_exclusive_fields`).\n- Sending any bid field in `adSetId` attach mode is a 400 (the ad set already has its bid).\n- `dailyMinSpendTarget` / `lifetimeMinSpendTarget` set the new ad set's minimum spend and live here only; also rejected in `adSetId` attach mode.\n",
                     "oneOf": [
                       {
                         "$ref": "#/components/schemas/LinkedInAdsPlatformData"
@@ -213437,6 +213584,9 @@
                       },
                       {
                         "$ref": "#/components/schemas/AppLovinAdsPlatformData"
+                      },
+                      {
+                        "$ref": "#/components/schemas/TikTokAdsPlatformData"
                       }
                     ]
                   },

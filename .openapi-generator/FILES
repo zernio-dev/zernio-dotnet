@@ -1594,6 +1594,7 @@ docs/GetAdAccountLiveEntities200ResponseAdSetsInnerBudget.md
 docs/GetAdAccountLiveEntities200ResponseAdSetsInnerSchedule.md
 docs/GetAdAccountLiveEntities200ResponseCampaignsInner.md
 docs/GetAdAccountLiveEntities200ResponseCampaignsInnerBudget.md
+docs/GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.md
 docs/GetAdAccountLiveEntities200ResponsePaging.md
 docs/GetAdAnalytics202Response.md
 docs/GetAdAudience200Response.md
@@ -2846,6 +2847,7 @@ docs/MetaLeadFormPlatformDataCustomDisclaimer.md
 docs/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md
 docs/MetaLeadFormQuestionsInner.md
 docs/MetaLeadFormThankYouPage.md
+docs/MetaMessageExtensionsInner.md
 docs/MetaPageOwnership.md
 docs/MetaPageOwnershipBusiness.md
 docs/MetaPageOwnershipInstagramBusinessAccount.md
@@ -3553,6 +3555,7 @@ docs/TestAutomation200Response.md
 docs/TestAutomationRequest.md
 docs/TestWebhookRequest.md
 docs/ThreadsPlatformData.md
+docs/TikTokAdsPlatformData.md
 docs/TikTokAdsPlatformQueryBody.md
 docs/TikTokDryRunVerdict.md
 docs/TikTokDryRunVerdictTiktokInner.md
@@ -6012,6 +6015,7 @@ src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerBudgetTests.
 src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerScheduleTests.cs
 src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerTests.cs
 src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerBudgetTests.cs
+src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerScheduleTests.cs
 src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerTests.cs
 src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponsePagingTests.cs
 src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseTests.cs
@@ -7254,6 +7258,7 @@ src/Zernio.Test/Model/MetaLeadFormPlatformDataTests.cs
 src/Zernio.Test/Model/MetaLeadFormQuestionsInnerTests.cs
 src/Zernio.Test/Model/MetaLeadFormTests.cs
 src/Zernio.Test/Model/MetaLeadFormThankYouPageTests.cs
+src/Zernio.Test/Model/MetaMessageExtensionsInnerTests.cs
 src/Zernio.Test/Model/MetaPageOwnershipBusinessTests.cs
 src/Zernio.Test/Model/MetaPageOwnershipInstagramBusinessAccountTests.cs
 src/Zernio.Test/Model/MetaPageOwnershipTests.cs
@@ -7946,6 +7951,7 @@ src/Zernio.Test/Model/TestAutomation200ResponseTests.cs
 src/Zernio.Test/Model/TestAutomationRequestTests.cs
 src/Zernio.Test/Model/TestWebhookRequestTests.cs
 src/Zernio.Test/Model/ThreadsPlatformDataTests.cs
+src/Zernio.Test/Model/TikTokAdsPlatformDataTests.cs
 src/Zernio.Test/Model/TikTokAdsPlatformQueryBodyTests.cs
 src/Zernio.Test/Model/TikTokDryRunVerdictTests.cs
 src/Zernio.Test/Model/TikTokDryRunVerdictTiktokInnerTests.cs
@@ -10406,6 +10412,7 @@ src/Zernio/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerBudget.cs
 src/Zernio/Model/GetAdAccountLiveEntities200ResponseAdSetsInnerSchedule.cs
 src/Zernio/Model/GetAdAccountLiveEntities200ResponseCampaignsInner.cs
 src/Zernio/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerBudget.cs
+src/Zernio/Model/GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.cs
 src/Zernio/Model/GetAdAccountLiveEntities200ResponsePaging.cs
 src/Zernio/Model/GetAdAnalytics202Response.cs
 src/Zernio/Model/GetAdAudience200Response.cs
@@ -11646,6 +11653,7 @@ src/Zernio/Model/MetaLeadFormPlatformDataCustomDisclaimer.cs
 src/Zernio/Model/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.cs
 src/Zernio/Model/MetaLeadFormQuestionsInner.cs
 src/Zernio/Model/MetaLeadFormThankYouPage.cs
+src/Zernio/Model/MetaMessageExtensionsInner.cs
 src/Zernio/Model/MetaPageOwnership.cs
 src/Zernio/Model/MetaPageOwnershipBusiness.cs
 src/Zernio/Model/MetaPageOwnershipInstagramBusinessAccount.cs
@@ -12338,6 +12346,7 @@ src/Zernio/Model/TestAutomation200Response.cs
 src/Zernio/Model/TestAutomationRequest.cs
 src/Zernio/Model/TestWebhookRequest.cs
 src/Zernio/Model/ThreadsPlatformData.cs
+src/Zernio/Model/TikTokAdsPlatformData.cs
 src/Zernio/Model/TikTokAdsPlatformQueryBody.cs
 src/Zernio/Model/TikTokDryRunVerdict.cs
 src/Zernio/Model/TikTokDryRunVerdictTiktokInner.cs
