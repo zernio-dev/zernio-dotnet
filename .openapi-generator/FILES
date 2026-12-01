@@ -1629,6 +1629,11 @@ docs/GetAdReview200ResponseReviewReviewFeedback.md
 docs/GetAdRuleHourlyWindows200Response.md
 docs/GetAdSetDetails200Response.md
 docs/GetAdSetTargeting200Response.md
+docs/GetAdSetTargeting200ResponseCreativesInner.md
+docs/GetAdSetTargeting200ResponseCreativesInnerCreative.md
+docs/GetAdSetTargeting200ResponseUnmappedTargeting.md
+docs/GetAdSetTargeting200ResponseUnmappedTargetingInclude.md
+docs/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md
 docs/GetAdTrackingTags200Response.md
 docs/GetAdTree202Response.md
 docs/GetAdVideoStatus200Response.md
@@ -6051,7 +6056,12 @@ src/Zernio.Test/Model/GetAdReview200ResponseReviewTests.cs
 src/Zernio.Test/Model/GetAdReview200ResponseTests.cs
 src/Zernio.Test/Model/GetAdRuleHourlyWindows200ResponseTests.cs
 src/Zernio.Test/Model/GetAdSetDetails200ResponseTests.cs
+src/Zernio.Test/Model/GetAdSetTargeting200ResponseCreativesInnerCreativeTests.cs
+src/Zernio.Test/Model/GetAdSetTargeting200ResponseCreativesInnerTests.cs
 src/Zernio.Test/Model/GetAdSetTargeting200ResponseTests.cs
+src/Zernio.Test/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInnerTests.cs
+src/Zernio.Test/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeTests.cs
+src/Zernio.Test/Model/GetAdSetTargeting200ResponseUnmappedTargetingTests.cs
 src/Zernio.Test/Model/GetAdTrackingTags200ResponseTests.cs
 src/Zernio.Test/Model/GetAdTree202ResponseTests.cs
 src/Zernio.Test/Model/GetAdVideoStatus200ResponseTests.cs
@@ -10447,6 +10457,11 @@ src/Zernio/Model/GetAdReview200ResponseReviewReviewFeedback.cs
 src/Zernio/Model/GetAdRuleHourlyWindows200Response.cs
 src/Zernio/Model/GetAdSetDetails200Response.cs
 src/Zernio/Model/GetAdSetTargeting200Response.cs
+src/Zernio/Model/GetAdSetTargeting200ResponseCreativesInner.cs
+src/Zernio/Model/GetAdSetTargeting200ResponseCreativesInnerCreative.cs
+src/Zernio/Model/GetAdSetTargeting200ResponseUnmappedTargeting.cs
+src/Zernio/Model/GetAdSetTargeting200ResponseUnmappedTargetingInclude.cs
+src/Zernio/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.cs
 src/Zernio/Model/GetAdTrackingTags200Response.cs
 src/Zernio/Model/GetAdTree202Response.cs
 src/Zernio/Model/GetAdVideoStatus200Response.cs
