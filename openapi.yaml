@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.901.1",
+    "version": "1.902.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -214805,7 +214805,7 @@
           "linkedin"
         ],
         "summary": "Create a lead form",
-        "description": "Creates a lead form on a Facebook Page or LinkedIn Company Page to collect contact details from ads.\n\nThe form content goes inside `platformSpecificData` for both platforms (the shape is selected by the accountId's platform). Requires the Ads add-on.\n\nNOT idempotent: a retry creates a second form.\n\n### Meta\n\nCreated on the connected Facebook Page (POST /{page-id}/leadgen_forms). `accountId` may be:\n\n- the `metaads` ads connection (its Page comes from the Facebook account linked to the same profile)\n- an Instagram account (the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile)\n- the Facebook account itself\n\nThe old top-level Meta fields (questions, thankYou*, contextCard, …) are DEPRECATED but still accepted while platformSpecificData is absent. Mixing both shapes is a 400.\n\nthankYouEnableMessenger, isPhoneSmsVerifyEnabled and customDisclaimer are accepted only inside platformSpecificData (top-level is a 400).\n\nMeta prefilled question types (EMAIL, PHONE, FULL_NAME, …) must omit label/key; CUSTOM questions require both.\n\n### LinkedIn\n\nCreated on the ad account's Company Page. LinkedIn exposes only free-text and multiple-choice questions via API (prefilled-from-profile fields are Campaign Manager UI-only).\n",
+        "description": "Creates a lead form on a Facebook Page or LinkedIn Company Page to collect contact details from ads.\n\nThe form content goes inside `platformSpecificData` for both platforms (the shape is selected by the accountId's platform). Requires the Ads add-on.\n\nNOT idempotent: a retry creates a second form.\n\n### Meta\n\nCreated on the connected Facebook Page (POST /{page-id}/leadgen_forms). `accountId` may be:\n\n- the `metaads` ads connection (its Page comes from the Facebook account linked to the same profile)\n- an Instagram account (the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile)\n- the Facebook account itself\n\nThe old top-level Meta fields (questions, thankYou*, contextCard, …) are DEPRECATED but still accepted while platformSpecificData is absent. Mixing both shapes is a 400.\n\nthankYouEnableMessenger, isPhoneSmsVerifyEnabled, shouldEnforceWorkEmail, customDisclaimer, businessPhoneNumber and countryCode are accepted only inside platformSpecificData (top-level is a 400).\n\nMeta prefilled question types (EMAIL, PHONE, FULL_NAME, …) must omit label/key; CUSTOM questions require both.\n\n### LinkedIn\n\nCreated on the ad account's Company Page. LinkedIn exposes only free-text and multiple-choice questions via API (prefilled-from-profile fields are Campaign Manager UI-only).\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -215031,6 +215031,11 @@
                             "type": "boolean",
                             "default": false,
                             "description": "Requires the lead to verify their phone number over SMS before the form submits (Meta is_phone_sms_verify_enabled). Only meaningful on a form with a PHONE question.\n\nMeta can restrict this parameter to apps holding a capability. When it does, the create fails with a 422 naming platformSpecificData.isPhoneSmsVerifyEnabled, and the toggle must then be set in Meta's form builder."
+                          },
+                          "shouldEnforceWorkEmail": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Requires a business-domain address on the form's email answer, so Meta rejects personal addresses such as Gmail before submit (Meta should_enforce_work_email). Pair it with a WORK_EMAIL question. Accepted only inside platformSpecificData: a top-level shouldEnforceWorkEmail is a 400.\n\nMeta exposes no API setting to turn off autofill of email answers, so there is no field for it here."
                           },
                           "blockDisplayForNonTargetedViewer": {
                             "type": "boolean"
