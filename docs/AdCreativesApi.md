@@ -1334,7 +1334,7 @@ catch (ApiException e)
 
 List partnership ad content
 
-Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account. 
+Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts. 
 
 ### Example
 ```csharp
@@ -1363,7 +1363,7 @@ namespace Example
             var accountId = "accountId_example";  // string | Zernio SocialAccount ID.
             var creatorUsername = "creatorUsername_example";  // string? | Creator username. Required unless postUrl is supplied. (optional) 
             var postUrl = "postUrl_example";  // string? | Instagram post permalink. Required unless creatorUsername is supplied. (optional) 
-            var onlyAllowlisted = true;  // bool? | Return only creators with account-level permission. (optional) 
+            var onlyAllowlisted = true;  // bool? | With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl. (optional) 
 
             try
             {
@@ -1409,7 +1409,7 @@ catch (ApiException e)
 | **accountId** | **string** | Zernio SocialAccount ID. |  |
 | **creatorUsername** | **string?** | Creator username. Required unless postUrl is supplied. | [optional]  |
 | **postUrl** | **string?** | Instagram post permalink. Required unless creatorUsername is supplied. | [optional]  |
-| **onlyAllowlisted** | **bool?** | Return only creators with account-level permission. | [optional]  |
+| **onlyAllowlisted** | **bool?** | With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl. | [optional]  |
 
 ### Return type
 
@@ -1434,7 +1434,7 @@ catch (ApiException e)
 | **403** | Ads access required. Partnership operations also require private beta access. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
-| **422** | The advertiser Instagram Business Account could not be resolved. |  -  |
+| **422** | The advertiser Instagram Business Account, its Facebook Page or the business portfolio that owns the Page could not be resolved. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

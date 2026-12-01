@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.894.0",
+    "version": "1.895.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -247089,7 +247089,7 @@
         ],
         "operationId": "listPartnershipAdContent",
         "summary": "List partnership ad content",
-        "description": "Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).\n\nLists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account.\n",
+        "description": "Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).\n\nLists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts.\n",
         "tags": [
           "Ad Creatives"
         ],
@@ -247135,7 +247135,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "Return only creators with account-level permission."
+            "description": "With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl."
           }
         ],
         "responses": {
@@ -247161,19 +247161,24 @@
                             "type": "string"
                           },
                           "hasPermissionForPartnershipAd": {
-                            "type": "boolean"
+                            "type": "boolean",
+                            "description": "True when Meta reports the post as AD_READY or NEEDS_ATTENTION."
                           },
-                          "isCreatorAllowlisted": {
-                            "type": "boolean"
+                          "adEligibility": {
+                            "type": "string",
+                            "description": "Meta's eligibility for the post: AD_READY, NEEDS_ATTENTION, INELIGIBLE or EXCLUDED."
+                          },
+                          "permissionType": {
+                            "type": "string",
+                            "description": "Meta's permission type for the post, passed through."
+                          },
+                          "permissionStatus": {
+                            "type": "string",
+                            "description": "Meta's permission status for the post, passed through."
                           },
                           "eligibilityErrors": {
                             "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          },
-                          "recommendedCampaignObjectives": {
-                            "type": "array",
+                            "description": "Why Meta will not run the post, or what needs attention.",
                             "items": {
                               "type": "string"
                             }
@@ -247206,7 +247211,7 @@
             "$ref": "#/components/responses/AccountConnectionRequired"
           },
           "422": {
-            "description": "The advertiser Instagram Business Account could not be resolved."
+            "description": "The advertiser Instagram Business Account, its Facebook Page or the business portfolio that owns the Page could not be resolved."
           }
         }
       }
