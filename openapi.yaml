@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.918.0",
+    "version": "1.919.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -41383,7 +41383,8 @@
               "admin",
               "billing_admin",
               "member",
-              "viewer"
+              "viewer",
+              "approver"
             ],
             "description": "The caller's role in this workspace."
           },
@@ -93973,7 +93974,7 @@
           "Posts"
         ],
         "summary": "Approve or reject a post",
-        "description": "Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`).\n`approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes.\n`reject` returns the post to `draft`.\n\nTeam members who can approve a post get one email every 15 minutes listing the posts sent for their approval.\n\nThe decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.\nReturns 409 when the post is not `pending_approval`.\n",
+        "description": "Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`).\n`approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes.\n`reject` returns the post to `draft`.\n\nTeam members who can approve a post get one email every 15 minutes listing the posts sent for their approval.\n\nThe decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.\nReturns 409 when the post is not `pending_approval`.\n\nAny team member who can write in one of the post's profiles may review it, and so may an `approver` (a role that can only see and review posts in its profiles). A `viewer` cannot.\n",
         "parameters": [
           {
             "name": "postId",
@@ -95040,7 +95041,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "One of owner, admin, billing_admin, member or viewer. Always owner when isRoot is true."
+                      "description": "One of owner, admin, billing_admin, member, viewer or approver. Always owner when isRoot is true."
                     },
                     "isRoot": {
                       "type": "boolean",
@@ -100335,10 +100336,11 @@
                       "admin",
                       "member",
                       "billing_admin",
-                      "viewer"
+                      "viewer",
+                      "approver"
                     ],
                     "default": "member",
-                    "description": "Org role granted to the invitee. Defaults to 'member'.\n\n- 'admin': manages the team (invite/remove members, change roles and access) and billing, but not ownership transfer or account deletion.\n- 'billing_admin' (displayed as Billing Manager): manages billing only.\n- 'viewer': a read-only member who can view everything in their profile scope but cannot perform any content mutation (publish, edit, delete, connect accounts).\n"
+                    "description": "Org role granted to the invitee. Defaults to 'member'.\n\n- 'admin': manages the team (invite/remove members, change roles and access) and billing, but not ownership transfer or account deletion.\n- 'billing_admin' (displayed as Billing Manager): manages billing only.\n- 'viewer': a read-only member who can view everything in their profile scope but cannot perform any content mutation (publish, edit, delete, connect accounts).\n- 'approver': sees only the posts and calendar of their profile scope and approves or rejects posts in `pending_approval` there (`POST /v1/posts/{postId}/review`). Every other write is refused with 403, and so are reads outside publishing and accounts. Approvers are free: billing is per connected account, never per member.\n"
                   },
                   "disabledResourceGroups": {
                     "type": "array",
@@ -100363,7 +100365,7 @@
                   "readOnly": {
                     "type": "boolean",
                     "deprecated": true,
-                    "description": "Deprecated. Use role 'viewer' instead. When true, the invite is created with role 'viewer'. Cannot be combined with role 'billing_admin' or 'admin'."
+                    "description": "Deprecated. Use role 'viewer' instead. When true, the invite is created with role 'viewer'. Cannot be combined with role 'billing_admin', 'admin' or 'approver'."
                   }
                 }
               },
