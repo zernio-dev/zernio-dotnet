@@ -10,6 +10,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**GetCampaignResultsTotals**](AdCampaignResultsApi.md#getcampaignresultstotals) | **GET** /v1/ads/campaign-results/totals | Get your results totals |
 | [**GetCampaignResultsUpload**](AdCampaignResultsApi.md#getcampaignresultsupload) | **GET** /v1/ads/campaign-results/uploads/{uploadId} | Check a results upload |
 | [**GetTagNewAds**](AdCampaignResultsApi.md#gettagnewads) | **GET** /v1/ads/campaign-results/tag-new-ads | Get the Tag new ads setting |
+| [**ListCampaignResultConversionActions**](AdCampaignResultsApi.md#listcampaignresultconversionactions) | **GET** /v1/ads/campaign-results/conversion-actions | List Google conversion actions for formulas |
 | [**ListCampaignResultMetrics**](AdCampaignResultsApi.md#listcampaignresultmetrics) | **GET** /v1/ads/campaign-results/metrics | List your result metrics |
 | [**ListCampaignResults**](AdCampaignResultsApi.md#listcampaignresults) | **GET** /v1/ads/campaign-results | List your results per campaign |
 | [**SetCampaignResultEvents**](AdCampaignResultsApi.md#setcampaignresultevents) | **PUT** /v1/ads/campaign-results/events | Choose the events that count as campaign results |
@@ -309,7 +310,7 @@ This endpoint does not need any parameter.
 
 Get your results totals
 
-Each metric you send summed over a date range across every campaign of the ad accounts your key can see, or of the ones you name. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to a campaign.  An event counts here up to 15 minutes after it arrives.  Formulas are not computed here, since they also read the platform's numbers: apply one to these totals and the account's spend for the same range, or read it per campaign from `GET /v1/ads/tree?results=true`.  The newer way to read this is `GET /v1/metrics/ad-accounts`. 
+Each metric you send summed over a date range across every campaign of the ad accounts your key can see, or of the ones you name. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to a campaign.  Google Ads accounts also add the `google_*` conversion keys your formulas read, and only those, once Zernio has synced every day of the range for every Google account in scope (see `PUT /v1/ads/campaign-results/metrics/{key}`).  An event counts here up to 15 minutes after it arrives.  Formulas are not computed here, since they also read the platform's numbers: apply one to these totals and the account's spend for the same range, or read it per campaign from `GET /v1/ads/tree?results=true`.  The newer way to read this is `GET /v1/metrics/ad-accounts`. 
 
 ### Example
 ```csharp
@@ -603,6 +604,100 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="listcampaignresultconversionactions"></a>
+# **ListCampaignResultConversionActions**
+> ListCampaignResultConversionActions200Response ListCampaignResultConversionActions ()
+
+List Google conversion actions for formulas
+
+The Google Ads conversion actions that counted conversions on the ad accounts your key can see, by name. Each `id` is the one in the `google_*_<id>` keys a formula reads (see `PUT /v1/ads/campaign-results/metrics/{key}`).  An action appears after the account's next sync records a conversion for it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ListCampaignResultConversionActionsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdCampaignResultsApi(httpClient, config, httpClientHandler);
+
+            try
+            {
+                // List Google conversion actions for formulas
+                ListCampaignResultConversionActions200Response result = apiInstance.ListCampaignResultConversionActions();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdCampaignResultsApi.ListCampaignResultConversionActions: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListCampaignResultConversionActionsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List Google conversion actions for formulas
+    ApiResponse<ListCampaignResultConversionActions200Response> response = apiInstance.ListCampaignResultConversionActionsWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdCampaignResultsApi.ListCampaignResultConversionActionsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**ListCampaignResultConversionActions200Response**](ListCampaignResultConversionActions200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The conversion actions. |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="listcampaignresultmetrics"></a>
 # **ListCampaignResultMetrics**
 > ListCampaignResultMetrics200Response ListCampaignResultMetrics ()
@@ -703,7 +798,7 @@ This endpoint does not need any parameter.
 
 List your results per campaign
 
-Your results summed per campaign over a date range, one entry per campaign with every metric it has, for the ad accounts your key can see. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to the campaign (`sales`, `revenue`, `leads`, `qualified_leads`).  An event counts here up to 15 minutes after it arrives.  Paginated by campaign: pass `nextCursor` back as `cursor` until it is null.  The newer way to read this is `GET /v1/metrics/campaigns`. 
+Your results summed per campaign over a date range, one entry per campaign with every metric it has, for the ad accounts your key can see. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to the campaign (`sales`, `revenue`, `leads`, `qualified_leads`).  Google Ads campaigns also carry the `google_*` conversion keys your formulas read, and only those (see `PUT /v1/ads/campaign-results/metrics/{key}`). They appear once Zernio has synced every day of the range; a key with no conversions is then 0.  An event counts here up to 15 minutes after it arrives.  Paginated by campaign: pass `nextCursor` back as `cursor` until it is null.  The newer way to read this is `GET /v1/metrics/campaigns`. 
 
 ### Example
 ```csharp
@@ -913,7 +1008,7 @@ catch (ApiException e)
 
 Name a result metric or define a formula
 
-Sets a metric key's label and kind: `count` for things you count (leads, sales), `money` with its currency (revenue), `percent` or `ratio`.  Send `formula` to make it a computed metric: `+ - * /` and parentheses over `spend`, `impressions`, `clicks`, `conversions`, `purchase_value` and the metrics you send, at most 200 characters. A formula cannot read another formula.  It is computed per campaign over the summed values of the range, and has no value when an input is missing or a division is by zero. 
+Sets a metric key's label and kind: `count` for things you count (leads, sales), `money` with its currency (revenue), `percent` or `ratio`.  Send `formula` to make it a computed metric: `+ - * /` and parentheses over `spend`, `impressions`, `clicks`, `conversions`, `purchase_value` and the metrics you send, at most 200 characters. A formula cannot read another formula.  On Google Ads campaigns a formula can also read Google's conversions per conversion action: `google_conv_<id>`, `google_conv_value_<id>`, `google_all_conv_<id>` and `google_all_conv_value_<id>`, with the ids from `GET /v1/ads/campaign-results/conversion-actions`, and all conversions over every action as `google_all_conv` and `google_all_conv_value`. Keys starting with these names are taken.  It is computed per campaign over the summed values of the range, and has no value when an input is missing or a division is by zero. 
 
 ### Example
 ```csharp

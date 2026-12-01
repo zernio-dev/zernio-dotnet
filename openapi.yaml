@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.919.1",
+    "version": "1.920.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -185585,7 +185585,7 @@
           "reddit"
         ],
         "summary": "List your results per campaign",
-        "description": "Your results summed per campaign over a date range, one entry per campaign with every metric it has, for the ad accounts your key can see. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to the campaign (`sales`, `revenue`, `leads`, `qualified_leads`).\n\nAn event counts here up to 15 minutes after it arrives.\n\nPaginated by campaign: pass `nextCursor` back as `cursor` until it is null.\n\nThe newer way to read this is `GET /v1/metrics/campaigns`.\n",
+        "description": "Your results summed per campaign over a date range, one entry per campaign with every metric it has, for the ad accounts your key can see. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to the campaign (`sales`, `revenue`, `leads`, `qualified_leads`).\n\nGoogle Ads campaigns also carry the `google_*` conversion keys your formulas read, and only those (see `PUT /v1/ads/campaign-results/metrics/{key}`). They appear once Zernio has synced every day of the range; a key with no conversions is then 0.\n\nAn event counts here up to 15 minutes after it arrives.\n\nPaginated by campaign: pass `nextCursor` back as `cursor` until it is null.\n\nThe newer way to read this is `GET /v1/metrics/campaigns`.\n",
         "security": [
           {
             "bearerAuth": []
@@ -185899,7 +185899,7 @@
           "reddit"
         ],
         "summary": "Get your results totals",
-        "description": "Each metric you send summed over a date range across every campaign of the ad accounts your key can see, or of the ones you name. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to a campaign.\n\nAn event counts here up to 15 minutes after it arrives.\n\nFormulas are not computed here, since they also read the platform's numbers: apply one to these totals and the account's spend for the same range, or read it per campaign from `GET /v1/ads/tree?results=true`.\n\nThe newer way to read this is `GET /v1/metrics/ad-accounts`.\n",
+        "description": "Each metric you send summed over a date range across every campaign of the ad accounts your key can see, or of the ones you name. Each day counts its newest uploaded value only, plus the events sent to `POST /v1/events` that are tied to a campaign.\n\nGoogle Ads accounts also add the `google_*` conversion keys your formulas read, and only those, once Zernio has synced every day of the range for every Google account in scope (see `PUT /v1/ads/campaign-results/metrics/{key}`).\n\nAn event counts here up to 15 minutes after it arrives.\n\nFormulas are not computed here, since they also read the platform's numbers: apply one to these totals and the account's spend for the same range, or read it per campaign from `GET /v1/ads/tree?results=true`.\n\nThe newer way to read this is `GET /v1/metrics/ad-accounts`.\n",
         "security": [
           {
             "bearerAuth": []
@@ -186441,6 +186441,69 @@
         }
       }
     },
+    "/v1/ads/campaign-results/conversion-actions": {
+      "get": {
+        "x-resource-group": "ads",
+        "x-oauth-scopes": [
+          "ads:write",
+          "ads:read"
+        ],
+        "operationId": "listCampaignResultConversionActions",
+        "tags": [
+          "Ad Campaign Results"
+        ],
+        "x-platforms": [
+          "google"
+        ],
+        "summary": "List Google conversion actions for formulas",
+        "description": "The Google Ads conversion actions that counted conversions on the ad accounts your key can see, by name. Each `id` is the one in the `google_*_<id>` keys a formula reads (see `PUT /v1/ads/campaign-results/metrics/{key}`).\n\nAn action appears after the account's next sync records a conversion for it.\n",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The conversion actions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "conversionActions"
+                  ],
+                  "properties": {
+                    "conversionActions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "6543210987"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "Signup Quality (predicted 1st year revenue)"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
     "/v1/ads/campaign-results/metrics/{key}": {
       "put": {
         "x-resource-group": "ads",
@@ -186461,7 +186524,7 @@
           "reddit"
         ],
         "summary": "Name a result metric or define a formula",
-        "description": "Sets a metric key's label and kind: `count` for things you count (leads, sales), `money` with its currency (revenue), `percent` or `ratio`.\n\nSend `formula` to make it a computed metric: `+ - * /` and parentheses over `spend`, `impressions`, `clicks`, `conversions`, `purchase_value` and the metrics you send, at most 200 characters. A formula cannot read another formula.\n\nIt is computed per campaign over the summed values of the range, and has no value when an input is missing or a division is by zero.\n",
+        "description": "Sets a metric key's label and kind: `count` for things you count (leads, sales), `money` with its currency (revenue), `percent` or `ratio`.\n\nSend `formula` to make it a computed metric: `+ - * /` and parentheses over `spend`, `impressions`, `clicks`, `conversions`, `purchase_value` and the metrics you send, at most 200 characters. A formula cannot read another formula.\n\nOn Google Ads campaigns a formula can also read Google's conversions per conversion action: `google_conv_<id>`, `google_conv_value_<id>`, `google_all_conv_<id>` and `google_all_conv_value_<id>`, with the ids from `GET /v1/ads/campaign-results/conversion-actions`, and all conversions over every action as `google_all_conv` and `google_all_conv_value`. Keys starting with these names are taken.\n\nIt is computed per campaign over the summed values of the range, and has no value when an input is missing or a division is by zero.\n",
         "security": [
           {
             "bearerAuth": []

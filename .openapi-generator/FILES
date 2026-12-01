@@ -2513,6 +2513,8 @@ docs/ListCampaignOrders200ResponseReferralsInner.md
 docs/ListCampaignParticipants200Response.md
 docs/ListCampaignPayables200Response.md
 docs/ListCampaignPayoutBatches200Response.md
+docs/ListCampaignResultConversionActions200Response.md
+docs/ListCampaignResultConversionActions200ResponseConversionActionsInner.md
 docs/ListCampaignResultMetrics200Response.md
 docs/ListCampaignResults200Response.md
 docs/ListCampaignResults200ResponseCampaignsInner.md
@@ -6936,6 +6938,8 @@ src/Zernio.Test/Model/ListCampaignOrders200ResponseTests.cs
 src/Zernio.Test/Model/ListCampaignParticipants200ResponseTests.cs
 src/Zernio.Test/Model/ListCampaignPayables200ResponseTests.cs
 src/Zernio.Test/Model/ListCampaignPayoutBatches200ResponseTests.cs
+src/Zernio.Test/Model/ListCampaignResultConversionActions200ResponseConversionActionsInnerTests.cs
+src/Zernio.Test/Model/ListCampaignResultConversionActions200ResponseTests.cs
 src/Zernio.Test/Model/ListCampaignResultMetrics200ResponseTests.cs
 src/Zernio.Test/Model/ListCampaignResults200ResponseCampaignsInnerTests.cs
 src/Zernio.Test/Model/ListCampaignResults200ResponseTests.cs
@@ -11338,6 +11342,8 @@ src/Zernio/Model/ListCampaignOrders200ResponseReferralsInner.cs
 src/Zernio/Model/ListCampaignParticipants200Response.cs
 src/Zernio/Model/ListCampaignPayables200Response.cs
 src/Zernio/Model/ListCampaignPayoutBatches200Response.cs
+src/Zernio/Model/ListCampaignResultConversionActions200Response.cs
+src/Zernio/Model/ListCampaignResultConversionActions200ResponseConversionActionsInner.cs
 src/Zernio/Model/ListCampaignResultMetrics200Response.cs
 src/Zernio/Model/ListCampaignResults200Response.cs
 src/Zernio/Model/ListCampaignResults200ResponseCampaignsInner.cs
