@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.921.0
+  version: 1.20261201.193852
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -149468,6 +149468,8 @@ components:
             id: id
             version: 5
           kind: ad_rule
+          timezone: America/Los_Angeles
+          timezoneSource: ad_account
           subjects:
             groups:
             - name: name
@@ -149701,6 +149703,8 @@ components:
             id: id
             version: 5
           kind: ad_rule
+          timezone: America/Los_Angeles
+          timezoneSource: ad_account
           subjects:
             groups:
             - name: name
@@ -149953,6 +149957,8 @@ components:
               id: id
               version: 5
             kind: ad_rule
+            timezone: America/Los_Angeles
+            timezoneSource: ad_account
             subjects:
               groups:
               - name: name
@@ -150186,6 +150192,8 @@ components:
               id: id
               version: 5
             kind: ad_rule
+            timezone: America/Los_Angeles
+            timezoneSource: ad_account
             subjects:
               groups:
               - name: name
@@ -203968,6 +203976,8 @@ components:
             id: id
             version: 5
           kind: ad_rule
+          timezone: America/Los_Angeles
+          timezoneSource: ad_account
           subjects:
             groups:
             - name: name
@@ -204201,6 +204211,8 @@ components:
             id: id
             version: 5
           kind: ad_rule
+          timezone: America/Los_Angeles
+          timezoneSource: ad_account
           subjects:
             groups:
             - name: name
@@ -204453,6 +204465,8 @@ components:
             id: id
             version: 5
           kind: ad_rule
+          timezone: America/Los_Angeles
+          timezoneSource: ad_account
           subjects:
             groups:
             - name: name
@@ -205751,6 +205765,8 @@ components:
                 id: id
                 version: 5
               kind: ad_rule
+              timezone: America/Los_Angeles
+              timezoneSource: ad_account
               subjects:
                 groups:
                 - name: name
@@ -205984,6 +206000,8 @@ components:
                 id: id
                 version: 5
               kind: ad_rule
+              timezone: America/Los_Angeles
+              timezoneSource: ad_account
               subjects:
                 groups:
                 - name: name
@@ -206229,6 +206247,8 @@ components:
                 id: id
                 version: 5
               kind: ad_rule
+              timezone: America/Los_Angeles
+              timezoneSource: ad_account
               subjects:
                 groups:
                 - name: name
@@ -206462,6 +206482,8 @@ components:
                 id: id
                 version: 5
               kind: ad_rule
+              timezone: America/Los_Angeles
+              timezoneSource: ad_account
               subjects:
                 groups:
                 - name: name
@@ -267851,6 +267873,26 @@ components:
             type: string
           graph:
             $ref: "#/components/schemas/AutomationGraph"
+          timezone:
+            description: The IANA timezone `trigger.times` and `trigger.quietHours`
+              run in. `UTC` when the ad account has no stored timezone. Null when
+              the trigger has neither (an interval alone).
+            example: America/Los_Angeles
+            nullable: true
+            type: string
+          timezoneSource:
+            description: "`ad_account` when `timezone` is the ad account's own timezone,\
+              \ `default_utc` when the ad account has none stored so the schedule\
+              \ runs in UTC. Null with a null `timezone`."
+            enum:
+            - ad_account
+            - default_utc
+            - null
+            nullable: true
+            type: string
+        required:
+        - timezone
+        - timezoneSource
       example:
         template:
           latestVersion: 5
@@ -267858,6 +267900,8 @@ components:
           id: id
           version: 5
         kind: ad_rule
+        timezone: America/Los_Angeles
+        timezoneSource: ad_account
         subjects:
           groups:
           - name: name
@@ -268693,6 +268737,8 @@ components:
               id: id
               version: 5
             kind: ad_rule
+            timezone: America/Los_Angeles
+            timezoneSource: ad_account
             subjects:
               groups:
               - name: name
@@ -268926,6 +268972,8 @@ components:
               id: id
               version: 5
             kind: ad_rule
+            timezone: America/Los_Angeles
+            timezoneSource: ad_account
             subjects:
               groups:
               - name: name
