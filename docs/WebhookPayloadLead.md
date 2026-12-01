@@ -1,5 +1,5 @@
 # Zernio.Model.WebhookPayloadLead
-Webhook payload for lead.received events (Meta Lead Gen / Instant Forms).
+Webhook payload for lead.received events (Meta, TikTok, Google Ads and LinkedIn lead forms, tracked website forms and POST /v1/leads).
 
 ## Properties
 

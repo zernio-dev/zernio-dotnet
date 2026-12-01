@@ -188,7 +188,6 @@ docs/AddUsersToAdAudienceRequest.md
 docs/AddWhatsAppGroupParticipantsRequest.md
 docs/AdjustConversions200Response.md
 docs/AdjustConversions200ResponseFailuresInner.md
-docs/AdjustConversions200ResponseFailuresInnerCode.md
 docs/AdjustConversionsRequest.md
 docs/AdjustConversionsRequestAdjustmentsInner.md
 docs/AdjustConversionsRequestAdjustmentsInnerUser.md
@@ -1618,6 +1617,7 @@ docs/GetAdMedia200ResponseMediaInner.md
 docs/GetAdNegativeKeywordList200Response.md
 docs/GetAdNegativeKeywordList200ResponseList.md
 docs/GetAdPreviews200Response.md
+docs/GetAdPreviews200ResponsePreviewsInner.md
 docs/GetAdReview200Response.md
 docs/GetAdReview200ResponseReview.md
 docs/GetAdReview200ResponseReviewAssetGroup.md
@@ -3314,6 +3314,8 @@ docs/SendCommerceDraftOrderInvoiceRequest.md
 docs/SendConversions200Response.md
 docs/SendConversions200ResponseFailuresInner.md
 docs/SendConversions200ResponseFailuresInnerCode.md
+docs/SendConversions200ResponseQueuedInner.md
+docs/SendConversions200ResponseQueuedInnerCode.md
 docs/SendConversionsRequest.md
 docs/SendDiscordDirectMessage200Response.md
 docs/SendDiscordDirectMessage200ResponseAccount.md
@@ -4638,7 +4640,6 @@ src/Zernio.Test/Model/AddTrackingTagSharedAccountRequestTests.cs
 src/Zernio.Test/Model/AddUsersToAdAudience200ResponseTests.cs
 src/Zernio.Test/Model/AddUsersToAdAudienceRequestTests.cs
 src/Zernio.Test/Model/AddWhatsAppGroupParticipantsRequestTests.cs
-src/Zernio.Test/Model/AdjustConversions200ResponseFailuresInnerCodeTests.cs
 src/Zernio.Test/Model/AdjustConversions200ResponseFailuresInnerTests.cs
 src/Zernio.Test/Model/AdjustConversions200ResponseTests.cs
 src/Zernio.Test/Model/AdjustConversionsRequestAdjustmentsInnerTests.cs
@@ -6035,6 +6036,7 @@ src/Zernio.Test/Model/GetAdMedia200ResponseMediaInnerTests.cs
 src/Zernio.Test/Model/GetAdMedia200ResponseTests.cs
 src/Zernio.Test/Model/GetAdNegativeKeywordList200ResponseListTests.cs
 src/Zernio.Test/Model/GetAdNegativeKeywordList200ResponseTests.cs
+src/Zernio.Test/Model/GetAdPreviews200ResponsePreviewsInnerTests.cs
 src/Zernio.Test/Model/GetAdPreviews200ResponseTests.cs
 src/Zernio.Test/Model/GetAdReview200ResponseReviewAssetGroupAssetsInnerTests.cs
 src/Zernio.Test/Model/GetAdReview200ResponseReviewAssetGroupTests.cs
@@ -7707,6 +7709,8 @@ src/Zernio.Test/Model/SendBusinessAgentTestMessageRequestTests.cs
 src/Zernio.Test/Model/SendCommerceDraftOrderInvoiceRequestTests.cs
 src/Zernio.Test/Model/SendConversions200ResponseFailuresInnerCodeTests.cs
 src/Zernio.Test/Model/SendConversions200ResponseFailuresInnerTests.cs
+src/Zernio.Test/Model/SendConversions200ResponseQueuedInnerCodeTests.cs
+src/Zernio.Test/Model/SendConversions200ResponseQueuedInnerTests.cs
 src/Zernio.Test/Model/SendConversions200ResponseTests.cs
 src/Zernio.Test/Model/SendConversionsRequestTests.cs
 src/Zernio.Test/Model/SendDiscordDirectMessage200ResponseAccountTests.cs
@@ -9030,7 +9034,6 @@ src/Zernio/Model/AddUsersToAdAudienceRequest.cs
 src/Zernio/Model/AddWhatsAppGroupParticipantsRequest.cs
 src/Zernio/Model/AdjustConversions200Response.cs
 src/Zernio/Model/AdjustConversions200ResponseFailuresInner.cs
-src/Zernio/Model/AdjustConversions200ResponseFailuresInnerCode.cs
 src/Zernio/Model/AdjustConversionsRequest.cs
 src/Zernio/Model/AdjustConversionsRequestAdjustmentsInner.cs
 src/Zernio/Model/AdjustConversionsRequestAdjustmentsInnerUser.cs
@@ -10426,6 +10429,7 @@ src/Zernio/Model/GetAdMedia200ResponseMediaInner.cs
 src/Zernio/Model/GetAdNegativeKeywordList200Response.cs
 src/Zernio/Model/GetAdNegativeKeywordList200ResponseList.cs
 src/Zernio/Model/GetAdPreviews200Response.cs
+src/Zernio/Model/GetAdPreviews200ResponsePreviewsInner.cs
 src/Zernio/Model/GetAdReview200Response.cs
 src/Zernio/Model/GetAdReview200ResponseReview.cs
 src/Zernio/Model/GetAdReview200ResponseReviewAssetGroup.cs
@@ -12098,6 +12102,8 @@ src/Zernio/Model/SendCommerceDraftOrderInvoiceRequest.cs
 src/Zernio/Model/SendConversions200Response.cs
 src/Zernio/Model/SendConversions200ResponseFailuresInner.cs
 src/Zernio/Model/SendConversions200ResponseFailuresInnerCode.cs
+src/Zernio/Model/SendConversions200ResponseQueuedInner.cs
+src/Zernio/Model/SendConversions200ResponseQueuedInnerCode.cs
 src/Zernio/Model/SendConversionsRequest.cs
 src/Zernio/Model/SendDiscordDirectMessage200Response.cs
 src/Zernio/Model/SendDiscordDirectMessage200ResponseAccount.cs

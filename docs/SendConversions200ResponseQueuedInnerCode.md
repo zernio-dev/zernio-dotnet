@@ -1,4 +1,4 @@
-# Zernio.Model.AdjustConversions200ResponseFailuresInnerCode
+# Zernio.Model.SendConversions200ResponseQueuedInnerCode
 
 ## Properties
 

@@ -6,8 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Platform** | **string** |  | [optional] 
 **EventsReceived** | **int** | Events accepted by the platform. | [optional] 
-**EventsFailed** | **int** | Events rejected (see failures). | [optional] 
+**EventsFailed** | **int** | Events rejected (see failures). Events the platform refused only for now are queued instead (see &#x60;queued&#x60;). | [optional] 
 **EventsDropped** | **int** | Events not sent because the visitor did not consent (see &#x60;consent&#x60;). | [optional] 
+**EventsQueued** | **int** | Events the platform refused only for now (rate limit, quota, an outage), which Zernio queued and sends again on its own. Do not resend them: a resend is not sent twice. | [optional] 
+**Queued** | [**List&lt;SendConversions200ResponseQueuedInner&gt;**](SendConversions200ResponseQueuedInner.md) | The queued events, with the reason the platform gave for now. Their final outcome shows on &#x60;GET /v1/events/{id}&#x60;. | [optional] 
 **Drops** | [**List&lt;ConsentDrop&gt;**](ConsentDrop.md) |  | [optional] 
 **Failures** | [**List&lt;SendConversions200ResponseFailuresInner&gt;**](SendConversions200ResponseFailuresInner.md) |  | [optional] 
 **TraceId** | **string** | Platform trace ID for debugging. fbtrace_id for Meta, requestId for Google, request_id for TikTok. Absent for LinkedIn (LinkedIn&#39;s conversionEvents endpoint does not surface a trace ID), OpenAI Ads and Reddit (no trace ID surfaced).  | [optional] 
