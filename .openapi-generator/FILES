@@ -1100,6 +1100,8 @@ docs/CreateMetaAdAccountRequest.md
 docs/CreateMicrosoftOrgConnectionRequest.md
 docs/CreateOAuthApp201Response.md
 docs/CreateOAuthAppRequest.md
+docs/CreatePartnershipAdCode201Response.md
+docs/CreatePartnershipAdCodeRequest.md
 docs/CreatePayeeOnboardingLink200Response.md
 docs/CreatePhoneNumberKycLink200Response.md
 docs/CreatePhoneNumberKycLinkRequest.md
@@ -1355,6 +1357,7 @@ docs/DeleteInboxReviewReplyRequest.md
 docs/DeleteOAuthApp200Response.md
 docs/DeleteOrgConnection200Response.md
 docs/DeleteOrgConnection200ResponseData.md
+docs/DeletePartnershipAdCode200Response.md
 docs/DeleteSipTrunk200Response.md
 docs/DeleteSmsOptOut200Response.md
 docs/DeleteSmsSenderId200Response.md
@@ -2673,6 +2676,9 @@ docs/ListPartnershipAdContent200Response.md
 docs/ListPartnershipAdContent200ResponseMediaInner.md
 docs/ListPartnershipAdPermissions200Response.md
 docs/ListPartnershipAdPermissions200ResponsePermissionsInner.md
+docs/ListPartnershipBoostAccess200Response.md
+docs/ListPartnershipCreatorPosts200Response.md
+docs/ListPartnershipCreatorPosts200ResponsePostsInner.md
 docs/ListPayees200Response.md
 docs/ListPhoneNumberCountries200Response.md
 docs/ListPhoneNumberCountries200ResponseCountriesInner.md
@@ -3430,6 +3436,8 @@ docs/SetMessengerIceBreakersRequest.md
 docs/SetMessengerMenuRequest.md
 docs/SetPartnershipAdPermission200Response.md
 docs/SetPartnershipAdPermissionRequest.md
+docs/SetPartnershipBoostAccess200Response.md
+docs/SetPartnershipBoostAccessRequest.md
 docs/SetPostCommentsEnabledRequest.md
 docs/SetPostCommentsEnabledResponse.md
 docs/SetRedditPostFlairRequest.md
@@ -5522,6 +5530,8 @@ src/Zernio.Test/Model/CreateMetaAdAccountRequestTests.cs
 src/Zernio.Test/Model/CreateMicrosoftOrgConnectionRequestTests.cs
 src/Zernio.Test/Model/CreateOAuthApp201ResponseTests.cs
 src/Zernio.Test/Model/CreateOAuthAppRequestTests.cs
+src/Zernio.Test/Model/CreatePartnershipAdCode201ResponseTests.cs
+src/Zernio.Test/Model/CreatePartnershipAdCodeRequestTests.cs
 src/Zernio.Test/Model/CreatePayeeOnboardingLink200ResponseTests.cs
 src/Zernio.Test/Model/CreatePhoneNumberKycLink200ResponseTests.cs
 src/Zernio.Test/Model/CreatePhoneNumberKycLinkRequestBrandingTests.cs
@@ -5774,6 +5784,7 @@ src/Zernio.Test/Model/DeleteInboxReviewReplyRequestTests.cs
 src/Zernio.Test/Model/DeleteOAuthApp200ResponseTests.cs
 src/Zernio.Test/Model/DeleteOrgConnection200ResponseDataTests.cs
 src/Zernio.Test/Model/DeleteOrgConnection200ResponseTests.cs
+src/Zernio.Test/Model/DeletePartnershipAdCode200ResponseTests.cs
 src/Zernio.Test/Model/DeleteSipTrunk200ResponseTests.cs
 src/Zernio.Test/Model/DeleteSmsOptOut200ResponseTests.cs
 src/Zernio.Test/Model/DeleteSmsSenderId200ResponseTests.cs
@@ -7073,6 +7084,9 @@ src/Zernio.Test/Model/ListPartnershipAdContent200ResponseMediaInnerTests.cs
 src/Zernio.Test/Model/ListPartnershipAdContent200ResponseTests.cs
 src/Zernio.Test/Model/ListPartnershipAdPermissions200ResponsePermissionsInnerTests.cs
 src/Zernio.Test/Model/ListPartnershipAdPermissions200ResponseTests.cs
+src/Zernio.Test/Model/ListPartnershipBoostAccess200ResponseTests.cs
+src/Zernio.Test/Model/ListPartnershipCreatorPosts200ResponsePostsInnerTests.cs
+src/Zernio.Test/Model/ListPartnershipCreatorPosts200ResponseTests.cs
 src/Zernio.Test/Model/ListPayees200ResponseTests.cs
 src/Zernio.Test/Model/ListPhoneNumberCountries200ResponseCountriesInnerTests.cs
 src/Zernio.Test/Model/ListPhoneNumberCountries200ResponseCountriesInnerTypesInnerTests.cs
@@ -7812,6 +7826,8 @@ src/Zernio.Test/Model/SetMessengerIceBreakersRequestTests.cs
 src/Zernio.Test/Model/SetMessengerMenuRequestTests.cs
 src/Zernio.Test/Model/SetPartnershipAdPermission200ResponseTests.cs
 src/Zernio.Test/Model/SetPartnershipAdPermissionRequestTests.cs
+src/Zernio.Test/Model/SetPartnershipBoostAccess200ResponseTests.cs
+src/Zernio.Test/Model/SetPartnershipBoostAccessRequestTests.cs
 src/Zernio.Test/Model/SetPostCommentsEnabledRequestTests.cs
 src/Zernio.Test/Model/SetPostCommentsEnabledResponseTests.cs
 src/Zernio.Test/Model/SetRedditPostFlairRequestTests.cs
@@ -9901,6 +9917,8 @@ src/Zernio/Model/CreateMetaAdAccountRequest.cs
 src/Zernio/Model/CreateMicrosoftOrgConnectionRequest.cs
 src/Zernio/Model/CreateOAuthApp201Response.cs
 src/Zernio/Model/CreateOAuthAppRequest.cs
+src/Zernio/Model/CreatePartnershipAdCode201Response.cs
+src/Zernio/Model/CreatePartnershipAdCodeRequest.cs
 src/Zernio/Model/CreatePayeeOnboardingLink200Response.cs
 src/Zernio/Model/CreatePhoneNumberKycLink200Response.cs
 src/Zernio/Model/CreatePhoneNumberKycLinkRequest.cs
@@ -10153,6 +10171,7 @@ src/Zernio/Model/DeleteInboxReviewReplyRequest.cs
 src/Zernio/Model/DeleteOAuthApp200Response.cs
 src/Zernio/Model/DeleteOrgConnection200Response.cs
 src/Zernio/Model/DeleteOrgConnection200ResponseData.cs
+src/Zernio/Model/DeletePartnershipAdCode200Response.cs
 src/Zernio/Model/DeleteSipTrunk200Response.cs
 src/Zernio/Model/DeleteSmsOptOut200Response.cs
 src/Zernio/Model/DeleteSmsSenderId200Response.cs
@@ -11452,6 +11471,9 @@ src/Zernio/Model/ListPartnershipAdContent200Response.cs
 src/Zernio/Model/ListPartnershipAdContent200ResponseMediaInner.cs
 src/Zernio/Model/ListPartnershipAdPermissions200Response.cs
 src/Zernio/Model/ListPartnershipAdPermissions200ResponsePermissionsInner.cs
+src/Zernio/Model/ListPartnershipBoostAccess200Response.cs
+src/Zernio/Model/ListPartnershipCreatorPosts200Response.cs
+src/Zernio/Model/ListPartnershipCreatorPosts200ResponsePostsInner.cs
 src/Zernio/Model/ListPayees200Response.cs
 src/Zernio/Model/ListPhoneNumberCountries200Response.cs
 src/Zernio/Model/ListPhoneNumberCountries200ResponseCountriesInner.cs
@@ -12191,6 +12213,8 @@ src/Zernio/Model/SetMessengerIceBreakersRequest.cs
 src/Zernio/Model/SetMessengerMenuRequest.cs
 src/Zernio/Model/SetPartnershipAdPermission200Response.cs
 src/Zernio/Model/SetPartnershipAdPermissionRequest.cs
+src/Zernio/Model/SetPartnershipBoostAccess200Response.cs
+src/Zernio/Model/SetPartnershipBoostAccessRequest.cs
 src/Zernio/Model/SetPostCommentsEnabledRequest.cs
 src/Zernio/Model/SetPostCommentsEnabledResponse.cs
 src/Zernio/Model/SetRedditPostFlairRequest.cs
