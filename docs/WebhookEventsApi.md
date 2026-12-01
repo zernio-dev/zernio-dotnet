@@ -126,6 +126,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnPostExternalUpdated**](WebhookEventsApi.md#onpostexternalupdated) | **POST** /post.external.updated | External post updated event |
 | [**OnPostFailed**](WebhookEventsApi.md#onpostfailed) | **POST** /post.failed | Post failed event |
 | [**OnPostPartial**](WebhookEventsApi.md#onpostpartial) | **POST** /post.partial | Post partial event |
+| [**OnPostPendingApproval**](WebhookEventsApi.md#onpostpendingapproval) | **POST** /post.pending_approval | Post pending approval event |
 | [**OnPostPlatformDeleted**](WebhookEventsApi.md#onpostplatformdeleted) | **POST** /post.platform.deleted | Post platform deleted event |
 | [**OnPostPlatformFailed**](WebhookEventsApi.md#onpostplatformfailed) | **POST** /post.platform.failed | Post platform failed event |
 | [**OnPostPlatformPublished**](WebhookEventsApi.md#onpostplatformpublished) | **POST** /post.platform.published | Post platform published event |
@@ -11639,6 +11640,100 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="onpostpendingapproval"></a>
+# **OnPostPendingApproval**
+> void OnPostPendingApproval (WebhookPayloadPost webhookPayloadPost)
+
+Post pending approval event
+
+A post was saved waiting for approval.  ### When it fires  Created with `requiresApproval: true`, or a draft updated with `requiresApproval: true`. A post rejected back to draft and submitted again fires it again.  ### What follows  `POST /v1/posts/{postId}/review` decides it: approving fires `post.scheduled`, rejecting moves it back to `draft` and fires nothing. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnPostPendingApprovalExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadPost = new WebhookPayloadPost(); // WebhookPayloadPost | 
+
+            try
+            {
+                // Post pending approval event
+                apiInstance.OnPostPendingApproval(webhookPayloadPost);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnPostPendingApproval: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnPostPendingApprovalWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Post pending approval event
+    apiInstance.OnPostPendingApprovalWithHttpInfo(webhookPayloadPost);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnPostPendingApprovalWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadPost** | [**WebhookPayloadPost**](WebhookPayloadPost.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="onpostplatformdeleted"></a>
 # **OnPostPlatformDeleted**
 > void OnPostPlatformDeleted (WebhookPayloadPostPlatform webhookPayloadPostPlatform)
@@ -12115,7 +12210,7 @@ void (empty response body)
 
 Post scheduled event
 
-A post entered the scheduled state.  ### When it fires  Created with a schedule (with `publishNow`, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with `requiresApproval: true` fires it on approval, not at creation. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
+A post entered the scheduled state.  ### When it fires  Created with a schedule (with `publishNow`, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with `requiresApproval: true` fires `post.pending_approval` at creation and this event on approval. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
 
 ### Example
 ```csharp
