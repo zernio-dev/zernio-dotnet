@@ -1354,6 +1354,8 @@ docs/DeleteInboxConversation200Response.md
 docs/DeleteInboxConversation200ResponseData.md
 docs/DeleteInboxReviewReply200Response.md
 docs/DeleteInboxReviewReplyRequest.md
+docs/DeleteLead200Response.md
+docs/DeleteLead200ResponseDeleted.md
 docs/DeleteOAuthApp200Response.md
 docs/DeleteOrgConnection200Response.md
 docs/DeleteOrgConnection200ResponseData.md
@@ -5782,6 +5784,8 @@ src/Zernio.Test/Model/DeleteInboxConversation200ResponseDataTests.cs
 src/Zernio.Test/Model/DeleteInboxConversation200ResponseTests.cs
 src/Zernio.Test/Model/DeleteInboxReviewReply200ResponseTests.cs
 src/Zernio.Test/Model/DeleteInboxReviewReplyRequestTests.cs
+src/Zernio.Test/Model/DeleteLead200ResponseDeletedTests.cs
+src/Zernio.Test/Model/DeleteLead200ResponseTests.cs
 src/Zernio.Test/Model/DeleteOAuthApp200ResponseTests.cs
 src/Zernio.Test/Model/DeleteOrgConnection200ResponseDataTests.cs
 src/Zernio.Test/Model/DeleteOrgConnection200ResponseTests.cs
@@ -10170,6 +10174,8 @@ src/Zernio/Model/DeleteInboxConversation200Response.cs
 src/Zernio/Model/DeleteInboxConversation200ResponseData.cs
 src/Zernio/Model/DeleteInboxReviewReply200Response.cs
 src/Zernio/Model/DeleteInboxReviewReplyRequest.cs
+src/Zernio/Model/DeleteLead200Response.cs
+src/Zernio/Model/DeleteLead200ResponseDeleted.cs
 src/Zernio/Model/DeleteOAuthApp200Response.cs
 src/Zernio/Model/DeleteOrgConnection200Response.cs
 src/Zernio/Model/DeleteOrgConnection200ResponseData.cs

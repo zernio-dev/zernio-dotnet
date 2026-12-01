@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.903.0",
+    "version": "1.905.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -209733,7 +209733,6 @@
         ],
         "x-platforms": [
           "meta",
-          "google",
           "tiktok",
           "linkedin",
           "pinterest",
@@ -209782,7 +209781,7 @@
                   },
                   "accountId": {
                     "type": "string",
-                    "description": "Zernio account id. Normally the connected posting account (facebook, instagram, tiktok, linkedin, pinterest, twitter), a googleads account or a redditads account.\n\nTikTok: the TikTok Ads connection (platform tiktokads) is also accepted when the post brings its own authorization (sparkAuthCode or sparkPosts), so Spark ads need no organic TikTok account connected. Such a call cannot use a Zernio postId: send the TikTok item id (as platformPostId, or in postId)."
+                    "description": "Zernio account id. Normally the connected posting account (facebook, instagram, tiktok, linkedin, pinterest, twitter) or a redditads account. A Google Ads account (googleads) is a 400: a Google ad needs its own images and copy, so create it with POST /v1/ads/create.\n\nTikTok: the TikTok Ads connection (platform tiktokads) is also accepted when the post brings its own authorization (sparkAuthCode or sparkPosts), so Spark ads need no organic TikTok account connected. Such a call cannot use a Zernio postId: send the TikTok item id (as platformPostId, or in postId)."
                   },
                   "adAccountId": {
                     "type": "string",
@@ -209800,7 +209799,7 @@
                   "adSetName": {
                     "type": "string",
                     "maxLength": 255,
-                    "description": "Exact name for the ad-group level this boost provisions. Omitted keeps the default `<name> - Ad Group`. Meta: ad set; TikTok, Pinterest, Google: ad group; X: line item; LinkedIn: the campaign under the campaign group. Ignored on the Meta attach shape."
+                    "description": "Exact name for the ad-group level this boost provisions. Omitted keeps the default `<name> - Ad Group`. Meta: ad set; TikTok, Pinterest: ad group; X: line item; LinkedIn: the campaign under the campaign group. Ignored on the Meta attach shape."
                   },
                   "goal": {
                     "type": "string",
@@ -209813,7 +209812,7 @@
                       "conversions",
                       "app_promotion"
                     ],
-                    "description": "Available goals vary by platform. Meta (Facebook/Instagram) and TikTok support all 7. LinkedIn supports all except app_promotion. X supports engagement, traffic, awareness, video_views, app_promotion. Pinterest and Google Ads support only engagement, traffic, awareness, video_views. Reddit supports traffic, awareness, video_views, lead_generation and conversions."
+                    "description": "Available goals vary by platform. Meta (Facebook/Instagram) and TikTok support all 7. LinkedIn supports all except app_promotion. X supports engagement, traffic, awareness, video_views, app_promotion. Pinterest supports only engagement, traffic, awareness, video_views. Reddit supports traffic, awareness, video_views, lead_generation and conversions."
                   },
                   "adSetId": {
                     "type": "string",
@@ -209958,7 +209957,7 @@
                           "male",
                           "female"
                         ],
-                        "description": "Applied on Meta, TikTok, Pinterest and Reddit. Ignored on Google, LinkedIn and X."
+                        "description": "Applied on Meta, TikTok, Pinterest and Reddit. Ignored on LinkedIn and X."
                       },
                       "languages": {
                         "type": "array",
@@ -210135,14 +210134,6 @@
                       }
                     }
                   },
-                  "locationTargetingType": {
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/GoogleLocationTargetingType"
-                      }
-                    ],
-                    "description": "Google only (400 elsewhere). Written on the campaign the boost creates."
-                  },
                   "rawTargeting": {
                     "type": "object",
                     "additionalProperties": true,
@@ -210249,7 +210240,7 @@
                   "linkUrl": {
                     "type": "string",
                     "format": "uri",
-                    "description": "Website URL for non-messaging CTA buttons. Send it with `callToAction`. Omit for messaging boosts.\n\n**Meta**: adds a top-level `call_to_action` to the post-reference creative.\nThis is what gives a `traffic` boost a clickable destination without\nreplacing the creative and losing the post's social proof. Ignored when\n`leadGenFormId` is set, which supplies its own destination. Live-verified\nagainst a Page-post creative.\n\n**TikTok**: maps to `landing_page_url` on the Spark Ad creative\n(`AdcreateCreatives.landing_page_url`); Spark Ads have no clickable\ndestination without it.\n\n**Reddit**: the ad's `click_url`, where a click on the promoted post lands.\n\nIgnored on LinkedIn / Pinterest / X / Google, which infer the destination\nfrom the boosted post.\n"
+                    "description": "Website URL for non-messaging CTA buttons. Send it with `callToAction`. Omit for messaging boosts.\n\n**Meta**: adds a top-level `call_to_action` to the post-reference creative.\nThis is what gives a `traffic` boost a clickable destination without\nreplacing the creative and losing the post's social proof. Ignored when\n`leadGenFormId` is set, which supplies its own destination. Live-verified\nagainst a Page-post creative.\n\n**TikTok**: maps to `landing_page_url` on the Spark Ad creative\n(`AdcreateCreatives.landing_page_url`); Spark Ads have no clickable\ndestination without it.\n\n**Reddit**: the ad's `click_url`, where a click on the promoted post lands.\n\nIgnored on LinkedIn / Pinterest / X, which infer the destination\nfrom the boosted post.\n"
                   },
                   "callToAction": {
                     "type": "string",
@@ -210394,7 +210385,7 @@
                       "ACTIVE",
                       "PAUSED"
                     ],
-                    "description": "Every platform, same semantics as POST /v1/ads/create. Sets the switch of the new ad set alone and overrides `status` for it. Omitted, it follows `status`.\n\nThe ad set is the ad group on Google, TikTok and Pinterest; the campaign on LinkedIn (it stays DRAFT when held); the line item on X.\n\n**Precedence.** A level status (`campaignStatus`, `adSetStatus`, `adStatus`) always wins for its level. `status: PAUSED` then holds the top-most new object without a level status, only when no level status is PAUSED; every other new object is switched on.\n\nSo `campaignStatus: ACTIVE` + `adSetStatus: PAUSED` + `adStatus: PAUSED` keeps the campaign on with the new ad set and ad off, and all three PAUSED create the whole tree paused.\n\nRejected with a 400 alongside `adSetId` (that ad set already exists; change it with PUT /v1/ads/ad-sets/{adSetId}/status).\n"
+                    "description": "Every platform, same semantics as POST /v1/ads/create. Sets the switch of the new ad set alone and overrides `status` for it. Omitted, it follows `status`.\n\nThe ad set is the ad group on TikTok and Pinterest; the campaign on LinkedIn (it stays DRAFT when held); the line item on X.\n\n**Precedence.** A level status (`campaignStatus`, `adSetStatus`, `adStatus`) always wins for its level. `status: PAUSED` then holds the top-most new object without a level status, only when no level status is PAUSED; every other new object is switched on.\n\nSo `campaignStatus: ACTIVE` + `adSetStatus: PAUSED` + `adStatus: PAUSED` keeps the campaign on with the new ad set and ad off, and all three PAUSED create the whole tree paused.\n\nRejected with a 400 alongside `adSetId` (that ad set already exists; change it with PUT /v1/ads/ad-sets/{adSetId}/status).\n"
                   },
                   "adStatus": {
                     "$ref": "#/components/schemas/AdActivationStatus",
@@ -214521,6 +214512,106 @@
                     },
                     "lead": {
                       "$ref": "#/components/schemas/AdLead"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Ads add-on required."
+          },
+          "404": {
+            "description": "Lead not found or not accessible."
+          }
+        }
+      },
+      "delete": {
+        "x-resource-group": "contacts",
+        "x-oauth-scopes": [
+          "automations:write"
+        ],
+        "operationId": "deleteLead",
+        "tags": [
+          "Lead Gen"
+        ],
+        "x-platforms": [
+          "meta"
+        ],
+        "summary": "Delete a Meta lead",
+        "description": "Permanently erases one Meta lead from Zernio, with its answers, consent responses and status, and asks Meta to delete it too. Use it for a data erasure request.\n\nZernio's copy is erased whatever Meta answers. `metaDeletion` says what happened on Meta:\n\n- `deleted`: Meta removed the lead.\n- `not_found`: Meta no longer has the lead, or the connection can no longer read it.\n- `kept`: Meta refused and still holds the lead. Meta deletes test leads through the API but can keep real ones until its own retention expires them. Delete it in Meta's Leads Center too. Until then, a lead among the form's newest can be stored again by the next lead sync.\n- `failed`: Meta could not be reached (an expired token or a disconnected Page, for example). `metaError` carries the reason. The lead may still be on Meta, so a later lead sync can store it again, as with `kept`.\n\nContacts, conversations and conversion events created from the lead are not erased. `lead.received` webhooks already delivered stay with their receiver.\n\n`{id}` is the Zernio lead id or the Meta `leadgenId` together with the `accountId` query parameter. Only Meta leads (`platform: facebook`) can be deleted; any other lead is a 400. Requires the Ads add-on.\n",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Zernio lead id, or the Meta leadgenId (then accountId is required)."
+          },
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Required when `{id}` is a Meta leadgenId: the facebook or metaads account that received the lead."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The lead was erased from Zernio.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "deleted",
+                    "metaDeletion"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "deleted": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "leadgenId"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Zernio lead id."
+                        },
+                        "leadgenId": {
+                          "type": "string",
+                          "description": "Meta lead id."
+                        }
+                      }
+                    },
+                    "metaDeletion": {
+                      "type": "string",
+                      "enum": [
+                        "deleted",
+                        "not_found",
+                        "kept",
+                        "failed"
+                      ]
+                    },
+                    "metaError": {
+                      "type": "string",
+                      "description": "Why Meta could not be reached. Only when metaDeletion is failed."
                     }
                   }
                 }
