@@ -1215,7 +1215,7 @@ namespace Example
             var apiInstance = new AccountsApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | Instagram account ID
             var userId = "userId_example";  // string | Instagram-scoped user id (IGSID) from a webhook payload
-            var refresh = true;  // bool? | Bypass the cache and re-query Meta (optional) 
+            var refresh = true;  // bool? | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live. (optional) 
 
             try
             {
@@ -1260,7 +1260,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **accountId** | **string** | Instagram account ID |  |
 | **userId** | **string** | Instagram-scoped user id (IGSID) from a webhook payload |  |
-| **refresh** | **bool?** | Bypass the cache and re-query Meta | [optional]  |
+| **refresh** | **bool?** | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live. | [optional]  |
 
 ### Return type
 
