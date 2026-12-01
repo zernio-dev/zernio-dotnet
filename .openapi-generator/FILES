@@ -1203,6 +1203,7 @@ docs/CreateVerificationRequest.md
 docs/CreateVoiceCall200Response.md
 docs/CreateVoiceCallRequest.md
 docs/CreateVoiceWebInboundSession200Response.md
+docs/CreateVoiceWebInboundSessionRequest.md
 docs/CreateVoiceWebSession200Response.md
 docs/CreateWebhookSettingsRequest.md
 docs/CreateWhatsAppDataset200Response.md
@@ -5620,6 +5621,7 @@ src/Zernio.Test/Model/CreateVerificationRequestTests.cs
 src/Zernio.Test/Model/CreateVoiceCall200ResponseTests.cs
 src/Zernio.Test/Model/CreateVoiceCallRequestTests.cs
 src/Zernio.Test/Model/CreateVoiceWebInboundSession200ResponseTests.cs
+src/Zernio.Test/Model/CreateVoiceWebInboundSessionRequestTests.cs
 src/Zernio.Test/Model/CreateVoiceWebSession200ResponseTests.cs
 src/Zernio.Test/Model/CreateWebhookSettingsRequestTests.cs
 src/Zernio.Test/Model/CreateWhatsAppDataset200ResponseTests.cs
@@ -9994,6 +9996,7 @@ src/Zernio/Model/CreateVerificationRequest.cs
 src/Zernio/Model/CreateVoiceCall200Response.cs
 src/Zernio/Model/CreateVoiceCallRequest.cs
 src/Zernio/Model/CreateVoiceWebInboundSession200Response.cs
+src/Zernio/Model/CreateVoiceWebInboundSessionRequest.cs
 src/Zernio/Model/CreateVoiceWebSession200Response.cs
 src/Zernio/Model/CreateWebhookSettingsRequest.cs
 src/Zernio/Model/CreateWhatsAppDataset200Response.cs

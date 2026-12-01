@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enabled** | **bool** |  | [optional] 
+**Enabled** | **bool** |  | 
 **Token** | **string** | Login token for the browser WebRTC SDK. Present when enabled. | [optional] 
 **Sdk** | **string** |  | [optional] 
 
