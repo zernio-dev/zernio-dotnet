@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.910.0",
+    "version": "1.911.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -373,7 +373,7 @@
     },
     {
       "name": "Webhooks",
-      "description": "Configure webhooks for real-time notifications, from the dashboard (Settings → Webhooks) or via this API.\n\n**Events:**\n\n- Posts: `post.scheduled`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled`, `post.platform.published`, `post.platform.failed`, `post.platform.deleted`, `post.tiktok.url_resolved`, `post.external.created`, `post.external.updated`, `post.external.deleted`, `post.tracking_completed`, `post.authenticity_changed`\n- Accounts and analytics: `account.connected`, `account.disconnected`, `account.permissions_changed`, `account.ads.initial_sync_completed`, `account.ads.sync_failed`, `account.ads.sync_recovered`, `account.rate_limited`, `account.restricted`, `account.recovered`, `account.privacy_request`, `analytics.synced`\n- Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`\n- Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`\n- Engagement and leads: `comment.received`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`\n- Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`\n- WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`\n- WhatsApp numbers: `whatsapp.number.activated`, `whatsapp.number.declined`, `whatsapp.number.action_required`, `whatsapp.number.verification_required`, `whatsapp.number.suspended`, `whatsapp.number.reactivated`, `whatsapp.number.released`, `whatsapp.number.kyc_submitted`\n- Telephony: `phone_number.stock_available`, `verification.approved`, `verification.failed`, `sms.registration.action_required`, `sms.registration.status_updated`, `branded_calling.identity.status_updated`, `branded_calling.identity.action_required`, `branded_calling.number.status_updated`, `rcs.agent.status_updated`\n- Commerce: `commerce.product.created`, `commerce.product.updated`, `commerce.product.deleted`, `commerce.order.created`, `commerce.order.updated`, `commerce.order.refunded`\n- Contacts and automations: `contact.tag_added`, `contact.tag_removed`, `contact.field_changed`, `contact.updated`, `contact.deleted`, `sequence.enrolled`, `sequence.exited`, `workflow.run.started`, `workflow.run.completed`, `workflow.run.failed`, `support.run.completed`, `support.run.failed`, `automation.check.completed`, `automation.action.applied`, `automation.action.failed`, `automation.action.unknown`, `automation.alert.opened`, `automation.alert.escalated`, `automation.alert.resolved`\n- Creator campaigns: `campaign_submission.received`, `campaign_submission.flagged`, `campaign_submission.pending_review`, `campaign_submission.approved`, `campaign_submission.rejected`, `creator_campaign.budget_exhausted`, `creator_campaign.closed`, `campaign_payout.payable`, `campaign_payout.settled`, `campaign_payout.failed`, `campaign_participant.joined`, `campaign_participant.pending`, `campaign_participant.approved`, `campaign_participant.denied`, `campaign_participant.suspended`, `campaign_participant.removed`, `campaign_draft.submitted`, `campaign_draft.approved`, `campaign_draft.revision_requested`, `campaign_draft.rejected`, `campaign_sample.requested`, `campaign_sample.approved`, `campaign_sample.shipped`, `campaign_sample.declined`\n- Calendar and files: `calendar.event.created`, `calendar.event.updated`, `calendar.event.deleted`, `file.created`, `file.updated`, `file.deleted`, `file.picked`\n- Email: `email.sent`, `email.opened`, `email.link_clicked`, `email.thread_replied`, `email.send_failed`, `email.bounced`, `email.updated`, `email.deleted`\n- Billing: `balance.low`, `balance.empty`, `balance.charged`, `billing.publishing_blocked`, `billing.publishing_unblocked`\n- Notifications: `notification.sent`\n- Other: `api.changelog.published`, `webhook.test`\n\n**Headers.** Every delivery carries `X-Zernio-Event` (event name) and `X-Zernio-Event-Id` (the payload `id`). That UUID is minted once per event and is identical across every subscribed endpoint, automatic retry and redelivery, so dedupe on it.\n\n**Security.** Optional HMAC-SHA256 signature in the `X-Zernio-Signature` header: configure a secret key to enable verification. Custom headers are supported. Legacy `X-Late-Event`, `X-Late-Event-Id` and `X-Late-Signature` duplicates are still sent and will be removed in a future major version.\n\n**Resource groups.** Every event belongs to one group:\n\n- publishing: `post.*`\n- messages: `message.*`, `reaction.*`, `conversation.*`, `call.*`, `whatsapp.automatic_event`, `sequence.*`, `workflow.run.*`\n- engagement: `comment.*`, `review.*`\n- contacts: `lead.*`, `contact.*`\n- ads: `ad.*`, `ad_account.*`, `ad_rule.*`, `campaign.*`\n- accounts: `account.*`, `whatsapp.template.*`, `whatsapp.account.*`\n- analytics: `analytics.*`\n- telephony: `whatsapp.number.*`, `verification.*`, `sms.registration.*`\n- creator_campaigns: `campaign_submission.*`, `creator_campaign.*`, `campaign_payout.*`, `campaign_participant.*`, `campaign_draft.*`, `campaign_sample.*`\n- money: `balance.*`\n- webhooks: `api.changelog.published`, `webhook.test`\n\nSupport Assistant events (`support.run.*`) belong to no single group: they need every resource group enabled and a first-party full-scope caller (a session or a full-scope key, never an OAuth token or a profile-scoped key).\n\nTwo independent controls use that mapping:\n\n1. A restricted (`zrk_`) API key can only subscribe to, test-fire, redeliver, or read delivery logs for events in the groups it holds, so it can never create a subscription broader than itself.\n2. Each subscription carries its own `disabledResourceGroups` denylist. Events in a disabled group are dropped before delivery to that endpoint, on live delivery and every replay path, whichever key or session created the subscription.\n\nChanging the denylist applies to every event emitted after the change.\n\nEvents already queued can still be delivered for up to five minutes after enqueue, because the delivery worker trusts a five-minute enqueue-time snapshot before re-checking. Absent or empty means the subscription receives everything it subscribes to (the behavior of every subscription created before the field existed).\n\n**Profile and account filters.** A subscription can carry `profileIds` (an allowlist of profiles) and `accountIds` (an allowlist of connected accounts, same semantics). Each non-empty list narrows delivery; a subscription with both must satisfy both. Absent or empty means every profile (or every account).\n\nA scoped subscription only gets events it can attribute to one of those profiles: the profile of the connected account behind the event, or, for an aggregate `post.*` event, the profile of every account the post targets (a post spanning two scoped endpoints' profiles reaches both).\n\nThis lets an integrator route the profile holding test accounts to a staging endpoint while a second subscription, scoped to production profiles, keeps production traffic.\n\nEvents that belong to no profile (`verification.*`, `phone_number.*`, and a legacy post whose accounts were deleted) reach only unscoped subscriptions. The filter runs when an event is emitted; redelivery replays a delivery already made to that endpoint, and test fires ignore it.\n"
+      "description": "Configure webhooks for real-time notifications, from the dashboard (Settings → Webhooks) or via this API.\n\n**Events:**\n\n- Posts: `post.scheduled`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled`, `post.platform.published`, `post.platform.failed`, `post.platform.deleted`, `post.tiktok.url_resolved`, `post.external.created`, `post.external.updated`, `post.external.deleted`, `post.tracking_completed`, `post.authenticity_changed`\n- Accounts and analytics: `account.connected`, `account.disconnected`, `account.permissions_changed`, `account.ads.initial_sync_completed`, `account.ads.sync_failed`, `account.ads.sync_recovered`, `account.rate_limited`, `account.restricted`, `account.recovered`, `account.privacy_request`, `analytics.synced`\n- Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.held`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`\n- Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`\n- Engagement and leads: `comment.received`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`\n- Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`\n- WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`\n- WhatsApp numbers: `whatsapp.number.activated`, `whatsapp.number.declined`, `whatsapp.number.action_required`, `whatsapp.number.verification_required`, `whatsapp.number.suspended`, `whatsapp.number.reactivated`, `whatsapp.number.released`, `whatsapp.number.kyc_submitted`\n- Telephony: `phone_number.stock_available`, `verification.approved`, `verification.failed`, `sms.registration.action_required`, `sms.registration.status_updated`, `branded_calling.identity.status_updated`, `branded_calling.identity.action_required`, `branded_calling.number.status_updated`, `rcs.agent.status_updated`\n- Commerce: `commerce.product.created`, `commerce.product.updated`, `commerce.product.deleted`, `commerce.order.created`, `commerce.order.updated`, `commerce.order.refunded`\n- Contacts and automations: `contact.tag_added`, `contact.tag_removed`, `contact.field_changed`, `contact.updated`, `contact.deleted`, `sequence.enrolled`, `sequence.exited`, `workflow.run.started`, `workflow.run.completed`, `workflow.run.failed`, `support.run.completed`, `support.run.failed`, `automation.check.completed`, `automation.action.applied`, `automation.action.failed`, `automation.action.unknown`, `automation.alert.opened`, `automation.alert.escalated`, `automation.alert.resolved`\n- Creator campaigns: `campaign_submission.received`, `campaign_submission.flagged`, `campaign_submission.pending_review`, `campaign_submission.approved`, `campaign_submission.rejected`, `creator_campaign.budget_exhausted`, `creator_campaign.closed`, `campaign_payout.payable`, `campaign_payout.settled`, `campaign_payout.failed`, `campaign_participant.joined`, `campaign_participant.pending`, `campaign_participant.approved`, `campaign_participant.denied`, `campaign_participant.suspended`, `campaign_participant.removed`, `campaign_draft.submitted`, `campaign_draft.approved`, `campaign_draft.revision_requested`, `campaign_draft.rejected`, `campaign_sample.requested`, `campaign_sample.approved`, `campaign_sample.shipped`, `campaign_sample.declined`\n- Calendar and files: `calendar.event.created`, `calendar.event.updated`, `calendar.event.deleted`, `file.created`, `file.updated`, `file.deleted`, `file.picked`\n- Email: `email.sent`, `email.opened`, `email.link_clicked`, `email.thread_replied`, `email.send_failed`, `email.bounced`, `email.updated`, `email.deleted`\n- Billing: `balance.low`, `balance.empty`, `balance.charged`, `billing.publishing_blocked`, `billing.publishing_unblocked`\n- Notifications: `notification.sent`\n- Other: `api.changelog.published`, `webhook.test`\n\n**Headers.** Every delivery carries `X-Zernio-Event` (event name) and `X-Zernio-Event-Id` (the payload `id`). That UUID is minted once per event and is identical across every subscribed endpoint, automatic retry and redelivery, so dedupe on it.\n\n**Security.** Optional HMAC-SHA256 signature in the `X-Zernio-Signature` header: configure a secret key to enable verification. Custom headers are supported. Legacy `X-Late-Event`, `X-Late-Event-Id` and `X-Late-Signature` duplicates are still sent and will be removed in a future major version.\n\n**Resource groups.** Every event belongs to one group:\n\n- publishing: `post.*`\n- messages: `message.*`, `reaction.*`, `conversation.*`, `call.*`, `whatsapp.automatic_event`, `sequence.*`, `workflow.run.*`\n- engagement: `comment.*`, `review.*`\n- contacts: `lead.*`, `contact.*`\n- ads: `ad.*`, `ad_account.*`, `ad_rule.*`, `campaign.*`\n- accounts: `account.*`, `whatsapp.template.*`, `whatsapp.account.*`\n- analytics: `analytics.*`\n- telephony: `whatsapp.number.*`, `verification.*`, `sms.registration.*`\n- creator_campaigns: `campaign_submission.*`, `creator_campaign.*`, `campaign_payout.*`, `campaign_participant.*`, `campaign_draft.*`, `campaign_sample.*`\n- money: `balance.*`\n- webhooks: `api.changelog.published`, `webhook.test`\n\nSupport Assistant events (`support.run.*`) belong to no single group: they need every resource group enabled and a first-party full-scope caller (a session or a full-scope key, never an OAuth token or a profile-scoped key).\n\nTwo independent controls use that mapping:\n\n1. A restricted (`zrk_`) API key can only subscribe to, test-fire, redeliver, or read delivery logs for events in the groups it holds, so it can never create a subscription broader than itself.\n2. Each subscription carries its own `disabledResourceGroups` denylist. Events in a disabled group are dropped before delivery to that endpoint, on live delivery and every replay path, whichever key or session created the subscription.\n\nChanging the denylist applies to every event emitted after the change.\n\nEvents already queued can still be delivered for up to five minutes after enqueue, because the delivery worker trusts a five-minute enqueue-time snapshot before re-checking. Absent or empty means the subscription receives everything it subscribes to (the behavior of every subscription created before the field existed).\n\n**Profile and account filters.** A subscription can carry `profileIds` (an allowlist of profiles) and `accountIds` (an allowlist of connected accounts, same semantics). Each non-empty list narrows delivery; a subscription with both must satisfy both. Absent or empty means every profile (or every account).\n\nA scoped subscription only gets events it can attribute to one of those profiles: the profile of the connected account behind the event, or, for an aggregate `post.*` event, the profile of every account the post targets (a post spanning two scoped endpoints' profiles reaches both).\n\nThis lets an integrator route the profile holding test accounts to a staging endpoint while a second subscription, scoped to production profiles, keeps production traffic.\n\nEvents that belong to no profile (`verification.*`, `phone_number.*`, and a legacy post whose accounts were deleted) reach only unscoped subscriptions. The filter runs when an event is emitted; redelivery replays a delivery already made to that endpoint, and test fires ignore it.\n"
     },
     {
       "name": "Support Assistant",
@@ -16494,6 +16494,7 @@
                 "message.delivered",
                 "message.read",
                 "message.played",
+                "message.held",
                 "message.failed",
                 "reaction.received",
                 "referral.received",
@@ -25828,7 +25829,7 @@
       },
       "WebhookPayloadMessageDeliveryStatus": {
         "type": "object",
-        "description": "Shared payload for message.delivered, message.read, message.played and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.\n\n**Platform support:**\n\n- message.delivered: WhatsApp, Facebook Messenger, SMS, RCS, iMessage.\n- message.read: WhatsApp, Facebook Messenger, Instagram, RCS. Not SMS (carriers report delivery, never read).\n- message.played: WhatsApp only, voice messages.\n- message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason.\n- On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final.\n",
+        "description": "Shared payload for message.delivered, message.read, message.played, message.held and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.\n\n**Platform support:**\n\n- message.delivered: WhatsApp, Facebook Messenger, SMS, RCS, iMessage.\n- message.read: WhatsApp, Facebook Messenger, Instagram, RCS. Not SMS (carriers report delivery, never read).\n- message.played: WhatsApp only, voice messages.\n- message.held: WhatsApp only. Meta is holding the message for quality assessment (pacing); message.delivered or message.failed (code 135000 when Meta drops it) follows.\n- message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason.\n- On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final.\n",
         "required": [
           "id",
           "event",
@@ -25856,6 +25857,7 @@
               "message.delivered",
               "message.read",
               "message.played",
+              "message.held",
               "message.failed"
             ]
           },
@@ -67826,6 +67828,76 @@
               "example": {
                 "id": "00000000-0000-4000-8000-000000000000",
                 "event": "message.played",
+                "timestamp": "2026-01-15T10:00:00Z",
+                "message": {
+                  "id": "507f1f77bcf86cd799439015",
+                  "conversationId": "507f1f77bcf86cd799439014",
+                  "platform": "whatsapp",
+                  "platformMessageId": "wamid.SAMPLE1234567890",
+                  "direction": "outgoing",
+                  "text": "Yes, it is! Want me to reserve one for you?",
+                  "attachments": [],
+                  "sender": {
+                    "id": "17841400000000000",
+                    "name": "Sample Brand",
+                    "username": "sample_brand"
+                  },
+                  "sentAt": "2026-01-15T10:00:00.000Z",
+                  "isRead": true
+                },
+                "statusAt": "2026-01-15T10:00:00.000Z",
+                "conversation": {
+                  "id": "507f1f77bcf86cd799439014",
+                  "platformConversationId": "t_10000000000000001",
+                  "participantId": "17841400000000001",
+                  "participantName": "Sample Customer",
+                  "participantUsername": "sample_customer",
+                  "participantPicture": "https://example.com/sample-avatar.jpg",
+                  "status": "active",
+                  "contactId": "507f1f77bcf86cd799439016"
+                },
+                "account": {
+                  "id": "507f1f77bcf86cd799439011",
+                  "accountId": "507f1f77bcf86cd799439011",
+                  "platform": "whatsapp",
+                  "username": "+15555550100",
+                  "displayName": "Sample Brand"
+                },
+                "profiles": [
+                  {
+                    "id": "507f1f77bcf86cd799439012",
+                    "externalId": "cus_8f3a2"
+                  }
+                ]
+              },
+              "schema": {
+                "$ref": "#/components/schemas/WebhookPayloadMessageDeliveryStatus"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received successfully"
+          }
+        }
+      }
+    },
+    "message.held": {
+      "post": {
+        "operationId": "onMessageHeld",
+        "summary": "Message held for quality assessment event",
+        "description": "Meta is holding a WhatsApp message you sent for quality assessment (Meta's held_for_quality_assessment status: template or business portfolio pacing). It is not delivered yet: Meta later sends it (message.delivered follows) or drops it (message.failed, usually code 135000).\n",
+        "tags": [
+          "Webhook Events"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "id": "00000000-0000-4000-8000-000000000000",
+                "event": "message.held",
                 "timestamp": "2026-01-15T10:00:00Z",
                 "message": {
                   "id": "507f1f77bcf86cd799439015",
@@ -127945,6 +128017,7 @@
                         "message.delivered",
                         "message.read",
                         "message.played",
+                        "message.held",
                         "message.failed",
                         "reaction.received",
                         "referral.received",
@@ -128303,6 +128376,7 @@
                         "message.delivered",
                         "message.read",
                         "message.played",
+                        "message.held",
                         "message.failed",
                         "reaction.received",
                         "referral.received",
@@ -128923,6 +128997,7 @@
                       "message.delivered",
                       "message.read",
                       "message.played",
+                      "message.held",
                       "message.failed",
                       "reaction.received",
                       "referral.received",
