@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.911.0",
+    "version": "1.912.0",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -6427,11 +6427,15 @@
         "properties": {
           "visits": {
             "type": "integer",
-            "description": "Page views without bots."
+            "description": "Page views without bots or hits held as suspicious."
           },
           "bots": {
             "type": "integer",
             "description": "Page views from bots."
+          },
+          "held": {
+            "type": "integer",
+            "description": "Hits of any event held as suspicious (an automated browser, or a form bot that filled a hidden field), bots aside: stored, never sent to ad platforms and never counted in `visits`, `purchases`, `leads` or `checkouts`."
           },
           "consented": {
             "type": "integer",
@@ -6439,7 +6443,7 @@
           },
           "purchases": {
             "type": "integer",
-            "description": "Purchases recorded on the site."
+            "description": "Purchases recorded on the site without hits held as suspicious."
           },
           "recovered": {
             "type": "integer",
@@ -6447,11 +6451,11 @@
           },
           "leads": {
             "type": "integer",
-            "description": "Leads recorded on the site without bots."
+            "description": "Leads recorded on the site without bots or hits held as suspicious."
           },
           "checkouts": {
             "type": "integer",
-            "description": "Checkouts started on the site without bots."
+            "description": "Checkouts started on the site without bots or hits held as suspicious."
           }
         }
       },
