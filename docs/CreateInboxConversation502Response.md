@@ -1,4 +1,4 @@
-# Zernio.Model.SendInboxMessage429Response
+# Zernio.Model.CreateInboxConversation502Response
 
 ## Properties
 
