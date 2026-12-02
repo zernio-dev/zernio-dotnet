@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **CampaignId** | **string** |  | [optional] 
 **AdGroupId** | **string** | Demand Gen only: the ad group that received the locations and languages. | [optional] 
 **Updated** | **List&lt;UpdateCampaignTargeting200Response.UpdatedEnum&gt;** | Which targeting fields were applied. | [optional] 
+**AudienceInclude** | **List&lt;string&gt;** | User list ids the campaign includes, read back from Google after the edit. | [optional] 
+**AudienceExclude** | **List&lt;string&gt;** | User list ids the campaign excludes, read back from Google after the edit. | [optional] 
 **LocationTargetingType** | **string** | The value read back from Google after the edit. | [optional] 
 **Devices** | [**List&lt;UpdateCampaignTargeting200ResponseDevicesInner&gt;**](UpdateCampaignTargeting200ResponseDevicesInner.md) |  | [optional] 
 **Locations** | [**List&lt;UpdateCampaignTargeting200ResponseLocationsInner&gt;**](UpdateCampaignTargeting200ResponseLocationsInner.md) |  | [optional] 
