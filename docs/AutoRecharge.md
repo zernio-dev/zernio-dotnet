@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **RetryCount** | **int** | Failed charges in a row; 0 once one goes through. | 
 **NextRetryAt** | **DateTime?** | When a declined auto top-up is tried again; null when none is waiting. | 
 **MonthRechargedCents** | **int** | Auto top-ups this calendar month (UTC), paid or being paid, before tax. | 
+**AwaitsFirstPayment** | **bool** | True while auto top-up is on but will not charge the saved card until the billing owner adds funds once (paying from the dashboard funding step, which shows the auto top-up line, also counts). Until then a balance at $0 answers 402 &#x60;insufficient_balance&#x60;. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
