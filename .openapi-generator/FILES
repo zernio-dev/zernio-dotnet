@@ -144,6 +144,9 @@ docs/AdTreeResponse.md
 docs/AdTreeResponsePreviousRange.md
 docs/AdWriteValidation.md
 docs/AdWriteValidationResult.md
+docs/AddAccountCallAssets201Response.md
+docs/AddAccountCallAssets201ResponseCallAssetsInner.md
+docs/AddAccountCallAssetsRequest.md
 docs/AddAccountCallouts201Response.md
 docs/AddAccountCallouts201ResponseCalloutsInner.md
 docs/AddAccountCalloutsRequest.md
@@ -2177,6 +2180,8 @@ docs/GoogleBusinessPlatformDataOffer.md
 docs/GoogleBusinessReview.md
 docs/GoogleBusinessReviewReviewReply.md
 docs/GoogleBusinessReviewReviewer.md
+docs/GoogleCallAsset.md
+docs/GoogleCallAssetScheduleWindow.md
 docs/GoogleCampaignConversionGoals.md
 docs/GoogleCampaignConversionGoalsGoalsInner.md
 docs/GoogleCustomConversionGoal.md
@@ -2190,6 +2195,7 @@ docs/GoogleDemandGenInputCarouselCardsInnerImages.md
 docs/GoogleDemandGenInputImages.md
 docs/GoogleDemandGenUpdate.md
 docs/GoogleDemandGenUpdateImages.md
+docs/GoogleListedCallAsset.md
 docs/GoogleListingGroupDimension.md
 docs/GoogleListingGroupDimensionProductCategory.md
 docs/GoogleListingGroupDimensionProductChannel.md
@@ -2389,6 +2395,8 @@ docs/LinkedInPlatformData.md
 docs/LinkedInPlatformDataAudience.md
 docs/LinkedInPlatformDataAudienceInterfaceLocalesInner.md
 docs/LinkedInPlatformDataPoll.md
+docs/ListAccountCallAssets200Response.md
+docs/ListAccountCallAssets200ResponseCallAssetsInner.md
 docs/ListAccountCallouts200Response.md
 docs/ListAccountCallouts200ResponseCalloutsInner.md
 docs/ListAccountGroups200Response.md
@@ -2424,6 +2432,7 @@ docs/ListAdConversionGoals200Response.md
 docs/ListAdCreatives200Response.md
 docs/ListAdCustomConversions200Response.md
 docs/ListAdGroupAssets200Response.md
+docs/ListAdGroupAssets200ResponseCallAssetsInner.md
 docs/ListAdGroupAssets200ResponseCalloutsInner.md
 docs/ListAdGroupAssets200ResponseImagesInner.md
 docs/ListAdGroupAssets200ResponseSitelinksInner.md
@@ -2500,6 +2509,7 @@ docs/ListCalendars200Response.md
 docs/ListCalls200Response.md
 docs/ListCalls200ResponseCallsInner.md
 docs/ListCampaignAssets200Response.md
+docs/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/ListCampaignAssets200ResponseCalloutsInner.md
 docs/ListCampaignAssets200ResponseImagesInner.md
 docs/ListCampaignAssets200ResponseSitelinksInner.md
@@ -3643,6 +3653,8 @@ docs/UnpublishPost200Response.md
 docs/UnpublishPostRequest.md
 docs/UpdateAccount200Response.md
 docs/UpdateAccount200ResponseXCapabilities.md
+docs/UpdateAccountCallAssetsRequest.md
+docs/UpdateAccountCallAssetsRequestUpdatesInner.md
 docs/UpdateAccountCallouts200Response.md
 docs/UpdateAccountCalloutsRequest.md
 docs/UpdateAccountCalloutsRequestUpdatesInner.md
@@ -4614,6 +4626,9 @@ src/Zernio.Test/Model/AdTreeResponsePreviousRangeTests.cs
 src/Zernio.Test/Model/AdTreeResponseTests.cs
 src/Zernio.Test/Model/AdWriteValidationResultTests.cs
 src/Zernio.Test/Model/AdWriteValidationTests.cs
+src/Zernio.Test/Model/AddAccountCallAssets201ResponseCallAssetsInnerTests.cs
+src/Zernio.Test/Model/AddAccountCallAssets201ResponseTests.cs
+src/Zernio.Test/Model/AddAccountCallAssetsRequestTests.cs
 src/Zernio.Test/Model/AddAccountCallouts201ResponseCalloutsInnerTests.cs
 src/Zernio.Test/Model/AddAccountCallouts201ResponseTests.cs
 src/Zernio.Test/Model/AddAccountCalloutsRequestTests.cs
@@ -6613,6 +6628,8 @@ src/Zernio.Test/Model/GoogleBusinessPlatformDataTests.cs
 src/Zernio.Test/Model/GoogleBusinessReviewReviewReplyTests.cs
 src/Zernio.Test/Model/GoogleBusinessReviewReviewerTests.cs
 src/Zernio.Test/Model/GoogleBusinessReviewTests.cs
+src/Zernio.Test/Model/GoogleCallAssetScheduleWindowTests.cs
+src/Zernio.Test/Model/GoogleCallAssetTests.cs
 src/Zernio.Test/Model/GoogleCampaignConversionGoalsGoalsInnerTests.cs
 src/Zernio.Test/Model/GoogleCampaignConversionGoalsTests.cs
 src/Zernio.Test/Model/GoogleCustomConversionGoalTests.cs
@@ -6626,6 +6643,7 @@ src/Zernio.Test/Model/GoogleDemandGenInputImagesTests.cs
 src/Zernio.Test/Model/GoogleDemandGenInputTests.cs
 src/Zernio.Test/Model/GoogleDemandGenUpdateImagesTests.cs
 src/Zernio.Test/Model/GoogleDemandGenUpdateTests.cs
+src/Zernio.Test/Model/GoogleListedCallAssetTests.cs
 src/Zernio.Test/Model/GoogleListingGroupDimensionProductCategoryTests.cs
 src/Zernio.Test/Model/GoogleListingGroupDimensionProductChannelTests.cs
 src/Zernio.Test/Model/GoogleListingGroupDimensionProductConditionTests.cs
@@ -6818,6 +6836,8 @@ src/Zernio.Test/Model/LinkedInPlatformDataAudienceInterfaceLocalesInnerTests.cs
 src/Zernio.Test/Model/LinkedInPlatformDataAudienceTests.cs
 src/Zernio.Test/Model/LinkedInPlatformDataPollTests.cs
 src/Zernio.Test/Model/LinkedInPlatformDataTests.cs
+src/Zernio.Test/Model/ListAccountCallAssets200ResponseCallAssetsInnerTests.cs
+src/Zernio.Test/Model/ListAccountCallAssets200ResponseTests.cs
 src/Zernio.Test/Model/ListAccountCallouts200ResponseCalloutsInnerTests.cs
 src/Zernio.Test/Model/ListAccountCallouts200ResponseTests.cs
 src/Zernio.Test/Model/ListAccountGroups200ResponseGroupsInnerTests.cs
@@ -6852,6 +6872,7 @@ src/Zernio.Test/Model/ListAdConversionDestinations200ResponseTests.cs
 src/Zernio.Test/Model/ListAdConversionGoals200ResponseTests.cs
 src/Zernio.Test/Model/ListAdCreatives200ResponseTests.cs
 src/Zernio.Test/Model/ListAdCustomConversions200ResponseTests.cs
+src/Zernio.Test/Model/ListAdGroupAssets200ResponseCallAssetsInnerTests.cs
 src/Zernio.Test/Model/ListAdGroupAssets200ResponseCalloutsInnerTests.cs
 src/Zernio.Test/Model/ListAdGroupAssets200ResponseImagesInnerTests.cs
 src/Zernio.Test/Model/ListAdGroupAssets200ResponseSitelinksInnerTests.cs
@@ -6928,6 +6949,7 @@ src/Zernio.Test/Model/ListCalendarEvents200ResponseTests.cs
 src/Zernio.Test/Model/ListCalendars200ResponseTests.cs
 src/Zernio.Test/Model/ListCalls200ResponseCallsInnerTests.cs
 src/Zernio.Test/Model/ListCalls200ResponseTests.cs
+src/Zernio.Test/Model/ListCampaignAssets200ResponseCallAssetsInnerTests.cs
 src/Zernio.Test/Model/ListCampaignAssets200ResponseCalloutsInnerTests.cs
 src/Zernio.Test/Model/ListCampaignAssets200ResponseImagesInnerTests.cs
 src/Zernio.Test/Model/ListCampaignAssets200ResponseSitelinksInnerTests.cs
@@ -8048,6 +8070,8 @@ src/Zernio.Test/Model/UnpublishPost200ResponseTests.cs
 src/Zernio.Test/Model/UnpublishPostRequestTests.cs
 src/Zernio.Test/Model/UpdateAccount200ResponseTests.cs
 src/Zernio.Test/Model/UpdateAccount200ResponseXCapabilitiesTests.cs
+src/Zernio.Test/Model/UpdateAccountCallAssetsRequestTests.cs
+src/Zernio.Test/Model/UpdateAccountCallAssetsRequestUpdatesInnerTests.cs
 src/Zernio.Test/Model/UpdateAccountCallouts200ResponseTests.cs
 src/Zernio.Test/Model/UpdateAccountCalloutsRequestTests.cs
 src/Zernio.Test/Model/UpdateAccountCalloutsRequestUpdatesInnerCalloutAssetTests.cs
@@ -9022,6 +9046,9 @@ src/Zernio/Model/AdTreeResponse.cs
 src/Zernio/Model/AdTreeResponsePreviousRange.cs
 src/Zernio/Model/AdWriteValidation.cs
 src/Zernio/Model/AdWriteValidationResult.cs
+src/Zernio/Model/AddAccountCallAssets201Response.cs
+src/Zernio/Model/AddAccountCallAssets201ResponseCallAssetsInner.cs
+src/Zernio/Model/AddAccountCallAssetsRequest.cs
 src/Zernio/Model/AddAccountCallouts201Response.cs
 src/Zernio/Model/AddAccountCallouts201ResponseCalloutsInner.cs
 src/Zernio/Model/AddAccountCalloutsRequest.cs
@@ -11021,6 +11048,8 @@ src/Zernio/Model/GoogleBusinessPlatformDataOffer.cs
 src/Zernio/Model/GoogleBusinessReview.cs
 src/Zernio/Model/GoogleBusinessReviewReviewReply.cs
 src/Zernio/Model/GoogleBusinessReviewReviewer.cs
+src/Zernio/Model/GoogleCallAsset.cs
+src/Zernio/Model/GoogleCallAssetScheduleWindow.cs
 src/Zernio/Model/GoogleCampaignConversionGoals.cs
 src/Zernio/Model/GoogleCampaignConversionGoalsGoalsInner.cs
 src/Zernio/Model/GoogleCustomConversionGoal.cs
@@ -11034,6 +11063,7 @@ src/Zernio/Model/GoogleDemandGenInputCarouselCardsInnerImages.cs
 src/Zernio/Model/GoogleDemandGenInputImages.cs
 src/Zernio/Model/GoogleDemandGenUpdate.cs
 src/Zernio/Model/GoogleDemandGenUpdateImages.cs
+src/Zernio/Model/GoogleListedCallAsset.cs
 src/Zernio/Model/GoogleListingGroupDimension.cs
 src/Zernio/Model/GoogleListingGroupDimensionProductCategory.cs
 src/Zernio/Model/GoogleListingGroupDimensionProductChannel.cs
@@ -11226,6 +11256,8 @@ src/Zernio/Model/LinkedInPlatformData.cs
 src/Zernio/Model/LinkedInPlatformDataAudience.cs
 src/Zernio/Model/LinkedInPlatformDataAudienceInterfaceLocalesInner.cs
 src/Zernio/Model/LinkedInPlatformDataPoll.cs
+src/Zernio/Model/ListAccountCallAssets200Response.cs
+src/Zernio/Model/ListAccountCallAssets200ResponseCallAssetsInner.cs
 src/Zernio/Model/ListAccountCallouts200Response.cs
 src/Zernio/Model/ListAccountCallouts200ResponseCalloutsInner.cs
 src/Zernio/Model/ListAccountGroups200Response.cs
@@ -11261,6 +11293,7 @@ src/Zernio/Model/ListAdConversionGoals200Response.cs
 src/Zernio/Model/ListAdCreatives200Response.cs
 src/Zernio/Model/ListAdCustomConversions200Response.cs
 src/Zernio/Model/ListAdGroupAssets200Response.cs
+src/Zernio/Model/ListAdGroupAssets200ResponseCallAssetsInner.cs
 src/Zernio/Model/ListAdGroupAssets200ResponseCalloutsInner.cs
 src/Zernio/Model/ListAdGroupAssets200ResponseImagesInner.cs
 src/Zernio/Model/ListAdGroupAssets200ResponseSitelinksInner.cs
@@ -11337,6 +11370,7 @@ src/Zernio/Model/ListCalendars200Response.cs
 src/Zernio/Model/ListCalls200Response.cs
 src/Zernio/Model/ListCalls200ResponseCallsInner.cs
 src/Zernio/Model/ListCampaignAssets200Response.cs
+src/Zernio/Model/ListCampaignAssets200ResponseCallAssetsInner.cs
 src/Zernio/Model/ListCampaignAssets200ResponseCalloutsInner.cs
 src/Zernio/Model/ListCampaignAssets200ResponseImagesInner.cs
 src/Zernio/Model/ListCampaignAssets200ResponseSitelinksInner.cs
@@ -12456,6 +12490,8 @@ src/Zernio/Model/UnpublishPost200Response.cs
 src/Zernio/Model/UnpublishPostRequest.cs
 src/Zernio/Model/UpdateAccount200Response.cs
 src/Zernio/Model/UpdateAccount200ResponseXCapabilities.cs
+src/Zernio/Model/UpdateAccountCallAssetsRequest.cs
+src/Zernio/Model/UpdateAccountCallAssetsRequestUpdatesInner.cs
 src/Zernio/Model/UpdateAccountCallouts200Response.cs
 src/Zernio/Model/UpdateAccountCalloutsRequest.cs
 src/Zernio/Model/UpdateAccountCalloutsRequestUpdatesInner.cs

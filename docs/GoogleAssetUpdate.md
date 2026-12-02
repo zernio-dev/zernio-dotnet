@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **FinalUrls** | **List&lt;string&gt;** |  | [optional] 
 **CalloutAsset** | [**UpdateAccountCalloutsRequestUpdatesInnerCalloutAsset**](UpdateAccountCalloutsRequestUpdatesInnerCalloutAsset.md) |  | [optional] 
 **StructuredSnippetAsset** | [**GoogleStructuredSnippet**](GoogleStructuredSnippet.md) |  | [optional] 
+**CallAsset** | [**GoogleCallAsset**](GoogleCallAsset.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
