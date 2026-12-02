@@ -14,6 +14,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**CreateConversionDestination**](ConversionsApi.md#createconversiondestination) | **POST** /v1/accounts/{accountId}/conversion-destinations | Create a conversion destination |
 | [**CreateCustomConversionGoal**](ConversionsApi.md#createcustomconversiongoal) | **POST** /v1/ads/conversions/custom-goals | Create a custom conversion goal |
 | [**CreateEventDestination**](ConversionsApi.md#createeventdestination) | **POST** /v1/events/destinations | Add an event destination |
+| [**CreateFacebookDataset**](ConversionsApi.md#createfacebookdataset) | **POST** /v1/facebook/dataset | Get the Page dataset for Messenger events |
 | [**CreateForwardingRule**](ConversionsApi.md#createforwardingrule) | **POST** /v1/events/forwarding-rules | Add a forwarding rule |
 | [**CreateTrackingSite**](ConversionsApi.md#createtrackingsite) | **POST** /v1/tracking-sites | Turn on server-side tracking for a website |
 | [**DeleteAdConversionDestination**](ConversionsApi.md#deleteadconversiondestination) | **DELETE** /v1/ads/conversions/destinations/{destinationId} | Delete a conversion destination |
@@ -1111,6 +1112,109 @@ catch (ApiException e)
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The profile already sends events to this destination (code &#x60;invalid_resource_state&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="createfacebookdataset"></a>
+# **CreateFacebookDataset**
+> CreateFacebookDataset200Response CreateFacebookDataset (CreateFacebookDatasetRequest createFacebookDatasetRequest)
+
+Get the Page dataset for Messenger events
+
+Returns the dataset of a connected Facebook Page (Meta creates it the first time, a Page has one). Messenger conversion events count only on this dataset: send them with `POST /v1/ads/conversions` using the Facebook Page `accountId`, this `datasetId` as `destinationId`, `actionSource` `business_messaging` and `messaging.channel` `messenger`. Requires the Ads add-on.  The Page must be connected, or reconnected, so it grants the `page_events` permission. Without it the endpoint returns 422 asking the user to reconnect the Page. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CreateFacebookDatasetExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new ConversionsApi(httpClient, config, httpClientHandler);
+            var createFacebookDatasetRequest = new CreateFacebookDatasetRequest(); // CreateFacebookDatasetRequest | 
+
+            try
+            {
+                // Get the Page dataset for Messenger events
+                CreateFacebookDataset200Response result = apiInstance.CreateFacebookDataset(createFacebookDatasetRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling ConversionsApi.CreateFacebookDataset: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CreateFacebookDatasetWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the Page dataset for Messenger events
+    ApiResponse<CreateFacebookDataset200Response> response = apiInstance.CreateFacebookDatasetWithHttpInfo(createFacebookDatasetRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling ConversionsApi.CreateFacebookDatasetWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **createFacebookDatasetRequest** | [**CreateFacebookDatasetRequest**](CreateFacebookDatasetRequest.md) |  |  |
+
+### Return type
+
+[**CreateFacebookDataset200Response**](CreateFacebookDataset200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page dataset |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Facebook account not found |  -  |
+| **422** | The Page connection is missing &#x60;page_events&#x60;. Reconnect required |  -  |
+| **502** | Upstream Meta failure |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

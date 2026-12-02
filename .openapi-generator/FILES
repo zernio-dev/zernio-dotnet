@@ -1030,6 +1030,8 @@ docs/CreateEmailSignature201Response.md
 docs/CreateEmailSignatureRequest.md
 docs/CreateEventDestination201Response.md
 docs/CreateEventDestinationRequest.md
+docs/CreateFacebookDataset200Response.md
+docs/CreateFacebookDatasetRequest.md
 docs/CreateFilePickerSession201Response.md
 docs/CreateFilePickerSessionRequest.md
 docs/CreateFolderRequest.md
@@ -5478,6 +5480,8 @@ src/Zernio.Test/Model/CreateEmailSignature201ResponseTests.cs
 src/Zernio.Test/Model/CreateEmailSignatureRequestTests.cs
 src/Zernio.Test/Model/CreateEventDestination201ResponseTests.cs
 src/Zernio.Test/Model/CreateEventDestinationRequestTests.cs
+src/Zernio.Test/Model/CreateFacebookDataset200ResponseTests.cs
+src/Zernio.Test/Model/CreateFacebookDatasetRequestTests.cs
 src/Zernio.Test/Model/CreateFilePickerSession201ResponseTests.cs
 src/Zernio.Test/Model/CreateFilePickerSessionRequestTests.cs
 src/Zernio.Test/Model/CreateFolderRequestTests.cs
@@ -9883,6 +9887,8 @@ src/Zernio/Model/CreateEmailSignature201Response.cs
 src/Zernio/Model/CreateEmailSignatureRequest.cs
 src/Zernio/Model/CreateEventDestination201Response.cs
 src/Zernio/Model/CreateEventDestinationRequest.cs
+src/Zernio/Model/CreateFacebookDataset200Response.cs
+src/Zernio/Model/CreateFacebookDatasetRequest.cs
 src/Zernio/Model/CreateFilePickerSession201Response.cs
 src/Zernio/Model/CreateFilePickerSessionRequest.cs
 src/Zernio/Model/CreateFolderRequest.cs

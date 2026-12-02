@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261202.3247",
+    "version": "1.20261202.12328",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -59678,7 +59678,7 @@
           },
           "messaging": {
             "type": "object",
-            "description": "Meta only, read when `actionSource` is `business_messaging` (Conversions API for Business Messaging).\n\n- `channel` is sent as the event's `messaging_channel` (`instagram_direct` goes out as `instagram`).\n- Each id lands in Meta's `user_data` unhashed. An id that does not belong to `channel` is ignored.\n\nMeta accepts only its business messaging event names here: `LeadSubmitted`, `QualifiedLead`, `Purchase`, `AddToCart`, `InitiateCheckout`, `ViewContent`, `OrderCreated`, `OrderShipped`, `OrderDelivered`, `OrderCanceled`, `OrderReturned`, `CartAbandoned`, `RatingProvided`, `ReviewProvided`. `eventName` is forwarded unchanged.\n",
+            "description": "Meta only, read when `actionSource` is `business_messaging` (Conversions API for Business Messaging).\n\n- `channel` is sent as the event's `messaging_channel` (`instagram_direct` goes out as `instagram`).\n- Each id lands in Meta's `user_data` unhashed. An id that does not belong to `channel` is ignored.\n\nMeta accepts only its business messaging event names here: `LeadSubmitted`, `QualifiedLead`, `Purchase`, `AddToCart`, `InitiateCheckout`, `ViewContent`, `OrderCreated`, `OrderShipped`, `OrderDelivered`, `OrderCanceled`, `OrderReturned`, `CartAbandoned`, `RatingProvided`, `ReviewProvided`. `eventName` is forwarded unchanged.\n\nMessenger events count only on the Page's own dataset: send them with the Facebook Page `accountId` and the `datasetId` from `POST /v1/facebook/dataset`. The Page must be connected (or reconnected) so it grants `page_events`.\n",
             "required": [
               "channel"
             ],
@@ -158893,6 +158893,80 @@
         }
       }
     },
+    "/v1/facebook/dataset": {
+      "post": {
+        "x-resource-group": "ads",
+        "x-oauth-scopes": [
+          "ads:write"
+        ],
+        "operationId": "createFacebookDataset",
+        "tags": [
+          "Conversions"
+        ],
+        "x-platforms": [
+          "meta"
+        ],
+        "summary": "Get the Page dataset for Messenger events",
+        "description": "Returns the dataset of a connected Facebook Page (Meta creates it the first time, a Page has one). Messenger\nconversion events count only on this dataset: send them with `POST /v1/ads/conversions` using the Facebook Page\n`accountId`, this `datasetId` as `destinationId`, `actionSource` `business_messaging` and `messaging.channel`\n`messenger`. Requires the Ads add-on.\n\nThe Page must be connected, or reconnected, so it grants the `page_events` permission. Without it the endpoint\nreturns 422 asking the user to reconnect the Page.\n",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "accountId"
+                ],
+                "properties": {
+                  "accountId": {
+                    "type": "string",
+                    "description": "Facebook Page account ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Page dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "datasetId": {
+                      "type": "string",
+                      "description": "Meta dataset ID of the Page. Use it as `destinationId` on `POST /v1/ads/conversions`"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "description": "Facebook account not found"
+          },
+          "422": {
+            "description": "The Page connection is missing `page_events`. Reconnect required"
+          },
+          "502": {
+            "description": "Upstream Meta failure"
+          }
+        }
+      }
+    },
     "/v1/phone-numbers": {
       "get": {
         "x-resource-group": "telephony",
@@ -221827,7 +221901,7 @@
                 "properties": {
                   "accountId": {
                     "type": "string",
-                    "description": "SocialAccount ID (metaads, googleads, linkedinads, tiktokads, openaiads, pinterestads, or redditads)."
+                    "description": "SocialAccount ID (metaads, googleads, linkedinads, tiktokads, openaiads, pinterestads, or redditads). For Messenger events (`actionSource` `business_messaging` with `messaging.channel` `messenger`), the connected Facebook Page account instead, with the Page dataset from `POST /v1/facebook/dataset` as `destinationId`."
                   },
                   "destinationId": {
                     "type": "string",
