@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
-**Tag** | **string** | The HighLevel tag, lowercased. | 
+**Tag** | **string** | The LeadConnector tag, lowercased. | 
 **Status** | **string** |  | 
 **MemberCount** | **int** | Contacts with the tag uploaded to the audiences so far. | 
 **LastError** | **string** |  | 

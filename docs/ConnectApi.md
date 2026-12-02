@@ -56,7 +56,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**GetEmailConnectUrl**](ConnectApi.md#getemailconnecturl) | **GET** /v1/connect/email | Get a hosted link to connect any mailbox |
 | [**GetFacebookPages**](ConnectApi.md#getfacebookpages) | **GET** /v1/accounts/{accountId}/facebook-page | List Facebook pages |
 | [**GetGmbLocations**](ConnectApi.md#getgmblocations) | **GET** /v1/accounts/{accountId}/gmb-locations | List Google Business Profile locations |
-| [**GetGohighlevelConnectUrl**](ConnectApi.md#getgohighlevelconnecturl) | **GET** /v1/connect/gohighlevel | Get HighLevel OAuth connect URL |
+| [**GetGohighlevelConnectUrl**](ConnectApi.md#getgohighlevelconnecturl) | **GET** /v1/connect/gohighlevel | Get LeadConnector OAuth connect URL |
 | [**GetGoogleAnalyticsConnectUrl**](ConnectApi.md#getgoogleanalyticsconnecturl) | **GET** /v1/connect/googleanalytics | Get Google Analytics OAuth connect URL |
 | [**GetGoogleSearchConsoleConnectUrl**](ConnectApi.md#getgooglesearchconsoleconnecturl) | **GET** /v1/connect/googlesearchconsole | Get Google Search Console OAuth connect URL |
 | [**GetHubSpotConnectUrl**](ConnectApi.md#gethubspotconnecturl) | **GET** /v1/connect/hubspot | Get HubSpot OAuth connect URL |
@@ -5594,9 +5594,9 @@ catch (ApiException e)
 # **GetGohighlevelConnectUrl**
 > GetGohighlevelConnectUrl200Response GetGohighlevelConnectUrl (string profileId, string? redirectUrl = null, string? reconnectAccountId = null)
 
-Get HighLevel OAuth connect URL
+Get LeadConnector OAuth connect URL
 
-Initiates OAuth (authorization code, no PKCE) for the Zernio HighLevel Marketplace app. Each HighLevel sub-account (location) becomes one connected account with `platform: gohighlevel`. An agency that installs the app across its sub-accounts gets one connected account per installed sub-account.  ### Flow  1. Redirect the user to `authUrl` (HighLevel's install screen). 2. After the install, HighLevel returns the browser to Zernio's callback. 3. Zernio redirects to `redirect_url` (or the dashboard when omitted).  On success the redirect carries `connected=gohighlevel`, `profileId` and `accountId`. On failure it carries `error` (`gohighlevel_access_denied`, `gohighlevel_invalid_state` or `gohighlevel_connection_failed`), `platform=gohighlevel` and `error_message`.  Reconnecting the same sub-account on the same profile updates the stored connection in place and keeps its settings. 
+Initiates OAuth (authorization code, no PKCE) for the Zernio LeadConnector Marketplace app. Each LeadConnector sub-account (location) becomes one connected account with `platform: gohighlevel`. An agency that installs the app across its sub-accounts gets one connected account per installed sub-account.  ### Flow  1. Redirect the user to `authUrl` (LeadConnector's install screen). 2. After the install, LeadConnector returns the browser to Zernio's callback. 3. Zernio redirects to `redirect_url` (or the dashboard when omitted).  On success the redirect carries `connected=gohighlevel`, `profileId` and `accountId`. On failure it carries `error` (`gohighlevel_access_denied`, `gohighlevel_invalid_state` or `gohighlevel_connection_failed`), `platform=gohighlevel` and `error_message`.  Reconnecting the same sub-account on the same profile updates the stored connection in place and keeps its settings. 
 
 ### Example
 ```csharp
@@ -5628,11 +5628,11 @@ namespace Example
             var apiInstance = new ConnectApi(httpClient, config, httpClientHandler);
             var profileId = "profileId_example";  // string | Your Zernio profile ID (get from /v1/profiles).
             var redirectUrl = "redirectUrl_example";  // string? | Custom redirect after connection. Must be an absolute http(s) URL or custom app scheme such as `myapp://callback`; relative and unsafe URLs return 400. (optional) 
-            var reconnectAccountId = "reconnectAccountId_example";  // string? | The GoHighLevel location connection being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same location. (optional) 
+            var reconnectAccountId = "reconnectAccountId_example";  // string? | The LeadConnector location connection being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same location. (optional) 
 
             try
             {
-                // Get HighLevel OAuth connect URL
+                // Get LeadConnector OAuth connect URL
                 GetGohighlevelConnectUrl200Response result = apiInstance.GetGohighlevelConnectUrl(profileId, redirectUrl, reconnectAccountId);
                 Debug.WriteLine(result);
             }
@@ -5653,7 +5653,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Get HighLevel OAuth connect URL
+    // Get LeadConnector OAuth connect URL
     ApiResponse<GetGohighlevelConnectUrl200Response> response = apiInstance.GetGohighlevelConnectUrlWithHttpInfo(profileId, redirectUrl, reconnectAccountId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
@@ -5673,7 +5673,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **profileId** | **string** | Your Zernio profile ID (get from /v1/profiles). |  |
 | **redirectUrl** | **string?** | Custom redirect after connection. Must be an absolute http(s) URL or custom app scheme such as &#x60;myapp://callback&#x60;; relative and unsafe URLs return 400. | [optional]  |
-| **reconnectAccountId** | **string?** | The GoHighLevel location connection being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same location. | [optional]  |
+| **reconnectAccountId** | **string?** | The LeadConnector location connection being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same location. | [optional]  |
 
 ### Return type
 
@@ -5697,7 +5697,7 @@ catch (ApiException e)
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | API key does not have access to this profile, or the key is read-only. |  -  |
 | **404** | Profile not found or access denied. |  -  |
-| **503** | HighLevel OAuth is not configured. |  -  |
+| **503** | LeadConnector OAuth is not configured. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
