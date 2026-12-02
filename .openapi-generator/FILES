@@ -2162,6 +2162,7 @@ docs/GoogleAnalyticsReportRowsInnerDimensionValuesInner.md
 docs/GoogleAssetGroupAssetLink.md
 docs/GoogleAssetGroupAssetUnlink.md
 docs/GoogleAssetUpdate.md
+docs/GoogleAssetUpdateSitelinkAsset.md
 docs/GoogleBiddableGoalInput.md
 docs/GoogleBusinessPlatformData.md
 docs/GoogleBusinessPlatformDataCallToAction.md
@@ -6596,6 +6597,7 @@ src/Zernio.Test/Model/GoogleAnalyticsReportRowsInnerTests.cs
 src/Zernio.Test/Model/GoogleAnalyticsReportTests.cs
 src/Zernio.Test/Model/GoogleAssetGroupAssetLinkTests.cs
 src/Zernio.Test/Model/GoogleAssetGroupAssetUnlinkTests.cs
+src/Zernio.Test/Model/GoogleAssetUpdateSitelinkAssetTests.cs
 src/Zernio.Test/Model/GoogleAssetUpdateTests.cs
 src/Zernio.Test/Model/GoogleBiddableGoalInputTests.cs
 src/Zernio.Test/Model/GoogleBusinessPlatformDataCallToActionTests.cs
@@ -11004,6 +11006,7 @@ src/Zernio/Model/GoogleAnalyticsReportRowsInnerDimensionValuesInner.cs
 src/Zernio/Model/GoogleAssetGroupAssetLink.cs
 src/Zernio/Model/GoogleAssetGroupAssetUnlink.cs
 src/Zernio/Model/GoogleAssetUpdate.cs
+src/Zernio/Model/GoogleAssetUpdateSitelinkAsset.cs
 src/Zernio/Model/GoogleBiddableGoalInput.cs
 src/Zernio/Model/GoogleBusinessPlatformData.cs
 src/Zernio/Model/GoogleBusinessPlatformDataCallToAction.cs
