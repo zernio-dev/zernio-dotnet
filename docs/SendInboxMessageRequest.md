@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 **Template** | [**SendInboxMessageRequestTemplate**](SendInboxMessageRequestTemplate.md) |  | [optional] 
 **Interactive** | [**SendInboxMessageRequestInteractive**](SendInboxMessageRequestInteractive.md) |  | [optional] 
 **ReplyMarkup** | [**SendInboxMessageRequestReplyMarkup**](SendInboxMessageRequestReplyMarkup.md) |  | [optional] 
-**MessagingType** | **string** | Facebook messaging type. Required when using messageTag. | [optional] 
+**MessagingType** | **string** | Facebook messaging type. Send MESSAGE_TAG with messageTag on Facebook. Instagram ignores it and needs only messageTag. | [optional] 
 **MessageTag** | **string** | Facebook and Instagram. To reply after the 24h window, send HUMAN_AGENT with messagingType MESSAGE_TAG: it works up to 7 days after the person&#39;s last message, for replies typed by a person only (Meta does not allow it on automated messages). Meta retired the other tags, so they fail. | [optional] 
 **ReplyTo** | **string** | Platform message ID to quote-reply to.  - WhatsApp: the wamid. - Telegram: the Telegram message ID (message.platformMessageId on webhooks, and &#x60;id&#x60; on each entry of the list-messages endpoint). - Slack: threads the reply (thread_ts) instead of quoting. - Instagram and Facebook Messenger: no send-side quote replies. The message is sent without a quote and the successful response includes a warnings entry with code ignored_field and param replyTo. - Other platforms without send-side reply support ignore this field.  | [optional] 
 **Location** | [**SendInboxMessageRequestLocation**](SendInboxMessageRequestLocation.md) |  | [optional] 

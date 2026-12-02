@@ -2595,6 +2595,8 @@ docs/ListEventNames200ResponseNamesInner.md
 docs/ListEvents200Response.md
 docs/ListEvents200ResponseEventsInner.md
 docs/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.md
+docs/ListExternalPosts200Response.md
+docs/ListExternalPosts200ResponsePostsInner.md
 docs/ListFacebookAlbums200Response.md
 docs/ListFacebookBlockedUsers200Response.md
 docs/ListFacebookPages200Response.md
@@ -7036,6 +7038,8 @@ src/Zernio.Test/Model/ListEventNames200ResponseTests.cs
 src/Zernio.Test/Model/ListEvents200ResponseEventsInnerAllOfDeliveriesInnerTests.cs
 src/Zernio.Test/Model/ListEvents200ResponseEventsInnerTests.cs
 src/Zernio.Test/Model/ListEvents200ResponseTests.cs
+src/Zernio.Test/Model/ListExternalPosts200ResponsePostsInnerTests.cs
+src/Zernio.Test/Model/ListExternalPosts200ResponseTests.cs
 src/Zernio.Test/Model/ListFacebookAlbums200ResponseTests.cs
 src/Zernio.Test/Model/ListFacebookBlockedUsers200ResponseTests.cs
 src/Zernio.Test/Model/ListFacebookPages200ResponsePagesInnerTests.cs
@@ -11456,6 +11460,8 @@ src/Zernio/Model/ListEventNames200ResponseNamesInner.cs
 src/Zernio/Model/ListEvents200Response.cs
 src/Zernio/Model/ListEvents200ResponseEventsInner.cs
 src/Zernio/Model/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.cs
+src/Zernio/Model/ListExternalPosts200Response.cs
+src/Zernio/Model/ListExternalPosts200ResponsePostsInner.cs
 src/Zernio/Model/ListFacebookAlbums200Response.cs
 src/Zernio/Model/ListFacebookBlockedUsers200Response.cs
 src/Zernio/Model/ListFacebookPages200Response.cs
