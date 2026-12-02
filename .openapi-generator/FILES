@@ -2317,6 +2317,7 @@ docs/InstagramBusinessDiscovery.md
 docs/InstagramBusinessDiscoveryMediaInner.md
 docs/InstagramBusinessDiscoveryMediaInnerChildrenInner.md
 docs/InstagramBusinessDiscoveryProfile.md
+docs/InstagramCollaborationInvite.md
 docs/InstagramDemographicsResponse.md
 docs/InstagramDemographicsResponseDemographicsValueInner.md
 docs/InstagramHashtagMedia.md
@@ -2663,6 +2664,7 @@ docs/ListInboxReviews200ResponseDataInnerReply.md
 docs/ListInboxReviews200ResponseDataInnerReviewer.md
 docs/ListInboxReviews200ResponseMeta.md
 docs/ListInboxReviews200ResponseSummary.md
+docs/ListInstagramCollaborationInvites200Response.md
 docs/ListInstagramLiveMedia200Response.md
 docs/ListInstagramMediaCollaborators200Response.md
 docs/ListInstagramPages200Response.md
@@ -3208,6 +3210,8 @@ docs/ResendSmsRegistrationOtp200Response.md
 docs/ReserveImessageAvailableNumber200Response.md
 docs/ReserveRfPrediction201Response.md
 docs/ReserveRfPredictionRequest.md
+docs/RespondToInstagramCollaborationInvite200Response.md
+docs/RespondToInstagramCollaborationInviteRequest.md
 docs/RespondToPhoneNumberReviewer200Response.md
 docs/RespondToPhoneNumberReviewerRequest.md
 docs/RespondToPhoneNumberReviewerRequestDocumentsInner.md
@@ -6764,6 +6768,7 @@ src/Zernio.Test/Model/InstagramBusinessDiscoveryMediaInnerChildrenInnerTests.cs
 src/Zernio.Test/Model/InstagramBusinessDiscoveryMediaInnerTests.cs
 src/Zernio.Test/Model/InstagramBusinessDiscoveryProfileTests.cs
 src/Zernio.Test/Model/InstagramBusinessDiscoveryTests.cs
+src/Zernio.Test/Model/InstagramCollaborationInviteTests.cs
 src/Zernio.Test/Model/InstagramDemographicsResponseDemographicsValueInnerTests.cs
 src/Zernio.Test/Model/InstagramDemographicsResponseTests.cs
 src/Zernio.Test/Model/InstagramHashtagMediaTests.cs
@@ -7106,6 +7111,7 @@ src/Zernio.Test/Model/ListInboxReviews200ResponseDataInnerTests.cs
 src/Zernio.Test/Model/ListInboxReviews200ResponseMetaTests.cs
 src/Zernio.Test/Model/ListInboxReviews200ResponseSummaryTests.cs
 src/Zernio.Test/Model/ListInboxReviews200ResponseTests.cs
+src/Zernio.Test/Model/ListInstagramCollaborationInvites200ResponseTests.cs
 src/Zernio.Test/Model/ListInstagramLiveMedia200ResponseTests.cs
 src/Zernio.Test/Model/ListInstagramMediaCollaborators200ResponseTests.cs
 src/Zernio.Test/Model/ListInstagramPages200ResponsePagesInnerInstagramBusinessAccountTests.cs
@@ -7636,6 +7642,8 @@ src/Zernio.Test/Model/ResendSmsRegistrationOtp200ResponseTests.cs
 src/Zernio.Test/Model/ReserveImessageAvailableNumber200ResponseTests.cs
 src/Zernio.Test/Model/ReserveRfPrediction201ResponseTests.cs
 src/Zernio.Test/Model/ReserveRfPredictionRequestTests.cs
+src/Zernio.Test/Model/RespondToInstagramCollaborationInvite200ResponseTests.cs
+src/Zernio.Test/Model/RespondToInstagramCollaborationInviteRequestTests.cs
 src/Zernio.Test/Model/RespondToPhoneNumberReviewer200ResponseTests.cs
 src/Zernio.Test/Model/RespondToPhoneNumberReviewerRequestDocumentsInnerTests.cs
 src/Zernio.Test/Model/RespondToPhoneNumberReviewerRequestTests.cs
@@ -11186,6 +11194,7 @@ src/Zernio/Model/InstagramBusinessDiscovery.cs
 src/Zernio/Model/InstagramBusinessDiscoveryMediaInner.cs
 src/Zernio/Model/InstagramBusinessDiscoveryMediaInnerChildrenInner.cs
 src/Zernio/Model/InstagramBusinessDiscoveryProfile.cs
+src/Zernio/Model/InstagramCollaborationInvite.cs
 src/Zernio/Model/InstagramDemographicsResponse.cs
 src/Zernio/Model/InstagramDemographicsResponseDemographicsValueInner.cs
 src/Zernio/Model/InstagramHashtagMedia.cs
@@ -11528,6 +11537,7 @@ src/Zernio/Model/ListInboxReviews200ResponseDataInnerReply.cs
 src/Zernio/Model/ListInboxReviews200ResponseDataInnerReviewer.cs
 src/Zernio/Model/ListInboxReviews200ResponseMeta.cs
 src/Zernio/Model/ListInboxReviews200ResponseSummary.cs
+src/Zernio/Model/ListInstagramCollaborationInvites200Response.cs
 src/Zernio/Model/ListInstagramLiveMedia200Response.cs
 src/Zernio/Model/ListInstagramMediaCollaborators200Response.cs
 src/Zernio/Model/ListInstagramPages200Response.cs
@@ -12058,6 +12068,8 @@ src/Zernio/Model/ResendSmsRegistrationOtp200Response.cs
 src/Zernio/Model/ReserveImessageAvailableNumber200Response.cs
 src/Zernio/Model/ReserveRfPrediction201Response.cs
 src/Zernio/Model/ReserveRfPredictionRequest.cs
+src/Zernio/Model/RespondToInstagramCollaborationInvite200Response.cs
+src/Zernio/Model/RespondToInstagramCollaborationInviteRequest.cs
 src/Zernio/Model/RespondToPhoneNumberReviewer200Response.cs
 src/Zernio/Model/RespondToPhoneNumberReviewerRequest.cs
 src/Zernio/Model/RespondToPhoneNumberReviewerRequestDocumentsInner.cs
