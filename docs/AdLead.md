@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **AdId** | **string** |  | [optional] 
 **AdsetId** | **string** |  | [optional] 
 **CampaignId** | **string** | On LinkedIn, this is the LinkedIn Campaign id, which corresponds to platformAdSetId on GET /v1/ads (LinkedIn&#39;s Campaign Group is Zernio&#39;s campaign). | [optional] 
+**PublisherPlatform** | **string** | Meta leads only: where the lead was submitted, read from the platform field of Meta&#39;s lead (&#x60;fb&#x60; or &#x60;ig&#x60;). Null for other networks, for leads stored before 2026-12-03, and when Meta does not return it. | [optional] 
 **IsOrganic** | **bool** |  | [optional] 
 **CreatedTime** | **string** | ISO 8601. | [optional] 
 **Fields** | **Dictionary&lt;string, string&gt;** | Question key → answer. On LinkedIn, the key is the lowercased predefinedField, else the question name, else the numeric questionId; multiple-choice values are option labels (unlike Meta, which returns the option key). | [optional] 

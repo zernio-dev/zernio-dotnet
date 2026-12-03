@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.15157
+  version: 1.20261203.90745
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -107563,6 +107563,18 @@ components:
       type: array
     AdLead:
       example:
+        publisherPlatform: facebook
+        isOrganic: true
+        webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
+        platform: meta
+        statusChangedAt: 2000-01-23T04:56:07.000+00:00
+        formName: formName
+        createdTime: createdTime
+        currency: currency
+        id: id
+        value: 0.8008281904610115
+        leadgenId: leadgenId
+        firstContactedAt: 2000-01-23T04:56:07.000+00:00
         formId: formId
         fieldData:
         - "{}"
@@ -107570,14 +107582,9 @@ components:
         contactId: contactId
         campaignId: campaignId
         conversationId: conversationId
-        isOrganic: true
-        webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
-        platform: meta
         contentNotRetained: true
         accountId: accountId
-        statusChangedAt: 2000-01-23T04:56:07.000+00:00
         adId: adId
-        formName: formName
         consents:
         - checkboxKey: checkboxKey
           isChecked: true
@@ -107591,14 +107598,8 @@ components:
           utm:
             key: utm
           visitorId: visitorId
-        createdTime: createdTime
-        currency: currency
-        id: id
         fields:
           key: fields
-        value: 0.8008281904610115
-        leadgenId: leadgenId
-        firstContactedAt: 2000-01-23T04:56:07.000+00:00
         adsetId: adsetId
         status: new
       properties:
@@ -107638,6 +107639,16 @@ components:
           description: "On LinkedIn, this is the LinkedIn Campaign id, which corresponds\
             \ to platformAdSetId on GET /v1/ads (LinkedIn's Campaign Group is Zernio's\
             \ campaign)."
+          nullable: true
+          type: string
+        publisherPlatform:
+          description: "Meta leads only: where the lead was submitted, read from the\
+            \ platform field of Meta's lead (`fb` or `ig`). Null for other networks,\
+            \ for leads stored before 2026-12-03, and when Meta does not return it."
+          enum:
+          - facebook
+          - instagram
+          - null
           nullable: true
           type: string
         isOrganic:
@@ -119513,16 +119524,17 @@ components:
         event: lead.received
         lead:
           formId: formId
+          campaignId: campaignId
+          publisherPlatform: facebook
+          isOrganic: true
+          platform: meta
           createdAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
-          campaignId: campaignId
           formName: formName
-          isOrganic: true
           consents: ""
           id: id
           fields:
             key: fields
-          platform: meta
           leadgenId: leadgenId
           adsetId: adsetId
         account:
@@ -230253,21 +230265,28 @@ components:
           cursor: cursor
           hasMore: true
         leads:
-        - formId: formId
+        - publisherPlatform: facebook
+          isOrganic: true
+          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
+          platform: meta
+          statusChangedAt: 2000-01-23T04:56:07.000+00:00
+          formName: formName
+          createdTime: createdTime
+          currency: currency
+          id: id
+          value: 0.8008281904610115
+          leadgenId: leadgenId
+          firstContactedAt: 2000-01-23T04:56:07.000+00:00
+          formId: formId
           fieldData:
           - "{}"
           - "{}"
           contactId: contactId
           campaignId: campaignId
           conversationId: conversationId
-          isOrganic: true
-          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
-          platform: meta
           contentNotRetained: true
           accountId: accountId
-          statusChangedAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
-          formName: formName
           consents:
           - checkboxKey: checkboxKey
             isChecked: true
@@ -230281,31 +230300,32 @@ components:
             utm:
               key: utm
             visitorId: visitorId
-          createdTime: createdTime
-          currency: currency
-          id: id
           fields:
             key: fields
-          value: 0.8008281904610115
-          leadgenId: leadgenId
-          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           adsetId: adsetId
           status: new
-        - formId: formId
+        - publisherPlatform: facebook
+          isOrganic: true
+          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
+          platform: meta
+          statusChangedAt: 2000-01-23T04:56:07.000+00:00
+          formName: formName
+          createdTime: createdTime
+          currency: currency
+          id: id
+          value: 0.8008281904610115
+          leadgenId: leadgenId
+          firstContactedAt: 2000-01-23T04:56:07.000+00:00
+          formId: formId
           fieldData:
           - "{}"
           - "{}"
           contactId: contactId
           campaignId: campaignId
           conversationId: conversationId
-          isOrganic: true
-          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
-          platform: meta
           contentNotRetained: true
           accountId: accountId
-          statusChangedAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
-          formName: formName
           consents:
           - checkboxKey: checkboxKey
             isChecked: true
@@ -230319,14 +230339,8 @@ components:
             utm:
               key: utm
             visitorId: visitorId
-          createdTime: createdTime
-          currency: currency
-          id: id
           fields:
             key: fields
-          value: 0.8008281904610115
-          leadgenId: leadgenId
-          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           adsetId: adsetId
           status: new
         meta:
@@ -230456,6 +230470,18 @@ components:
     updateLead_200_response:
       example:
         lead:
+          publisherPlatform: facebook
+          isOrganic: true
+          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
+          platform: meta
+          statusChangedAt: 2000-01-23T04:56:07.000+00:00
+          formName: formName
+          createdTime: createdTime
+          currency: currency
+          id: id
+          value: 0.8008281904610115
+          leadgenId: leadgenId
+          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           formId: formId
           fieldData:
           - "{}"
@@ -230463,14 +230489,9 @@ components:
           contactId: contactId
           campaignId: campaignId
           conversationId: conversationId
-          isOrganic: true
-          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
-          platform: meta
           contentNotRetained: true
           accountId: accountId
-          statusChangedAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
-          formName: formName
           consents:
           - checkboxKey: checkboxKey
             isChecked: true
@@ -230484,14 +230505,8 @@ components:
             utm:
               key: utm
             visitorId: visitorId
-          createdTime: createdTime
-          currency: currency
-          id: id
           fields:
             key: fields
-          value: 0.8008281904610115
-          leadgenId: leadgenId
-          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           adsetId: adsetId
           status: new
         status: success
@@ -230557,6 +230572,18 @@ components:
       example:
         created: true
         lead:
+          publisherPlatform: facebook
+          isOrganic: true
+          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
+          platform: meta
+          statusChangedAt: 2000-01-23T04:56:07.000+00:00
+          formName: formName
+          createdTime: createdTime
+          currency: currency
+          id: id
+          value: 0.8008281904610115
+          leadgenId: leadgenId
+          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           formId: formId
           fieldData:
           - "{}"
@@ -230564,14 +230591,9 @@ components:
           contactId: contactId
           campaignId: campaignId
           conversationId: conversationId
-          isOrganic: true
-          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
-          platform: meta
           contentNotRetained: true
           accountId: accountId
-          statusChangedAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
-          formName: formName
           consents:
           - checkboxKey: checkboxKey
             isChecked: true
@@ -230585,14 +230607,8 @@ components:
             utm:
               key: utm
             visitorId: visitorId
-          createdTime: createdTime
-          currency: currency
-          id: id
           fields:
             key: fields
-          value: 0.8008281904610115
-          leadgenId: leadgenId
-          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           adsetId: adsetId
           status: new
       properties:
@@ -230605,6 +230621,18 @@ components:
       example:
         created: true
         lead:
+          publisherPlatform: facebook
+          isOrganic: true
+          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
+          platform: meta
+          statusChangedAt: 2000-01-23T04:56:07.000+00:00
+          formName: formName
+          createdTime: createdTime
+          currency: currency
+          id: id
+          value: 0.8008281904610115
+          leadgenId: leadgenId
+          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           formId: formId
           fieldData:
           - "{}"
@@ -230612,14 +230640,9 @@ components:
           contactId: contactId
           campaignId: campaignId
           conversationId: conversationId
-          isOrganic: true
-          webhookDeliveredAt: 2000-01-23T04:56:07.000+00:00
-          platform: meta
           contentNotRetained: true
           accountId: accountId
-          statusChangedAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
-          formName: formName
           consents:
           - checkboxKey: checkboxKey
             isChecked: true
@@ -230633,14 +230656,8 @@ components:
             utm:
               key: utm
             visitorId: visitorId
-          createdTime: createdTime
-          currency: currency
-          id: id
           fields:
             key: fields
-          value: 0.8008281904610115
-          leadgenId: leadgenId
-          firstContactedAt: 2000-01-23T04:56:07.000+00:00
           adsetId: adsetId
           status: new
       properties:
@@ -231149,6 +231166,7 @@ components:
         fieldData:
         - "{}"
         - "{}"
+        publisherPlatform: facebook
         consents:
         - checkboxKey: checkboxKey
           isChecked: true
@@ -231195,6 +231213,16 @@ components:
           items:
             $ref: "#/components/schemas/AdLeadConsent"
           type: array
+        publisherPlatform:
+          description: "Where the lead was submitted, from the platform field of Meta's\
+            \ lead. Null when Meta does not return it, and on leads stored before\
+            \ 2026-12-03."
+          enum:
+          - facebook
+          - instagram
+          - null
+          nullable: true
+          type: string
     listFormLeads_200_response_pagination:
       example:
         cursor: cursor
@@ -231253,6 +231281,7 @@ components:
           fieldData:
           - "{}"
           - "{}"
+          publisherPlatform: facebook
           consents:
           - checkboxKey: checkboxKey
             isChecked: true
@@ -231269,6 +231298,7 @@ components:
           fieldData:
           - "{}"
           - "{}"
+          publisherPlatform: facebook
           consents:
           - checkboxKey: checkboxKey
             isChecked: true
@@ -256201,16 +256231,17 @@ components:
     WebhookPayloadLead_lead:
       example:
         formId: formId
+        campaignId: campaignId
+        publisherPlatform: facebook
+        isOrganic: true
+        platform: meta
         createdAt: 2000-01-23T04:56:07.000+00:00
         adId: adId
-        campaignId: campaignId
         formName: formName
-        isOrganic: true
         consents: ""
         id: id
         fields:
           key: fields
-        platform: meta
         leadgenId: leadgenId
         adsetId: adsetId
       properties:
@@ -256264,6 +256295,17 @@ components:
           - $ref: "#/components/schemas/AdLeadConsents"
           description: "Sent on every delivery since 2026-10-25. Absent when an older\
             \ event is redelivered, since redeliveries replay the stored payload."
+        publisherPlatform:
+          description: "Meta leads only: where the lead was submitted, read from the\
+            \ platform field of Meta's lead (`fb` or `ig`). Null for other networks\
+            \ and when Meta does not return it. Absent on redeliveries of events sent\
+            \ before 2026-12-03."
+          enum:
+          - facebook
+          - instagram
+          - null
+          nullable: true
+          type: string
         isOrganic:
           description: True when the lead came from an organic post rather than a
             paid ad

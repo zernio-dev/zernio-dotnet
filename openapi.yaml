@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261203.15157",
+    "version": "1.20261203.90745",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -8961,6 +8961,18 @@
               "null"
             ],
             "description": "On LinkedIn, this is the LinkedIn Campaign id, which corresponds to platformAdSetId on GET /v1/ads (LinkedIn's Campaign Group is Zernio's campaign)."
+          },
+          "publisherPlatform": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "facebook",
+              "instagram",
+              null
+            ],
+            "description": "Meta leads only: where the lead was submitted, read from the platform field of Meta's lead (`fb` or `ig`). Null for other networks, for leads stored before 2026-12-03, and when Meta does not return it."
           },
           "isOrganic": {
             "type": "boolean"
@@ -23385,6 +23397,18 @@
                   }
                 ],
                 "description": "Sent on every delivery since 2026-10-25. Absent when an older event is redelivered, since redeliveries replay the stored payload."
+              },
+              "publisherPlatform": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "facebook",
+                  "instagram",
+                  null
+                ],
+                "description": "Meta leads only: where the lead was submitted, read from the platform field of Meta's lead (`fb` or `ig`). Null for other networks and when Meta does not return it. Absent on redeliveries of events sent before 2026-12-03."
               },
               "isOrganic": {
                 "type": "boolean",
@@ -69189,6 +69213,7 @@
                       "isChecked": false
                     }
                   ],
+                  "publisherPlatform": "instagram",
                   "isOrganic": false,
                   "createdAt": "2026-01-15T10:00:00.000Z"
                 },
@@ -217736,6 +217761,18 @@
                           },
                           "consents": {
                             "$ref": "#/components/schemas/AdLeadConsents"
+                          },
+                          "publisherPlatform": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "facebook",
+                              "instagram",
+                              null
+                            ],
+                            "description": "Where the lead was submitted, from the platform field of Meta's lead. Null when Meta does not return it, and on leads stored before 2026-12-03."
                           }
                         }
                       }
