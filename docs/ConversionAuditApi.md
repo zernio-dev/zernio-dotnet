@@ -452,7 +452,7 @@ namespace Example
             var apiInstance = new ConversionAuditApi(httpClient, config, httpClientHandler);
             var accountId = 6a10b66d520992756da032cb;  // string | The Meta ads connection to read with.
             var adAccountId = act_757082720485182;  // string? | The ad account whose pixel is audited. Must be selected on the connection. (optional) 
-            var pixelId = 1729525464415281;  // string? | One of the ad account's pixels (`datasets[].id`). (optional) 
+            var pixelId = 1234567890123456;  // string? | One of the ad account's pixels (`datasets[].id`). (optional) 
 
             try
             {
