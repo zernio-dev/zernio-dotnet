@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261203.100614",
+    "version": "1.20261203.102055",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -23688,7 +23688,7 @@
       },
       "WebhookPayloadReviewUpdated": {
         "type": "object",
-        "description": "Webhook payload for the review.updated event. Same shape as review.new.\n\nFired when the reviewer edits their text or rating, or when a reply is added, edited or removed.\n\nA reply posted through POST /v1/inbox/reviews/{reviewId}/reply fires immediately. The periodic check then reports it again with the full review payload, so expect a second delivery.\n\n\nReplies written or removed in Google's own interface, and replies removed through the API, are reported by the periodic check.\n\n\nFor replies written in Google, that is usually within 6 hours for reviews updated in the last 30 days, and usually within about 7 days for older ones.\n\n\nOnly teams with a webhook subscribed to review.updated are checked. A removed reply fires with hasReply false.\n\nWhen a reply is present, review.hasReply is true and review.reply is populated.\n\nOn Facebook Pages it fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.\n\nreview.replies carries the whole thread. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.\n",
+        "description": "Webhook payload for the review.updated event. Same shape as review.new.\n\nFired when the reviewer edits their text or rating, or when a reply is added, edited or removed.\n\nA reply posted through POST /v1/inbox/reviews/{reviewId}/reply fires immediately. The periodic check then reports it again with the full review payload, so expect a second delivery.\n\n\nReplies written or removed in Google's own interface, and replies removed through the API, are reported by the periodic check.\n\n\nFor replies written in Google, that is usually within 6 hours for reviews updated in the last 30 days, and usually within about 7 days for older ones.\n\n\nOnly teams with a webhook subscribed to review.updated are checked. A removed reply fires with hasReply false.\n\nWhen a reply is present, review.hasReply is true and review.reply is populated.\n\nOn Facebook Pages it fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.\n\nreview.replies carries the whole thread.\n\nIt fires only when the review as sent changed (the reviewer photo, a signed URL, does not count), and its id names that change, so a retried delivery keeps its id. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.\n",
         "required": [
           "id",
           "event",
@@ -35728,7 +35728,7 @@
         "properties": {
           "draft": {
             "type": "boolean",
-            "description": "When true, sends the post to the TikTok Creator Inbox as a draft instead of publishing immediately. The creator gets an inbox notification to complete posting via TikTok's editing flow.\n\n- true: maps to TikTok API post_mode: \"MEDIA_UPLOAD\" (photos) or the dedicated inbox endpoint (videos).\n- false or omitted: publishes directly via post_mode: \"DIRECT_POST\".\n\npublish_type is not a supported field; use this field instead.\n"
+            "description": "When true, sends the media to the creator's TikTok inbox (drafts) instead of publishing. The creator finishes the post in the TikTok app.\n\nVideo drafts carry the video only: TikTok's video draft APIs do not apply the caption, cover, privacy or interaction settings, so the creator adds them in the app.\n\npublish_type is not supported; use this field.\n"
           },
           "privacyLevel": {
             "type": "string",
@@ -68725,7 +68725,7 @@
       "post": {
         "operationId": "onReviewNew",
         "summary": "Review new event",
-        "description": "A new review was posted on a connected Google Business Profile account (in real time through Pub/Sub) or Facebook Page (from the Page ratings webhook).\n",
+        "description": "A new review was posted on a connected Google Business Profile account (in real time through Pub/Sub) or Facebook Page (from the Page ratings webhook).\n\nOn Facebook the review is read from the Page, so it carries the reviewer photo, `recommendationType` and `replies`. While Facebook does not list the new review yet, it comes from the webhook alone, without a photo.\n",
         "tags": [
           "Webhook Events"
         ],
@@ -68780,7 +68780,7 @@
       "post": {
         "operationId": "onReviewUpdated",
         "summary": "Review updated event",
-        "description": "A review changed: the reviewer edited it, or its reply was added, edited or removed. The sections below describe Google Business Profile unless they say Facebook.\n\n### Reply through the API\n\nA reply sent through the Zernio API fires the event immediately. The periodic check then reports it again with the full review payload, so expect a second delivery.\n\n### Replies written in Google\n\nGoogle sends no notification for replies written in its interface. The periodic check detects them, usually within 6 hours for reviews updated in the last 30 days, about 7 days for older.\n\n### Checks\n\nOnly teams with a webhook subscribed to `review.updated` are checked. A removed reply, through the API or in Google, fires from the periodic check with `review.hasReply` set to `false`.\n\n### Facebook Pages\n\nFires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.\n\n`review.replies` carries the whole thread. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.\n\n### Payload notes\n\nSame shape as `review.new`. When a reply is present, `review.hasReply` is `true` and `review.reply` is populated.\n",
+        "description": "A review changed: the reviewer edited it, or its reply was added, edited or removed. The sections below describe Google Business Profile unless they say Facebook.\n\n### Reply through the API\n\nA reply sent through the Zernio API fires the event immediately. The periodic check then reports it again with the full review payload, so expect a second delivery.\n\n### Replies written in Google\n\nGoogle sends no notification for replies written in its interface. The periodic check detects them, usually within 6 hours for reviews updated in the last 30 days, about 7 days for older.\n\n### Checks\n\nOnly teams with a webhook subscribed to `review.updated` are checked. A removed reply, through the API or in Google, fires from the periodic check with `review.hasReply` set to `false`.\n\n### Facebook Pages\n\nFires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.\n\n`review.replies` carries the whole thread.\n\nIt fires only when the review as sent changed (the reviewer photo, a signed URL, does not count), and its id names that change, so a retried delivery keeps its id. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.\n\n### Payload notes\n\nSame shape as `review.new`. When a reply is present, `review.hasReply` is `true` and `review.reply` is populated.\n",
         "tags": [
           "Webhook Events"
         ],
@@ -99380,7 +99380,7 @@
                         "string",
                         "null"
                       ],
-                      "description": "Email of the credential's owner."
+                      "description": "Email of the credential's owner. Null for an OAuth token whose grant lacks the email scope, unless the user approved it before 16 December 2026. Use GET /api/oauth/userinfo with the email scope to read it."
                     },
                     "authType": {
                       "type": "string",
