@@ -953,6 +953,8 @@ docs/CreateCampaignPayoutBatch201ResponsePayment.md
 docs/CreateCampaignPayoutBatchRequest.md
 docs/CreateCommentAutomation200Response.md
 docs/CreateCommentAutomation200ResponseAutomation.md
+docs/CreateCommentAutomation409Response.md
+docs/CreateCommentAutomation409ResponseAllOfDetails.md
 docs/CreateCommentAutomationRequest.md
 docs/CreateCommerceCatalogSync202Response.md
 docs/CreateCommerceCatalogSyncRequest.md
@@ -5431,6 +5433,8 @@ src/Zernio.Test/Model/CreateCampaignPayoutBatch201ResponseTests.cs
 src/Zernio.Test/Model/CreateCampaignPayoutBatchRequestTests.cs
 src/Zernio.Test/Model/CreateCommentAutomation200ResponseAutomationTests.cs
 src/Zernio.Test/Model/CreateCommentAutomation200ResponseTests.cs
+src/Zernio.Test/Model/CreateCommentAutomation409ResponseAllOfDetailsTests.cs
+src/Zernio.Test/Model/CreateCommentAutomation409ResponseTests.cs
 src/Zernio.Test/Model/CreateCommentAutomationRequestTests.cs
 src/Zernio.Test/Model/CreateCommerceCatalogSync202ResponseTests.cs
 src/Zernio.Test/Model/CreateCommerceCatalogSyncRequestTests.cs
@@ -9866,6 +9870,8 @@ src/Zernio/Model/CreateCampaignPayoutBatch201ResponsePayment.cs
 src/Zernio/Model/CreateCampaignPayoutBatchRequest.cs
 src/Zernio/Model/CreateCommentAutomation200Response.cs
 src/Zernio/Model/CreateCommentAutomation200ResponseAutomation.cs
+src/Zernio/Model/CreateCommentAutomation409Response.cs
+src/Zernio/Model/CreateCommentAutomation409ResponseAllOfDetails.cs
 src/Zernio/Model/CreateCommentAutomationRequest.cs
 src/Zernio/Model/CreateCommerceCatalogSync202Response.cs
 src/Zernio/Model/CreateCommerceCatalogSyncRequest.cs
