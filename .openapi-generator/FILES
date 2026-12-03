@@ -2173,6 +2173,7 @@ docs/GoogleAssetGroupAssetUnlink.md
 docs/GoogleAssetUpdate.md
 docs/GoogleAssetUpdateSitelinkAsset.md
 docs/GoogleBiddableGoalInput.md
+docs/GoogleBusinessAssetReview.md
 docs/GoogleBusinessPlatformData.md
 docs/GoogleBusinessPlatformDataCallToAction.md
 docs/GoogleBusinessPlatformDataEvent.md
@@ -2515,6 +2516,8 @@ docs/ListCalendars200Response.md
 docs/ListCalls200Response.md
 docs/ListCalls200ResponseCallsInner.md
 docs/ListCampaignAssets200Response.md
+docs/ListCampaignAssets200ResponseBusinessLogosInner.md
+docs/ListCampaignAssets200ResponseBusinessNamesInner.md
 docs/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/ListCampaignAssets200ResponseCalloutsInner.md
 docs/ListCampaignAssets200ResponseImagesInner.md
@@ -6638,6 +6641,7 @@ src/Zernio.Test/Model/GoogleAssetGroupAssetUnlinkTests.cs
 src/Zernio.Test/Model/GoogleAssetUpdateSitelinkAssetTests.cs
 src/Zernio.Test/Model/GoogleAssetUpdateTests.cs
 src/Zernio.Test/Model/GoogleBiddableGoalInputTests.cs
+src/Zernio.Test/Model/GoogleBusinessAssetReviewTests.cs
 src/Zernio.Test/Model/GoogleBusinessPlatformDataCallToActionTests.cs
 src/Zernio.Test/Model/GoogleBusinessPlatformDataEventScheduleEndDateTests.cs
 src/Zernio.Test/Model/GoogleBusinessPlatformDataEventScheduleEndTimeTests.cs
@@ -6972,6 +6976,8 @@ src/Zernio.Test/Model/ListCalendarEvents200ResponseTests.cs
 src/Zernio.Test/Model/ListCalendars200ResponseTests.cs
 src/Zernio.Test/Model/ListCalls200ResponseCallsInnerTests.cs
 src/Zernio.Test/Model/ListCalls200ResponseTests.cs
+src/Zernio.Test/Model/ListCampaignAssets200ResponseBusinessLogosInnerTests.cs
+src/Zernio.Test/Model/ListCampaignAssets200ResponseBusinessNamesInnerTests.cs
 src/Zernio.Test/Model/ListCampaignAssets200ResponseCallAssetsInnerTests.cs
 src/Zernio.Test/Model/ListCampaignAssets200ResponseCalloutsInnerTests.cs
 src/Zernio.Test/Model/ListCampaignAssets200ResponseImagesInnerTests.cs
@@ -11075,6 +11081,7 @@ src/Zernio/Model/GoogleAssetGroupAssetUnlink.cs
 src/Zernio/Model/GoogleAssetUpdate.cs
 src/Zernio/Model/GoogleAssetUpdateSitelinkAsset.cs
 src/Zernio/Model/GoogleBiddableGoalInput.cs
+src/Zernio/Model/GoogleBusinessAssetReview.cs
 src/Zernio/Model/GoogleBusinessPlatformData.cs
 src/Zernio/Model/GoogleBusinessPlatformDataCallToAction.cs
 src/Zernio/Model/GoogleBusinessPlatformDataEvent.cs
@@ -11410,6 +11417,8 @@ src/Zernio/Model/ListCalendars200Response.cs
 src/Zernio/Model/ListCalls200Response.cs
 src/Zernio/Model/ListCalls200ResponseCallsInner.cs
 src/Zernio/Model/ListCampaignAssets200Response.cs
+src/Zernio/Model/ListCampaignAssets200ResponseBusinessLogosInner.cs
+src/Zernio/Model/ListCampaignAssets200ResponseBusinessNamesInner.cs
 src/Zernio/Model/ListCampaignAssets200ResponseCallAssetsInner.cs
 src/Zernio/Model/ListCampaignAssets200ResponseCalloutsInner.cs
 src/Zernio/Model/ListCampaignAssets200ResponseImagesInner.cs
