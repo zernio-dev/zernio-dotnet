@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261203.201850",
+    "version": "1.20261203.220125",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -16888,6 +16888,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -17026,6 +17030,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -17245,6 +17253,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -17742,6 +17754,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -17817,6 +17833,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -17903,6 +17923,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -18090,6 +18114,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -18165,6 +18193,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -18223,6 +18255,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -18369,6 +18405,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -18532,6 +18572,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -18598,6 +18642,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -18768,6 +18816,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -18870,6 +18922,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -19035,6 +19091,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -22321,6 +22381,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -22459,6 +22523,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -22576,6 +22644,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -22656,6 +22728,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -22826,6 +22902,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -23091,6 +23171,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -23131,6 +23215,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -23313,6 +23401,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -23647,6 +23739,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -23708,6 +23804,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -23768,6 +23868,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -23871,6 +23975,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -24029,6 +24137,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -24604,6 +24716,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -24714,6 +24830,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -24822,6 +24942,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -25454,6 +25578,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -25891,6 +26019,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string",
             "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -25953,6 +26085,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string",
             "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -26002,6 +26138,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -26180,6 +26320,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string",
             "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -26345,6 +26489,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -26690,6 +26838,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string",
             "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -26787,6 +26939,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -26942,6 +27098,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string",
             "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -27028,6 +27188,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string",
             "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -27094,6 +27258,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -27203,6 +27371,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -27315,6 +27487,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -27426,6 +27602,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -27554,6 +27734,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -27699,6 +27883,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -27778,6 +27966,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -27874,6 +28066,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -27977,6 +28173,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -28097,6 +28297,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -28207,6 +28411,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -28308,6 +28516,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -28390,6 +28602,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -28483,6 +28699,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -28589,6 +28809,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -28894,6 +29118,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -28983,6 +29211,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -29093,6 +29325,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -29237,6 +29473,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -29372,6 +29612,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -29476,6 +29720,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -29605,6 +29853,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -29709,6 +29961,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -29837,6 +30093,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -29982,6 +30242,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -30146,6 +30410,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -30472,6 +30740,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -30505,6 +30777,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -30559,6 +30835,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -30616,6 +30896,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -30671,6 +30955,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -30720,6 +31008,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -30831,6 +31123,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -38604,6 +38900,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -38738,6 +39038,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -38818,6 +39122,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -38938,6 +39246,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -39032,6 +39344,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -39147,6 +39463,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -39223,6 +39543,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -39304,6 +39628,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -39408,6 +39736,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -39489,6 +39821,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -39693,6 +40029,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -39824,6 +40164,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -39894,6 +40238,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -40166,6 +40514,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -40283,6 +40635,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "event": {
             "type": "string",
             "enum": [
@@ -40356,6 +40712,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "event": {
             "type": "string",
@@ -62954,6 +63314,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string"
           },
@@ -63034,6 +63398,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string"
@@ -63128,6 +63496,10 @@
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
           },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+          },
           "id": {
             "type": "string",
             "description": "Event id, the dedupe key."
@@ -63185,6 +63557,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -63247,6 +63623,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -63323,6 +63703,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -63436,6 +63820,10 @@
           "test": {
             "type": "boolean",
             "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
           },
           "id": {
             "type": "string",
@@ -71085,6 +71473,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -71187,6 +71579,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -71274,6 +71670,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
@@ -71376,6 +71776,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
@@ -71497,6 +71901,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -71587,6 +71995,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
@@ -71681,6 +72093,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -71768,6 +72184,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
@@ -71861,6 +72281,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
@@ -71983,6 +72407,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -72057,6 +72485,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
@@ -72412,6 +72844,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -72521,6 +72957,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -72624,6 +73064,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -72714,6 +73158,10 @@
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
                   },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
+                  },
                   "id": {
                     "type": "string",
                     "description": "Stable webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id header and identical on every retry and redelivery. It identifies the event only, never an account or other resource."
@@ -72801,6 +73249,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
@@ -72903,6 +73355,10 @@
                   "test": {
                     "type": "boolean",
                     "description": "Always true when present: only a sample sent by POST /v1/webhooks/test with an event carries it. Real deliveries never do."
+                  },
+                  "truncated": {
+                    "type": "boolean",
+                    "description": "Always true when present: the payload was over the delivery size limit (about 125 KB), so its longest text fields, such as an email body, were cut to fit. Fetch the full resource by its id for the cut text."
                   },
                   "id": {
                     "type": "string",
