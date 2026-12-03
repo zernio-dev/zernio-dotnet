@@ -777,6 +777,8 @@ docs/ConnectChargebeeCredentials200Response.md
 docs/ConnectChargebeeCredentialsRequest.md
 docs/ConnectCustomDomain.md
 docs/ConnectCustomDomainRecordsInner.md
+docs/ConnectCustomEndpointCredentials200Response.md
+docs/ConnectCustomEndpointCredentialsRequest.md
 docs/ConnectDiscordChannelRequest.md
 docs/ConnectHandoff.md
 docs/ConnectHandoffAccountsInner.md
@@ -3596,6 +3598,7 @@ docs/TargetingSpecExcludedLocationsCitiesInner.md
 docs/TelegramPlatformData.md
 docs/TestAutomation200Response.md
 docs/TestAutomationRequest.md
+docs/TestCustomEndpoint200Response.md
 docs/TestWebhookRequest.md
 docs/ThreadsPlatformData.md
 docs/TikTokAdsPlatformData.md
@@ -5269,6 +5272,8 @@ src/Zernio.Test/Model/ConnectChargebeeCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectChargebeeCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectCustomDomainRecordsInnerTests.cs
 src/Zernio.Test/Model/ConnectCustomDomainTests.cs
+src/Zernio.Test/Model/ConnectCustomEndpointCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectCustomEndpointCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectDiscordChannelRequestTests.cs
 src/Zernio.Test/Model/ConnectHandoffAccountsInnerTests.cs
 src/Zernio.Test/Model/ConnectHandoffErrorTests.cs
@@ -8041,6 +8046,7 @@ src/Zernio.Test/Model/TargetingSpecTests.cs
 src/Zernio.Test/Model/TelegramPlatformDataTests.cs
 src/Zernio.Test/Model/TestAutomation200ResponseTests.cs
 src/Zernio.Test/Model/TestAutomationRequestTests.cs
+src/Zernio.Test/Model/TestCustomEndpoint200ResponseTests.cs
 src/Zernio.Test/Model/TestWebhookRequestTests.cs
 src/Zernio.Test/Model/ThreadsPlatformDataTests.cs
 src/Zernio.Test/Model/TikTokAdsPlatformDataTests.cs
@@ -9713,6 +9719,8 @@ src/Zernio/Model/ConnectChargebeeCredentials200Response.cs
 src/Zernio/Model/ConnectChargebeeCredentialsRequest.cs
 src/Zernio/Model/ConnectCustomDomain.cs
 src/Zernio/Model/ConnectCustomDomainRecordsInner.cs
+src/Zernio/Model/ConnectCustomEndpointCredentials200Response.cs
+src/Zernio/Model/ConnectCustomEndpointCredentialsRequest.cs
 src/Zernio/Model/ConnectDiscordChannelRequest.cs
 src/Zernio/Model/ConnectHandoff.cs
 src/Zernio/Model/ConnectHandoffAccountsInner.cs
@@ -12485,6 +12493,7 @@ src/Zernio/Model/TargetingSpecExcludedLocationsCitiesInner.cs
 src/Zernio/Model/TelegramPlatformData.cs
 src/Zernio/Model/TestAutomation200Response.cs
 src/Zernio/Model/TestAutomationRequest.cs
+src/Zernio/Model/TestCustomEndpoint200Response.cs
 src/Zernio/Model/TestWebhookRequest.cs
 src/Zernio/Model/ThreadsPlatformData.cs
 src/Zernio/Model/TikTokAdsPlatformData.cs
