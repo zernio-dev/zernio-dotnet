@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261203.171649",
+    "version": "1.20261203.181421",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -220273,11 +220273,10 @@
           "meta",
           "linkedin",
           "pinterest",
-          "x",
           "snapchat"
         ],
         "summary": "Estimate audience reach",
-        "description": "Estimates how many people a targeting setup would reach before you create a campaign.\n\nReturns a normalized pre-flight audience-size estimate for a targeting spec,\nbefore any campaign is created. Backed by each platform's native reach API\n(Meta `delivery_estimate`, LinkedIn `audienceCounts`, X `audience_summary`,\nPinterest `audience_sizing`).\n\nPlatforms without a usable pre-flight reach API (Google Search/Display, TikTok)\nreturn `available: false` with no bounds, so clients can hide or grey out the\nestimate rather than treat the absence as an error.\n",
+        "description": "Estimates how many people a targeting setup would reach before you create a campaign.\n\nReturns a normalized pre-flight audience-size estimate for a targeting spec,\nbefore any campaign is created. Backed by each platform's native reach API\n(Meta `delivery_estimate`, LinkedIn `audienceCounts`, Pinterest `audience_sizing`).\n\nPlatforms without a usable pre-flight reach API (Google Search/Display, TikTok, X)\nreturn `available: false` with no bounds, so clients can hide or grey out the\nestimate rather than treat the absence as an error.\n",
         "security": [
           {
             "bearerAuth": []
@@ -220300,7 +220299,7 @@
                   },
                   "adAccountId": {
                     "type": "string",
-                    "description": "Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID, X account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts."
+                    "description": "Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts."
                   },
                   "spec": {
                     "allOf": [
