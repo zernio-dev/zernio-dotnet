@@ -3352,6 +3352,7 @@ docs/SendConversions200ResponseFailuresInner.md
 docs/SendConversions200ResponseFailuresInnerCode.md
 docs/SendConversions200ResponseQueuedInner.md
 docs/SendConversions200ResponseQueuedInnerCode.md
+docs/SendConversions200ResponseWarningsInner.md
 docs/SendConversionsRequest.md
 docs/SendDiscordDirectMessage200Response.md
 docs/SendDiscordDirectMessage200ResponseAccount.md
@@ -7790,6 +7791,7 @@ src/Zernio.Test/Model/SendConversions200ResponseFailuresInnerTests.cs
 src/Zernio.Test/Model/SendConversions200ResponseQueuedInnerCodeTests.cs
 src/Zernio.Test/Model/SendConversions200ResponseQueuedInnerTests.cs
 src/Zernio.Test/Model/SendConversions200ResponseTests.cs
+src/Zernio.Test/Model/SendConversions200ResponseWarningsInnerTests.cs
 src/Zernio.Test/Model/SendConversionsRequestTests.cs
 src/Zernio.Test/Model/SendDiscordDirectMessage200ResponseAccountTests.cs
 src/Zernio.Test/Model/SendDiscordDirectMessage200ResponseRecipientTests.cs
@@ -12224,6 +12226,7 @@ src/Zernio/Model/SendConversions200ResponseFailuresInner.cs
 src/Zernio/Model/SendConversions200ResponseFailuresInnerCode.cs
 src/Zernio/Model/SendConversions200ResponseQueuedInner.cs
 src/Zernio/Model/SendConversions200ResponseQueuedInnerCode.cs
+src/Zernio/Model/SendConversions200ResponseWarningsInner.cs
 src/Zernio/Model/SendConversionsRequest.cs
 src/Zernio/Model/SendDiscordDirectMessage200Response.cs
 src/Zernio/Model/SendDiscordDirectMessage200ResponseAccount.cs
