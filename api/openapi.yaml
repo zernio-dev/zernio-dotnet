@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.3759
+  version: 1.20261203.15157
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -152982,25 +152982,26 @@ components:
       - $ref: "#/components/schemas/KeywordEntry_oneOf"
     ForwardingRule:
       example:
-        accountId: accountId
-        createdAt: 2000-01-23T04:56:07.000+00:00
-        eventNameMap:
-          key: eventNameMap
         sources:
         - api
         - api
-        apiSecretVerified: true
-        profileId: profileId
         valueCondition: ""
-        eventNames:
-        - eventNames
-        - eventNames
-        id: id
         destinationId: destinationId
         valueOverride:
           mode: percent
           amount: 30
         eventValues: ""
+        accountId: accountId
+        trackingTagProblem: trackingTagProblem
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        eventNameMap:
+          key: eventNameMap
+        apiSecretVerified: true
+        profileId: profileId
+        eventNames:
+        - eventNames
+        - eventNames
+        id: id
       properties:
         id:
           description: "Rule ID, used to delete it."
@@ -153051,6 +153052,12 @@ components:
             \ `false` there: the first events in GA4 Realtime prove the secret is\
             \ right."
           type: boolean
+        trackingTagProblem:
+          description: "Only when the destination needs a tracking tag Zernio could\
+            \ not set up for it (OpenAI Ads sends with the Conversions API key of\
+            \ the account tag, which this request mints for the rule pixel when missing).\
+            \ The rule is saved, but its events fail until the tag exists."
+          type: string
         eventNameMap:
           additionalProperties:
             type: string
@@ -236826,44 +236833,46 @@ components:
     listForwardingRules_200_response:
       example:
         forwardingRules:
-        - accountId: accountId
-          createdAt: 2000-01-23T04:56:07.000+00:00
-          eventNameMap:
-            key: eventNameMap
-          sources:
+        - sources:
           - api
           - api
-          apiSecretVerified: true
-          profileId: profileId
           valueCondition: ""
-          eventNames:
-          - eventNames
-          - eventNames
-          id: id
           destinationId: destinationId
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
-        - accountId: accountId
+          accountId: accountId
+          trackingTagProblem: trackingTagProblem
           createdAt: 2000-01-23T04:56:07.000+00:00
           eventNameMap:
             key: eventNameMap
-          sources:
-          - api
-          - api
           apiSecretVerified: true
           profileId: profileId
-          valueCondition: ""
           eventNames:
           - eventNames
           - eventNames
           id: id
+        - sources:
+          - api
+          - api
+          valueCondition: ""
           destinationId: destinationId
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
+          accountId: accountId
+          trackingTagProblem: trackingTagProblem
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          eventNameMap:
+            key: eventNameMap
+          apiSecretVerified: true
+          profileId: profileId
+          eventNames:
+          - eventNames
+          - eventNames
+          id: id
       properties:
         forwardingRules:
           items:
@@ -236954,25 +236963,26 @@ components:
     createForwardingRule_201_response:
       example:
         forwardingRule:
-          accountId: accountId
-          createdAt: 2000-01-23T04:56:07.000+00:00
-          eventNameMap:
-            key: eventNameMap
           sources:
           - api
           - api
-          apiSecretVerified: true
-          profileId: profileId
           valueCondition: ""
-          eventNames:
-          - eventNames
-          - eventNames
-          id: id
           destinationId: destinationId
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
+          accountId: accountId
+          trackingTagProblem: trackingTagProblem
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          eventNameMap:
+            key: eventNameMap
+          apiSecretVerified: true
+          profileId: profileId
+          eventNames:
+          - eventNames
+          - eventNames
+          id: id
       properties:
         forwardingRule:
           $ref: "#/components/schemas/ForwardingRule"
