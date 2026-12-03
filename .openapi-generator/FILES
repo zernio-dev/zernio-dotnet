@@ -1499,6 +1499,7 @@ docs/FacebookAlbum.md
 docs/FacebookBlockedUser.md
 docs/FacebookBlockedUserRef.md
 docs/FacebookOrInstagramPost.md
+docs/FacebookPageImages.md
 docs/FacebookPageInfo.md
 docs/FacebookPlatformData.md
 docs/FacebookPlatformDataFailedCollaboratorsInner.md
@@ -3827,6 +3828,7 @@ docs/UpdateEmailDraftRequest.md
 docs/UpdateEmailSignatureRequest.md
 docs/UpdateEmailThread200Response.md
 docs/UpdateFacebookPage200Response.md
+docs/UpdateFacebookPageImagesRequest.md
 docs/UpdateFacebookPageInfoRequest.md
 docs/UpdateFacebookPageRequest.md
 docs/UpdateFileRequest.md
@@ -5969,6 +5971,7 @@ src/Zernio.Test/Model/FacebookAlbumTests.cs
 src/Zernio.Test/Model/FacebookBlockedUserRefTests.cs
 src/Zernio.Test/Model/FacebookBlockedUserTests.cs
 src/Zernio.Test/Model/FacebookOrInstagramPostTests.cs
+src/Zernio.Test/Model/FacebookPageImagesTests.cs
 src/Zernio.Test/Model/FacebookPageInfoTests.cs
 src/Zernio.Test/Model/FacebookPlatformDataFailedCollaboratorsInnerTests.cs
 src/Zernio.Test/Model/FacebookPlatformDataTests.cs
@@ -8256,6 +8259,7 @@ src/Zernio.Test/Model/UpdateEmailDraftRequestTests.cs
 src/Zernio.Test/Model/UpdateEmailSignatureRequestTests.cs
 src/Zernio.Test/Model/UpdateEmailThread200ResponseTests.cs
 src/Zernio.Test/Model/UpdateFacebookPage200ResponseTests.cs
+src/Zernio.Test/Model/UpdateFacebookPageImagesRequestTests.cs
 src/Zernio.Test/Model/UpdateFacebookPageInfoRequestTests.cs
 src/Zernio.Test/Model/UpdateFacebookPageRequestTests.cs
 src/Zernio.Test/Model/UpdateFileRequestTests.cs
@@ -10401,6 +10405,7 @@ src/Zernio/Model/FacebookAlbum.cs
 src/Zernio/Model/FacebookBlockedUser.cs
 src/Zernio/Model/FacebookBlockedUserRef.cs
 src/Zernio/Model/FacebookOrInstagramPost.cs
+src/Zernio/Model/FacebookPageImages.cs
 src/Zernio/Model/FacebookPageInfo.cs
 src/Zernio/Model/FacebookPlatformData.cs
 src/Zernio/Model/FacebookPlatformDataFailedCollaboratorsInner.cs
@@ -12688,6 +12693,7 @@ src/Zernio/Model/UpdateEmailDraftRequest.cs
 src/Zernio/Model/UpdateEmailSignatureRequest.cs
 src/Zernio/Model/UpdateEmailThread200Response.cs
 src/Zernio/Model/UpdateFacebookPage200Response.cs
+src/Zernio/Model/UpdateFacebookPageImagesRequest.cs
 src/Zernio/Model/UpdateFacebookPageInfoRequest.cs
 src/Zernio/Model/UpdateFacebookPageRequest.cs
 src/Zernio/Model/UpdateFileRequest.cs

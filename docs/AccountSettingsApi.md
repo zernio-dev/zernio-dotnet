@@ -11,6 +11,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**DeleteMessengerIceBreakers**](AccountSettingsApi.md#deletemessengericebreakers) | **DELETE** /v1/accounts/{accountId}/messenger-ice-breakers | Delete FB ice breakers |
 | [**DeleteMessengerMenu**](AccountSettingsApi.md#deletemessengermenu) | **DELETE** /v1/accounts/{accountId}/messenger-menu | Delete persistent menu |
 | [**DeleteTelegramCommands**](AccountSettingsApi.md#deletetelegramcommands) | **DELETE** /v1/accounts/{accountId}/telegram-commands | Delete TG bot commands |
+| [**GetFacebookPageImages**](AccountSettingsApi.md#getfacebookpageimages) | **GET** /v1/accounts/{accountId}/facebook-page-images | Get a Facebook Page&#39;s profile picture and cover |
 | [**GetFacebookPageInfo**](AccountSettingsApi.md#getfacebookpageinfo) | **GET** /v1/accounts/{accountId}/facebook-page-info | Get a Facebook Page&#39;s public info |
 | [**GetInstagramIceBreakers**](AccountSettingsApi.md#getinstagramicebreakers) | **GET** /v1/accounts/{accountId}/instagram-ice-breakers | Get IG ice breakers |
 | [**GetMessengerGetStarted**](AccountSettingsApi.md#getmessengergetstarted) | **GET** /v1/accounts/{accountId}/messenger-get-started | Get FB Get Started button |
@@ -28,6 +29,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**SetMessengerMenu**](AccountSettingsApi.md#setmessengermenu) | **PUT** /v1/accounts/{accountId}/messenger-menu | Set persistent menu |
 | [**SetTelegramCommands**](AccountSettingsApi.md#settelegramcommands) | **PUT** /v1/accounts/{accountId}/telegram-commands | Set TG bot commands |
 | [**UnblockFacebookUser**](AccountSettingsApi.md#unblockfacebookuser) | **DELETE** /v1/accounts/{accountId}/facebook-blocked-users | Unblock a person on a Facebook Page |
+| [**UpdateFacebookPageImages**](AccountSettingsApi.md#updatefacebookpageimages) | **PATCH** /v1/accounts/{accountId}/facebook-page-images | Set a Facebook Page&#39;s profile picture or cover |
 | [**UpdateFacebookPageInfo**](AccountSettingsApi.md#updatefacebookpageinfo) | **PATCH** /v1/accounts/{accountId}/facebook-page-info | Update a Facebook Page&#39;s public info |
 
 <a id="blockfacebookuser"></a>
@@ -725,6 +727,110 @@ void (empty response body)
 | **200** | Commands deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getfacebookpageimages"></a>
+# **GetFacebookPageImages**
+> FacebookPageImages GetFacebookPageImages (string accountId)
+
+Get a Facebook Page's profile picture and cover
+
+Returns the profile picture and cover photo of the Page selected on a `facebook` account, as Meta returns them from the Page node. Image URLs are temporary Facebook CDN links. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetFacebookPageImagesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AccountSettingsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ID of a connected Facebook account.
+
+            try
+            {
+                // Get a Facebook Page's profile picture and cover
+                FacebookPageImages result = apiInstance.GetFacebookPageImages(accountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AccountSettingsApi.GetFacebookPageImages: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetFacebookPageImagesWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get a Facebook Page's profile picture and cover
+    ApiResponse<FacebookPageImages> response = apiInstance.GetFacebookPageImagesWithHttpInfo(accountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AccountSettingsApi.GetFacebookPageImagesWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ID of a connected Facebook account. |  |
+
+### Return type
+
+[**FacebookPageImages**](FacebookPageImages.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page&#39;s profile picture and cover |  -  |
+| **400** | Invalid accountId, an account on another platform (&#x60;platform_not_supported&#x60;), or Meta refused the request (&#x60;platform_api_error&#x60;). |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is not scoped to this account. |  -  |
+| **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;). |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The connection has no Facebook Page selected (&#x60;linked_account_required&#x60;). Select a Page or reconnect the account. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2462,6 +2568,113 @@ catch (ApiException e)
 | **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;). |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **422** | The connection has no Facebook Page selected (&#x60;linked_account_required&#x60;). Select a Page or reconnect the account. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="updatefacebookpageimages"></a>
+# **UpdateFacebookPageImages**
+> FacebookPageImages UpdateFacebookPageImages (string accountId, UpdateFacebookPageImagesRequest updateFacebookPageImagesRequest)
+
+Set a Facebook Page's profile picture or cover
+
+Sets the profile picture, the cover photo, or both, of the Page selected on a `facebook` account from public image URLs that Meta downloads. The cover is uploaded as an unpublished Page photo, then set as the cover.  Returns the images read back from Meta. The picture is set first, so a refused cover leaves the new picture in place. Meta refusals come back as `platform_api_error`. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class UpdateFacebookPageImagesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AccountSettingsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ID of a connected Facebook account.
+            var updateFacebookPageImagesRequest = new UpdateFacebookPageImagesRequest(); // UpdateFacebookPageImagesRequest | 
+
+            try
+            {
+                // Set a Facebook Page's profile picture or cover
+                FacebookPageImages result = apiInstance.UpdateFacebookPageImages(accountId, updateFacebookPageImagesRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AccountSettingsApi.UpdateFacebookPageImages: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the UpdateFacebookPageImagesWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Set a Facebook Page's profile picture or cover
+    ApiResponse<FacebookPageImages> response = apiInstance.UpdateFacebookPageImagesWithHttpInfo(accountId, updateFacebookPageImagesRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AccountSettingsApi.UpdateFacebookPageImagesWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ID of a connected Facebook account. |  |
+| **updateFacebookPageImagesRequest** | [**UpdateFacebookPageImagesRequest**](UpdateFacebookPageImagesRequest.md) |  |  |
+
+### Return type
+
+[**FacebookPageImages**](FacebookPageImages.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page&#39;s profile picture and cover after the update |  -  |
+| **400** | Invalid accountId, an empty body, an unknown field or a URL that is not http(s), an account on another platform (&#x60;platform_not_supported&#x60;), or Meta refused the image (&#x60;platform_api_error&#x60;). |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is not scoped to this account, or Meta refused the edit (&#x60;platform_api_error&#x60;, for example a Page role that cannot edit the Page). |  -  |
+| **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;). |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The connection has no Facebook Page selected (&#x60;linked_account_required&#x60;). Select a Page or reconnect the account. |  -  |
+| **502** | Meta accepted the cover image but returned no photo ID, so the cover was not changed (&#x60;platform_api_error&#x60;). Retry the request. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
