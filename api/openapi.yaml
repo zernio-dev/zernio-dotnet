@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.181421
+  version: 1.20261203.182753
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -143837,6 +143837,34 @@ components:
           items:
             $ref: "#/components/schemas/GoogleCallAssetScheduleWindow"
           type: array
+    GoogleLinkedAsset:
+      description: "A linked asset of a field type without its own list, such as one\
+        \ Google created automatically (LOGO, PROMOTION, PRICE, LEAD_FORM). Remove\
+        \ the link with its resource name."
+      properties:
+        assetResourceName:
+          type: string
+        assetId:
+          type: string
+        fieldType:
+          description: "Google Ads AssetFieldType of the link, e.g. LOGO or PROMOTION."
+          type: string
+        assetType:
+          description: "Google Ads AssetType, e.g. IMAGE or PROMOTION."
+          nullable: true
+          type: string
+        name:
+          nullable: true
+          type: string
+        text:
+          description: Text of a text asset. Null for other asset types.
+          nullable: true
+          type: string
+        imageUrl:
+          description: Google-hosted copy of an image asset. Null for other asset
+            types.
+          nullable: true
+          type: string
     GoogleBusinessAssetReview:
       description: "Where Google stands on a campaign's business name or logo. Google\
         \ reviews them after the create: a new one is usually PENDING with ASSET_UNDER_REVIEW.\
@@ -218237,6 +218265,21 @@ components:
         reviewStatus: reviewStatus
         primaryStatus: primaryStatus
         height: 9
+    listCampaignAssets_200_response_otherAssets_inner:
+      allOf:
+      - properties:
+          campaignAssetResourceName:
+            type: string
+      - $ref: "#/components/schemas/GoogleLinkedAsset"
+      example:
+        assetId: assetId
+        campaignAssetResourceName: campaignAssetResourceName
+        imageUrl: imageUrl
+        name: name
+        assetResourceName: assetResourceName
+        text: text
+        fieldType: fieldType
+        assetType: assetType
     listCampaignAssets_200_response:
       example:
         callouts:
@@ -218257,6 +218300,23 @@ components:
           width: 5
           assetResourceName: assetResourceName
           height: 2
+        otherAssets:
+        - assetId: assetId
+          campaignAssetResourceName: campaignAssetResourceName
+          imageUrl: imageUrl
+          name: name
+          assetResourceName: assetResourceName
+          text: text
+          fieldType: fieldType
+          assetType: assetType
+        - assetId: assetId
+          campaignAssetResourceName: campaignAssetResourceName
+          imageUrl: imageUrl
+          name: name
+          assetResourceName: assetResourceName
+          text: text
+          fieldType: fieldType
+          assetType: assetType
         stale: true
         campaignId: campaignId
         businessLogos:
@@ -218397,6 +218457,12 @@ components:
             \ Usually one."
           items:
             $ref: "#/components/schemas/listCampaignAssets_200_response_businessLogos_inner"
+          type: array
+        otherAssets:
+          description: "Every other linked asset, such as logos or promotions Google\
+            \ added automatically. Detach one with DELETE using its campaignAssetResourceName."
+          items:
+            $ref: "#/components/schemas/listCampaignAssets_200_response_otherAssets_inner"
           type: array
         cachedAt:
           description: Time of the cached Google read. Null when no cache was used.
@@ -218650,6 +218716,21 @@ components:
           type: integer
         height:
           type: integer
+    listAdGroupAssets_200_response_otherAssets_inner:
+      allOf:
+      - properties:
+          adGroupAssetResourceName:
+            type: string
+      - $ref: "#/components/schemas/GoogleLinkedAsset"
+      example:
+        assetId: assetId
+        imageUrl: imageUrl
+        name: name
+        assetResourceName: assetResourceName
+        text: text
+        adGroupAssetResourceName: adGroupAssetResourceName
+        fieldType: fieldType
+        assetType: assetType
     listAdGroupAssets_200_response:
       example:
         callouts:
@@ -218670,6 +218751,23 @@ components:
           assetResourceName: assetResourceName
           adGroupAssetResourceName: adGroupAssetResourceName
           height: 6
+        otherAssets:
+        - assetId: assetId
+          imageUrl: imageUrl
+          name: name
+          assetResourceName: assetResourceName
+          text: text
+          adGroupAssetResourceName: adGroupAssetResourceName
+          fieldType: fieldType
+          assetType: assetType
+        - assetId: assetId
+          imageUrl: imageUrl
+          name: name
+          assetResourceName: assetResourceName
+          text: text
+          adGroupAssetResourceName: adGroupAssetResourceName
+          fieldType: fieldType
+          assetType: assetType
         stale: true
         sitelinks:
         - linkUrl: https://openapi-generator.tech
@@ -218756,6 +218854,12 @@ components:
         images:
           items:
             $ref: "#/components/schemas/listAdGroupAssets_200_response_images_inner"
+          type: array
+        otherAssets:
+          description: "Every other linked asset, such as ones Google added automatically.\
+            \ Detach one with DELETE using its adGroupAssetResourceName."
+          items:
+            $ref: "#/components/schemas/listAdGroupAssets_200_response_otherAssets_inner"
           type: array
         cachedAt:
           description: Time of the cached Google read. Null when no cache was used.

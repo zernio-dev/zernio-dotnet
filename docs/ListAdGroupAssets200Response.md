@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **StructuredSnippets** | [**List&lt;ListAdGroupAssets200ResponseStructuredSnippetsInner&gt;**](ListAdGroupAssets200ResponseStructuredSnippetsInner.md) |  | [optional] 
 **CallAssets** | [**List&lt;ListAdGroupAssets200ResponseCallAssetsInner&gt;**](ListAdGroupAssets200ResponseCallAssetsInner.md) |  | [optional] 
 **Images** | [**List&lt;ListAdGroupAssets200ResponseImagesInner&gt;**](ListAdGroupAssets200ResponseImagesInner.md) |  | [optional] 
+**OtherAssets** | [**List&lt;ListAdGroupAssets200ResponseOtherAssetsInner&gt;**](ListAdGroupAssets200ResponseOtherAssetsInner.md) | Every other linked asset, such as ones Google added automatically. Detach one with DELETE using its adGroupAssetResourceName. | [optional] 
 **CachedAt** | **DateTime?** | Time of the cached Google read. Null when no cache was used. | [optional] 
 **Stale** | **bool** | True when exhausted quota required returning the last successful read. | [optional] 
 
