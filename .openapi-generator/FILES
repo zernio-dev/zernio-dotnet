@@ -4336,6 +4336,7 @@ docs/WhatsAppCarouselCardComponent.md
 docs/WhatsAppCarouselComponent.md
 docs/WhatsAppCarouselComponentCardsInner.md
 docs/WhatsAppCommerceSettings.md
+docs/WhatsAppConnectWarning.md
 docs/WhatsAppContactIdentity.md
 docs/WhatsAppConversationalAutomation.md
 docs/WhatsAppConversationalAutomationCommandsInner.md
@@ -8750,6 +8751,7 @@ src/Zernio.Test/Model/WhatsAppCarouselCardComponentTests.cs
 src/Zernio.Test/Model/WhatsAppCarouselComponentCardsInnerTests.cs
 src/Zernio.Test/Model/WhatsAppCarouselComponentTests.cs
 src/Zernio.Test/Model/WhatsAppCommerceSettingsTests.cs
+src/Zernio.Test/Model/WhatsAppConnectWarningTests.cs
 src/Zernio.Test/Model/WhatsAppContactIdentityTests.cs
 src/Zernio.Test/Model/WhatsAppConversationalAutomationCommandsInnerTests.cs
 src/Zernio.Test/Model/WhatsAppConversationalAutomationTests.cs
@@ -13176,6 +13178,7 @@ src/Zernio/Model/WhatsAppCarouselCardComponent.cs
 src/Zernio/Model/WhatsAppCarouselComponent.cs
 src/Zernio/Model/WhatsAppCarouselComponentCardsInner.cs
 src/Zernio/Model/WhatsAppCommerceSettings.cs
+src/Zernio/Model/WhatsAppConnectWarning.cs
 src/Zernio/Model/WhatsAppContactIdentity.cs
 src/Zernio/Model/WhatsAppConversationalAutomation.cs
 src/Zernio/Model/WhatsAppConversationalAutomationCommandsInner.cs
