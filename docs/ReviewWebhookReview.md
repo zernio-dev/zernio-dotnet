@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **CreatedAt** | **DateTime** |  | 
 **HasReply** | **bool** | Whether the connected account has replied to this review. | 
 **Reply** | [**ReviewWebhookReviewReply**](ReviewWebhookReviewReply.md) |  | [optional] 
+**Replies** | [**List&lt;ReviewWebhookReviewRepliesInner&gt;**](ReviewWebhookReviewRepliesInner.md) | Facebook only: every comment on the review, the Page&#39;s own replies and the reviewer&#39;s answers alike, in thread order (each top-level comment, oldest first, followed by its answers).  Up to 25 top-level comments and 25 answers to each. reply is the first top-level comment of the Page. Empty on review.new. Absent on Google Business Profile. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
