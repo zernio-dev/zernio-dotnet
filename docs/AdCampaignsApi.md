@@ -290,7 +290,7 @@ catch (ApiException e)
 
 <a id="attachadgroupassets"></a>
 # **AttachAdGroupAssets**
-> AttachAdGroupAssets201Response AttachAdGroupAssets (string adSetId, AttachCampaignAssetsRequest attachCampaignAssetsRequest)
+> AttachAdGroupAssets201Response AttachAdGroupAssets (string adSetId, AttachAdGroupAssetsRequest attachAdGroupAssetsRequest)
 
 Attach ad-group assets
 
@@ -321,12 +321,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdCampaignsApi(httpClient, config, httpClientHandler);
             var adSetId = "adSetId_example";  // string | Numeric Google platform id.
-            var attachCampaignAssetsRequest = new AttachCampaignAssetsRequest(); // AttachCampaignAssetsRequest | 
+            var attachAdGroupAssetsRequest = new AttachAdGroupAssetsRequest(); // AttachAdGroupAssetsRequest | 
 
             try
             {
                 // Attach ad-group assets
-                AttachAdGroupAssets201Response result = apiInstance.AttachAdGroupAssets(adSetId, attachCampaignAssetsRequest);
+                AttachAdGroupAssets201Response result = apiInstance.AttachAdGroupAssets(adSetId, attachAdGroupAssetsRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -347,7 +347,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Attach ad-group assets
-    ApiResponse<AttachAdGroupAssets201Response> response = apiInstance.AttachAdGroupAssetsWithHttpInfo(adSetId, attachCampaignAssetsRequest);
+    ApiResponse<AttachAdGroupAssets201Response> response = apiInstance.AttachAdGroupAssetsWithHttpInfo(adSetId, attachAdGroupAssetsRequest);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -365,7 +365,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **adSetId** | **string** | Numeric Google platform id. |  |
-| **attachCampaignAssetsRequest** | [**AttachCampaignAssetsRequest**](AttachCampaignAssetsRequest.md) |  |  |
+| **attachAdGroupAssetsRequest** | [**AttachAdGroupAssetsRequest**](AttachAdGroupAssetsRequest.md) |  |  |
 
 ### Return type
 
@@ -401,7 +401,7 @@ catch (ApiException e)
 
 Attach campaign assets
 
-Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical). 
+Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign's business name and logo to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).  `businessName` and `businessLogo` are attached after that as the campaign's `BUSINESS_NAME` and `BUSINESS_LOGO` assets, with the same checks as `POST /v1/ads/create`. Google may refuse them (advertiser verification, policy):  - When anything else in the request was attached, a refused one is listed in `warnings` (`business_name_not_attached:`, `business_logo_not_attached:`). - When nothing was attached, the request answers `422 invalid_field_value`. - Read their approval status with GET and remove them with DELETE on this path. 
 
 ### Example
 ```csharp
@@ -497,6 +497,7 @@ catch (ApiException e)
 | **403** | Ads access is required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | Nothing was attached: the business name or logo, the only assets sent, was refused (&#x60;invalid_field_value&#x60;, &#x60;param&#x60; names the field). |  -  |
 | **429** | Google Ads operations budget or platform quota exhausted. |  -  |
 | **501** | Only supported on Google Ads. |  -  |
 

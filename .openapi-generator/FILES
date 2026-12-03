@@ -292,6 +292,7 @@ docs/AssignPageUserRequest.md
 docs/AssignTrackingTagUser200Response.md
 docs/AssignTrackingTagUserRequest.md
 docs/AttachAdGroupAssets201Response.md
+docs/AttachAdGroupAssetsRequest.md
 docs/AttachAdLabel200Response.md
 docs/AttachBrandedCallingNumbersRequest.md
 docs/AttachBrandedCallingNumbersRequestSignature.md
@@ -4796,6 +4797,7 @@ src/Zernio.Test/Model/AssignPageUserRequestTests.cs
 src/Zernio.Test/Model/AssignTrackingTagUser200ResponseTests.cs
 src/Zernio.Test/Model/AssignTrackingTagUserRequestTests.cs
 src/Zernio.Test/Model/AttachAdGroupAssets201ResponseTests.cs
+src/Zernio.Test/Model/AttachAdGroupAssetsRequestTests.cs
 src/Zernio.Test/Model/AttachAdLabel200ResponseTests.cs
 src/Zernio.Test/Model/AttachBrandedCallingNumbersRequestSignatureTests.cs
 src/Zernio.Test/Model/AttachBrandedCallingNumbersRequestTests.cs
@@ -9239,6 +9241,7 @@ src/Zernio/Model/AssignPageUserRequest.cs
 src/Zernio/Model/AssignTrackingTagUser200Response.cs
 src/Zernio/Model/AssignTrackingTagUserRequest.cs
 src/Zernio/Model/AttachAdGroupAssets201Response.cs
+src/Zernio/Model/AttachAdGroupAssetsRequest.cs
 src/Zernio/Model/AttachAdLabel200Response.cs
 src/Zernio/Model/AttachBrandedCallingNumbersRequest.cs
 src/Zernio/Model/AttachBrandedCallingNumbersRequestSignature.cs
