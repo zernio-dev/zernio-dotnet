@@ -6,6 +6,7 @@ Campaign with nested ad sets and rolled-up metrics
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Results** | **Dictionary&lt;string, decimal&gt;** | Only with &#x60;results&#x3D;true&#x60;. The values you sent for this campaign over the range, plus each formula they allow, by metric key. A metric with no value is absent. | [optional] 
+**ResultStates** | **Dictionary&lt;string, AdTreeCampaign.InnerEnum&gt;** | Only with &#x60;results&#x3D;true&#x60;, on a Google campaign. Why a formula that reads Google Ads per-conversion-action values has no value in &#x60;results&#x60;, by metric key:  - &#x60;loading&#x60;: those values are still syncing for the range. They usually land within minutes of saving the formula. - &#x60;before_history&#x60;: the range starts more than 90 days ago, and those values are not stored for it.  | [optional] 
 **PlatformCampaignId** | **string** |  | [optional] 
 **Platform** | **string** |  | [optional] 
 **CampaignName** | **string** |  | [optional] 

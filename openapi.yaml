@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261203.91811",
+    "version": "1.20261203.94049",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -50418,6 +50418,20 @@
               "sales": 4,
               "cac_percent": 31.2,
               "cost_per_sale": 608.5
+            }
+          },
+          "resultStates": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "loading",
+                "before_history"
+              ]
+            },
+            "description": "Only with `results=true`, on a Google campaign. Why a formula that reads Google Ads per-conversion-action values has no value in `results`, by metric key:\n\n- `loading`: those values are still syncing for the range. They usually land within minutes of saving the formula.\n- `before_history`: the range starts more than 90 days ago, and those values are not stored for it.\n",
+            "example": {
+              "signup_roas": "loading"
             }
           },
           "platformCampaignId": {
