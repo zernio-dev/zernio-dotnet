@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261204.84908",
+    "version": "1.20261204.94651",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -98439,7 +98439,7 @@
           "Accounts"
         ],
         "summary": "Move account to another profile",
-        "description": "Moves a connected account to a different profile owned by the same\nuser. The target profile must belong to the same user as the account.\n\nFor API keys restricted to specific profiles, BOTH the source account's\ncurrent profile AND the target profile must be in the key's allowed set.\nCalls with a target profile outside the key's scope return 403.\n",
+        "description": "Moves a connected account to a different profile of the same team (in\nthe active workspace, when the request has one). The target profile can\nbe any profile of that team, not only one created by the account's owner.\n\nFor API keys restricted to specific profiles, BOTH the source account's\ncurrent profile AND the target profile must be in the key's allowed set.\nCalls with a target profile outside the key's scope return 403.\n",
         "parameters": [
           {
             "name": "accountId",
@@ -98462,7 +98462,7 @@
                 "properties": {
                   "profileId": {
                     "type": "string",
-                    "description": "Target profile ID (must be a valid ObjectId and owned by the same user as the account)."
+                    "description": "Target profile ID (must be a valid ObjectId and a profile of the same team as the account)."
                   }
                 }
               },
