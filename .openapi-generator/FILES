@@ -779,6 +779,8 @@ docs/ConnectBlueskyCredentials200Response.md
 docs/ConnectBlueskyCredentialsRequest.md
 docs/ConnectChargebeeCredentials200Response.md
 docs/ConnectChargebeeCredentialsRequest.md
+docs/ConnectCriteoAdsCredentials200Response.md
+docs/ConnectCriteoAdsCredentialsRequest.md
 docs/ConnectCustomDomain.md
 docs/ConnectCustomDomainRecordsInner.md
 docs/ConnectCustomEndpointCredentials200Response.md
@@ -5343,6 +5345,8 @@ src/Zernio.Test/Model/ConnectBlueskyCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectBlueskyCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectChargebeeCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectChargebeeCredentialsRequestTests.cs
+src/Zernio.Test/Model/ConnectCriteoAdsCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectCriteoAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectCustomDomainRecordsInnerTests.cs
 src/Zernio.Test/Model/ConnectCustomDomainTests.cs
 src/Zernio.Test/Model/ConnectCustomEndpointCredentials200ResponseTests.cs
@@ -9859,6 +9863,8 @@ src/Zernio/Model/ConnectBlueskyCredentials200Response.cs
 src/Zernio/Model/ConnectBlueskyCredentialsRequest.cs
 src/Zernio/Model/ConnectChargebeeCredentials200Response.cs
 src/Zernio/Model/ConnectChargebeeCredentialsRequest.cs
+src/Zernio/Model/ConnectCriteoAdsCredentials200Response.cs
+src/Zernio/Model/ConnectCriteoAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectCustomDomain.cs
 src/Zernio/Model/ConnectCustomDomainRecordsInner.cs
 src/Zernio/Model/ConnectCustomEndpointCredentials200Response.cs

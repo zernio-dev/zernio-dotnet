@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261204.181741
+  version: 1.20261204.191031
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -15774,6 +15774,7 @@ paths:
           - snapchatads
           - taboolaads
           - outbrainads
+          - criteoads
           - klaviyo
           - attentive
           - mailchimp
@@ -25641,6 +25642,54 @@ paths:
           description: This profile already has another Outbrain marketer connected
             (code profile_platform_conflict).
       summary: Connect an Outbrain marketer
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+  /v1/connect/criteo-ads/credentials:
+    post:
+      description: |
+        Connect a Criteo partner by its partner id, the account your Criteo OneTag sets. Criteo's server-to-server website events endpoint takes no credential, so nothing secret is stored and nothing is checked with Criteo.
+
+        The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the person's `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. `Purchase`, `AddToCart`, `InitiateCheckout`, `AddPaymentInfo`, `ViewContent` and `PageView` are sent as Criteo's events; any other name is refused.
+
+        Criteo does not dedupe a server event against the same event from the browser OneTag, so send each event one way only. Your Criteo representative may need to turn on server-to-server events for the partner.
+
+        Requires the Ads add-on.
+      operationId: connectCriteoAdsCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              criteoPartnerId: "12345"
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectCriteoAdsCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                accountId: 6507a1b2c3d4e5f6a7b8c9d0
+                criteoPartnerId: "12345"
+                accountName: Criteo partner 12345
+              schema:
+                $ref: "#/components/schemas/connectCriteoAdsCredentials_200_response"
+          description: Criteo partner connected
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Ads add-on required.
+        "409":
+          description: This profile already has another Criteo partner connected (code
+            profile_platform_conflict).
+      summary: Connect a Criteo partner
       tags:
       - Connect
       x-resource-group: accounts
@@ -83638,6 +83687,7 @@ paths:
         - Snapchat (`snapchatads`) via the Snapchat Conversions API (`POST https://tr.snapchat.com/v3/{pixelId}/events`)
         - Taboola (`taboolaads`) via its S2S postback (`GET https://trc.taboola.com/actions-handler/log/3/s2s-action`), one request per event
         - Outbrain (`outbrainads`) via its S2S pixel (`GET https://tr.outbrain.com/unifiedPixel`), one request per event
+        - Criteo (`criteoads`) via its S2S website events endpoint (`POST https://widget.criteo.com/m/event`), one request per event
         - Klaviyo (`klaviyo`) via the Events API (`POST https://a.klaviyo.com/api/events`)
         - Attentive (`attentive`) via the eCommerce and Custom Events APIs
         - Impact (`impact`) via the Conversions API (`POST /Advertisers/{AccountSID}/Conversions`)
@@ -83666,6 +83716,8 @@ paths:
         - Snapchat: the connection's Snap Pixel ID, e.g. `1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d`. Each event needs an `email`, a `phone`, or `ipAddress` plus `userAgent`; website events also need `sourceUrl`. With `testCode`, events go to Snap's validate endpoint and are not recorded.
         - Taboola: the connection's numeric Taboola Account ID, e.g. `1234567`. Each event needs `clickIds.tblci`. `eventName` is sent as is and must equal the Event Name of a conversion rule in Realize (case-sensitive). Taboola has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Outbrain: the connection's Outbrain marketer id, e.g. `00f4b02153ee75f3c9dc4fc128ab0419ab`. Each event needs `clickIds.ob_click_id`. `eventName` is sent as is and must equal the name of an Event-Based Conversion in Amplify (case-sensitive). Outbrain has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
+        - Criteo: the connection's numeric Criteo partner id, e.g. `12345`. Each event needs an `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. Criteo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
+        - Criteo events: `Purchase` is `trackTransaction`, `AddToCart` `addToCart`, `InitiateCheckout` `beginCheckout`, `AddPaymentInfo` `addPaymentInfo`, `ViewContent` `viewItem`, `PageView` `viewPage`; any other name is refused. `Purchase`, `AddToCart` and `InitiateCheckout` need `items` with `id` and `price`.
         - Klaviyo: the connection's Klaviyo account id. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`; `eventId` is the `unique_id`. Klaviyo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Klaviyo metrics: `Purchase` is `Placed Order`, `InitiateCheckout` `Started Checkout`, `ViewContent` `Viewed Product`, `AddToCart` `Added to Cart`; any other name is a metric of that name.
         - Attentive: the connection's Attentive company id. `Purchase`, `AddToCart` and `ViewContent` with priced `items` go to the eCommerce endpoints; every other event goes out as a custom event named `eventName`. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`. A `testCode` is refused.
@@ -84216,7 +84268,13 @@ paths:
 
         Sets `biddable` on one or more account-default goals, addressed by category and
         origin, in one mutate. Campaigns that use account-level goals
-        (`goalConfigLevel: CUSTOMER`) follow the change. Returns the re-read goal list.
+        (`goalConfigLevel: CUSTOMER`) follow the change.
+
+        Google reports a goal `category` or `origin` newer than the Google Ads API version Zernio uses as `UNKNOWN`. Such a goal cannot be changed through the API.
+
+        Sending it in `goals` (or sending `UNSPECIFIED`) is a 400 naming that goal, before Google is called. Leave it out and change it in Google Ads.
+
+        Returns the re-read goal list.
       operationId: updateAdConversionGoals
       requestBody:
         content:
@@ -84725,6 +84783,7 @@ paths:
       - snapchatads
       - taboolaads
       - outbrainads
+      - criteoads
       - klaviyo
       - attentive
       - mailchimp
@@ -84847,6 +84906,7 @@ paths:
       - snapchatads
       - taboolaads
       - outbrainads
+      - criteoads
       - klaviyo
       - attentive
       - mailchimp
@@ -85579,6 +85639,7 @@ paths:
       - snapchatads
       - taboolaads
       - outbrainads
+      - criteoads
       - klaviyo
       - attentive
       - mailchimp
@@ -86425,6 +86486,10 @@ paths:
         - point the campaign at a custom conversion goal
 
         `customConversionGoalId: null` clears it. Google refuses that (400) while the campaign stays at CAMPAIGN level with no biddable goals, so send `goalConfigLevel: CUSTOMER` with it to fall back to the account goals.
+
+        Google reports a goal `category` or `origin` newer than the Google Ads API version Zernio uses as `UNKNOWN`. Such a goal cannot be changed through the API.
+
+        Sending it in `goals` (or sending `UNSPECIFIED`) is a 400 naming that goal, before Google is called. Leave it out and change it in Google Ads.
 
         Returns the re-read campaign goals.
       operationId: updateCampaignConversionGoals
@@ -135713,6 +135778,7 @@ components:
           - snapchatads
           - taboolaads
           - outbrainads
+          - criteoads
           - klaviyo
           - attentive
           - mailchimp
@@ -176728,6 +176794,43 @@ components:
         accountId:
           type: string
         outbrainMarketerId:
+          type: string
+        accountName:
+          type: string
+        redirectUrl:
+          type: string
+    connectCriteoAdsCredentials_request:
+      properties:
+        criteoPartnerId:
+          description: "Criteo partner id, digits only: the account your OneTag sets."
+          type: string
+        name:
+          description: Optional display name for the partner.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        state:
+          description: Optional state passthrough for the connect flow.
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - criteoPartnerId
+      - profileId
+    connectCriteoAdsCredentials_200_response:
+      example:
+        accountId: accountId
+        redirectUrl: redirectUrl
+        accountName: accountName
+        criteoPartnerId: criteoPartnerId
+      properties:
+        accountId:
+          type: string
+        criteoPartnerId:
           type: string
         accountName:
           type: string
@@ -239833,6 +239936,7 @@ components:
           - snapchatads
           - taboolaads
           - outbrainads
+          - criteoads
           - googleanalytics
           - klaviyo
           - attentive
@@ -240953,6 +241057,7 @@ components:
           - snapchatads
           - taboolaads
           - outbrainads
+          - criteoads
           - googleanalytics
           - klaviyo
           - attentive
@@ -242611,6 +242716,7 @@ components:
           - snapchatads
           - taboolaads
           - outbrainads
+          - criteoads
           - googleanalytics
           - klaviyo
           - attentive
@@ -243815,7 +243921,7 @@ components:
       properties:
         id:
           description: |
-            Destination identifier. Meta: pixel ID. Google:
+            Identifier. Meta: pixel ID. Google:
             conversion action resource name. LinkedIn:
             numeric conversion rule ID. OpenAI Ads: pixel wire
             id. Reddit: pixel id (`a2_...`). Microsoft
@@ -243823,7 +243929,8 @@ components:
             or `accounts/{id}/uetTags/{id}`.
             X Ads: pixel event id (`tw-...`). Snapchat:
             Snap Pixel ID (a UUID). Taboola: numeric
-            Account ID. Outbrain: marketer id.
+            Account ID. Outbrain: marketer id. Criteo:
+            partner id.
           type: string
         name:
           type: string
@@ -243915,6 +244022,7 @@ components:
           - snapchatads
           - taboolaads
           - outbrainads
+          - criteoads
           - googleanalytics
           - klaviyo
           - attentive
