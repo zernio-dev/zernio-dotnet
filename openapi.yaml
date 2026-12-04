@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261204.94651",
+    "version": "1.20261204.113044",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -217859,7 +217859,7 @@
                   },
                   "callToAction": {
                     "type": "string",
-                    "description": "CTA button label. Non-messaging CTAs require `linkUrl`.\nWHATSAPP_MESSAGE, MESSAGE_PAGE, and INSTAGRAM_MESSAGE do not\nrequire a URL and reject linkUrl.\n\n**Meta**: the CTA enum of POST /v1/ads/create plus\n`VIEW_INSTAGRAM_PROFILE`, `WHATSAPP_MESSAGE`, `MESSAGE_PAGE`,\nand `INSTAGRAM_MESSAGE`. VIEW_INSTAGRAM_PROFILE requires linkUrl;\nthe messaging CTAs select their destination automatically.\n\n**Meta** `GET_DIRECTIONS` is a 400: Meta opens that button on a map location,\nand a boost's only button link is `linkUrl`, a website. Create the ad\nwith POST /v1/ads/create and `callToActionLink` instead.\n\n**TikTok**: pass-through to `call_to_action` on the Spark Ad creative; the\nplatform validates the value. See TikTok's \"Enumeration - Call-to-Action\".\n"
+                    "description": "CTA button label. Non-messaging CTAs require `linkUrl`.\nWHATSAPP_MESSAGE, MESSAGE_PAGE, and INSTAGRAM_MESSAGE do not\nrequire a URL and reject linkUrl.\n\n**Meta**: the CTA enum of POST /v1/ads/create plus\n`VIEW_INSTAGRAM_PROFILE`, `WHATSAPP_MESSAGE`, `MESSAGE_PAGE`,\nand `INSTAGRAM_MESSAGE`. VIEW_INSTAGRAM_PROFILE requires linkUrl;\nthe messaging CTAs select their destination automatically.\n\n**Meta** `GET_DIRECTIONS` is a 400: Meta opens that button on a map location,\nand a boost's only button link is `linkUrl`, a website. Create the ad\nwith POST /v1/ads/create and `callToActionLink` instead.\n\n**Meta** with `leadGenFormId`: the form's button, no `linkUrl` needed. One of\n`APPLY_NOW`, `DOWNLOAD`, `GET_QUOTE`, `LEARN_MORE`, `SIGN_UP`, `SUBSCRIBE`\n(400 otherwise); omitted is `SIGN_UP`.\n\n**TikTok**: pass-through to `call_to_action` on the Spark Ad creative; the\nplatform validates the value. See TikTok's \"Enumeration - Call-to-Action\".\n"
                   },
                   "sparkAuthCode": {
                     "type": "string",
@@ -217976,7 +217976,7 @@
                   },
                   "leadGenFormId": {
                     "type": "string",
-                    "description": "Lead Gen form ID to attach to the boosted ad's creative. REQUIRED when `goal` is `lead_generation`; ignored for other goals.\n\n- Meta: the leadgen_forms ID (create one via POST /v1/ads/lead-forms).\n- LinkedIn: the adForm ID (create one via POST /v1/ads/lead-forms with a LinkedIn account). The creative's `leadgenCallToAction.destination` is set to `urn:li:adForm:{id}`.\n- Reddit: rejected with 400 on every goal (Reddit retired its native lead forms)."
+                    "description": "Lead Gen form ID to attach to the boosted ad's creative. REQUIRED when `goal` is `lead_generation`; ignored for other goals.\n\n- Meta: the leadgen_forms ID (create one via POST /v1/ads/lead-forms). The ad set runs on the form, so `optimizationGoal: OFFSITE_CONVERSIONS`, sent or implied by `goal` `conversions` or `lead_conversion`, is a 400 on a new boost (Meta refuses it, 100/2446814); a \"Website and instant forms\" ad is made with POST /v1/ads/create.\n- LinkedIn: the adForm ID (create one via POST /v1/ads/lead-forms with a LinkedIn account). The creative's `leadgenCallToAction.destination` is set to `urn:li:adForm:{id}`.\n- Reddit: rejected with 400 on every goal (Reddit retired its native lead forms)."
                   },
                   "status": {
                     "type": "string",
