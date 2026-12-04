@@ -8,35 +8,54 @@ All URIs are relative to *https://zernio.com/api*
 | [**AddAccountCallouts**](AdAccountsApi.md#addaccountcallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts |
 | [**AddAccountSitelinks**](AdAccountsApi.md#addaccountsitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks |
 | [**AddAccountStructuredSnippets**](AdAccountsApi.md#addaccountstructuredsnippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets |
+| [**AskManagedAdsOwner**](AdAccountsApi.md#askmanagedadsowner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application |
 | [**AssignAdAccountUser**](AdAccountsApi.md#assignadaccountuser) | **POST** /v1/ads/accounts/users | Assign a user to an ad account |
 | [**AssignPageUser**](AdAccountsApi.md#assignpageuser) | **POST** /v1/ads/page-users | Assign a user to a Page |
 | [**AttachAdLabel**](AdAccountsApi.md#attachadlabel) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
+| [**ChangeManagedAdsContactEmail**](AdAccountsApi.md#changemanagedadscontactemail) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
+| [**CheckManagedAdAccountPage**](AdAccountsApi.md#checkmanagedadaccountpage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
+| [**CheckManagedMerchantCenter**](AdAccountsApi.md#checkmanagedmerchantcenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
+| [**CloseManagedAdAccount**](AdAccountsApi.md#closemanagedadaccount) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
+| [**ConnectManagedAdAccountPage**](AdAccountsApi.md#connectmanagedadaccountpage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio |
 | [**CreateAdAccount**](AdAccountsApi.md#createadaccount) | **POST** /v1/ads/accounts | Create ad account |
 | [**CreateAdLabel**](AdAccountsApi.md#createadlabel) | **POST** /v1/ads/labels | Create a Google Ads label |
 | [**CreateAdNegativeKeywordList**](AdAccountsApi.md#createadnegativekeywordlist) | **POST** /v1/ads/accounts/negative-keyword-lists | Create a negative keyword list |
 | [**CreateCustomConversion**](AdAccountsApi.md#createcustomconversion) | **POST** /v1/accounts/{accountId}/custom-conversions | Create custom conversion |
 | [**CreateHighDemandPeriod**](AdAccountsApi.md#createhighdemandperiod) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase |
+| [**CreateManagedAdAccountPagePortfolio**](AdAccountsApi.md#createmanagedadaccountpageportfolio) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page |
+| [**CreateManagedAdsDocumentUpload**](AdAccountsApi.md#createmanagedadsdocumentupload) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document |
+| [**CreateManagedAdsEnrollment**](AdAccountsApi.md#createmanagedadsenrollment) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio |
 | [**CreateValueRuleSet**](AdAccountsApi.md#createvalueruleset) | **POST** /v1/ads/value-rule-sets | Create a value rule set |
+| [**CreateZernioManagedAdAccount**](AdAccountsApi.md#createzerniomanagedadaccount) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio |
 | [**DeleteAdComment**](AdAccountsApi.md#deleteadcomment) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment |
 | [**DeleteAdNegativeKeywordList**](AdAccountsApi.md#deleteadnegativekeywordlist) | **DELETE** /v1/ads/accounts/negative-keyword-lists/{listId} | Delete a negative keyword list |
 | [**DeleteValueRuleSet**](AdAccountsApi.md#deletevalueruleset) | **DELETE** /v1/ads/value-rule-sets/{valueRuleSetId} | Delete a value rule set |
 | [**DetachAdLabel**](AdAccountsApi.md#detachadlabel) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label |
+| [**DisputeManagedAdReview**](AdAccountsApi.md#disputemanagedadreview) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad |
 | [**EditAdNegativeKeywordListKeywords**](AdAccountsApi.md#editadnegativekeywordlistkeywords) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords |
 | [**GetAdAccountBilling**](AdAccountsApi.md#getadaccountbilling) | **GET** /v1/ads/accounts/billing | Get ad account billing |
 | [**GetAdAccountFinance**](AdAccountsApi.md#getadaccountfinance) | **GET** /v1/ads/accounts/finance | Ad account finances |
 | [**GetAdAccountHealth**](AdAccountsApi.md#getadaccounthealth) | **GET** /v1/ads/accounts/health | Check an ad account before creating ads |
 | [**GetAdAccountHierarchy**](AdAccountsApi.md#getadaccounthierarchy) | **GET** /v1/ads/accounts/hierarchy | Get manager account hierarchy |
 | [**GetAdAccountLiveEntities**](AdAccountsApi.md#getadaccountliveentities) | **GET** /v1/ads/accounts/live | Read an ad account&#39;s campaigns and ad sets live |
+| [**GetAdBudget**](AdAccountsApi.md#getadbudget) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio |
 | [**GetAdComments**](AdAccountsApi.md#getadcomments) | **GET** /v1/ads/{adId}/comments | List comments on an ad |
 | [**GetAdNegativeKeywordList**](AdAccountsApi.md#getadnegativekeywordlist) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list |
+| [**GetAdSpendStatement**](AdAccountsApi.md#getadspendstatement) | **GET** /v1/ads/spend-statement | Get the ad spend statement |
 | [**GetAdsActivityLog**](AdAccountsApi.md#getadsactivitylog) | **GET** /v1/ads/activity | Ad account change / audit log |
 | [**GetDsaDefaults**](AdAccountsApi.md#getdsadefaults) | **GET** /v1/ads/dsa-defaults | Get ad account DSA defaults |
 | [**GetDsaRecommendations**](AdAccountsApi.md#getdsarecommendations) | **GET** /v1/ads/dsa-recommendations | Get DSA recommendations |
 | [**GetIosFourteenCampaignLimits**](AdAccountsApi.md#getiosfourteencampaignlimits) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits |
+| [**GetManagedAdAccountPage**](AdAccountsApi.md#getmanagedadaccountpage) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio |
+| [**GetManagedAdsCapabilities**](AdAccountsApi.md#getmanagedadscapabilities) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run |
+| [**GetManagedAdsEnrollment**](AdAccountsApi.md#getmanagedadsenrollment) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio |
+| [**GetManagedAppAuthorization**](AdAccountsApi.md#getmanagedappauthorization) | **GET** /v1/ads/managed/app-authorization | Check a Meta app&#39;s authorization of an ad account by Zernio |
+| [**GetManagedMerchantCenter**](AdAccountsApi.md#getmanagedmerchantcenter) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio |
 | [**GetValueRuleSet**](AdAccountsApi.md#getvalueruleset) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set |
 | [**HideAdComment**](AdAccountsApi.md#hideadcomment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment |
 | [**InviteAdAccountToManager**](AdAccountsApi.md#inviteadaccounttomanager) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager |
 | [**InviteAdAccountUser**](AdAccountsApi.md#inviteadaccountuser) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email |
+| [**KeepManagedAdAccount**](AdAccountsApi.md#keepmanagedadaccount) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio |
 | [**ListAccountCallAssets**](AdAccountsApi.md#listaccountcallassets) | **GET** /v1/ads/accounts/call-assets | List account call assets |
 | [**ListAccountCallouts**](AdAccountsApi.md#listaccountcallouts) | **GET** /v1/ads/accounts/callouts | List account callouts |
 | [**ListAccountSitelinks**](AdAccountsApi.md#listaccountsitelinks) | **GET** /v1/ads/accounts/sitelinks | List account sitelinks |
@@ -54,11 +73,15 @@ All URIs are relative to *https://zernio.com/api*
 | [**ListAdvertisableApplications**](AdAccountsApi.md#listadvertisableapplications) | **GET** /v1/ads/advertisable-applications | List advertisable apps |
 | [**ListCustomConversions**](AdAccountsApi.md#listcustomconversions) | **GET** /v1/accounts/{accountId}/custom-conversions | List custom conversions |
 | [**ListHighDemandPeriods**](AdAccountsApi.md#listhighdemandperiods) | **GET** /v1/ads/high-demand-periods | List high-demand periods |
+| [**ListManagedAdReviews**](AdAccountsApi.md#listmanagedadreviews) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads |
 | [**ListMetaBusinessUsers**](AdAccountsApi.md#listmetabusinessusers) | **GET** /v1/ads/businesses/users | Business users |
 | [**ListMetaBusinesses**](AdAccountsApi.md#listmetabusinesses) | **GET** /v1/ads/businesses | Businesses list |
 | [**ListPageUsers**](AdAccountsApi.md#listpageusers) | **GET** /v1/ads/page-users | Page users of a business |
 | [**ListTikTokAdPixels**](AdAccountsApi.md#listtiktokadpixels) | **GET** /v1/ads/pixels | List TikTok ad pixels |
 | [**ListValueRuleSets**](AdAccountsApi.md#listvaluerulesets) | **GET** /v1/ads/value-rule-sets | List value rule sets |
+| [**PauseManagedAdAccount**](AdAccountsApi.md#pausemanagedadaccount) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio |
+| [**PrefillManagedAdsEnrollment**](AdAccountsApi.md#prefillmanagedadsenrollment) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry |
+| [**RecheckManagedAdReview**](AdAccountsApi.md#recheckmanagedadreview) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad |
 | [**RemoveAccountCallAsset**](AdAccountsApi.md#removeaccountcallasset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset |
 | [**RemoveAccountCallout**](AdAccountsApi.md#removeaccountcallout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout |
 | [**RemoveAccountSitelink**](AdAccountsApi.md#removeaccountsitelink) | **DELETE** /v1/ads/accounts/sitelinks | Remove account sitelink |
@@ -68,8 +91,13 @@ All URIs are relative to *https://zernio.com/api*
 | [**RemovePageUser**](AdAccountsApi.md#removepageuser) | **DELETE** /v1/ads/page-users | Remove a user from a Page |
 | [**ReplaceAdNegativeKeywordListKeywords**](AdAccountsApi.md#replaceadnegativekeywordlistkeywords) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords |
 | [**ReplyToAdComment**](AdAccountsApi.md#replytoadcomment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
+| [**ResendManagedAdsVerification**](AdAccountsApi.md#resendmanagedadsverification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
+| [**ResumeManagedAdAccount**](AdAccountsApi.md#resumemanagedadaccount) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
 | [**RevokeAdAccountUserInvitation**](AdAccountsApi.md#revokeadaccountuserinvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
+| [**SetManagedAdAccountMonthlyCap**](AdAccountsApi.md#setmanagedadaccountmonthlycap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio |
 | [**SetUpAdAccountBilling**](AdAccountsApi.md#setupadaccountbilling) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing) |
+| [**StartManagedMerchantCenter**](AdAccountsApi.md#startmanagedmerchantcenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio |
+| [**StopManagedAdAccountSpend**](AdAccountsApi.md#stopmanagedadaccountspend) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio |
 | [**UpdateAccountCallAssets**](AdAccountsApi.md#updateaccountcallassets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets |
 | [**UpdateAccountCallouts**](AdAccountsApi.md#updateaccountcallouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts |
 | [**UpdateAccountSitelinks**](AdAccountsApi.md#updateaccountsitelinks) | **PUT** /v1/ads/accounts/sitelinks | Update account sitelinks |
@@ -78,7 +106,9 @@ All URIs are relative to *https://zernio.com/api*
 | [**UpdateAdAccountManagerLink**](AdAccountsApi.md#updateadaccountmanagerlink) | **PATCH** /v1/ads/accounts/manager-links | Accept, decline, cancel or end a manager link |
 | [**UpdateAdLabel**](AdAccountsApi.md#updateadlabel) | **PATCH** /v1/ads/labels/{labelId} | Update a Google Ads label |
 | [**UpdateAdNegativeKeywordList**](AdAccountsApi.md#updateadnegativekeywordlist) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list |
+| [**UpdateManagedAdsEnrollment**](AdAccountsApi.md#updatemanagedadsenrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application |
 | [**UpdateValueRuleSet**](AdAccountsApi.md#updatevalueruleset) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
+| [**VerifyManagedAdsContactEmail**](AdAccountsApi.md#verifymanagedadscontactemail) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
 | [**WithdrawAdAccountUserInvitationApproval**](AdAccountsApi.md#withdrawadaccountuserinvitationapproval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 
 <a id="addaccountcallassets"></a>
@@ -501,6 +531,104 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="askmanagedadsowner"></a>
+# **AskManagedAdsOwner**
+> AskManagedAdsOwner200Response AskManagedAdsOwner ()
+
+Ask an owner to finish the application
+
+Emails the workspace's owner and billing admins a link to finish the application for ad accounts by Zernio, which needs someone who manages billing. Any member may ask (not with a profile-scoped key). `asked` is the number of emails sent; a person asked in the last day is skipped.  ### Errors  - 409 `invalid_resource_state`: the application is already submitted or approved, or nobody else could be asked (you manage billing, so finish it yourself). - 429 `rate_limited`: once an hour per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class AskManagedAdsOwnerExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+
+            try
+            {
+                // Ask an owner to finish the application
+                AskManagedAdsOwner200Response result = apiInstance.AskManagedAdsOwner();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.AskManagedAdsOwner: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the AskManagedAdsOwnerWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ask an owner to finish the application
+    ApiResponse<AskManagedAdsOwner200Response> response = apiInstance.AskManagedAdsOwnerWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.AskManagedAdsOwnerWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**AskManagedAdsOwner200Response**](AskManagedAdsOwner200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The emails were sent |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: already submitted or approved, or nobody else to ask. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: the workspace&#39;s owners were asked less than an hour ago. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="assignadaccountuser"></a>
 # **AssignAdAccountUser**
 > AssignAdAccountUser201Response AssignAdAccountUser (AssignAdAccountUserRequest assignAdAccountUserRequest)
@@ -814,6 +942,530 @@ catch (ApiException e)
 | **404** | Label not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="changemanagedadscontactemail"></a>
+# **ChangeManagedAdsContactEmail**
+> UpdateManagedAdsEnrollment200Response ChangeManagedAdsContactEmail (ChangeManagedAdsContactEmailRequest changeManagedAdsContactEmailRequest)
+
+Change the application's contact email
+
+Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website's domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 `invalid_field_value` on `contactEmail`: not on the website's domain, or already the contact email (ask for a new code instead). - 409 `invalid_resource_state`: the application is not waiting for its email to be confirmed. - 429 `rate_limited`: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ChangeManagedAdsContactEmailExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var changeManagedAdsContactEmailRequest = new ChangeManagedAdsContactEmailRequest(); // ChangeManagedAdsContactEmailRequest | 
+
+            try
+            {
+                // Change the application's contact email
+                UpdateManagedAdsEnrollment200Response result = apiInstance.ChangeManagedAdsContactEmail(changeManagedAdsContactEmailRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.ChangeManagedAdsContactEmail: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ChangeManagedAdsContactEmailWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Change the application's contact email
+    ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.ChangeManagedAdsContactEmailWithHttpInfo(changeManagedAdsContactEmailRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.ChangeManagedAdsContactEmailWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **changeManagedAdsContactEmailRequest** | [**ChangeManagedAdsContactEmailRequest**](ChangeManagedAdsContactEmailRequest.md) |  |  |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application with the new contact email |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the application is not waiting for its email to be confirmed, or it changed meanwhile. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="checkmanagedadaccountpage"></a>
+# **CheckManagedAdAccountPage**
+> ConnectManagedAdAccountPage200Response CheckManagedAdAccountPage (string platform, string managedAdAccountId)
+
+Re-check the Page step now
+
+Runs a pending Page share again now, after a Facebook reconnect or an approval in Business Settings, instead of waiting for the 15-minute re-check.  - 429 `rate_limited`: Zernio checked this Page a moment ago. Try again in a minute.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CheckManagedAdAccountPageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "metaads";  // string | 
+            var managedAdAccountId = "managedAdAccountId_example";  // string | The ad account by Zernio's id.
+
+            try
+            {
+                // Re-check the Page step now
+                ConnectManagedAdAccountPage200Response result = apiInstance.CheckManagedAdAccountPage(platform, managedAdAccountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.CheckManagedAdAccountPage: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CheckManagedAdAccountPageWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Re-check the Page step now
+    ApiResponse<ConnectManagedAdAccountPage200Response> response = apiInstance.CheckManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.CheckManagedAdAccountPageWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **managedAdAccountId** | **string** | The ad account by Zernio&#39;s id. |  |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: checked a moment ago. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="checkmanagedmerchantcenter"></a>
+# **CheckManagedMerchantCenter**
+> StartManagedMerchantCenter200Response CheckManagedMerchantCenter (string platform, string managedAdAccountId)
+
+Check the Merchant Center website now
+
+Checks the website now, after you added the meta tag or the DNS record, and finishes the Merchant Center setup as far as it can: verify, claim, product source, link to the ad account. `lastError` says what stopped it.  - 404 `resource_not_found`: the Merchant Center was not started yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CheckManagedMerchantCenterExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "googleads";  // string | 
+            var managedAdAccountId = "managedAdAccountId_example";  // string | The ad account by Zernio's id.
+
+            try
+            {
+                // Check the Merchant Center website now
+                StartManagedMerchantCenter200Response result = apiInstance.CheckManagedMerchantCenter(platform, managedAdAccountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.CheckManagedMerchantCenter: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CheckManagedMerchantCenterWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Check the Merchant Center website now
+    ApiResponse<StartManagedMerchantCenter200Response> response = apiInstance.CheckManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.CheckManagedMerchantCenterWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **managedAdAccountId** | **string** | The ad account by Zernio&#39;s id. |  |
+
+### Return type
+
+[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="closemanagedadaccount"></a>
+# **CloseManagedAdAccount**
+> SetManagedAdAccountMonthlyCap200Response CloseManagedAdAccount (string accountId)
+
+Close an ad account by Zernio
+
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (`state: settling`, `settlesAt`), then the account closes. Unspent money stays in your balance. Repeating it answers the account as it stands.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CloseManagedAdAccountExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ads account id of the ad account by Zernio.
+
+            try
+            {
+                // Close an ad account by Zernio
+                SetManagedAdAccountMonthlyCap200Response result = apiInstance.CloseManagedAdAccount(accountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.CloseManagedAdAccount: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CloseManagedAdAccountWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Close an ad account by Zernio
+    ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.CloseManagedAdAccountWithHttpInfo(accountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.CloseManagedAdAccountWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is still being created. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="connectmanagedadaccountpage"></a>
+# **ConnectManagedAdAccountPage**
+> ConnectManagedAdAccountPage200Response ConnectManagedAdAccountPage (string platform, string managedAdAccountId, ConnectManagedAdAccountPageRequest? connectManagedAdAccountPageRequest = null)
+
+Connect a Page to a Meta ad account by Zernio
+
+Shares your Facebook Page with Zernio's business portfolio through your own Facebook connection, so the account's ads can run as it.  `approved` at once when Meta allows it; otherwise `pending` with the one step left in `nextAction`. Zernio re-checks a pending share every 15 minutes. `pageId` defaults to the profile's only connected Page.  ### Errors  - 400 `missing_required_field` on `pageId`: more than one Page is connected; name one. - 409 `invalid_resource_state`: the account is still opening or no longer delivers, it already runs ads as another Page or was opened for one (`endAdvertiserId`), or Zernio asked for another Page less than a day ago. - 422 `linked_account_required`: the Page is not connected (Facebook, or Instagram through Facebook Login) on the account's profile. `details.candidates` lists the Pages that are.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ConnectManagedAdAccountPageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "metaads";  // string | 
+            var managedAdAccountId = "managedAdAccountId_example";  // string | The ad account by Zernio's id.
+            var connectManagedAdAccountPageRequest = new ConnectManagedAdAccountPageRequest?(); // ConnectManagedAdAccountPageRequest? |  (optional) 
+
+            try
+            {
+                // Connect a Page to a Meta ad account by Zernio
+                ConnectManagedAdAccountPage200Response result = apiInstance.ConnectManagedAdAccountPage(platform, managedAdAccountId, connectManagedAdAccountPageRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.ConnectManagedAdAccountPage: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ConnectManagedAdAccountPageWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Connect a Page to a Meta ad account by Zernio
+    ApiResponse<ConnectManagedAdAccountPage200Response> response = apiInstance.ConnectManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId, connectManagedAdAccountPageRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.ConnectManagedAdAccountPageWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **managedAdAccountId** | **string** | The ad account by Zernio&#39;s id. |  |
+| **connectManagedAdAccountPageRequest** | [**ConnectManagedAdAccountPageRequest?**](ConnectManagedAdAccountPageRequest?.md) |  | [optional]  |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is still opening or no longer delivers, or another Page is set or was asked for. |  -  |
+| **422** | Code &#x60;linked_account_required&#x60;: the Page is not connected on the account&#39;s profile. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1349,6 +2001,320 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="createmanagedadaccountpageportfolio"></a>
+# **CreateManagedAdAccountPagePortfolio**
+> ConnectManagedAdAccountPage200Response CreateManagedAdAccountPagePortfolio (string platform, string managedAdAccountId, CreateManagedAdAccountPagePortfolioRequest createManagedAdAccountPagePortfolioRequest)
+
+Create a business portfolio for the Page
+
+For a Page outside any business portfolio (`nextAction.type: create_business_portfolio`): Zernio creates a portfolio with your own Facebook connection, named after the Page unless `name` says otherwise, adds the Page to it and shares it. Meta keeps the portfolio permanently, so send `consent: true` only after the person agreed to `nextAction.consent`.  - 409 `invalid_resource_state`: the Page is not waiting for a business portfolio, your Facebook connection lacks the `business_management` permission (reconnect it), or you do not have full control of the Page.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CreateManagedAdAccountPagePortfolioExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "metaads";  // string | 
+            var managedAdAccountId = "managedAdAccountId_example";  // string | The ad account by Zernio's id.
+            var createManagedAdAccountPagePortfolioRequest = new CreateManagedAdAccountPagePortfolioRequest(); // CreateManagedAdAccountPagePortfolioRequest | 
+
+            try
+            {
+                // Create a business portfolio for the Page
+                ConnectManagedAdAccountPage200Response result = apiInstance.CreateManagedAdAccountPagePortfolio(platform, managedAdAccountId, createManagedAdAccountPagePortfolioRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.CreateManagedAdAccountPagePortfolio: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CreateManagedAdAccountPagePortfolioWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Create a business portfolio for the Page
+    ApiResponse<ConnectManagedAdAccountPage200Response> response = apiInstance.CreateManagedAdAccountPagePortfolioWithHttpInfo(platform, managedAdAccountId, createManagedAdAccountPagePortfolioRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.CreateManagedAdAccountPagePortfolioWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **managedAdAccountId** | **string** | The ad account by Zernio&#39;s id. |  |
+| **createManagedAdAccountPagePortfolioRequest** | [**CreateManagedAdAccountPagePortfolioRequest**](CreateManagedAdAccountPagePortfolioRequest.md) |  |  |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no portfolio is needed, Facebook must be reconnected, or you lack full control of the Page. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="createmanagedadsdocumentupload"></a>
+# **CreateManagedAdsDocumentUpload**
+> CreateManagedAdsDocumentUpload201Response CreateManagedAdsDocumentUpload (CreateManagedAdsDocumentUploadRequest createManagedAdsDocumentUploadRequest)
+
+Get an upload link for a verification document
+
+A 15-minute upload link for a document Google's advertiser verification asks for (a `googleVerifications` entry is `documents_needed`): the representative's photo ID or the company registration document, as a PDF, JPEG or PNG of up to 10 MB.  PUT the file to `uploadUrl` with exactly `contentType`, then send `documentKey` as `representativeIdDocumentKey` or `registrationDocumentKey` to `PATCH /v1/ads/managed/enrollment`. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CreateManagedAdsDocumentUploadExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var createManagedAdsDocumentUploadRequest = new CreateManagedAdsDocumentUploadRequest(); // CreateManagedAdsDocumentUploadRequest | 
+
+            try
+            {
+                // Get an upload link for a verification document
+                CreateManagedAdsDocumentUpload201Response result = apiInstance.CreateManagedAdsDocumentUpload(createManagedAdsDocumentUploadRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.CreateManagedAdsDocumentUpload: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CreateManagedAdsDocumentUploadWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get an upload link for a verification document
+    ApiResponse<CreateManagedAdsDocumentUpload201Response> response = apiInstance.CreateManagedAdsDocumentUploadWithHttpInfo(createManagedAdsDocumentUploadRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.CreateManagedAdsDocumentUploadWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **createManagedAdsDocumentUploadRequest** | [**CreateManagedAdsDocumentUploadRequest**](CreateManagedAdsDocumentUploadRequest.md) |  |  |
+
+### Return type
+
+[**CreateManagedAdsDocumentUpload201Response**](CreateManagedAdsDocumentUpload201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The upload link |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="createmanagedadsenrollment"></a>
+# **CreateManagedAdsEnrollment**
+> CreateManagedAdsEnrollment201Response CreateManagedAdsEnrollment (CreateManagedAdsEnrollmentRequest createManagedAdsEnrollmentRequest)
+
+Apply for ad accounts by Zernio
+
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  ### Errors  - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state`: the workspace already applied or is approved. - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CreateManagedAdsEnrollmentExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var createManagedAdsEnrollmentRequest = new CreateManagedAdsEnrollmentRequest(); // CreateManagedAdsEnrollmentRequest | 
+
+            try
+            {
+                // Apply for ad accounts by Zernio
+                CreateManagedAdsEnrollment201Response result = apiInstance.CreateManagedAdsEnrollment(createManagedAdsEnrollmentRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.CreateManagedAdsEnrollment: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CreateManagedAdsEnrollmentWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Apply for ad accounts by Zernio
+    ApiResponse<CreateManagedAdsEnrollment201Response> response = apiInstance.CreateManagedAdsEnrollmentWithHttpInfo(createManagedAdsEnrollmentRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.CreateManagedAdsEnrollmentWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **createManagedAdsEnrollmentRequest** | [**CreateManagedAdsEnrollmentRequest**](CreateManagedAdsEnrollmentRequest.md) |  |  |
+
+### Return type
+
+[**CreateManagedAdsEnrollment201Response**](CreateManagedAdsEnrollment201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The application was stored |  -  |
+| **202** | With &#x60;switchBilling: true&#x60;: the switch to usage-based billing is scheduled (&#x60;scheduled&#x60;, at &#x60;migratesAt&#x60;) or being set up (&#x60;pending&#x60;). The application was not stored: apply again once billing is active. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Code &#x60;payment_method_required&#x60;: switching to usage-based billing needs a card. Add it in Billing, then apply again. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Already applied or approved (&#x60;invalid_resource_state&#x60;), or the workspace pays per seat (&#x60;usage_billing_required&#x60;, with &#x60;details.pricing&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="createvalueruleset"></a>
 # **CreateValueRuleSet**
 > CreateValueRuleSet201Response CreateValueRuleSet (CreateValueRuleSetRequest createValueRuleSetRequest)
@@ -1450,6 +2416,116 @@ catch (ApiException e)
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="createzerniomanagedadaccount"></a>
+# **CreateZernioManagedAdAccount**
+> OpenedManagedAdAccount CreateZernioManagedAdAccount (string platform, CreateZernioManagedAdAccountRequest createZernioManagedAdAccountRequest, string? idempotencyKey = null)
+
+Open an ad account by Zernio
+
+\"Create an ad account with Zernio\": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.  - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints. - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the workspace's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.  On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).  ### Errors  - 404: the profile is not found, or the network is not offered. - 409 `usage_billing_required`: the workspace pays per seat; ad accounts by Zernio are paid from the usage balance. - 409: the profile has no workspace yet, or the workspace has no billing set up.  Answers 404 unless ad accounts by Zernio are enabled for the profile's workspace and the network (`platform`) is offered. Needs an owner or billing admin of the profile's workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class CreateZernioManagedAdAccountExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "metaads";  // string | 
+            var createZernioManagedAdAccountRequest = new CreateZernioManagedAdAccountRequest(); // CreateZernioManagedAdAccountRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  (optional) 
+
+            try
+            {
+                // Open an ad account by Zernio
+                OpenedManagedAdAccount result = apiInstance.CreateZernioManagedAdAccount(platform, createZernioManagedAdAccountRequest, idempotencyKey);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.CreateZernioManagedAdAccount: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CreateZernioManagedAdAccountWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Open an ad account by Zernio
+    ApiResponse<OpenedManagedAdAccount> response = apiInstance.CreateZernioManagedAdAccountWithHttpInfo(platform, createZernioManagedAdAccountRequest, idempotencyKey);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.CreateZernioManagedAdAccountWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **createZernioManagedAdAccountRequest** | [**CreateZernioManagedAdAccountRequest**](CreateZernioManagedAdAccountRequest.md) |  |  |
+| **idempotencyKey** | **string?** | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  | [optional]  |
+
+### Return type
+
+[**OpenedManagedAdAccount**](OpenedManagedAdAccount.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The account is open |  -  |
+| **202** | The account was requested and opens on its own |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key or a connect token. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | The workspace pays per seat (&#x60;usage_billing_required&#x60;, with &#x60;details.pricing&#x60;), the profile has no workspace or billing yet, or the same Idempotency-Key is still processing. |  -  |
+| **422** | Idempotency-Key reused with a different request |  -  |
+| **503** | Code &#x60;platform_disabled&#x60;: ad accounts by Zernio are not available on this network yet. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1906,6 +2982,111 @@ catch (ApiException e)
 | **404** | Label not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="disputemanagedadreview"></a>
+# **DisputeManagedAdReview**
+> DisputeManagedAdReview200Response DisputeManagedAdReview (string adId, DisputeManagedAdReviewRequest? disputeManagedAdReviewRequest = null)
+
+Ask a person to review an ad
+
+\"Ask a person to review\": once per ad that did not pass the Zernio check. Zernio checks it again, usually within 24 hours (`stage: staff_review`, `expectedBy`). Repeating it answers the review as it stands.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: only an ad that did not pass (`status: rejected`) can be reviewed again.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class DisputeManagedAdReviewExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var adId = "adId_example";  // string | The Zernio ad id.
+            var disputeManagedAdReviewRequest = new DisputeManagedAdReviewRequest?(); // DisputeManagedAdReviewRequest? |  (optional) 
+
+            try
+            {
+                // Ask a person to review an ad
+                DisputeManagedAdReview200Response result = apiInstance.DisputeManagedAdReview(adId, disputeManagedAdReviewRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.DisputeManagedAdReview: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the DisputeManagedAdReviewWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ask a person to review an ad
+    ApiResponse<DisputeManagedAdReview200Response> response = apiInstance.DisputeManagedAdReviewWithHttpInfo(adId, disputeManagedAdReviewRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.DisputeManagedAdReviewWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **adId** | **string** | The Zernio ad id. |  |
+| **disputeManagedAdReviewRequest** | [**DisputeManagedAdReviewRequest?**](DisputeManagedAdReviewRequest?.md) |  | [optional]  |
+
+### Return type
+
+[**DisputeManagedAdReview200Response**](DisputeManagedAdReview200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The review |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the ad did not fail the check, or the review changed meanwhile. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2561,6 +3742,102 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="getadbudget"></a>
+# **GetAdBudget**
+> GetAdBudget200Response GetAdBudget ()
+
+Get the ad budget of ad accounts by Zernio
+
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with `POST /v1/connect/{platform}/zernio-managed`: poll it until the account's `state` is `open` (its `accountId` is then set), reading `waitingFor` and `message` while it is `requested`.  `accounts` lists only accounts in profiles you can see; the totals are the workspace's.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetAdBudgetExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+
+            try
+            {
+                // Get the ad budget of ad accounts by Zernio
+                GetAdBudget200Response result = apiInstance.GetAdBudget();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.GetAdBudget: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetAdBudgetWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the ad budget of ad accounts by Zernio
+    ApiResponse<GetAdBudget200Response> response = apiInstance.GetAdBudgetWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.GetAdBudgetWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**GetAdBudget200Response**](GetAdBudget200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ad budget |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="getadcomments"></a>
 # **GetAdComments**
 > GetAdComments200Response GetAdComments (string adId, string? placement = null, int? limit = null, DateOnly? since = null, DateOnly? until = null, string? cursor = null)
@@ -2785,6 +4062,113 @@ catch (ApiException e)
 | **422** | Google Ads connection is missing or unavailable. |  -  |
 | **429** | Google Ads operations budget or platform quota exhausted. |  -  |
 | **501** | Available only on Google Ads. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getadspendstatement"></a>
+# **GetAdSpendStatement**
+> GetAdSpendStatement200Response GetAdSpendStatement (DateTime from, DateTime to, string? currency = null)
+
+Get the ad spend statement
+
+What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.  A day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With `currency: usd`, `owedCents` and `owedExplanation` say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 `feature_not_available` otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) with a role that manages the workspace's billing. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetAdSpendStatementExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime | Start, included (ISO 8601).
+            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime | End, excluded (ISO 8601). After `from`.
+            var currency = "usd";  // string? |  (optional)  (default to usd)
+
+            try
+            {
+                // Get the ad spend statement
+                GetAdSpendStatement200Response result = apiInstance.GetAdSpendStatement(from, to, currency);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.GetAdSpendStatement: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetAdSpendStatementWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the ad spend statement
+    ApiResponse<GetAdSpendStatement200Response> response = apiInstance.GetAdSpendStatementWithHttpInfo(from, to, currency);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.GetAdSpendStatementWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **from** | **DateTime** | Start, included (ISO 8601). |  |
+| **to** | **DateTime** | End, excluded (ISO 8601). After &#x60;from&#x60;. |  |
+| **currency** | **string?** |  | [optional] [default to usd] |
+
+### Return type
+
+[**GetAdSpendStatement200Response**](GetAdSpendStatement200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The statement |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee. - &#x60;workspace_billing_required&#x60;: the profile belongs to a workspace that has no billing set up yet. &#x60;details.workspace_id&#x60; names it; billing is set up for that workspace in the dashboard.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
+| **403** | Not on usage-based billing (&#x60;feature_not_available&#x60;), a profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3220,6 +4604,510 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="getmanagedadaccountpage"></a>
+# **GetManagedAdAccountPage**
+> GetManagedAdAccountPage200Response GetManagedAdAccountPage (string platform, string managedAdAccountId)
+
+Get the Page step of a Meta ad account by Zernio
+
+The Facebook Page step of a Meta ad account by Zernio: where it stands (`pageConnection`), the Pages connected in the profile it may run as (`candidates`), and the one Zernio would pick (`suggestedPageId`).  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetManagedAdAccountPageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "metaads";  // string | 
+            var managedAdAccountId = "managedAdAccountId_example";  // string | The ad account by Zernio's id (`account.id` of the open call).
+
+            try
+            {
+                // Get the Page step of a Meta ad account by Zernio
+                GetManagedAdAccountPage200Response result = apiInstance.GetManagedAdAccountPage(platform, managedAdAccountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.GetManagedAdAccountPage: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetManagedAdAccountPageWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the Page step of a Meta ad account by Zernio
+    ApiResponse<GetManagedAdAccountPage200Response> response = apiInstance.GetManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.GetManagedAdAccountPageWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **managedAdAccountId** | **string** | The ad account by Zernio&#39;s id (&#x60;account.id&#x60; of the open call). |  |
+
+### Return type
+
+[**GetManagedAdAccountPage200Response**](GetManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getmanagedadscapabilities"></a>
+# **GetManagedAdsCapabilities**
+> GetManagedAdsCapabilities200Response GetManagedAdsCapabilities ()
+
+What ad accounts by Zernio cannot run
+
+What an ad account by Zernio refuses before anything is sent, so an ad builder can grey it out.  It covers the special ad categories that need the advertiser's own verification (credit, financial products, gambling, social issues, elections, politics), targeting Singapore or Taiwan (or a region that includes them, such as Asia), reservation buying, and Merchant Center through your own account. Each comes with the sentence to show.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetManagedAdsCapabilitiesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+
+            try
+            {
+                // What ad accounts by Zernio cannot run
+                GetManagedAdsCapabilities200Response result = apiInstance.GetManagedAdsCapabilities();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.GetManagedAdsCapabilities: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetManagedAdsCapabilitiesWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // What ad accounts by Zernio cannot run
+    ApiResponse<GetManagedAdsCapabilities200Response> response = apiInstance.GetManagedAdsCapabilitiesWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.GetManagedAdsCapabilitiesWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**GetManagedAdsCapabilities200Response**](GetManagedAdsCapabilities200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The unavailable features |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getmanagedadsenrollment"></a>
+# **GetManagedAdsEnrollment**
+> GetManagedAdsEnrollment200Response GetManagedAdsEnrollment ()
+
+Get the application for ad accounts by Zernio
+
+The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google's advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - `enrollment`: null until the workspace applies (`POST /v1/ads/managed/enrollment`). - `googleVerifications`: one entry per Google ad account by Zernio. `display: documents_needed` lists the documents to upload (`needs`) before `deadline`; upload them with `POST /v1/ads/managed/enrollment/document`, then attach them with `PATCH /v1/ads/managed/enrollment`.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetManagedAdsEnrollmentExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+
+            try
+            {
+                // Get the application for ad accounts by Zernio
+                GetManagedAdsEnrollment200Response result = apiInstance.GetManagedAdsEnrollment();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.GetManagedAdsEnrollment: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetManagedAdsEnrollmentWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the application for ad accounts by Zernio
+    ApiResponse<GetManagedAdsEnrollment200Response> response = apiInstance.GetManagedAdsEnrollmentWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.GetManagedAdsEnrollmentWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**GetManagedAdsEnrollment200Response**](GetManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application and the verification follow-ups |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getmanagedappauthorization"></a>
+# **GetManagedAppAuthorization**
+> GetManagedAppAuthorization200Response GetManagedAppAuthorization (string accountId, string appId)
+
+Check a Meta app's authorization of an ad account by Zernio
+
+Whether your Meta app lists this ad account by Zernio under \"Authorized ad account IDs\", which Meta requires before the app's ads can run from it.  When `ready` is false, `steps` and `settingsUrl` say how to add it: only an admin of the app can, in Meta for Developers (Meta has no API for it). A yes is kept for 10 minutes.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. Your own ad accounts are authorized in your app as usual. - 503 `temporarily_unavailable`: Meta did not answer. Try again in a minute.  Needs the Ads add-on. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetManagedAppAuthorizationExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ads account id of the Meta ad account by Zernio.
+            var appId = "appId_example";  // string | The numeric Meta app id.
+
+            try
+            {
+                // Check a Meta app's authorization of an ad account by Zernio
+                GetManagedAppAuthorization200Response result = apiInstance.GetManagedAppAuthorization(accountId, appId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.GetManagedAppAuthorization: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetManagedAppAuthorizationWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Check a Meta app's authorization of an ad account by Zernio
+    ApiResponse<GetManagedAppAuthorization200Response> response = apiInstance.GetManagedAppAuthorizationWithHttpInfo(accountId, appId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.GetManagedAppAuthorizationWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ads account id of the Meta ad account by Zernio. |  |
+| **appId** | **string** | The numeric Meta app id. |  |
+
+### Return type
+
+[**GetManagedAppAuthorization200Response**](GetManagedAppAuthorization200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Whether the app may run ads from the account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getmanagedmerchantcenter"></a>
+# **GetManagedMerchantCenter**
+> GetManagedMerchantCenter200Response GetManagedMerchantCenter (string platform, string managedAdAccountId)
+
+Get the Merchant Center of a Google ad account by Zernio
+
+The Merchant Center Zernio set up for a Google ad account by Zernio: what is left to do (verify the website) and where its products come from. `merchantCenter` is null until it is started.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetManagedMerchantCenterExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "googleads";  // string | 
+            var managedAdAccountId = "managedAdAccountId_example";  // string | The ad account by Zernio's id.
+
+            try
+            {
+                // Get the Merchant Center of a Google ad account by Zernio
+                GetManagedMerchantCenter200Response result = apiInstance.GetManagedMerchantCenter(platform, managedAdAccountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.GetManagedMerchantCenter: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetManagedMerchantCenterWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get the Merchant Center of a Google ad account by Zernio
+    ApiResponse<GetManagedMerchantCenter200Response> response = apiInstance.GetManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.GetManagedMerchantCenterWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **managedAdAccountId** | **string** | The ad account by Zernio&#39;s id. |  |
+
+### Return type
+
+[**GetManagedMerchantCenter200Response**](GetManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="getvalueruleset"></a>
 # **GetValueRuleSet**
 > GetValueRuleSet200Response GetValueRuleSet (string valueRuleSetId, string accountId)
@@ -3647,6 +5535,109 @@ catch (ApiException e)
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **429** | Google Ads operations budget or quota exhausted; retry later. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="keepmanagedadaccount"></a>
+# **KeepManagedAdAccount**
+> SetManagedAdAccountMonthlyCap200Response KeepManagedAdAccount (string accountId)
+
+Keep an unused ad account by Zernio
+
+\"Keep this account\": stops Zernio closing an ad account by Zernio that had no campaigns and no spend, after it warned (`closesUnusedAt`, `canKeep`). Works once per account.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account was not warned, was kept before, or is closing.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class KeepManagedAdAccountExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ads account id of the ad account by Zernio.
+
+            try
+            {
+                // Keep an unused ad account by Zernio
+                SetManagedAdAccountMonthlyCap200Response result = apiInstance.KeepManagedAdAccount(accountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.KeepManagedAdAccount: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the KeepManagedAdAccountWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Keep an unused ad account by Zernio
+    ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.KeepManagedAdAccountWithHttpInfo(accountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.KeepManagedAdAccountWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: only an account Zernio warned it would close can be kept, and only once. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -5502,6 +7493,108 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="listmanagedadreviews"></a>
+# **ListManagedAdReviews**
+> ListManagedAdReviews200Response ListManagedAdReviews (int? limit = null)
+
+List the Zernio check of ads
+
+The Zernio check of each ad on the workspace's ad accounts by Zernio, newest first: where it stands (`stage`), the sentence to show (`message`) and, for an edit of a live ad, the edit's own check (`pendingChange`).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ListManagedAdReviewsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var limit = 50;  // int? |  (optional)  (default to 50)
+
+            try
+            {
+                // List the Zernio check of ads
+                ListManagedAdReviews200Response result = apiInstance.ListManagedAdReviews(limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.ListManagedAdReviews: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListManagedAdReviewsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List the Zernio check of ads
+    ApiResponse<ListManagedAdReviews200Response> response = apiInstance.ListManagedAdReviewsWithHttpInfo(limit);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.ListManagedAdReviewsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **limit** | **int?** |  | [optional] [default to 50] |
+
+### Return type
+
+[**ListManagedAdReviews200Response**](ListManagedAdReviews200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The reviews |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="listmetabusinessusers"></a>
 # **ListMetaBusinessUsers**
 > ListMetaBusinessUsers200Response ListMetaBusinessUsers (string accountId, string businessId)
@@ -6042,6 +8135,316 @@ catch (ApiException e)
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="pausemanagedadaccount"></a>
+# **PauseManagedAdAccount**
+> SetManagedAdAccountMonthlyCap200Response PauseManagedAdAccount (string accountId)
+
+Pause an ad account by Zernio
+
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (`POST /v1/ads/accounts/{accountId}/resume`). A paused account spends nothing.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not delivering or budget-paused.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class PauseManagedAdAccountExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ads account id of the ad account by Zernio.
+
+            try
+            {
+                // Pause an ad account by Zernio
+                SetManagedAdAccountMonthlyCap200Response result = apiInstance.PauseManagedAdAccount(accountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.PauseManagedAdAccount: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the PauseManagedAdAccountWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Pause an ad account by Zernio
+    ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.PauseManagedAdAccountWithHttpInfo(accountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.PauseManagedAdAccountWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The paused account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account cannot be paused right now. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="prefillmanagedadsenrollment"></a>
+# **PrefillManagedAdsEnrollment**
+> PrefillManagedAdsEnrollment200Response PrefillManagedAdsEnrollment (PrefillManagedAdsEnrollmentRequest prefillManagedAdsEnrollmentRequest)
+
+Look up the business in a public registry
+
+The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).  - 429 `rate_limited`: 10 lookups a minute per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class PrefillManagedAdsEnrollmentExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var prefillManagedAdsEnrollmentRequest = new PrefillManagedAdsEnrollmentRequest(); // PrefillManagedAdsEnrollmentRequest | 
+
+            try
+            {
+                // Look up the business in a public registry
+                PrefillManagedAdsEnrollment200Response result = apiInstance.PrefillManagedAdsEnrollment(prefillManagedAdsEnrollmentRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.PrefillManagedAdsEnrollment: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the PrefillManagedAdsEnrollmentWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Look up the business in a public registry
+    ApiResponse<PrefillManagedAdsEnrollment200Response> response = apiInstance.PrefillManagedAdsEnrollmentWithHttpInfo(prefillManagedAdsEnrollmentRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.PrefillManagedAdsEnrollmentWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **prefillManagedAdsEnrollmentRequest** | [**PrefillManagedAdsEnrollmentRequest**](PrefillManagedAdsEnrollmentRequest.md) |  |  |
+
+### Return type
+
+[**PrefillManagedAdsEnrollment200Response**](PrefillManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What the registry holds |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: 10 registry lookups a minute per workspace. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="recheckmanagedadreview"></a>
+# **RecheckManagedAdReview**
+> RecheckManagedAdReview200Response RecheckManagedAdReview (string adId)
+
+Ask for a recheck of a paused ad
+
+\"Ask for a recheck\" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: the ad is not paused by Zernio, or it already passed its recheck. - 429 `rate_limited`: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class RecheckManagedAdReviewExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var adId = "adId_example";  // string | The Zernio ad id.
+
+            try
+            {
+                // Ask for a recheck of a paused ad
+                RecheckManagedAdReview200Response result = apiInstance.RecheckManagedAdReview(adId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.RecheckManagedAdReview: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the RecheckManagedAdReviewWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ask for a recheck of a paused ad
+    ApiResponse<RecheckManagedAdReview200Response> response = apiInstance.RecheckManagedAdReviewWithHttpInfo(adId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.RecheckManagedAdReviewWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **adId** | **string** | The Zernio ad id. |  |
+
+### Return type
+
+[**RecheckManagedAdReview200Response**](RecheckManagedAdReview200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The review after the check |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the ad is not paused by Zernio, or it already passed its recheck. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: checked less than 15 minutes ago, or kept paused today. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -7054,6 +9457,207 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="resendmanagedadsverification"></a>
+# **ResendManagedAdsVerification**
+> UpdateManagedAdsEnrollment200Response ResendManagedAdsVerification ()
+
+Resend the contact email code
+
+Sends a new confirmation code to the application's contact email. The previous code stops working.  ### Errors  - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `rate_limited`: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ResendManagedAdsVerificationExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+
+            try
+            {
+                // Resend the contact email code
+                UpdateManagedAdsEnrollment200Response result = apiInstance.ResendManagedAdsVerification();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.ResendManagedAdsVerification: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ResendManagedAdsVerificationWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Resend the contact email code
+    ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.ResendManagedAdsVerificationWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.ResendManagedAdsVerificationWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application, with the new code&#39;s send and expiry times |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="resumemanagedadaccount"></a>
+# **ResumeManagedAdAccount**
+> SetManagedAdAccountMonthlyCap200Response ResumeManagedAdAccount (string accountId)
+
+Resume an ad account by Zernio
+
+Ends your pause of an ad account by Zernio: its campaigns switch back on within about 30 minutes, once the balance allows.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not paused by you.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ResumeManagedAdAccountExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ads account id of the ad account by Zernio.
+
+            try
+            {
+                // Resume an ad account by Zernio
+                SetManagedAdAccountMonthlyCap200Response result = apiInstance.ResumeManagedAdAccount(accountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.ResumeManagedAdAccount: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ResumeManagedAdAccountWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Resume an ad account by Zernio
+    ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.ResumeManagedAdAccountWithHttpInfo(accountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.ResumeManagedAdAccountWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account cannot be resumed right now. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="revokeadaccountuserinvitation"></a>
 # **RevokeAdAccountUserInvitation**
 > RevokeAdAccountUserInvitation200Response RevokeAdAccountUserInvitation (string accountId, string adAccountId, string invitationId, bool? stage = null)
@@ -7165,6 +9769,111 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="setmanagedadaccountmonthlycap"></a>
+# **SetManagedAdAccountMonthlyCap**
+> SetManagedAdAccountMonthlyCap200Response SetManagedAdAccountMonthlyCap (string accountId, SetManagedAdAccountMonthlyCapRequest setManagedAdAccountMonthlyCapRequest)
+
+Set the monthly cap of an ad account by Zernio
+
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. Zernio pauses the account before it passes the cap and switches it back on on the 1st of the month, or once the cap is raised.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class SetManagedAdAccountMonthlyCapExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ads account id of the ad account by Zernio.
+            var setManagedAdAccountMonthlyCapRequest = new SetManagedAdAccountMonthlyCapRequest(); // SetManagedAdAccountMonthlyCapRequest | 
+
+            try
+            {
+                // Set the monthly cap of an ad account by Zernio
+                SetManagedAdAccountMonthlyCap200Response result = apiInstance.SetManagedAdAccountMonthlyCap(accountId, setManagedAdAccountMonthlyCapRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.SetManagedAdAccountMonthlyCap: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the SetManagedAdAccountMonthlyCapWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Set the monthly cap of an ad account by Zernio
+    ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.SetManagedAdAccountMonthlyCapWithHttpInfo(accountId, setManagedAdAccountMonthlyCapRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.SetManagedAdAccountMonthlyCapWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ads account id of the ad account by Zernio. |  |
+| **setManagedAdAccountMonthlyCapRequest** | [**SetManagedAdAccountMonthlyCapRequest**](SetManagedAdAccountMonthlyCapRequest.md) |  |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is closed. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="setupadaccountbilling"></a>
 # **SetUpAdAccountBilling**
 > SetUpAdAccountBilling200Response SetUpAdAccountBilling (SetUpAdAccountBillingRequest setUpAdAccountBillingRequest)
@@ -7269,6 +9978,217 @@ catch (ApiException e)
 | **429** | Google Ads operations budget or quota exhausted; retry later. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
 | **502** | Google did not confirm the billing setup (details.creationStatus&#x3D;unknown) or the budget proposal. Read GET /v1/ads/accounts/billing before retrying. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="startmanagedmerchantcenter"></a>
+# **StartManagedMerchantCenter**
+> StartManagedMerchantCenter200Response StartManagedMerchantCenter (string platform, string managedAdAccountId, StartManagedMerchantCenterRequest startManagedMerchantCenterRequest)
+
+Set up Merchant Center for a Google ad account by Zernio
+
+Opens the account's Merchant Center under Zernio's, fed by a connected Shopify or WooCommerce store (Zernio serves its feed) or by a product feed URL, and answers the meta tag and the DNS record that prove the website is yours.  Add one, then call `POST .../merchant-center/check`; Zernio also re-checks every 15 minutes. Send `storeAccountId` or `feedUrl`, not both. Repeating it for the same website answers the Merchant Center as it stands.  ### Errors  - 400 `invalid_field_value` on `storeAccountId`: not a Shopify or WooCommerce store connected in the account's workspace. - 409 `invalid_resource_state`: the account is not open, it is set up for another website, or another ad account by Zernio holds this website. - 503 `temporarily_unavailable`: Merchant Center is not available yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class StartManagedMerchantCenterExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var platform = "googleads";  // string | 
+            var managedAdAccountId = "managedAdAccountId_example";  // string | The ad account by Zernio's id.
+            var startManagedMerchantCenterRequest = new StartManagedMerchantCenterRequest(); // StartManagedMerchantCenterRequest | 
+
+            try
+            {
+                // Set up Merchant Center for a Google ad account by Zernio
+                StartManagedMerchantCenter200Response result = apiInstance.StartManagedMerchantCenter(platform, managedAdAccountId, startManagedMerchantCenterRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.StartManagedMerchantCenter: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the StartManagedMerchantCenterWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Set up Merchant Center for a Google ad account by Zernio
+    ApiResponse<StartManagedMerchantCenter200Response> response = apiInstance.StartManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId, startManagedMerchantCenterRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.StartManagedMerchantCenterWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string** |  |  |
+| **managedAdAccountId** | **string** | The ad account by Zernio&#39;s id. |  |
+| **startManagedMerchantCenterRequest** | [**StartManagedMerchantCenterRequest**](StartManagedMerchantCenterRequest.md) |  |  |
+
+### Return type
+
+[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open, or the website is taken. |  -  |
+| **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="stopmanagedadaccountspend"></a>
+# **StopManagedAdAccountSpend**
+> SetManagedAdAccountMonthlyCap200Response StopManagedAdAccountSpend (string accountId)
+
+Stop all ad spend on an ad account by Zernio
+
+\"Stop all ad spend\": pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use `POST /v1/ads/accounts/{accountId}/pause`.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class StopManagedAdAccountSpendExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string | The ads account id of the ad account by Zernio.
+
+            try
+            {
+                // Stop all ad spend on an ad account by Zernio
+                SetManagedAdAccountMonthlyCap200Response result = apiInstance.StopManagedAdAccountSpend(accountId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.StopManagedAdAccountSpend: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the StopManagedAdAccountSpendWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Stop all ad spend on an ad account by Zernio
+    ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.StopManagedAdAccountSpendWithHttpInfo(accountId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.StopManagedAdAccountSpendWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **accountId** | **string** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -8117,6 +11037,109 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="updatemanagedadsenrollment"></a>
+# **UpdateManagedAdsEnrollment**
+> UpdateManagedAdsEnrollment200Response UpdateManagedAdsEnrollment (UpdateManagedAdsEnrollmentRequest updateManagedAdsEnrollmentRequest)
+
+Add verification details to the application
+
+Adds what Google's advertiser verification asked for to the workspace's live application: the registered address, the company registration document, or the photo ID of the business's authorized representative. Send at least one.  Upload a document first with `POST /v1/ads/managed/enrollment/document`, then send its `documentKey` here.  ### Errors  - 400 `invalid_field_value` on a document key: not this workspace's upload, not uploaded yet, or not a PDF, JPEG or PNG of at most 10 MB. - 409 `invalid_resource_state`: the workspace has no live application.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class UpdateManagedAdsEnrollmentExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var updateManagedAdsEnrollmentRequest = new UpdateManagedAdsEnrollmentRequest(); // UpdateManagedAdsEnrollmentRequest | 
+
+            try
+            {
+                // Add verification details to the application
+                UpdateManagedAdsEnrollment200Response result = apiInstance.UpdateManagedAdsEnrollment(updateManagedAdsEnrollmentRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.UpdateManagedAdsEnrollment: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the UpdateManagedAdsEnrollmentWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Add verification details to the application
+    ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.UpdateManagedAdsEnrollmentWithHttpInfo(updateManagedAdsEnrollmentRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.UpdateManagedAdsEnrollmentWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **updateManagedAdsEnrollmentRequest** | [**UpdateManagedAdsEnrollmentRequest**](UpdateManagedAdsEnrollmentRequest.md) |  |  |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The updated application |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no live application, or it changed meanwhile. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="updatevalueruleset"></a>
 # **UpdateValueRuleSet**
 > UpdateValueRuleSet200Response UpdateValueRuleSet (string valueRuleSetId, UpdateValueRuleSetRequest updateValueRuleSetRequest)
@@ -8219,6 +11242,110 @@ catch (ApiException e)
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="verifymanagedadscontactemail"></a>
+# **VerifyManagedAdsContactEmail**
+> UpdateManagedAdsEnrollment200Response VerifyManagedAdsContactEmail (VerifyManagedAdsContactEmailRequest verifyManagedAdsContactEmailRequest)
+
+Confirm the application's contact email
+
+Confirms the application's contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio's review (`pending`).  ### Errors  - 400 `invalid_field_value` on `code`: the code is wrong or expired. Ask for a new one with `POST /v1/ads/managed/enrollment/resend-verification`. - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `too_many_attempts`: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class VerifyManagedAdsContactEmailExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var verifyManagedAdsContactEmailRequest = new VerifyManagedAdsContactEmailRequest(); // VerifyManagedAdsContactEmailRequest | 
+
+            try
+            {
+                // Confirm the application's contact email
+                UpdateManagedAdsEnrollment200Response result = apiInstance.VerifyManagedAdsContactEmail(verifyManagedAdsContactEmailRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdAccountsApi.VerifyManagedAdsContactEmail: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the VerifyManagedAdsContactEmailWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Confirm the application's contact email
+    ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.VerifyManagedAdsContactEmailWithHttpInfo(verifyManagedAdsContactEmailRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdAccountsApi.VerifyManagedAdsContactEmailWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **verifyManagedAdsContactEmailRequest** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md) |  |  |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application, with the email confirmed |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
+| **429** | Code &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

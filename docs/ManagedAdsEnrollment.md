@@ -1,0 +1,32 @@
+# Zernio.Model.ManagedAdsEnrollment
+The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Id** | **string** |  | 
+**Status** | **string** | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. | 
+**LegalName** | **string** |  | 
+**Website** | **string** |  | 
+**Industry** | **string** | One of the industry ids &#x60;POST /v1/ads/managed/enrollment&#x60; accepts. | 
+**VatId** | **string** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. | 
+**Country** | **string** | Two-letter country code. | 
+**Currency** | **string** | Always &#x60;USD&#x60; for now. | 
+**ContactName** | **string** |  | 
+**ContactEmail** | **string** |  | 
+**ContactEmailVerified** | **bool** |  | 
+**ContactEmailVerificationSentAt** | **string** | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. | 
+**ContactEmailVerificationExpiresAt** | **string** | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. | 
+**ContactPhone** | **string** |  | 
+**RegisteredAddress** | **string** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. | 
+**RegistrationDocumentUploaded** | **bool** | Whether the company registration document is on file. | 
+**RepresentativeIdUploaded** | **bool** | Whether the photo ID of the business&#39;s authorized representative is on file. | 
+**FeeBps** | **int** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). | 
+**FeeAcceptedAt** | **DateTime** |  | 
+**DecisionReason** | **string** | Why the application was rejected. Null otherwise. | 
+**DecidedAt** | **DateTime?** |  | 
+**CreatedAt** | **DateTime** |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+

@@ -1,0 +1,23 @@
+# Zernio.Model.GetAdBudget200ResponseAdBudget
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**State** | **string** | &#x60;not_enrolled&#x60; before applying, &#x60;in_review&#x60; while the application is reviewed, &#x60;rejected&#x60;, then &#x60;active&#x60;, &#x60;low&#x60; (the balance runs out soon), &#x60;empty&#x60; (nothing left) or &#x60;paused&#x60; (an account is paused for the budget). | 
+**Currency** | **string** |  | 
+**BalanceCents** | **int** | The balance available, in cents. Negative while something is owed. | 
+**OwedCents** | **int** | What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed. | 
+**OwedExplanation** | **string** | The sentence to show while something is owed. | 
+**FeeBps** | **int** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). | 
+**SpendTodayCents** | **int** |  | 
+**FeeTodayCents** | **int** |  | 
+**SpendMonthCents** | **int** |  | 
+**FeeMonthCents** | **int** |  | 
+**RunwayDays** | **int?** | Whole days of spend the balance covers at the last 7 days&#39; rate. Null without spend. | 
+**LowBalance** | **string** | &#x60;low&#x60; under 2 days of spend, &#x60;critical&#x60; under 6 hours. | 
+**Enrollment** | [**GetAdBudget200ResponseAdBudgetEnrollment**](GetAdBudget200ResponseAdBudgetEnrollment.md) |  | 
+**Accounts** | [**List&lt;GetAdBudget200ResponseAdBudgetAccountsInner&gt;**](GetAdBudget200ResponseAdBudgetAccountsInner.md) |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
