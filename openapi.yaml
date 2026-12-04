@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261204.175412",
+    "version": "1.20261204.180337",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -12642,6 +12642,14 @@
           "creativeFeatures": {
             "$ref": "#/components/schemas/MetaCreativeFeatures",
             "description": "Meta enhancement settings for single or attached ads, and defaults for creatives[]. An item replaces the entire map, including with an empty object."
+          },
+          "aiDisclosure": {
+            "type": "string",
+            "enum": [
+              "OPT_IN",
+              "OPT_OUT"
+            ],
+            "description": "Meta's \"Ad includes media created or edited with AI\" disclosure (the Ads Manager checkbox), stored on the creative as `generative_asset_spec.transparency_metadata.self_disclosure`, the same as on POST /v1/ads/create.\n\n- OPT_IN: checks it.\n- OPT_OUT: explicitly declares no AI media.\n- Omitted: leaves Meta's default.\n\nTop level only: applied to every creative this request builds (single, creatives[] and `adSetId` attach shapes). This sets the disclosure on the ad; whether and when the viewer-facing label renders is Meta's decision.\n"
           },
           "tracking": {
             "$ref": "#/components/schemas/AdTracking"
@@ -216449,6 +216457,11 @@
                                     ],
                                     "format": "date-time",
                                     "description": "When Zernio last switched the account's campaigns back on after a pause."
+                                  },
+                                  "createdAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "description": "When the account was asked for."
                                   }
                                 }
                               },
@@ -220766,7 +220779,7 @@
                     "items": {
                       "$ref": "#/components/schemas/KeywordEntry"
                     },
-                    "description": "Google Search, Microsoft Ads, and Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords."
+                    "description": "Google Search, Microsoft Ads, and Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.\n\nOn Google, start a new campaign with 5 to 15 short, common terms (2 to 3 words) in broad match. Long, very specific phrases get too few searches for a new campaign's ads to show. Add narrower ones once the campaign has impressions."
                   },
                   "negativeKeywords": {
                     "type": "array",
