@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261204.180337",
+    "version": "1.20261204.181741",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -45272,7 +45272,7 @@
           "ads": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Ad"
+              "$ref": "#/components/schemas/AdWithIssues"
             }
           },
           "pagination": {
@@ -49862,6 +49862,50 @@
             }
           }
         }
+      },
+      "AdWithIssues": {
+        "type": "object",
+        "description": "An `Ad` with `issuesInfo`.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Ad"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "issuesInfo": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "description": "Meta's `level`, verbatim."
+                    },
+                    "error_code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "error_type": {
+                      "type": "string"
+                    },
+                    "error_message": {
+                      "type": "string"
+                    },
+                    "error_summary": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": "Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.\n\nIt can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.\n\nReturned by `GET /v1/ads`, `GET /v1/ads/{adId}` and the ad of the boost and update responses. The ads of `POST /v1/ads/create` carry it too, although that response schema does not list it. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.\n\n`null` when that read found no issues, when no read has stored them yet, and on every other network.\n\nThe sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.\n\nA resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.\n"
+              }
+            }
+          }
+        ]
       },
       "Ad": {
         "type": "object",
@@ -181138,7 +181182,7 @@
               ],
               "default": "full"
             },
-            "description": "`full` (default) returns every field. `summary` is about 80% smaller per ad and keeps only:\n\n- `_id`, `name`, `platform`, `status`, `platformStatus`, `servingStatuses` (left out when empty), `configuredStatus`, `reviewStatus`, `rejectionReason`, `goal`.\n- The platform ids, `accountId`, `profileId`, `campaignName`, `adSetName`, `budget`, `currency`, `isExternal`, `creativeType`, `platformCreatedAt`, `createdAt`.\n- `postId` as the post id, not the expanded post.\n- `creative` with only `headline`, `body` (cut to 200 characters), `linkUrl`, `callToAction` and `effectiveObjectStoryId`.\n- `metrics` without `costPerAction` and without any metric that is 0: an absent metric means 0.\n\nRead one ad with `platformAdId` and `view=full` for the rest."
+            "description": "`full` (default) returns every field. `summary` is about 80% smaller per ad and keeps only:\n\n- `_id`, `name`, `platform`, `status`, `platformStatus`, `servingStatuses` (left out when empty), `configuredStatus`, `reviewStatus`, `issuesInfo` (left out when null), `rejectionReason`, `goal`.\n- The platform ids, `accountId`, `profileId`, `campaignName`, `adSetName`, `budget`, `currency`, `isExternal`, `creativeType`, `platformCreatedAt`, `createdAt`.\n- `postId` as the post id, not the expanded post.\n- `creative` with only `headline`, `body` (cut to 200 characters), `linkUrl`, `callToAction` and `effectiveObjectStoryId`.\n- `metrics` without `costPerAction` and without any metric that is 0: an absent metric means 0.\n\nRead one ad with `platformAdId` and `view=full` for the rest."
           },
           {
             "name": "includeMetrics",
@@ -196793,7 +196837,7 @@
                   "type": "object",
                   "properties": {
                     "ad": {
-                      "$ref": "#/components/schemas/Ad"
+                      "$ref": "#/components/schemas/AdWithIssues"
                     },
                     "cachedAt": {
                       "type": [
@@ -197594,7 +197638,7 @@
                       }
                     },
                     "ad": {
-                      "$ref": "#/components/schemas/Ad"
+                      "$ref": "#/components/schemas/AdWithIssues"
                     },
                     "message": {
                       "type": "string"
@@ -218181,7 +218225,7 @@
                   "type": "object",
                   "properties": {
                     "ad": {
-                      "$ref": "#/components/schemas/Ad"
+                      "$ref": "#/components/schemas/AdWithIssues"
                     },
                     "message": {
                       "type": "string"
@@ -221627,7 +221671,7 @@
             }
           },
           "201": {
-            "description": "Ad(s) created",
+            "description": "Ad(s) created. Each returned ad also carries `issuesInfo` (described on `AdWithIssues`), which this schema does not list.",
             "content": {
               "application/json": {
                 "schema": {
