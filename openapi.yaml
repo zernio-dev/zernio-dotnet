@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261204.13229",
+    "version": "1.20261204.34839",
     "description": "API reference for Zernio. Authenticate with a Bearer API key.\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -217866,7 +217866,7 @@
                   },
                   "smartPlus": {
                     "type": "boolean",
-                    "description": "TikTok only. Run the Spark post in a Smart+ campaign instead of a regular one: goal `conversions` = Smart+ Web Conversions, `lead_generation` = Smart+ Lead Generation. Rejected with a 400 on other platforms.\n\n**Requires:**\n\n- `sparkAuthCode`: the Smart+ ad runs the post under the identity created by redeeming its Spark code. A Business Center-owned post is not accepted.\n- `promotedObject.pixelId` + `customEventType`.\n\n`app_promotion` is not available on a Spark post.\n\nA Smart+ Spark ad uses a dynamic CTA portfolio, sent as ad_configuration.call_to_action_id (TikTok accepts no named call to action there). Zernio creates one per ad account and reuses it; `callToAction` is rejected with a 400 on this path."
+                    "description": "TikTok only. Run the Spark post in a Smart+ campaign instead of a regular one: goal `conversions` = Smart+ Web Conversions, `lead_generation` = Smart+ Lead Generation. Rejected with a 400 on other platforms.\n\n**Requires:**\n\n- `sparkAuthCode`: the Smart+ ad runs the post under the identity created by redeeming its Spark code. A Business Center-owned post is not accepted.\n- `promotedObject.pixelId` + `customEventType`.\n\n`app_promotion` is not available on a Spark post.\n\nA Smart+ Spark ad uses a dynamic CTA portfolio, sent as ad_configuration.call_to_action_id (TikTok accepts no named call to action there). Zernio creates one per ad account and reuses it; `callToAction` is rejected with a 400 on this path.\n\nTikTok bids for a Smart+ ad itself: any `bidStrategy` other than LOWEST_COST_WITHOUT_CAP, or a `bidAmount`, is rejected with a 400."
                   },
                   "sparkPosts": {
                     "type": "array",
