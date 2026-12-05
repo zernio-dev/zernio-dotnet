@@ -3216,11 +3216,11 @@ catch (ApiException e)
 
 <a id="getsurveyanswers"></a>
 # **GetSurveyAnswers**
-> GetSurveyAnswers200Response GetSurveyAnswers (DateOnly fromDate, DateOnly toDate, string? profileId = null)
+> GetSurveyAnswers200Response GetSurveyAnswers (DateOnly fromDate, DateOnly toDate, string? profileId = null, int? limit = null)
 
 Get post-purchase survey answers
 
-How buyers said they heard about the store, from the \"How did you hear about us?\" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on. 
+How buyers said they heard about the store, from the \"How did you hear about us?\" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Every answer comes back by default. With `limit`, the most given answers up to `limit` come one by one in `answers` and any past them are added up in `other`.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on. 
 
 ### Example
 ```csharp
@@ -3249,11 +3249,12 @@ namespace Example
             var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly | First day an answer was given.
             var toDate = DateOnly.Parse("2013-10-20");  // DateOnly | Inclusive. At most 400 days after `fromDate`.
             var profileId = "profileId_example";  // string? | The profile to read. Omit for every profile you can access. (optional) 
+            var limit = 56;  // int? | Name at most this many answers, most given first, and add up the rest in `other`. Omit for every answer. (optional) 
 
             try
             {
                 // Get post-purchase survey answers
-                GetSurveyAnswers200Response result = apiInstance.GetSurveyAnswers(fromDate, toDate, profileId);
+                GetSurveyAnswers200Response result = apiInstance.GetSurveyAnswers(fromDate, toDate, profileId, limit);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -3274,7 +3275,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get post-purchase survey answers
-    ApiResponse<GetSurveyAnswers200Response> response = apiInstance.GetSurveyAnswersWithHttpInfo(fromDate, toDate, profileId);
+    ApiResponse<GetSurveyAnswers200Response> response = apiInstance.GetSurveyAnswersWithHttpInfo(fromDate, toDate, profileId, limit);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -3294,6 +3295,7 @@ catch (ApiException e)
 | **fromDate** | **DateOnly** | First day an answer was given. |  |
 | **toDate** | **DateOnly** | Inclusive. At most 400 days after &#x60;fromDate&#x60;. |  |
 | **profileId** | **string?** | The profile to read. Omit for every profile you can access. | [optional]  |
+| **limit** | **int?** | Name at most this many answers, most given first, and add up the rest in &#x60;other&#x60;. Omit for every answer. | [optional]  |
 
 ### Return type
 
