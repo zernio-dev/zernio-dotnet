@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261205.15426",
+    "version": "1.20261205.23852",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -231866,7 +231866,7 @@
                   },
                   "testCode": {
                     "type": "string",
-                    "description": "Forwarded as each platform test code (see POST /v1/ads/conversions). A root-level `test_event_code` is accepted as an alias. Test events are not stored."
+                    "description": "Forwarded as each platform test code (see POST /v1/ads/conversions). A root-level `test_event_code` is accepted as an alias. Test events are not stored. A destination whose platform has no test mode is sent nothing: its events are in `skipped` with code `TEST_MODE_UNSUPPORTED`, not in `failures`."
                   },
                   "mode": {
                     "type": "string",
@@ -231986,7 +231986,7 @@
                           },
                           "eventsSkipped": {
                             "type": "integer",
-                            "description": "Events not sent again because this destination already accepted them (same eventId and eventName within 48 hours), another request is sending them right now, or an earlier event in this request has the same eventId and eventName."
+                            "description": "Events not sent to this destination: already accepted (same eventId and eventName within 48 hours), being sent by another request, or repeated earlier in this request. With `testCode`, also those of a platform without a test mode (`TEST_MODE_UNSUPPORTED`)."
                           },
                           "skipped": {
                             "type": "array",
@@ -231999,6 +231999,14 @@
                                 },
                                 "eventId": {
                                   "type": "string"
+                                },
+                                "code": {
+                                  "type": "string",
+                                  "description": "Set when the skip has a reason of its own: `TEST_MODE_UNSUPPORTED` means the request carried `testCode` and the platform has no test mode, so Zernio sent nothing rather than record a real conversion. Absent for a repeat."
+                                },
+                                "message": {
+                                  "type": "string",
+                                  "description": "The reason in words, set with `code`."
                                 }
                               }
                             }
