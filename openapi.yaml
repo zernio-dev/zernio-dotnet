@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261205.163059",
+    "version": "1.20261205.164558",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -1546,6 +1546,60 @@
           }
         }
       },
+      "CampaignManagerReportProcessing": {
+        "x-summary": "CM360 is still building the report: send the same request again after Retry-After seconds.",
+        "description": "CM360 is still building the report. Send the same request again after `Retry-After` seconds to collect it; the run is not started twice.",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Seconds to wait before asking again."
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "processing"
+                  ]
+                },
+                "retryAfterSeconds": {
+                  "type": "integer",
+                  "example": 10
+                },
+                "meta": {
+                  "$ref": "#/components/schemas/CampaignManagerReportMeta"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CampaignManagerReportForbidden": {
+        "x-summary": "Reconnect Campaign Manager 360 to grant reports access (`campaignmanager360_reconnect_for_reports`), or give the connected user access to this advertiser.",
+        "description": "`campaignmanager360_reconnect_for_reports`: Campaign Manager 360 reports are not enabled yet, or the connection was made without the reports scope (`dfareporting`). Sending conversions keeps working. Once reports are enabled, reconnect Campaign Manager 360 (`details.reconnect`) to read them; the account id stays the same.\n\n`insufficient_permissions`: CM360 refused the connected Google user, who may lack access to this advertiser or Floodlight configuration, or the Reporting permission in CM360.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "error": "This Campaign Manager 360 connection was made without reports access. Reconnect Campaign Manager 360 and allow it to see your reports; sending conversions keeps working meanwhile.",
+              "type": "permission_error",
+              "code": "campaignmanager360_reconnect_for_reports",
+              "platform": "campaignmanager360",
+              "details": {
+                "reconnect": "GET /v1/connect/campaignmanager360?profileId=6650f1c2a1b2c3d4e5f60700&reconnectAccountId=6650f1c2a1b2c3d4e5f60789"
+              }
+            }
+          }
+        }
+      },
       "RateLimited": {
         "x-summary": "The connected account's upstream platform quota is exhausted: wait for the limit to reset before retrying, since repeated calls do not succeed.",
         "description": "The connected account's upstream platform quota is exhausted. Behavior per platform:\n\n- **Reddit:** rate-limits per connected Reddit user (1000 requests per 10-minute window), shared by every operation on that account. Retry after the window resets; repeated calls while exhausted do not succeed and keep the budget spent.\n- **Google Ads:** writes and reports run on one developer token shared by every Google Ads account on Zernio. It holds Standard access (no daily operations cap), so this only happens when Google throttles the token or your ad account.\n- **Google Ads envelope:** `code: rate_limited`, `platform: google`, `details.quotaScope: DEVELOPER` (`ACCOUNT` when it is your own ad account's quota), `details.resetsAt` (ISO instant when Google accepts requests again) and `Retry-After` counting down to it. Retrying earlier cannot succeed.\n- **YouTube Analytics:** reads (channel-insights, demographics, daily-views, video-retention) use the \"Queries per day\" quota of the Google Cloud project the account is connected through, shared with other Zernio customers, so a 429 is not your own volume. Resets at midnight Pacific Time.\n- **YouTube Analytics envelope:** `code: rate_limited`, `platform: google`, `details.quotaExhausted: true`, `details.quotaScope: DEVELOPER`, `details.resetsAt` and `Retry-After` counting down to it. Retrying earlier cannot succeed.\n- **Meta ads:** every Meta throttle (codes 4, 17, 32, 613 and business-use-case codes 80000-80014) returns 429 `rate_limited`, even when Meta answers HTTP 400. `Retry-After` comes from Meta's `x-business-use-case-usage` estimate when sent, else Meta's 60-second minimum (30 seconds for the one-write-per-30-seconds limit on one object).\n- **Pinterest ads:** limits per user and app, per category (ads_read, ads_write, ads_analytics). `Retry-After` comes from Pinterest's `x-ratelimit-reset` when sent, otherwise 60 seconds.\n- **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 `OVER_QPS_LIMIT`. Both return 429 `rate_limited` with `platform: tiktok` and `Retry-After: 10`. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.\n\n**TikTok Smart+ review read** (`GET /v1/ads/{adId}/tiktok-smart-plus-review`) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.\n\nA successful call holds nothing back; the next overage pauses about 60 seconds again. `Retry-After` is the time left. The advertiser-wide read (`GET /v1/ads/tiktok-smart-plus-reviews`) answers 200 with `retryAfterSeconds` and `refreshState` instead. Keep one request in flight per advertiser there.\n",
@@ -1835,6 +1889,41 @@
       }
     },
     "schemas": {
+      "CampaignManagerReportMeta": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "cmProfileId": {
+            "type": "string",
+            "description": "The CM360 user profile the report runs as."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "floodlight"
+            ]
+          },
+          "advertiserId": {
+            "type": "string",
+            "description": "Standard reports only."
+          },
+          "floodlightConfigurationId": {
+            "type": "string",
+            "description": "Floodlight reports only."
+          },
+          "fromDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "toDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
       "WhatsAppConnectWarning": {
         "type": "object",
         "description": "Present when the number is live on another app (Meta reports it CONNECTED on the Cloud API, or another app is subscribed on its WABA). The number is connected; show the message to the user.",
@@ -89712,6 +89801,302 @@
         }
       }
     },
+    "/v1/analytics/campaignmanager360/reports/standard": {
+      "get": {
+        "x-resource-group": "analytics",
+        "x-oauth-scopes": [
+          "analytics:read",
+          "analytics:write"
+        ],
+        "operationId": "getCampaignManagerStandardReport",
+        "tags": [
+          "Analytics"
+        ],
+        "x-platforms": [
+          "campaignmanager360"
+        ],
+        "summary": "Get a Campaign Manager 360 standard report",
+        "description": "Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.\n\nComing soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.\n\nCM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with `Retry-After`.\n\nSend the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.\n\nZernio reruns one saved report per CM360 user profile, named `Zernio API standard report`, instead of creating a new report on every call.\n\nThe connection needs the reports scope: without it the call answers 403 `campaignmanager360_reconnect_for_reports` until it reconnects. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it.\n",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Zernio account ID of the Campaign Manager 360 connection."
+          },
+          {
+            "name": "advertiserId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,20}$"
+            },
+            "description": "CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations."
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate."
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The report rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ready"
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "campaignId": {
+                            "type": "string",
+                            "example": "24680135"
+                          },
+                          "campaignName": {
+                            "type": "string",
+                            "example": "Black Friday EU"
+                          },
+                          "impressions": {
+                            "type": "number",
+                            "example": 12000
+                          },
+                          "clicks": {
+                            "type": "number",
+                            "example": 340
+                          },
+                          "mediaCost": {
+                            "type": "number",
+                            "description": "In the advertiser's currency.",
+                            "example": 812.5
+                          },
+                          "totalConversions": {
+                            "type": "number",
+                            "example": 17
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CampaignManagerReportMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "$ref": "#/components/responses/CampaignManagerReportProcessing"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/CampaignManagerReportForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "x-summary": "The date range is longer than 366 days: split it.",
+            "description": "The date range is longer than 366 days (`query_too_large`). Split it into shorter windows."
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "x-summary": "CM360 could not be reached or failed the report: retry shortly.",
+            "description": "Campaign Manager 360 could not be reached, or failed to build the report. Retry shortly, or narrow the date range."
+          }
+        }
+      }
+    },
+    "/v1/analytics/campaignmanager360/reports/floodlight": {
+      "get": {
+        "x-resource-group": "analytics",
+        "x-oauth-scopes": [
+          "analytics:read",
+          "analytics:write"
+        ],
+        "operationId": "getCampaignManagerFloodlightReport",
+        "tags": [
+          "Analytics"
+        ],
+        "x-platforms": [
+          "campaignmanager360"
+        ],
+        "summary": "Get a Campaign Manager 360 Floodlight report",
+        "description": "Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.\n\nComing soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.\n\nRuns like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with `Retry-After`, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named `Zernio API floodlight report`.\n\nNeeds the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection without it.\n",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Zernio account ID of the Campaign Manager 360 connection."
+          },
+          {
+            "name": "floodlightConfigurationId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,20}$"
+            },
+            "description": "Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations."
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate."
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The report rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ready"
+                      ]
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "activityId": {
+                            "type": "string",
+                            "example": "8101234"
+                          },
+                          "activityName": {
+                            "type": "string",
+                            "example": "Purchase"
+                          },
+                          "totalConversions": {
+                            "type": "number",
+                            "example": 12
+                          },
+                          "clickThroughConversions": {
+                            "type": "number",
+                            "example": 9
+                          },
+                          "viewThroughConversions": {
+                            "type": "number",
+                            "example": 3
+                          },
+                          "revenue": {
+                            "type": "number",
+                            "description": "Total Floodlight revenue, in the advertiser's currency.",
+                            "example": 1450.9
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/CampaignManagerReportMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "$ref": "#/components/responses/CampaignManagerReportProcessing"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/CampaignManagerReportForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "x-summary": "The date range is longer than 366 days: split it.",
+            "description": "The date range is longer than 366 days (`query_too_large`). Split it into shorter windows."
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "x-summary": "CM360 could not be reached or failed the report: retry shortly.",
+            "description": "Campaign Manager 360 could not be reached, or failed to build the report. Retry shortly, or narrow the date range."
+          }
+        }
+      }
+    },
     "/v1/analytics/tracking": {
       "post": {
         "x-resource-group": "analytics",
@@ -106223,7 +106608,7 @@
           "campaignmanager360"
         ],
         "summary": "Get Campaign Manager 360 OAuth connect URL",
-        "description": "Starts Google OAuth for Campaign Manager 360 (Floodlight). Each connected CM360 user profile becomes an account with platform `campaignmanager360`; it receives the conversions you forward to its Floodlight activities and does not post.\n\nRequested scopes: `https://www.googleapis.com/auth/datamanager` (conversions go through Google's Data Manager API) and `https://www.googleapis.com/auth/dfatrafficking` (only to list advertisers and Floodlight activities; Campaign Manager has no read-only trafficking scope).\n\n### Flow\n\nRedirect the user to `authUrl`.\n\n- **One CM360 user profile:** Zernio connects it and redirects to `redirect_url` (or the dashboard) with `connected=campaignmanager360`, `profileId`, `accountId` and `username`.\n- **Several:** the user first picks one on a Zernio-hosted page, which then redirects the same way.\n\nThen list the Floodlight activities with `GET /v1/ads/conversions/destinations?accountId=...`.\n\n### Your own picker\n\nAdd `headless=true` to `redirect_url`. Zernio then redirects there with `step=select_profile`, `profileId`, `platform=campaignmanager360` and a `pendingDataToken` for `GET /v1/connect/campaignmanager360/profiles` and `POST /v1/connect/campaignmanager360/select-profile`.\n\n### Errors\n\nOn failure the redirect carries `error`, `platform=campaignmanager360` and `error_message`. Errors include:\n\n- `campaignmanager360_scope_missing`: the user unticked one of the two permissions.\n- `campaignmanager360_no_profiles`: the Google account has no Campaign Manager 360 user profile.\n- `campaignmanager360_no_refresh_token`: Google returned no refresh token; connect again.\n",
+        "description": "Starts Google OAuth for Campaign Manager 360 (Floodlight). Each connected CM360 user profile becomes an account with platform `campaignmanager360`; it receives the conversions you forward to its Floodlight activities and does not post.\n\nRequested scopes:\n\n- `https://www.googleapis.com/auth/datamanager`: conversions go through Google's Data Manager API.\n- `https://www.googleapis.com/auth/dfatrafficking`: only to list advertisers and Floodlight activities; Campaign Manager has no read-only trafficking scope.\n\nCampaign Manager 360 reports are coming: once Zernio enables them, the connect also asks for `https://www.googleapis.com/auth/dfareporting`, and accounts connected before that must reconnect to read reports. `metadata.campaignmanager360.reportsEnabled` says whether an account has it.\n\n### Flow\n\nRedirect the user to `authUrl`.\n\n- **One CM360 user profile:** Zernio connects it and redirects to `redirect_url` (or the dashboard) with `connected=campaignmanager360`, `profileId`, `accountId` and `username`.\n- **Several:** the user first picks one on a Zernio-hosted page, which then redirects the same way.\n\nThen list the Floodlight activities with `GET /v1/ads/conversions/destinations?accountId=...`.\n\n### Your own picker\n\nAdd `headless=true` to `redirect_url`. Zernio then redirects there with `step=select_profile`, `profileId`, `platform=campaignmanager360` and a `pendingDataToken` for `GET /v1/connect/campaignmanager360/profiles` and `POST /v1/connect/campaignmanager360/select-profile`.\n\n### Errors\n\nOn failure the redirect carries `error`, `platform=campaignmanager360` and `error_message`. Errors include:\n\n- `campaignmanager360_scope_missing`: the user unticked the conversions or the Floodlight permission.\n- `campaignmanager360_no_profiles`: the Google account has no Campaign Manager 360 user profile.\n- `campaignmanager360_no_refresh_token`: Google returned no refresh token; connect again.\n",
         "security": [
           {
             "bearerAuth": []

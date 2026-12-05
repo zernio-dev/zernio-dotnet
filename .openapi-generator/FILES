@@ -599,6 +599,7 @@ docs/CampaignDraft.md
 docs/CampaignDraftCommentsInner.md
 docs/CampaignDraftCounts.md
 docs/CampaignLedgerEntry.md
+docs/CampaignManagerReportMeta.md
 docs/CampaignMetricRow.md
 docs/CampaignMetricRowDailyInner.md
 docs/CampaignMetricsResponse.md
@@ -1750,6 +1751,10 @@ docs/GetCampaignAnalytics202Response.md
 docs/GetCampaignBidding200Response.md
 docs/GetCampaignConversionGoals200Response.md
 docs/GetCampaignDraft200Response.md
+docs/GetCampaignManagerFloodlightReport200Response.md
+docs/GetCampaignManagerFloodlightReport200ResponseDataInner.md
+docs/GetCampaignManagerStandardReport200Response.md
+docs/GetCampaignManagerStandardReport200ResponseDataInner.md
 docs/GetCampaignParticipant200Response.md
 docs/GetCampaignReport200Response.md
 docs/GetCampaignResultEvents200Response.md
@@ -2352,9 +2357,10 @@ docs/InlineObject2Data.md
 docs/InlineObject3.md
 docs/InlineObject4.md
 docs/InlineObject5.md
-docs/InlineObject5Details.md
 docs/InlineObject6.md
 docs/InlineObject6Details.md
+docs/InlineObject7.md
+docs/InlineObject7Details.md
 docs/InlineObjectAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
@@ -5193,6 +5199,7 @@ src/Zernio.Test/Model/CampaignDraftCommentsInnerTests.cs
 src/Zernio.Test/Model/CampaignDraftCountsTests.cs
 src/Zernio.Test/Model/CampaignDraftTests.cs
 src/Zernio.Test/Model/CampaignLedgerEntryTests.cs
+src/Zernio.Test/Model/CampaignManagerReportMetaTests.cs
 src/Zernio.Test/Model/CampaignMetricRowDailyInnerTests.cs
 src/Zernio.Test/Model/CampaignMetricRowTests.cs
 src/Zernio.Test/Model/CampaignMetricsResponseMetaTests.cs
@@ -6319,6 +6326,10 @@ src/Zernio.Test/Model/GetCampaignAnalytics202ResponseTests.cs
 src/Zernio.Test/Model/GetCampaignBidding200ResponseTests.cs
 src/Zernio.Test/Model/GetCampaignConversionGoals200ResponseTests.cs
 src/Zernio.Test/Model/GetCampaignDraft200ResponseTests.cs
+src/Zernio.Test/Model/GetCampaignManagerFloodlightReport200ResponseDataInnerTests.cs
+src/Zernio.Test/Model/GetCampaignManagerFloodlightReport200ResponseTests.cs
+src/Zernio.Test/Model/GetCampaignManagerStandardReport200ResponseDataInnerTests.cs
+src/Zernio.Test/Model/GetCampaignManagerStandardReport200ResponseTests.cs
 src/Zernio.Test/Model/GetCampaignParticipant200ResponseTests.cs
 src/Zernio.Test/Model/GetCampaignReport200ResponseTests.cs
 src/Zernio.Test/Model/GetCampaignResultEvents200ResponseTests.cs
@@ -6917,10 +6928,11 @@ src/Zernio.Test/Model/InlineObject2DataTests.cs
 src/Zernio.Test/Model/InlineObject2Tests.cs
 src/Zernio.Test/Model/InlineObject3Tests.cs
 src/Zernio.Test/Model/InlineObject4Tests.cs
-src/Zernio.Test/Model/InlineObject5DetailsTests.cs
 src/Zernio.Test/Model/InlineObject5Tests.cs
 src/Zernio.Test/Model/InlineObject6DetailsTests.cs
 src/Zernio.Test/Model/InlineObject6Tests.cs
+src/Zernio.Test/Model/InlineObject7DetailsTests.cs
+src/Zernio.Test/Model/InlineObject7Tests.cs
 src/Zernio.Test/Model/InlineObjectAllOfDetailsTests.cs
 src/Zernio.Test/Model/InlineObjectTests.cs
 src/Zernio.Test/Model/InsightMetricRowTests.cs
@@ -9733,6 +9745,7 @@ src/Zernio/Model/CampaignDraft.cs
 src/Zernio/Model/CampaignDraftCommentsInner.cs
 src/Zernio/Model/CampaignDraftCounts.cs
 src/Zernio/Model/CampaignLedgerEntry.cs
+src/Zernio/Model/CampaignManagerReportMeta.cs
 src/Zernio/Model/CampaignMetricRow.cs
 src/Zernio/Model/CampaignMetricRowDailyInner.cs
 src/Zernio/Model/CampaignMetricsResponse.cs
@@ -10859,6 +10872,10 @@ src/Zernio/Model/GetCampaignAnalytics202Response.cs
 src/Zernio/Model/GetCampaignBidding200Response.cs
 src/Zernio/Model/GetCampaignConversionGoals200Response.cs
 src/Zernio/Model/GetCampaignDraft200Response.cs
+src/Zernio/Model/GetCampaignManagerFloodlightReport200Response.cs
+src/Zernio/Model/GetCampaignManagerFloodlightReport200ResponseDataInner.cs
+src/Zernio/Model/GetCampaignManagerStandardReport200Response.cs
+src/Zernio/Model/GetCampaignManagerStandardReport200ResponseDataInner.cs
 src/Zernio/Model/GetCampaignParticipant200Response.cs
 src/Zernio/Model/GetCampaignReport200Response.cs
 src/Zernio/Model/GetCampaignResultEvents200Response.cs
@@ -11459,9 +11476,10 @@ src/Zernio/Model/InlineObject2Data.cs
 src/Zernio/Model/InlineObject3.cs
 src/Zernio/Model/InlineObject4.cs
 src/Zernio/Model/InlineObject5.cs
-src/Zernio/Model/InlineObject5Details.cs
 src/Zernio/Model/InlineObject6.cs
 src/Zernio/Model/InlineObject6Details.cs
+src/Zernio/Model/InlineObject7.cs
+src/Zernio/Model/InlineObject7Details.cs
 src/Zernio/Model/InlineObjectAllOfDetails.cs
 src/Zernio/Model/InsightMetricRow.cs
 src/Zernio/Model/InsightMetricsResponse.cs
