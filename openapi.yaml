@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261205.125645",
+    "version": "1.20261205.130816",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -117277,7 +117277,7 @@
           "Connect"
         ],
         "summary": "Connect a Taboola account",
-        "description": "Connect a Taboola advertiser account by its numeric Account ID from Taboola Realize. Taboola's S2S postback takes no credential, so nothing secret is stored and nothing is checked with Taboola.\n\nThe account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the Taboola click ID (`clickIds.tblci`).\n\nTaboola counts an event only when its name equals the Event Name of a conversion rule in Realize. Rename events in the forwarding rule when they differ.\n\nRequires the Ads add-on.\n",
+        "description": "Connect a Taboola advertiser account by its numeric Account ID from Taboola Realize. Taboola's S2S postback takes no credential, so with the Account ID alone nothing secret is stored and nothing is checked with Taboola.\n\nThe account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the Taboola click ID (`clickIds.tblci`).\n\nSend `clientId` and `clientSecret` (the Backstage API credentials your Taboola account manager gives you) to also read the account's results. Zernio checks them with Taboola and stores them encrypted. Connecting again without them keeps the stored ones.\n\nZernio then reads spend, clicks, viewable impressions, conversions and conversion value per campaign and day into the ads analytics (`GET /v1/ads/campaigns`, `/v1/ads/tree`, `/v1/ads/performance` with `platform=taboola`).\n\nThe first read covers the last 90 days. Later reads, every 6 hours, re-read the last 30 days, because Taboola restates conversions for 30 days.\n\nTaboola counts an event only when its name equals the Event Name of a conversion rule in Realize. Rename events in the forwarding rule when they differ.\n\nRequires the Ads add-on.\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -117292,6 +117292,14 @@
                   "taboolaAccountId": {
                     "type": "string",
                     "description": "Numeric Taboola Account ID, shown in Realize under the account name."
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "description": "Backstage API client ID. Send it with clientSecret to sync the account's spend, clicks, impressions and conversions."
+                  },
+                  "clientSecret": {
+                    "type": "string",
+                    "description": "Backstage API client secret, sent with clientId. Stored encrypted."
                   },
                   "name": {
                     "type": "string",
@@ -117314,6 +117322,8 @@
               },
               "example": {
                 "taboolaAccountId": "1234567",
+                "clientId": "a1b2c3d4e5f6",
+                "clientSecret": "f6e5d4c3b2a1",
                 "profileId": "6507a1b2c3d4e5f6a7b8c9d0"
               }
             }
@@ -117336,6 +117346,10 @@
                     "accountName": {
                       "type": "string"
                     },
+                    "syncsMetrics": {
+                      "type": "boolean",
+                      "description": "Whether the connection holds Backstage API credentials, so its campaign results sync into the ads analytics."
+                    },
                     "redirectUrl": {
                       "type": "string"
                     }
@@ -117344,16 +117358,31 @@
                 "example": {
                   "accountId": "6507a1b2c3d4e5f6a7b8c9d0",
                   "taboolaAccountId": "1234567",
-                  "accountName": "Taboola account 1234567"
+                  "accountName": "Taboola account 1234567",
+                  "syncsMetrics": true
                 }
               }
             }
           },
           "400": {
-            "$ref": "#/components/responses/BadRequest"
+            "description": "Invalid request, clientId sent without clientSecret (or the reverse), or Backstage API credentials that do not reach this Account ID (param taboolaAccountId).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
-            "$ref": "#/components/responses/Unauthorized"
+            "description": "Not authenticated, or Taboola refused the clientId and clientSecret (code invalid_credentials). Nothing was saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "402": {
             "$ref": "#/components/responses/PaymentRequired"
@@ -117363,6 +117392,9 @@
           },
           "409": {
             "description": "This profile already has another Taboola account connected (code profile_platform_conflict)."
+          },
+          "502": {
+            "description": "Taboola could not be reached to check the credentials. Nothing was saved."
           }
         }
       }
@@ -182332,7 +182364,8 @@
                 "microsoft",
                 "amazon",
                 "tradedesk",
-                "snapchat"
+                "snapchat",
+                "taboola"
               ]
             }
           },
@@ -191736,7 +191769,8 @@
                 "microsoft",
                 "amazon",
                 "tradedesk",
-                "snapchat"
+                "snapchat",
+                "taboola"
               ]
             }
           },
@@ -197379,7 +197413,8 @@
                 "microsoft",
                 "amazon",
                 "tradedesk",
-                "snapchat"
+                "snapchat",
+                "taboola"
               ]
             }
           },
@@ -197732,7 +197767,8 @@
                 "microsoft",
                 "amazon",
                 "applovin",
-                "snapchat"
+                "snapchat",
+                "taboola"
               ]
             },
             "description": "Restrict to one platform."
