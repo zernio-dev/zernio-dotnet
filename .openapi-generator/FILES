@@ -814,6 +814,8 @@ docs/ConnectShopifyWithTokenRequest.md
 docs/ConnectSlackChannelRequest.md
 docs/ConnectSnapchatAdsCredentials200Response.md
 docs/ConnectSnapchatAdsCredentialsRequest.md
+docs/ConnectSpotifyAdsCredentials200Response.md
+docs/ConnectSpotifyAdsCredentialsRequest.md
 docs/ConnectTaboolaAdsCredentials200Response.md
 docs/ConnectTaboolaAdsCredentialsRequest.md
 docs/ConnectTradeDeskAdsCredentials200Response.md
@@ -1299,6 +1301,8 @@ docs/CreatorCampaignEconomicsPool.md
 docs/CreatorCampaignEconomicsRetainer.md
 docs/CreatorCampaignSampleProduct.md
 docs/CreatorCampaignSampleProductVariantsInner.md
+docs/CreatorCampaignViewBonuses.md
+docs/CreatorCampaignViewBonusesTiersInner.md
 docs/CreatorCampaignsApi.md
 docs/CreatorPortalApi.md
 docs/CreatorPortalCampaign.md
@@ -5399,6 +5403,8 @@ src/Zernio.Test/Model/ConnectShopifyWithTokenRequestTests.cs
 src/Zernio.Test/Model/ConnectSlackChannelRequestTests.cs
 src/Zernio.Test/Model/ConnectSnapchatAdsCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectSnapchatAdsCredentialsRequestTests.cs
+src/Zernio.Test/Model/ConnectSpotifyAdsCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectSpotifyAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectTaboolaAdsCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectTaboolaAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectTradeDeskAdsCredentials200ResponseTests.cs
@@ -5879,6 +5885,8 @@ src/Zernio.Test/Model/CreatorCampaignEconomicsTests.cs
 src/Zernio.Test/Model/CreatorCampaignSampleProductTests.cs
 src/Zernio.Test/Model/CreatorCampaignSampleProductVariantsInnerTests.cs
 src/Zernio.Test/Model/CreatorCampaignTests.cs
+src/Zernio.Test/Model/CreatorCampaignViewBonusesTests.cs
+src/Zernio.Test/Model/CreatorCampaignViewBonusesTiersInnerTests.cs
 src/Zernio.Test/Model/CreatorPortalCampaignTests.cs
 src/Zernio.Test/Model/CreatorPortalDraftCommentsInnerTests.cs
 src/Zernio.Test/Model/CreatorPortalDraftTests.cs
@@ -9935,6 +9943,8 @@ src/Zernio/Model/ConnectShopifyWithTokenRequest.cs
 src/Zernio/Model/ConnectSlackChannelRequest.cs
 src/Zernio/Model/ConnectSnapchatAdsCredentials200Response.cs
 src/Zernio/Model/ConnectSnapchatAdsCredentialsRequest.cs
+src/Zernio/Model/ConnectSpotifyAdsCredentials200Response.cs
+src/Zernio/Model/ConnectSpotifyAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectTaboolaAdsCredentials200Response.cs
 src/Zernio/Model/ConnectTaboolaAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectTradeDeskAdsCredentials200Response.cs
@@ -10415,6 +10425,8 @@ src/Zernio/Model/CreatorCampaignEconomicsPool.cs
 src/Zernio/Model/CreatorCampaignEconomicsRetainer.cs
 src/Zernio/Model/CreatorCampaignSampleProduct.cs
 src/Zernio/Model/CreatorCampaignSampleProductVariantsInner.cs
+src/Zernio/Model/CreatorCampaignViewBonuses.cs
+src/Zernio/Model/CreatorCampaignViewBonusesTiersInner.cs
 src/Zernio/Model/CreatorPortalCampaign.cs
 src/Zernio/Model/CreatorPortalDraft.cs
 src/Zernio/Model/CreatorPortalDraftCommentsInner.cs

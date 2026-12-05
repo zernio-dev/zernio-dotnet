@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **MaxPayoutPerClipCents** | **int** |  | [optional] 
 **PerApprovedPostCents** | **int** |  | 
 **MaxPostsPerParticipant** | **int** |  | [optional] 
+**MaxPostsPeriod** | **string** | What &#x60;maxPostsPerParticipant&#x60; counts over. Unset means &#x60;campaign&#x60;. | [optional] 
+**ViewBonuses** | [**CreatorCampaignViewBonuses**](CreatorCampaignViewBonuses.md) |  | [optional] 
 **PoolCents** | **int** |  | 
 **MinViewsToQualify** | **int** |  | 
 **Mode** | **string** |  | 
