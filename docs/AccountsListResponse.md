@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Accounts** | [**List&lt;ListedAccount&gt;**](ListedAccount.md) |  | 
-**HasAnalyticsAccess** | **bool** | Whether user has analytics add-on access | 
+**HasAnalyticsAccess** | **bool** | Whether user has analytics access | 
 **Pagination** | [**AccountsListResponsePagination**](AccountsListResponsePagination.md) |  | [optional] 
 **Warning** | **string** | Only when an unpaged API request was cut at 500 accounts: how to list the rest with cursor paging. | [optional] 
 **ProfileTotals** | **Dictionary&lt;string, int&gt;** | Only with profileIds and perProfile. Accounts matching the filters per profile ID; a profile with none is absent. | [optional] 
