@@ -34,8 +34,10 @@ Name | Type | Description | Notes
 **RoasAverageFloor** | **decimal?** | Representative ROAS floor from the top-spending ad set. Decimal multiplier (2.0 &#x3D; 2.0x). | [optional] 
 **PromotedObject** | [**AdTreeCampaignPromotedObject**](AdTreeCampaignPromotedObject.md) |  | [optional] 
 **SpecialAdCategories** | **List&lt;string&gt;** | Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. [\&quot;HOUSING\&quot;]. Absent when none was declared or the campaign was created outside Zernio. | [optional] 
-**EarliestAd** | **DateTime** |  | [optional] 
-**LatestAd** | **DateTime** |  | [optional] 
+**Id** | **string** | Only on a campaign with no ads (&#x60;includeEmpty&#x60;): its &#x60;platformCampaignId&#x60;. | [optional] 
+**Goal** | **string** | Only on a campaign with no ads (&#x60;includeEmpty&#x60;): the normalized goal of its Meta objective, when it maps to one. | [optional] 
+**EarliestAd** | **DateTime?** | Creation time of the oldest ad in the campaign. On a campaign with no ads (&#x60;includeEmpty&#x60;), the campaign creation time on the platform, or null when the platform reports none. | [optional] 
+**LatestAd** | **DateTime?** | Creation time of the newest ad in the campaign. On a campaign with no ads (&#x60;includeEmpty&#x60;), the campaign creation time on the platform, or null when the platform reports none. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

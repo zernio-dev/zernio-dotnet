@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261205.200639",
+    "version": "1.20261205.204830",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -50336,7 +50336,7 @@
                     }
                   }
                 },
-                "description": "Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.\n\nIt can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.\n\nReturned by `GET /v1/ads`, `GET /v1/ads/{adId}` and the ad of the boost and update responses. The ads of `POST /v1/ads/create` carry it too, although that response schema does not list it. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.\n\n`null` when that read found no issues, when no read has stored them yet, and on every other network.\n\nThe sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.\n\nA resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.\n"
+                "description": "Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.\n\nIt can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.\n\nReturned by `GET /v1/ads`, `GET /v1/ads/{adId}`, the ad of the boost and update responses and the ads of `POST /v1/ads/create`. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.\n\n`null` when that read found no issues, when no read has stored them yet, and on every other network.\n\nThe sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.\n\nA resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.\n"
               }
             }
           }
@@ -50345,8 +50345,13 @@
       "Ad": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ad id, on single-ad responses (create, boost, update and GET /v1/ads/{adId})."
+          },
           "_id": {
-            "type": "string"
+            "type": "string",
+            "description": "The ad id, on list responses (GET /v1/ads, the ad nodes of GET /v1/ads/tree)."
           },
           "name": {
             "type": "string"
@@ -51088,6 +51093,176 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "userId": {
+            "type": "string",
+            "description": "The Zernio user that owns the ad."
+          },
+          "accountId": {
+            "type": "string",
+            "description": "The connected account the ad was created or synced through: the posting account for ads created with POST /v1/ads/create or /v1/ads/boost, the ads account for synced ones."
+          },
+          "postId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "_id": {
+                    "type": "string"
+                  },
+                  "mediaItems": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "content": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "null when the post content is no longer retained (`contentNotRetained`)."
+                  },
+                  "contentNotRetained": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Boosted Zernio posts only. The post id; on GET /v1/ads/{adId} the post itself (`_id`, `content`, `mediaItems`), or null when that post no longer exists."
+          },
+          "platformPostId": {
+            "type": "string",
+            "description": "Boosted ads only. The platform id of the boosted post."
+          },
+          "workflowId": {
+            "type": "string",
+            "description": "The workflow bound to a Meta messaging ad."
+          },
+          "platformStatus": {
+            "type": "string",
+            "description": "The raw platform status the delivery `status` was derived from (e.g. Meta `effective_status`)."
+          },
+          "platformCampaignStatus": {
+            "type": "string",
+            "description": "The raw platform status of the parent campaign."
+          },
+          "campaignIssuesInfo": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The platform issues reported on the parent campaign (Meta `issues_info`)."
+          },
+          "advertisingChannelType": {
+            "type": "string",
+            "description": "Google campaign channel type (e.g. SEARCH, PERFORMANCE_MAX)."
+          },
+          "isSmartPlus": {
+            "type": "boolean",
+            "description": "TikTok Smart+ campaign."
+          },
+          "campaignBudget": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "daily",
+                  "lifetime"
+                ]
+              }
+            },
+            "description": "The parent campaign budget, when the budget lives at campaign level."
+          },
+          "adSetBudget": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "daily",
+                  "lifetime"
+                ]
+              }
+            },
+            "description": "The parent ad set budget, when the budget lives at ad set level."
+          },
+          "budgetLevel": {
+            "type": "string",
+            "enum": [
+              "campaign",
+              "adset"
+            ],
+            "description": "Where the budget lives."
+          },
+          "isBudgetScheduleEnabled": {
+            "type": "boolean",
+            "description": "Meta budget scheduling is on for the campaign."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency of the ad account, as an ISO 4217 code."
+          },
+          "tracking": {
+            "type": "object",
+            "description": "The `tracking` the ad was created with.",
+            "properties": {
+              "pixelId": {
+                "type": "string"
+              },
+              "urlTags": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "zernioTag": {
+                "type": "boolean"
+              }
+            }
+          },
+          "adSetLearning": {
+            "type": "object",
+            "description": "Meta learning phase of the parent ad set.",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "lastSigEditAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "checkedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "lastSyncedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the ad was last synced from the platform."
           }
         }
       },
@@ -51370,7 +51545,31 @@
           "ads": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Ad"
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Ad"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "previousMetrics": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/AdMetrics"
+                        }
+                      ],
+                      "description": "Only with `compare=previous`. The same metrics over `previousRange`."
+                    },
+                    "daily": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AdDailyMetrics"
+                      },
+                      "description": "Only with `timeIncrement=1&dailyLevel=ad`. Per-day metric series for this ad."
+                    }
+                  }
+                }
+              ]
             },
             "description": "Individual ads within this ad set (capped at 100). With more than 100 ads these are the 100 highest-spending over the requested date range, so the array depends on `fromDate`/`toDate`. `adCount` is always the true ad set size.\n\nA subset of Ad fields from the aggregation. Always included: `_id`, `name`, `platform`, `status`, `configuredStatus`, `reviewStatus`, `budget`, `metrics`, `creative`, `goal` and the `platform*` ids. `targeting` and `schedule` may be absent.\n\n`configuredStatus` (the ad's own on/off toggle) and `reviewStatus` (the platform's review verdict) are part of this contract, not incidental: only `reviewStatus` distinguishes a rejected ad from a healthy one.\n\nWhen `timeIncrement=1&dailyLevel=ad`, each entry also carries a `daily[]` array of `AdDailyMetrics`.\n"
           },
@@ -51922,13 +52121,29 @@
             },
             "description": "Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. [\"HOUSING\"]. Absent when none was declared or the campaign was created outside Zernio."
           },
-          "earliestAd": {
+          "_id": {
             "type": "string",
-            "format": "date-time"
+            "description": "Only on a campaign with no ads (`includeEmpty`): its `platformCampaignId`."
+          },
+          "goal": {
+            "type": "string",
+            "description": "Only on a campaign with no ads (`includeEmpty`): the normalized goal of its Meta objective, when it maps to one."
+          },
+          "earliestAd": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Creation time of the oldest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none."
           },
           "latestAd": {
-            "type": "string",
-            "format": "date-time"
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Creation time of the newest ad in the campaign. On a campaign with no ads (`includeEmpty`), the campaign creation time on the platform, or null when the platform reports none."
           }
         }
       },
@@ -220027,6 +220242,14 @@
                     "recoveredWrites": {
                       "$ref": "#/components/schemas/MetaRecoveredWrites"
                     },
+                    "managedReview": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/ManagedAdReview"
+                        }
+                      ],
+                      "description": "Only on an ad account opened with `POST /v1/connect/{platform}/zernio-managed`: the boost is created paused and waits for the Zernio check. The decision arrives as `ad.review.approved` or `ad.review.rejected`."
+                    },
                     "warnings": {
                       "type": "array",
                       "items": {
@@ -223462,7 +223685,7 @@
             }
           },
           "201": {
-            "description": "Ad(s) created. Each returned ad also carries `issuesInfo` (described on `AdWithIssues`), which this schema does not list.",
+            "description": "Ad(s) created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -223470,9 +223693,12 @@
                     {
                       "type": "object",
                       "description": "Legacy + attach shapes: one ad returned.",
+                      "required": [
+                        "ad"
+                      ],
                       "properties": {
                         "ad": {
-                          "$ref": "#/components/schemas/Ad"
+                          "$ref": "#/components/schemas/AdWithIssues"
                         },
                         "appliedDefaults": {
                           "$ref": "#/components/schemas/AdAppliedDefaults"
@@ -223498,11 +223724,14 @@
                     {
                       "type": "object",
                       "description": "Multi-creative shape: N ads returned sharing platformCampaignId / platformAdSetId.",
+                      "required": [
+                        "ads"
+                      ],
                       "properties": {
                         "ads": {
                           "type": "array",
                           "items": {
-                            "$ref": "#/components/schemas/Ad"
+                            "$ref": "#/components/schemas/AdWithIssues"
                           }
                         },
                         "platformCampaignId": {
@@ -233776,7 +234005,40 @@
                               "string",
                               "null"
                             ],
-                            "description": "Where to fix a failing destination. Always `null` for now."
+                            "description": "Where to fix today's refusals (a Zernio dashboard page or the platform's settings), the most frequent refusal with a known fix first; `null` when none has one."
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "description": "Why today's events did not reach this destination, with where to fix it: the warnings the dashboard shows. One entry for missing consent, and one per refusal reason today with its own count.\n\n- `consent_missing`: a visitor in the EEA, UK or Switzerland (or a country that could not be told) gave no consent.\n- `ad_account_not_selected`: the target ad account is no longer selected on the connection.\n- `invalid`: Zernio refused the event before sending, such as an event time the platform would not take.\n- `refused`: the platform refused it, and `message` says why. Meta's setup refusals come in English with the fix.\n\nOther drops (consent denied, an expired Google click) are counted in `droppedToday` only.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "enum": [
+                                    "consent_missing",
+                                    "ad_account_not_selected",
+                                    "invalid",
+                                    "refused"
+                                  ]
+                                },
+                                "events": {
+                                  "type": "integer",
+                                  "description": "Events affected today."
+                                },
+                                "message": {
+                                  "type": "string",
+                                  "description": "What happened and how to fix it."
+                                },
+                                "fixUrl": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Where to fix it, or `null`."
+                                }
+                              }
+                            }
                           }
                         }
                       }

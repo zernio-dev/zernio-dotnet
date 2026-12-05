@@ -1349,7 +1349,7 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | validateOnly dry-run passed, nothing was created |  -  |
-| **201** | Ad(s) created. Each returned ad also carries &#x60;issuesInfo&#x60; (described on &#x60;AdWithIssues&#x60;), which this schema does not list. |  -  |
+| **201** | Ad(s) created. |  -  |
 | **202** | Sent with &#x60;stage: true&#x60;. The create was validated and stored, and nothing was created on the ad network. |  -  |
 | **400** | Missing required fields, invalid values, non-Meta platform used with creatives[] / adSetId, or a Meta validateOnly validation failure (verbatim) |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |

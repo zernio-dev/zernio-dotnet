@@ -27,6 +27,8 @@ docs/AdAccountMetricsResponse.md
 docs/AdAccountMetricsResponseMeta.md
 docs/AdAccountsApi.md
 docs/AdActivationStatus.md
+docs/AdAdSetBudget.md
+docs/AdAdSetLearning.md
 docs/AdAnalyticsResponse.md
 docs/AdAnalyticsResponseAd.md
 docs/AdAnalyticsResponseAnalytics.md
@@ -71,6 +73,8 @@ docs/AdMetricsResponse.md
 docs/AdMetricsResponseMeta.md
 docs/AdNegativeKeywordList.md
 docs/AdNegativeKeywordListKeyword.md
+docs/AdPostId.md
+docs/AdPostIdAnyOf.md
 docs/AdPromotedObject.md
 docs/AdReviewStatus.md
 docs/AdRule.md
@@ -130,6 +134,7 @@ docs/AdTargetingApi.md
 docs/AdTracking.md
 docs/AdTreeAdSet.md
 docs/AdTreeAdSetAdSetBudget.md
+docs/AdTreeAdSetAdsInner.md
 docs/AdTreeAdSetAttributionSpecInner.md
 docs/AdTreeAdSetBudget.md
 docs/AdTreeAdSetPromotedObject.md
@@ -1819,6 +1824,7 @@ docs/GetEventsOverview200Response.md
 docs/GetEventsOverview200ResponseEventNamesInner.md
 docs/GetEventsOverview200ResponsePlatformsInner.md
 docs/GetEventsOverview200ResponsePlatformsInnerDroppedToday.md
+docs/GetEventsOverview200ResponsePlatformsInnerWarningsInner.md
 docs/GetEventsOverview200ResponseSitesInner.md
 docs/GetEventsOverview200ResponseSitesInnerTotals.md
 docs/GetEventsOverview200ResponseSourcesInner.md
@@ -4644,6 +4650,8 @@ src/Zernio.Test/Model/ActivateWorkflow200ResponseWorkflowTests.cs
 src/Zernio.Test/Model/AdAccountMetricsResponseMetaTests.cs
 src/Zernio.Test/Model/AdAccountMetricsResponseTests.cs
 src/Zernio.Test/Model/AdActivationStatusTests.cs
+src/Zernio.Test/Model/AdAdSetBudgetTests.cs
+src/Zernio.Test/Model/AdAdSetLearningTests.cs
 src/Zernio.Test/Model/AdAnalyticsResponseAdTests.cs
 src/Zernio.Test/Model/AdAnalyticsResponseAnalyticsTests.cs
 src/Zernio.Test/Model/AdAnalyticsResponseTests.cs
@@ -4681,6 +4689,8 @@ src/Zernio.Test/Model/AdMetricsResponseTests.cs
 src/Zernio.Test/Model/AdMetricsTests.cs
 src/Zernio.Test/Model/AdNegativeKeywordListKeywordTests.cs
 src/Zernio.Test/Model/AdNegativeKeywordListTests.cs
+src/Zernio.Test/Model/AdPostIdAnyOfTests.cs
+src/Zernio.Test/Model/AdPostIdTests.cs
 src/Zernio.Test/Model/AdPromotedObjectTests.cs
 src/Zernio.Test/Model/AdReviewStatusTests.cs
 src/Zernio.Test/Model/AdRuleActionOneOf1Tests.cs
@@ -4738,6 +4748,7 @@ src/Zernio.Test/Model/AdStatusTests.cs
 src/Zernio.Test/Model/AdTests.cs
 src/Zernio.Test/Model/AdTrackingTests.cs
 src/Zernio.Test/Model/AdTreeAdSetAdSetBudgetTests.cs
+src/Zernio.Test/Model/AdTreeAdSetAdsInnerTests.cs
 src/Zernio.Test/Model/AdTreeAdSetAttributionSpecInnerTests.cs
 src/Zernio.Test/Model/AdTreeAdSetBudgetTests.cs
 src/Zernio.Test/Model/AdTreeAdSetPromotedObjectTests.cs
@@ -6393,6 +6404,7 @@ src/Zernio.Test/Model/GetEventsAccuracy200ResponseTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponseEventNamesInnerTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponsePlatformsInnerDroppedTodayTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponsePlatformsInnerTests.cs
+src/Zernio.Test/Model/GetEventsOverview200ResponsePlatformsInnerWarningsInnerTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponseSitesInnerTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponseSitesInnerTotalsTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponseSourcesInnerTests.cs
@@ -9191,6 +9203,8 @@ src/Zernio/Model/Ad.cs
 src/Zernio/Model/AdAccountMetricsResponse.cs
 src/Zernio/Model/AdAccountMetricsResponseMeta.cs
 src/Zernio/Model/AdActivationStatus.cs
+src/Zernio/Model/AdAdSetBudget.cs
+src/Zernio/Model/AdAdSetLearning.cs
 src/Zernio/Model/AdAnalyticsResponse.cs
 src/Zernio/Model/AdAnalyticsResponseAd.cs
 src/Zernio/Model/AdAnalyticsResponseAnalytics.cs
@@ -9228,6 +9242,8 @@ src/Zernio/Model/AdMetricsResponse.cs
 src/Zernio/Model/AdMetricsResponseMeta.cs
 src/Zernio/Model/AdNegativeKeywordList.cs
 src/Zernio/Model/AdNegativeKeywordListKeyword.cs
+src/Zernio/Model/AdPostId.cs
+src/Zernio/Model/AdPostIdAnyOf.cs
 src/Zernio/Model/AdPromotedObject.cs
 src/Zernio/Model/AdReviewStatus.cs
 src/Zernio/Model/AdRule.cs
@@ -9285,6 +9301,7 @@ src/Zernio/Model/AdStatus.cs
 src/Zernio/Model/AdTracking.cs
 src/Zernio/Model/AdTreeAdSet.cs
 src/Zernio/Model/AdTreeAdSetAdSetBudget.cs
+src/Zernio/Model/AdTreeAdSetAdsInner.cs
 src/Zernio/Model/AdTreeAdSetAttributionSpecInner.cs
 src/Zernio/Model/AdTreeAdSetBudget.cs
 src/Zernio/Model/AdTreeAdSetPromotedObject.cs
@@ -10940,6 +10957,7 @@ src/Zernio/Model/GetEventsOverview200Response.cs
 src/Zernio/Model/GetEventsOverview200ResponseEventNamesInner.cs
 src/Zernio/Model/GetEventsOverview200ResponsePlatformsInner.cs
 src/Zernio/Model/GetEventsOverview200ResponsePlatformsInnerDroppedToday.cs
+src/Zernio/Model/GetEventsOverview200ResponsePlatformsInnerWarningsInner.cs
 src/Zernio/Model/GetEventsOverview200ResponseSitesInner.cs
 src/Zernio/Model/GetEventsOverview200ResponseSitesInnerTotals.cs
 src/Zernio/Model/GetEventsOverview200ResponseSourcesInner.cs
