@@ -5,7 +5,7 @@ The application. Null before applying.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | **string** |  | [optional] 
+**Status** | **string** | &#x60;awaiting_email_verification&#x60; until the code emailed to the contact email is confirmed, as &#x60;GET /v1/ads/managed/enrollment&#x60; says. | [optional] 
 **Reason** | **string** |  | [optional] 
 **LegalName** | **string** |  | [optional] 
 **FeeAcceptedAt** | **DateTime** |  | [optional] 
