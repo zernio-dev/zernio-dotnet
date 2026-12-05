@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Text** | **string** |  | 
 **WorkflowId** | **string** |  | 
 **SequenceId** | **string** |  | 
-**Url** | **string** |  | 
+**Url** | **string** | An http or https URL. Without a scheme (&#x60;example.com/hook&#x60;) it is saved with &#x60;https://&#x60;. | 
 **Method** | **string** |  | [optional] [default to MethodEnum.POST]
 **Headers** | **Dictionary&lt;string, string&gt;** |  | [optional] 
 **Body** | **string** | May read &#x60;{{event.&lt;fact&gt;}}&#x60;. | [optional] 
