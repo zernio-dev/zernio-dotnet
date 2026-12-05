@@ -1640,6 +1640,7 @@ docs/GetAdBudget200ResponseAdBudget.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInner.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md
 docs/GetAdBudget200ResponseAdBudgetEnrollment.md
+docs/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md
 docs/GetAdCampaignDetails200Response.md
 docs/GetAdCatalogBatch200Response.md
 docs/GetAdCatalogBatch200ResponseBatch.md
@@ -1715,6 +1716,7 @@ docs/GetAutomationTestSample200Response.md
 docs/GetAutomationTestSample200ResponseSample.md
 docs/GetBalance200Response.md
 docs/GetBalance200ResponseHeld.md
+docs/GetBalance200ResponseNegativeBreakdown.md
 docs/GetBalance200ResponsePayoutLocksInner.md
 docs/GetBalance200ResponsePendingReleasesInner.md
 docs/GetBalance200ResponseRecentCreditRechargesInner.md
@@ -6192,6 +6194,7 @@ src/Zernio.Test/Model/GetAdAudience200ResponseTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPauseTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetAccountsInnerTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetEnrollmentTests.cs
+src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdownTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseTests.cs
 src/Zernio.Test/Model/GetAdCampaignDetails200ResponseTests.cs
@@ -6268,6 +6271,7 @@ src/Zernio.Test/Model/GetAutomationRun200ResponseTests.cs
 src/Zernio.Test/Model/GetAutomationTestSample200ResponseSampleTests.cs
 src/Zernio.Test/Model/GetAutomationTestSample200ResponseTests.cs
 src/Zernio.Test/Model/GetBalance200ResponseHeldTests.cs
+src/Zernio.Test/Model/GetBalance200ResponseNegativeBreakdownTests.cs
 src/Zernio.Test/Model/GetBalance200ResponsePayoutLocksInnerTests.cs
 src/Zernio.Test/Model/GetBalance200ResponsePendingReleasesInnerTests.cs
 src/Zernio.Test/Model/GetBalance200ResponseRecentCreditRechargesInnerTests.cs
@@ -10719,6 +10723,7 @@ src/Zernio/Model/GetAdBudget200ResponseAdBudget.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudgetAccountsInner.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudgetEnrollment.cs
+src/Zernio/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdown.cs
 src/Zernio/Model/GetAdCampaignDetails200Response.cs
 src/Zernio/Model/GetAdCatalogBatch200Response.cs
 src/Zernio/Model/GetAdCatalogBatch200ResponseBatch.cs
@@ -10794,6 +10799,7 @@ src/Zernio/Model/GetAutomationTestSample200Response.cs
 src/Zernio/Model/GetAutomationTestSample200ResponseSample.cs
 src/Zernio/Model/GetBalance200Response.cs
 src/Zernio/Model/GetBalance200ResponseHeld.cs
+src/Zernio/Model/GetBalance200ResponseNegativeBreakdown.cs
 src/Zernio/Model/GetBalance200ResponsePayoutLocksInner.cs
 src/Zernio/Model/GetBalance200ResponsePendingReleasesInner.cs
 src/Zernio/Model/GetBalance200ResponseRecentCreditRechargesInner.cs
