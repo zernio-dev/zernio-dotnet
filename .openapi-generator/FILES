@@ -2889,6 +2889,7 @@ docs/LookupSmsNumber200Response.md
 docs/ManagedAdAccount.md
 docs/ManagedAdAccountState.md
 docs/ManagedAdAccountStatus.md
+docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
 docs/ManagedMerchantCenter.md
@@ -7435,6 +7436,7 @@ src/Zernio.Test/Model/ManagedAdAccountStateTests.cs
 src/Zernio.Test/Model/ManagedAdAccountStatusTests.cs
 src/Zernio.Test/Model/ManagedAdAccountTests.cs
 src/Zernio.Test/Model/ManagedAdReviewStateTests.cs
+src/Zernio.Test/Model/ManagedAdReviewTests.cs
 src/Zernio.Test/Model/ManagedAdsEnrollmentTests.cs
 src/Zernio.Test/Model/ManagedMerchantCenterOneClickTests.cs
 src/Zernio.Test/Model/ManagedMerchantCenterTests.cs
@@ -11958,6 +11960,7 @@ src/Zernio/Model/LookupSmsNumber200Response.cs
 src/Zernio/Model/ManagedAdAccount.cs
 src/Zernio/Model/ManagedAdAccountState.cs
 src/Zernio/Model/ManagedAdAccountStatus.cs
+src/Zernio/Model/ManagedAdReview.cs
 src/Zernio/Model/ManagedAdReviewState.cs
 src/Zernio/Model/ManagedAdsEnrollment.cs
 src/Zernio/Model/ManagedMerchantCenter.cs
