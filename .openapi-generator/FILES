@@ -2502,6 +2502,9 @@ docs/ListAdLabels200Response.md
 docs/ListAdLabels200ResponseDataInner.md
 docs/ListAdLabels200ResponsePaging.md
 docs/ListAdNegativeKeywordLists200Response.md
+docs/ListAdPresets200Response.md
+docs/ListAdPresets200ResponsePresetsInner.md
+docs/ListAdPresets200ResponsePresetsInnerWelcomeMessage.md
 docs/ListAdRuleActivity200Response.md
 docs/ListAdRuleAlerts200Response.md
 docs/ListAdRuleAlerts200ResponseAlertsInner.md
@@ -7057,6 +7060,9 @@ src/Zernio.Test/Model/ListAdLabels200ResponseDataInnerTests.cs
 src/Zernio.Test/Model/ListAdLabels200ResponsePagingTests.cs
 src/Zernio.Test/Model/ListAdLabels200ResponseTests.cs
 src/Zernio.Test/Model/ListAdNegativeKeywordLists200ResponseTests.cs
+src/Zernio.Test/Model/ListAdPresets200ResponsePresetsInnerTests.cs
+src/Zernio.Test/Model/ListAdPresets200ResponsePresetsInnerWelcomeMessageTests.cs
+src/Zernio.Test/Model/ListAdPresets200ResponseTests.cs
 src/Zernio.Test/Model/ListAdRuleActivity200ResponseTests.cs
 src/Zernio.Test/Model/ListAdRuleAlerts200ResponseAlertsInnerTests.cs
 src/Zernio.Test/Model/ListAdRuleAlerts200ResponseTests.cs
@@ -11590,6 +11596,9 @@ src/Zernio/Model/ListAdLabels200Response.cs
 src/Zernio/Model/ListAdLabels200ResponseDataInner.cs
 src/Zernio/Model/ListAdLabels200ResponsePaging.cs
 src/Zernio/Model/ListAdNegativeKeywordLists200Response.cs
+src/Zernio/Model/ListAdPresets200Response.cs
+src/Zernio/Model/ListAdPresets200ResponsePresetsInner.cs
+src/Zernio/Model/ListAdPresets200ResponsePresetsInnerWelcomeMessage.cs
 src/Zernio/Model/ListAdRuleActivity200Response.cs
 src/Zernio/Model/ListAdRuleAlerts200Response.cs
 src/Zernio/Model/ListAdRuleAlerts200ResponseAlertsInner.cs

@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **OtherNetworks** | [**List&lt;ConversionAuditReportOtherNetworksInner&gt;**](ConversionAuditReportOtherNetworksInner.md) | Ad networks found that the score does not cover. &#x60;relaySupported&#x60; is true when Zernio can send them conversions. | [optional] 
 **OtherNetworksConfigured** | [**List&lt;ConversionAuditReportOtherNetworksInner&gt;**](ConversionAuditReportOtherNetworksInner.md) | Rendered scans: unscored ad networks found only in a Google Tag Manager container that the visit never saw load or send. Not counted in &#x60;otherNetworks&#x60;. | [optional] 
 **FaviconUrl** | **string** | The site&#39;s icon. Absent when the site was unreachable. | [optional] 
+**FaviconData** | **string** | The site&#39;s icon as a small &#x60;data:&#x60; URI (a 64 px PNG or a small SVG), to show it without another request. Absent when no icon was found during the scan. | [optional] 
 **Summary** | **string** | One-paragraph summary of the audit. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
