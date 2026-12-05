@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261205.43057",
+    "version": "1.20261205.44130",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -7343,6 +7343,7 @@
           "maxPostAgeMinutes",
           "holdDays",
           "trackingDays",
+          "trackingFrom",
           "maxAccountsPerParticipant",
           "joinApproval",
           "requireDraftApproval",
@@ -7433,6 +7434,14 @@
           "trackingDays": {
             "type": "integer",
             "description": "Days each submitted post is tracked for views."
+          },
+          "trackingFrom": {
+            "type": "string",
+            "enum": [
+              "submission",
+              "publish"
+            ],
+            "description": "When those days start for each post: `submission`, when it is submitted, or `publish`, when the post went live."
           },
           "maxAccountsPerParticipant": {
             "type": [
@@ -20137,6 +20146,7 @@
           "startsAt",
           "endsAt",
           "trackingDays",
+          "trackingFrom",
           "holdDays",
           "maxPostAgeMinutes",
           "settlement",
@@ -20254,6 +20264,14 @@
           "trackingDays": {
             "type": "integer",
             "description": "How long each submitted post is tracked."
+          },
+          "trackingFrom": {
+            "type": "string",
+            "enum": [
+              "submission",
+              "publish"
+            ],
+            "description": "Where each post's `trackingDays` start: `submission` (the default) or `publish`, when the post went live."
           },
           "holdDays": {
             "type": "integer",
@@ -20510,6 +20528,15 @@
             "maximum": 365,
             "default": 30
           },
+          "trackingFrom": {
+            "type": "string",
+            "enum": [
+              "submission",
+              "publish"
+            ],
+            "default": "submission",
+            "description": "`submission` (the default) counts `trackingDays` from when a post is submitted. `publish` counts them from when it went live: later views never count, and an older post is refused."
+          },
           "holdDays": {
             "type": "integer",
             "minimum": 0,
@@ -20562,7 +20589,7 @@
             "description": "What each creator's discount code takes off an order. Required unless `attribution` is `link`."
           },
           "autoPayout": {
-            "description": "Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily or on Mondays, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.",
+            "description": "Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily, on Mondays or every other Monday, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/CreatorCampaignAutoPayout"
@@ -20649,8 +20676,10 @@
             "type": "string",
             "enum": [
               "weekly",
-              "daily"
-            ]
+              "daily",
+              "biweekly"
+            ],
+            "description": "When the payout batch goes out, at 15:00 UTC. `weekly`: every Monday. `daily`: every day. `biweekly`: every other Monday, the Mondays an even number of whole weeks after Monday 1970-01-05 (for example 2026-11-09 and 2026-11-23)."
           }
         }
       },
@@ -20710,6 +20739,14 @@
             "minimum": 1,
             "maximum": 365
           },
+          "trackingFrom": {
+            "type": "string",
+            "enum": [
+              "submission",
+              "publish"
+            ],
+            "description": "`submission` counts `trackingDays` from when a post is submitted, `publish` from when it went live. Changes only while the campaign is a draft; once live it answers 409."
+          },
           "holdDays": {
             "type": "integer",
             "minimum": 0,
@@ -20766,7 +20803,7 @@
             "description": "What each creator's discount code takes off an order. Required unless `attribution` is `link`."
           },
           "autoPayout": {
-            "description": "Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily or on Mondays, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.",
+            "description": "Treasury campaigns only. Pays every ready creator at 15:00 UTC, daily, on Mondays or every other Monday, with one payout batch on your saved card, paid out 7 days later. A refused card charges nothing and we email you. Needs a money mover and a saved card.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/CreatorCampaignAutoPayout"
@@ -220634,7 +220671,7 @@
                       "VIEW_QUOTE",
                       "APPLY"
                     ],
-                    "description": "The ad's call-to-action button.\n\n- **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry.\n- **TikTok:** honoured, passed through to the Spark Ad creative's `call_to_action`.\n- **LinkedIn:** the CTA button on the ad; defaults to LEARN_MORE when `linkUrl` is set. Accepts LEARN_MORE, SIGN_UP, DOWNLOAD, SUBSCRIBE, REGISTER, JOIN, ATTEND, REQUEST_DEMO, VIEW_QUOTE, APPLY, SEE_MORE, SHOP_NOW, BUY_NOW.\n- **Reddit** (image, video and carousel ads): accepts LEARN_MORE, SHOP_NOW, SIGN_UP, CONTACT_US, DOWNLOAD, GET_QUOTE, SUBSCRIBE, APPLY_NOW, BOOK_NOW, BUY_TICKETS, DONATE_NOW, GET_DIRECTIONS, GET_SHOWTIMES, LISTEN_NOW, ORDER_NOW, SEE_MENU, INSTALL_MOBILE_APP. Other values return 400.\n- **Google, Pinterest, and X:** ignored."
+                    "description": "The ad's call-to-action button.\n\n- **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry. WHATSAPP_MESSAGE returns 400 on single image or video, text option, carousel and creatives[] ads: use POST /v1/ads/messaging (destination whatsapp) instead.\n- **TikTok:** honoured, passed through to the Spark Ad creative's `call_to_action`.\n- **LinkedIn:** the CTA button on the ad; defaults to LEARN_MORE when `linkUrl` is set. Accepts LEARN_MORE, SIGN_UP, DOWNLOAD, SUBSCRIBE, REGISTER, JOIN, ATTEND, REQUEST_DEMO, VIEW_QUOTE, APPLY, SEE_MORE, SHOP_NOW, BUY_NOW.\n- **Reddit** (image, video and carousel ads): accepts LEARN_MORE, SHOP_NOW, SIGN_UP, CONTACT_US, DOWNLOAD, GET_QUOTE, SUBSCRIBE, APPLY_NOW, BOOK_NOW, BUY_TICKETS, DONATE_NOW, GET_DIRECTIONS, GET_SHOWTIMES, LISTEN_NOW, ORDER_NOW, SEE_MENU, INSTALL_MOBILE_APP. Other values return 400.\n- **Google, Pinterest, and X:** ignored."
                   },
                   "linkUrl": {
                     "type": "string",

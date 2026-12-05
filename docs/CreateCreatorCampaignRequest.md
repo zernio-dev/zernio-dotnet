@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **StartsAt** | **DateTime?** |  | [optional] 
 **EndsAt** | **DateTime?** |  | [optional] 
 **TrackingDays** | **int** |  | [optional] [default to 30]
+**TrackingFrom** | **string** | &#x60;submission&#x60; (the default) counts &#x60;trackingDays&#x60; from when a post is submitted. &#x60;publish&#x60; counts them from when it went live: later views never count, and an older post is refused. | [optional] [default to TrackingFromEnum.Submission]
 **HoldDays** | **int** |  | [optional] [default to 10]
 **MaxPostAgeMinutes** | **int?** | Optional maximum age in minutes of a post when it is submitted. Null or omitted (the default) accepts any age. Posts published before the campaign started are always refused. | [optional] 
 **Settlement** | **string** |  | [optional] [default to SettlementEnum.None]

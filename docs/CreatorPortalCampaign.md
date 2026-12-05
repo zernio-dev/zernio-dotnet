@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **MaxPostAgeMinutes** | **int?** | A post must be submitted within this many minutes of publishing. Null means any age. Either way, only posts published after the campaign started are accepted. | 
 **HoldDays** | **int** | Days approved earnings stay owed before they become payable. | 
 **TrackingDays** | **int** | Days each submitted post is tracked for views. | 
+**TrackingFrom** | **string** | When those days start for each post: &#x60;submission&#x60;, when it is submitted, or &#x60;publish&#x60;, when the post went live. | 
 **MaxAccountsPerParticipant** | **int?** | How many connected accounts can submit posts. Null means no limit. | 
 **JoinApproval** | **string** | manual: a creator who joins through the open link waits &#x60;pending&#x60; until the campaign team accepts them. | 
 **RequireDraftApproval** | **bool** | The creator uploads a draft for review first, and submits the live post for an approved draft. | 
