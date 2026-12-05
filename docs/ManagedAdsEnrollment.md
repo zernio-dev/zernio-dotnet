@@ -7,10 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Status** | **string** | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. | 
+**EntityType** | **string** | Who applied: a business, or a person (a sole trader, for example). | 
 **LegalName** | **string** |  | 
 **Website** | **string** |  | 
 **Industry** | **string** | One of the industry ids &#x60;POST /v1/ads/managed/enrollment&#x60; accepts. | 
-**VatId** | **string** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. | 
+**VatId** | **string** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. An empty string when an individual applied without one. | 
 **Country** | **string** | Two-letter country code. | 
 **Currency** | **string** | Always &#x60;USD&#x60; for now. | 
 **ContactName** | **string** |  | 

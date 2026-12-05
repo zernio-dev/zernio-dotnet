@@ -799,6 +799,7 @@ docs/ConnectLineCredentials200ResponseWebhook.md
 docs/ConnectLineCredentialsRequest.md
 docs/ConnectMailchimpCredentials200Response.md
 docs/ConnectMailchimpCredentialsRequest.md
+docs/ConnectManagedAdAccountConversions200Response.md
 docs/ConnectManagedAdAccountPage200Response.md
 docs/ConnectManagedAdAccountPageRequest.md
 docs/ConnectOpenAIAdsCredentials200Response.md
@@ -2894,6 +2895,9 @@ docs/ManagedAdAccountStatus.md
 docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
+docs/ManagedConversions.md
+docs/ManagedConversionsDestinationsInner.md
+docs/ManagedConversionsMissedEventsInner.md
 docs/ManagedMerchantCenter.md
 docs/ManagedMerchantCenterOneClick.md
 docs/ManagedMerchantCenterVerification.md
@@ -3029,6 +3033,7 @@ docs/OpenedManagedAdAccount.md
 docs/OpenedManagedAdAccountAccount.md
 docs/OpenedManagedAdAccountConversions.md
 docs/OpenedManagedAdAccountConversionsDestinationsInner.md
+docs/OpenedManagedAdAccountConversionsMissedEventsInner.md
 docs/OpenedManagedAdAccountEnrollment.md
 docs/OrderImessageSender202Response.md
 docs/OrderImessageSenderRequest.md
@@ -5375,6 +5380,7 @@ src/Zernio.Test/Model/ConnectLineCredentials200ResponseWebhookTests.cs
 src/Zernio.Test/Model/ConnectLineCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectMailchimpCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectMailchimpCredentialsRequestTests.cs
+src/Zernio.Test/Model/ConnectManagedAdAccountConversions200ResponseTests.cs
 src/Zernio.Test/Model/ConnectManagedAdAccountPage200ResponseTests.cs
 src/Zernio.Test/Model/ConnectManagedAdAccountPageRequestTests.cs
 src/Zernio.Test/Model/ConnectOpenAIAdsCredentials200ResponseTests.cs
@@ -7442,6 +7448,9 @@ src/Zernio.Test/Model/ManagedAdAccountTests.cs
 src/Zernio.Test/Model/ManagedAdReviewStateTests.cs
 src/Zernio.Test/Model/ManagedAdReviewTests.cs
 src/Zernio.Test/Model/ManagedAdsEnrollmentTests.cs
+src/Zernio.Test/Model/ManagedConversionsDestinationsInnerTests.cs
+src/Zernio.Test/Model/ManagedConversionsMissedEventsInnerTests.cs
+src/Zernio.Test/Model/ManagedConversionsTests.cs
 src/Zernio.Test/Model/ManagedMerchantCenterOneClickTests.cs
 src/Zernio.Test/Model/ManagedMerchantCenterTests.cs
 src/Zernio.Test/Model/ManagedMerchantCenterVerificationTests.cs
@@ -7569,6 +7578,7 @@ src/Zernio.Test/Model/OpenHoursInnerTests.cs
 src/Zernio.Test/Model/OpenTrackingWindowRequestTests.cs
 src/Zernio.Test/Model/OpenedManagedAdAccountAccountTests.cs
 src/Zernio.Test/Model/OpenedManagedAdAccountConversionsDestinationsInnerTests.cs
+src/Zernio.Test/Model/OpenedManagedAdAccountConversionsMissedEventsInnerTests.cs
 src/Zernio.Test/Model/OpenedManagedAdAccountConversionsTests.cs
 src/Zernio.Test/Model/OpenedManagedAdAccountEnrollmentTests.cs
 src/Zernio.Test/Model/OpenedManagedAdAccountTests.cs
@@ -9902,6 +9912,7 @@ src/Zernio/Model/ConnectLineCredentials200ResponseWebhook.cs
 src/Zernio/Model/ConnectLineCredentialsRequest.cs
 src/Zernio/Model/ConnectMailchimpCredentials200Response.cs
 src/Zernio/Model/ConnectMailchimpCredentialsRequest.cs
+src/Zernio/Model/ConnectManagedAdAccountConversions200Response.cs
 src/Zernio/Model/ConnectManagedAdAccountPage200Response.cs
 src/Zernio/Model/ConnectManagedAdAccountPageRequest.cs
 src/Zernio/Model/ConnectOpenAIAdsCredentials200Response.cs
@@ -11969,6 +11980,9 @@ src/Zernio/Model/ManagedAdAccountStatus.cs
 src/Zernio/Model/ManagedAdReview.cs
 src/Zernio/Model/ManagedAdReviewState.cs
 src/Zernio/Model/ManagedAdsEnrollment.cs
+src/Zernio/Model/ManagedConversions.cs
+src/Zernio/Model/ManagedConversionsDestinationsInner.cs
+src/Zernio/Model/ManagedConversionsMissedEventsInner.cs
 src/Zernio/Model/ManagedMerchantCenter.cs
 src/Zernio/Model/ManagedMerchantCenterOneClick.cs
 src/Zernio/Model/ManagedMerchantCenterVerification.cs
@@ -12098,6 +12112,7 @@ src/Zernio/Model/OpenedManagedAdAccount.cs
 src/Zernio/Model/OpenedManagedAdAccountAccount.cs
 src/Zernio/Model/OpenedManagedAdAccountConversions.cs
 src/Zernio/Model/OpenedManagedAdAccountConversionsDestinationsInner.cs
+src/Zernio/Model/OpenedManagedAdAccountConversionsMissedEventsInner.cs
 src/Zernio/Model/OpenedManagedAdAccountEnrollment.cs
 src/Zernio/Model/OrderImessageSender202Response.cs
 src/Zernio/Model/OrderImessageSenderRequest.cs
