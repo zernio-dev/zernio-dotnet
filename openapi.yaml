@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261205.140020",
+    "version": "1.20261205.140934",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -40931,7 +40931,7 @@
           "expiresAt": {
             "type": "string",
             "format": "date-time",
-            "description": "30 minutes after creation."
+            "description": "2 hours after creation."
           }
         }
       },
@@ -139029,7 +139029,7 @@
           "Files"
         ],
         "summary": "Create a hosted Google Picker session",
-        "description": "Creates a hosted Google Picker session so your end user can grant Zernio access to Drive files.\n\nGoogle accounts are connected with `drive.file`, so Zernio opens only files it created or the user picked (see the Files tag).\n\n1. Create a session.\n2. Send the user to `url`.\n3. They pick files in Google Picker on a Zernio-hosted page.\n\n### Redirect\n\nWhen they finish, the browser is sent to `redirectUrl` with these query params added (existing params are kept):\n\n- `status=picked`, `pickerSessionId`, `fileIds` (comma-separated Drive file ids, already checked against Drive), or\n- `status=cancelled`, `pickerSessionId` when the user pressed Cancel.\n\nA `file.picked` webhook fires on every successful pick, so `redirectUrl` is optional for server-side integrations. Closing the picker without picking keeps the session open; the user can try again until it expires.\n\n### Limits\n\n- The URL is single-use and expires after 30 minutes; create a new session for every pick.\n- Google accounts only: Microsoft accounts answer 400 `platform_not_supported` because OneDrive needs no picker.\n- Picks are permanent grants: once picked, a file stays readable through the Files endpoints until the user removes Zernio from their Google account.\n",
+        "description": "Creates a hosted Google Picker session so your end user can grant Zernio access to Drive files.\n\nGoogle accounts are connected with `drive.file`, so Zernio opens only files it created or the user picked (see the Files tag).\n\n1. Create a session.\n2. Send the user to `url`.\n3. They pick files in Google Picker on a Zernio-hosted page.\n\n### Redirect\n\nWhen they finish, the browser is sent to `redirectUrl` with these query params added (existing params are kept):\n\n- `status=picked`, `pickerSessionId`, `fileIds` (comma-separated Drive file ids, already checked against Drive), or\n- `status=cancelled`, `pickerSessionId` when the user pressed Cancel.\n\nA `file.picked` webhook fires on every successful pick, so `redirectUrl` is optional for server-side integrations. Closing the picker without picking keeps the session open; the user can try again until it expires.\n\n### Limits\n\n- The URL is single-use and expires after 2 hours; create a new session for every pick.\n- Google accounts only: Microsoft accounts answer 400 `platform_not_supported` because OneDrive needs no picker.\n- Picks are permanent grants: once picked, a file stays readable through the Files endpoints until the user removes Zernio from their Google account.\n",
         "security": [
           {
             "bearerAuth": []
