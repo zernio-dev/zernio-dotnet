@@ -2003,6 +2003,7 @@ docs/GetMessengerGreeting200Response.md
 docs/GetMessengerIceBreakers200Response.md
 docs/GetMessengerMenu200Response.md
 docs/GetMetaSavedAudience200Response.md
+docs/GetOAuthUserInfo200Response.md
 docs/GetPaddleSettings200Response.md
 docs/GetPageWebhookSubscription200Response.md
 docs/GetPayoutBatch200Response.md
@@ -2983,6 +2984,10 @@ docs/OAuthAppSetupScopeAreasInner.md
 docs/OAuthAppSlackEvents.md
 docs/OAuthAppWebhook.md
 docs/OAuthAppWebhookObject.md
+docs/OAuthClientRegistration.md
+docs/OAuthError.md
+docs/OAuthServerApi.md
+docs/OAuthTokenResponse.md
 docs/OnBrandedCallingIdentityActionRequiredRequest.md
 docs/OnBrandedCallingIdentityActionRequiredRequestIdentity.md
 docs/OnBrandedCallingIdentityStatusUpdatedRequest.md
@@ -3210,6 +3215,7 @@ docs/RedditSearchApi.md
 docs/RedeliverWebhookEventRequest.md
 docs/RegisterImessageSender200Response.md
 docs/RegisterImessageSenderRequest.md
+docs/RegisterOAuthClientRequest.md
 docs/RegisterWhatsAppNumber200Response.md
 docs/RegisterWhatsAppNumberRequest.md
 docs/RejectCampaignDraftRequest.md
@@ -4564,6 +4570,7 @@ src/Zernio.Test/Api/MentionsApiTests.cs
 src/Zernio.Test/Api/MessagesApiTests.cs
 src/Zernio.Test/Api/MessagingAdsApiTests.cs
 src/Zernio.Test/Api/MetricsApiTests.cs
+src/Zernio.Test/Api/OAuthServerApiTests.cs
 src/Zernio.Test/Api/PhoneNumbersApiTests.cs
 src/Zernio.Test/Api/PostsApiTests.cs
 src/Zernio.Test/Api/ProductCatalogsApiTests.cs
@@ -6549,6 +6556,7 @@ src/Zernio.Test/Model/GetMessengerGreeting200ResponseTests.cs
 src/Zernio.Test/Model/GetMessengerIceBreakers200ResponseTests.cs
 src/Zernio.Test/Model/GetMessengerMenu200ResponseTests.cs
 src/Zernio.Test/Model/GetMetaSavedAudience200ResponseTests.cs
+src/Zernio.Test/Model/GetOAuthUserInfo200ResponseTests.cs
 src/Zernio.Test/Model/GetPaddleSettings200ResponseTests.cs
 src/Zernio.Test/Model/GetPageWebhookSubscription200ResponseTests.cs
 src/Zernio.Test/Model/GetPayoutBatch200ResponseTests.cs
@@ -7516,6 +7524,9 @@ src/Zernio.Test/Model/OAuthAppSlackEventsTests.cs
 src/Zernio.Test/Model/OAuthAppTests.cs
 src/Zernio.Test/Model/OAuthAppWebhookObjectTests.cs
 src/Zernio.Test/Model/OAuthAppWebhookTests.cs
+src/Zernio.Test/Model/OAuthClientRegistrationTests.cs
+src/Zernio.Test/Model/OAuthErrorTests.cs
+src/Zernio.Test/Model/OAuthTokenResponseTests.cs
 src/Zernio.Test/Model/OnBrandedCallingIdentityActionRequiredRequestIdentityTests.cs
 src/Zernio.Test/Model/OnBrandedCallingIdentityActionRequiredRequestTests.cs
 src/Zernio.Test/Model/OnBrandedCallingIdentityStatusUpdatedRequestIdentityTests.cs
@@ -7734,6 +7745,7 @@ src/Zernio.Test/Model/RedditPostTests.cs
 src/Zernio.Test/Model/RedeliverWebhookEventRequestTests.cs
 src/Zernio.Test/Model/RegisterImessageSender200ResponseTests.cs
 src/Zernio.Test/Model/RegisterImessageSenderRequestTests.cs
+src/Zernio.Test/Model/RegisterOAuthClientRequestTests.cs
 src/Zernio.Test/Model/RegisterWhatsAppNumber200ResponseTests.cs
 src/Zernio.Test/Model/RegisterWhatsAppNumberRequestTests.cs
 src/Zernio.Test/Model/RejectCampaignDraftRequestTests.cs
@@ -9064,6 +9076,7 @@ src/Zernio/Api/MentionsApi.cs
 src/Zernio/Api/MessagesApi.cs
 src/Zernio/Api/MessagingAdsApi.cs
 src/Zernio/Api/MetricsApi.cs
+src/Zernio/Api/OAuthServerApi.cs
 src/Zernio/Api/PhoneNumbersApi.cs
 src/Zernio/Api/PostsApi.cs
 src/Zernio/Api/ProductCatalogsApi.cs
@@ -11067,6 +11080,7 @@ src/Zernio/Model/GetMessengerGreeting200Response.cs
 src/Zernio/Model/GetMessengerIceBreakers200Response.cs
 src/Zernio/Model/GetMessengerMenu200Response.cs
 src/Zernio/Model/GetMetaSavedAudience200Response.cs
+src/Zernio/Model/GetOAuthUserInfo200Response.cs
 src/Zernio/Model/GetPaddleSettings200Response.cs
 src/Zernio/Model/GetPageWebhookSubscription200Response.cs
 src/Zernio/Model/GetPayoutBatch200Response.cs
@@ -12034,6 +12048,9 @@ src/Zernio/Model/OAuthAppSetupScopeAreasInner.cs
 src/Zernio/Model/OAuthAppSlackEvents.cs
 src/Zernio/Model/OAuthAppWebhook.cs
 src/Zernio/Model/OAuthAppWebhookObject.cs
+src/Zernio/Model/OAuthClientRegistration.cs
+src/Zernio/Model/OAuthError.cs
+src/Zernio/Model/OAuthTokenResponse.cs
 src/Zernio/Model/OnBrandedCallingIdentityActionRequiredRequest.cs
 src/Zernio/Model/OnBrandedCallingIdentityActionRequiredRequestIdentity.cs
 src/Zernio/Model/OnBrandedCallingIdentityStatusUpdatedRequest.cs
@@ -12252,6 +12269,7 @@ src/Zernio/Model/RedditPost.cs
 src/Zernio/Model/RedeliverWebhookEventRequest.cs
 src/Zernio/Model/RegisterImessageSender200Response.cs
 src/Zernio/Model/RegisterImessageSenderRequest.cs
+src/Zernio/Model/RegisterOAuthClientRequest.cs
 src/Zernio/Model/RegisterWhatsAppNumber200Response.cs
 src/Zernio/Model/RegisterWhatsAppNumberRequest.cs
 src/Zernio/Model/RejectCampaignDraftRequest.cs
