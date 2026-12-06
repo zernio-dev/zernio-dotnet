@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.162225
+  version: 1.20261206.165406
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -212179,6 +212179,10 @@ components:
         language:
           type: string
         components:
+          description: "Optional. Without it, variableMapping fills the template body.\
+            \ In send shape, a parameter text of \"{{1}}\" is filled per recipient\
+            \ from variableMapping position \"1\". An unmapped {{n}} is refused with\
+            \ 400."
           items:
             additionalProperties: true
             type: object
@@ -212187,7 +212191,9 @@ components:
           additionalProperties:
             $ref: "#/components/schemas/createBroadcast_request_template_variableMapping_value"
           description: "Maps template variable positions (\"1\", \"2\") to contact\
-            \ fields or static values. Resolved per recipient at send time."
+            \ fields or static values. Resolved per recipient at send time: {\"1\"\
+            : {\"field\": \"name\"}} fills {{1}} with each contact name (or \"there\"\
+            \ when it has none)."
     createBroadcast_request_segmentFilters:
       properties:
         tags:
