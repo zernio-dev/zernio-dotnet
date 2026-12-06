@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.213345
+  version: 1.20261206.222710
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -181664,6 +181664,7 @@ components:
       example:
         valid: true
         audience: audience
+        clientId: clientId
         scope: scope
         name: name
         authType: api_key
@@ -181699,6 +181700,11 @@ components:
           description: "Resource the OAuth token was issued for (RFC 8707), for example\
             \ https://mcp.zernio.com/mcp. Null for API keys and for tokens issued\
             \ without one."
+          nullable: true
+          type: string
+        clientId:
+          description: OAuth client the token was issued to (its client_id). Null
+            for API keys.
           nullable: true
           type: string
         workspaceId:
