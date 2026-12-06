@@ -61,6 +61,11 @@ Name | Type | Description | Notes
 **Tracking** | [**AdTracking**](AdTracking.md) |  | [optional] 
 **AdSetLearning** | [**AdAdSetLearning**](AdAdSetLearning.md) |  | [optional] 
 **LastSyncedAt** | **DateTime** | When the ad was last synced from the platform. | [optional] 
+**InitialBackfillCounted** | **bool** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**NextSyncDueAt** | **DateTime** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**AdsSyncFailureCount** | **int** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**DeletionCheckCount** | **int** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**LastAdsSyncError** | **string** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

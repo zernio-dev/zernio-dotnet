@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.103625",
+    "version": "1.20261206.111745",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -46732,10 +46732,29 @@
           "engagementBreakdown": {
             "$ref": "#/components/schemas/AdEngagementCounts"
           },
-          "lastSyncedAt": {
+          "videoTotalWatchTime": {
+            "type": "number",
+            "description": "GET /v1/ads/{adId}/analytics `summary` only. Total seconds watched over the range (each day's `videoAvgTimeWatchedActions` times its `videoPlayActions`)."
+          },
+          "qualityRanking": {
             "type": "string",
+            "description": "Meta only, GET /v1/ads/{adId}/analytics only. Meta's `quality_ranking` (e.g. `ABOVE_AVERAGE`), verbatim. On `summary` it is the last day's value. Absent when Meta reports none."
+          },
+          "engagementRateRanking": {
+            "type": "string",
+            "description": "Meta only, GET /v1/ads/{adId}/analytics only. Meta's `engagement_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none."
+          },
+          "conversionRateRanking": {
+            "type": "string",
+            "description": "Meta only, GET /v1/ads/{adId}/analytics only. Meta's `conversion_rate_ranking`, verbatim. On `summary` it is the last day's value. Absent when Meta reports none."
+          },
+          "lastSyncedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date-time",
-            "description": "Present on individual ads only, not on campaign aggregations"
+            "description": "Present on individual ads only, not on campaign aggregations. Null when the ad has never been synced or has no stored metrics in the range."
           }
         }
       },
@@ -50776,8 +50795,11 @@
                 "description": "Primary thumbnail/image URL"
               },
               "imageUrl": {
-                "type": "string",
-                "description": "Alternative image URL"
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Alternative image URL. Null on a Meta creative that has no direct image."
               },
               "assetResourceName": {
                 "type": "string",
@@ -51045,8 +51067,11 @@
                 ]
               },
               "body": {
-                "type": "string",
-                "description": "Ad copy/text"
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Ad copy/text. Null on a Meta creative with no copy."
               },
               "googleHeadline": {
                 "type": "string",
@@ -51055,6 +51080,42 @@
               "googleDescription": {
                 "type": "string",
                 "description": "Google Ads description"
+              },
+              "googleHeadlines": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Google responsive search ads only. Every headline text, in order. Null when the ad has one headline or fewer."
+              },
+              "googleDescriptions": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Google responsive search ads only. Every description text, in order. Null when the ad has one description or fewer."
+              },
+              "id": {
+                "type": "string",
+                "description": "Meta only. The ad creative id as Meta returned it; same value as `creativeId`."
+              },
+              "name": {
+                "type": "string",
+                "description": "Meta only. The ad creative name as Meta returned it."
+              },
+              "bodyFingerprints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "deprecated": true,
+                "description": "Meta only, sent only by GET /v1/ads and GET /v1/ads/{adId}. Internal fingerprints of the ad copy, used to match comments to the ad. Do not rely on it: it may be removed."
               },
               "youtubeVideoIds": {
                 "type": "array",
@@ -51287,6 +51348,32 @@
             "type": "string",
             "format": "date-time",
             "description": "When the ad was last synced from the platform."
+          },
+          "initialBackfillCounted": {
+            "type": "boolean",
+            "deprecated": true,
+            "description": "Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed."
+          },
+          "nextSyncDueAt": {
+            "type": "string",
+            "format": "date-time",
+            "deprecated": true,
+            "description": "Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed."
+          },
+          "adsSyncFailureCount": {
+            "type": "integer",
+            "deprecated": true,
+            "description": "Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed."
+          },
+          "deletionCheckCount": {
+            "type": "integer",
+            "deprecated": true,
+            "description": "Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed."
+          },
+          "lastAdsSyncError": {
+            "type": "string",
+            "deprecated": true,
+            "description": "Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed."
           }
         }
       },
@@ -183625,7 +183712,14 @@
           },
           "403": {
             "x-summary": "Ads access is required: legacy plans need the Ads add-on, and usage-based plans include it by default.",
-            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans."
+            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/AnalyticsRateLimited"
@@ -193041,7 +193135,14 @@
           },
           "403": {
             "x-summary": "Ads access is required: legacy plans need the Ads add-on, and usage-based plans include it by default.",
-            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans."
+            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/AccountUnavailable"
@@ -194246,7 +194347,14 @@
             "$ref": "#/components/responses/AccountConnectionRequired"
           },
           "501": {
-            "description": "Only supported on Meta (facebook/instagram)"
+            "description": "Only supported on Meta (facebook/instagram)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -197389,7 +197497,14 @@
             }
           },
           "400": {
-            "description": "Invalid input, or Meta rejected the query; the message carries Meta's error"
+            "description": "Invalid input, or Meta rejected the query; the message carries Meta's error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -197404,7 +197519,14 @@
             "$ref": "#/components/responses/AccountConnectionRequired"
           },
           "501": {
-            "description": "Only supported on Meta (facebook/instagram)"
+            "description": "Only supported on Meta (facebook/instagram)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -198812,12 +198934,22 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "x-summary": "Ads access is required: legacy plans need the Ads add-on, and usage-based plans include it by default.",
-            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans."
+            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/AnalyticsRateLimited"
@@ -199272,7 +199404,15 @@
                   "type": "object",
                   "properties": {
                     "ad": {
-                      "$ref": "#/components/schemas/AdWithIssues"
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/AdWithIssues"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Null only when `{adId}` is a Facebook ad dark post with no resolvable ad; `darkPost` then describes it."
                     },
                     "cachedAt": {
                       "type": [
@@ -199368,7 +199508,14 @@
             "$ref": "#/components/responses/NotFound"
           },
           "501": {
-            "description": "`accountId` names a connection that is not Meta (unsynced ad reads are Meta only)."
+            "description": "`accountId` names a connection that is not Meta (unsynced ad reads are Meta only).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -203530,14 +203677,28 @@
           },
           "400": {
             "x-summary": "The input is invalid or the platform rejected the query, such as an unknown field or malformed GAQL: correct the query.",
-            "description": "Invalid input, or the platform rejected the query (unknown field, invalid breakdown combo, malformed GAQL); the message carries the platform's error"
+            "description": "Invalid input, or the platform rejected the query (unknown field, invalid breakdown combo, malformed GAQL); the message carries the platform's error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "x-summary": "The TikTok connection cannot read that advertiser, or the ad account is not selected: use a connection with access or select it.",
-            "description": "TikTok: the connection cannot read that advertiser.\n\nAlso returned with code `ad_account_not_selected` when the connection has selected ad accounts and the ad account this request targets is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n\nTo fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected."
+            "description": "TikTok: the connection cannot read that advertiser.\n\nAlso returned with code `ad_account_not_selected` when the connection has selected ad accounts and the ad account this request targets is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n\nTo fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/AccountUnavailable"
@@ -203547,7 +203708,14 @@
           },
           "422": {
             "x-summary": "Meta refused the query as too large: narrow it or run it as an async report.",
-            "description": "Meta: `query_too_large` when Meta refuses the query as too much data (code 1). Narrow the date range, level, breakdowns or limit, or run it with POST /v1/ads/insights/reports."
+            "description": "Meta: `query_too_large` when Meta refuses the query as too much data (code 1). Narrow the date range, level, breakdowns or limit, or run it with POST /v1/ads/insights/reports.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "x-summary": "A platform rate limit was reached, including every Meta throttle: wait for `Retry-After` before retrying.",
@@ -203569,7 +203737,25 @@
             }
           },
           "501": {
-            "description": "Only supported on Meta (facebook/instagram), Google Ads and TikTok"
+            "description": "Only supported on Meta (facebook/instagram), Google Ads and TikTok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "x-summary": "The ad platform did not answer in time: narrow the query, or on Meta run it as an async report.",
+            "description": "`temporarily_unavailable` when Meta, Google Ads or TikTok does not answer before the request deadline. Narrow the date range or breakdowns and retry; on Meta, run a heavy query with POST /v1/ads/insights/reports.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -203993,14 +204179,28 @@
           },
           "403": {
             "x-summary": "Ads access is required: legacy plans need the Ads add-on, and usage-based plans include it by default.",
-            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans."
+            "description": "Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
             "x-summary": "Several active connections reach this ad account, so the target is ambiguous: keep only one connected for this key.",
-            "description": "Several active connections on the API key's profiles reach the ad account of this ad (code `ambiguous_account`), so the connection to act with is ambiguous. Keep one of them connected or move the others to a profile this key cannot access."
+            "description": "Several active connections on the API key's profiles reach the ad account of this ad (code `ambiguous_account`), so the connection to act with is ambiguous. Keep one of them connected or move the others to a profile this key cannot access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/AnalyticsRateLimited"
@@ -204447,8 +204647,11 @@
                           "description": "The placement these comments are for, useful when you didn't pass ?placement= and want to know which one you got."
                         },
                         "adId": {
-                          "type": "string",
-                          "description": "Internal Zernio ad ID."
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Internal Zernio ad ID. Null when the id you passed is a Meta post that Zernio found as an ad's dark post but holds no ad for."
                         },
                         "platformAdId": {
                           "type": "string",
@@ -204495,8 +204698,11 @@
                           "description": "Instagram-only. The connected Instagram SocialAccount these comments were read through. Pass it as `accountId` (with `effectiveStoryId` as the postId) to /v1/inbox/comments to reply/hide/delete."
                         },
                         "accountId": {
-                          "type": "string",
-                          "description": "Account ID (ads SocialAccount)."
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Account ID (ads SocialAccount). Null when no ads connection is linked, for example a dark post whose Page has no Meta Ads connection."
                         },
                         "lastUpdated": {
                           "type": "string",
@@ -204552,19 +204758,40 @@
           },
           "400": {
             "x-summary": "The ad ID is invalid or the ad's creative has no commentable post: use a different ad.",
-            "description": "Invalid ad ID format, or the ad's creative format does not expose a commentable\nunderlying post (code ad_not_commentable).\n"
+            "description": "Invalid ad ID format, or the ad's creative format does not expose a commentable\nunderlying post (code ad_not_commentable).\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "x-summary": "Ads access is required, the ad platform is not supported, or no connected LinkedIn account can read the ad's post: use a supported ad or connect the post's author.",
-            "description": "Ads access required (legacy plans need the Ads add-on; included by default on usage-based plans),\nor ad platform is not Meta, TikTok or LinkedIn (code feature_not_available), or no connected\nLinkedIn account can read the post a LinkedIn ad promotes (code ad_not_commentable).\n"
+            "description": "Ads access required (legacy plans need the Ads add-on; included by default on usage-based plans),\nor ad platform is not Meta, TikTok or LinkedIn (code feature_not_available), or no connected\nLinkedIn account can read the post a LinkedIn ad promotes (code ad_not_commentable).\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
             "x-summary": "The ads account token is unavailable, or no connected Instagram or LinkedIn account can read the ad's post: reconnect and retry.",
             "description": "Ads account token unavailable, or (for Instagram-placed ads) no connected\nInstagram account on the profile can read the ad's media (code ads_connection_required),\nor (for LinkedIn ads) no connected LinkedIn account stands behind the ads connection (code linked_account_required).\n"
           }
@@ -216729,6 +216956,10 @@
                             "type": "string",
                             "description": "Owning business name when supplied by the platform."
                           },
+                          "managerCustomerId": {
+                            "type": "string",
+                            "description": "Google only. The manager (MCC) account this customer is reached through, when it is not reached directly."
+                          },
                           "status": {
                             "type": "string",
                             "description": "LinkedIn only. LinkedIn's own ad account status. In practice always `ACTIVE`, because the LinkedIn query filters to active accounts. Meta, Google, TikTok and Pinterest report `accountStatus` instead; X reports `approvalStatus`."
@@ -216859,7 +217090,14 @@
             "$ref": "#/components/responses/AccountConnectionRequired"
           },
           "422": {
-            "description": "Platform ads connection required (TikTok Ads, X Ads, code `ads_connection_required`), or Instagram missing linked Facebook account. Code `ads_no_ad_accounts`: the TikTok Ads connection is in place but its login has no advertiser accounts; create one in TikTok Ads Manager or grant access to it, then reconnect."
+            "description": "Platform ads connection required (TikTok Ads, X Ads, code `ads_connection_required`), or Instagram missing linked Facebook account. Code `ads_no_ad_accounts`: the TikTok Ads connection is in place but its login has no advertiser accounts; create one in TikTok Ads Manager or grant access to it, then reconnect.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -220793,14 +221031,28 @@
           },
           "400": {
             "x-summary": "Required fields are missing, values are invalid, or the platform rejected validation: fix the request and resend.",
-            "description": "Missing required fields or invalid values, `validateOnly: true` outside Meta, `dryRun` sent, or a Meta validateOnly validation failure (verbatim)"
+            "description": "Missing required fields or invalid values, `validateOnly: true` outside Meta, `dryRun` sent, or a Meta validateOnly validation failure (verbatim)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "x-summary": "Ads access is blocked: enable ads access, add a card, select the ad account, or grant the user Advertise permission.",
-            "description": "Ads access required. Legacy plans need the Ads add-on; it is included by default on usage-based plans. Also returned with these codes:\n\n- `ads_allowance_exceeded`: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume.\n- `ad_account_not_selected`: the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n- `ad_account_not_selected` fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected.\n- `insufficient_permissions`: the Facebook user behind the token lacks the Advertise permission on the Meta ad account, or the token lacks `ads_management` (Meta subcode 2490585, 2490591 or 4841020; see `ErrorResponse.details`).\n- `ads_connection_required`: the profile has no ads connection for the post's platform. `details.connect` is the call that adds it (GET /v1/connect/{platform}/ads?profileId=...).\n"
+            "description": "Ads access required. Legacy plans need the Ads add-on; it is included by default on usage-based plans. Also returned with these codes:\n\n- `ads_allowance_exceeded`: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume.\n- `ad_account_not_selected`: the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n- `ad_account_not_selected` fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected.\n- `insufficient_permissions`: the Facebook user behind the token lacks the Advertise permission on the Meta ad account, or the token lacks `ads_management` (Meta subcode 2490585, 2490591 or 4841020; see `ErrorResponse.details`).\n- `ads_connection_required`: the profile has no ads connection for the post's platform. `details.connect` is the call that adds it (GET /v1/connect/{platform}/ads?profileId=...).\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "x-summary": "The account or post was not found: check the ID, or send `platformPostId` for posts published outside Zernio.",
@@ -220815,9 +221067,23 @@
           },
           "409": {
             "x-summary": "The account needs reconnection or an identical boost is already running: reconnect it or wait for the running request to finish.",
-            "description": "The account may also be inactive or need reconnection (code ads_connection_required). Reconnect it and read GET /v1/accounts for its current ID before retrying.\nAn identical boost request is already in progress (with or without\nan Idempotency-Key). Wait for it to finish instead of retrying.\n"
+            "description": "The account may also be inactive or need reconnection (code ads_connection_required). Reconnect it and read GET /v1/accounts for its current ID before retrying.\nAn identical boost request is already in progress (with or without\nan Idempotency-Key). Wait for it to finish instead of retrying.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
             "x-summary": "The request cannot proceed: connect the ads account, use a new idempotency key, or fix the ad account status.",
             "description": "Returned with one of these codes:\n\n- `ads_connection_required`: platform ads connection required (TikTok Ads, X Ads), missing linked account, or (for TikTok) the connected TikTok user is not authorized as an Identity on the target advertiser. The message includes the actionable \"TikTok Ads Manager → Assets → Identity\" remediation step.\n- `idempotency_key_reused`: an Idempotency-Key was reused with a different request body.\n- `ad_account_unusable`: Meta refuses writes on the ad account because its status is ineligible to manage ads (see `ErrorResponse.details`).\n"
           },
@@ -224315,14 +224581,28 @@
           },
           "400": {
             "x-summary": "Required fields are missing, values are invalid, or the platform rejected validation: fix the request and resend.",
-            "description": "Missing required fields, invalid values, non-Meta platform used with creatives[] / adSetId, or a Meta validateOnly validation failure (verbatim)"
+            "description": "Missing required fields, invalid values, non-Meta platform used with creatives[] / adSetId, or a Meta validateOnly validation failure (verbatim)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "x-summary": "Ads access is blocked: enable ads access, add a card, select the ad account, or grant the user Advertise permission.",
-            "description": "Ads access required. Legacy plans need the Ads add-on; it is included by default on usage-based plans. Also returned with these codes:\n\n- `ads_allowance_exceeded`: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume.\n- `ad_account_not_selected`: the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n- `ad_account_not_selected`, fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.\n- `insufficient_permissions`: the Facebook user behind the connection's token lacks the Advertise permission on the Meta ad account, or the token lacks `ads_management` (Meta subcode 2490585, 2490591 or 4841020; see `ErrorResponse.details`).\n"
+            "description": "Ads access required. Legacy plans need the Ads add-on; it is included by default on usage-based plans. Also returned with these codes:\n\n- `ads_allowance_exceeded`: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume.\n- `ad_account_not_selected`: the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n- `ad_account_not_selected`, fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.\n- `insufficient_permissions`: the Facebook user behind the connection's token lacks the Advertise permission on the Meta ad account, or the token lacks `ads_management` (Meta subcode 2490585, 2490591 or 4841020; see `ErrorResponse.details`).\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/AccountUnavailable"
@@ -224332,18 +224612,39 @@
           },
           "422": {
             "x-summary": "The ad account is not ready for this ad: connect the ads account, fix its status, or meet the platform prerequisites.",
-            "description": "Platform ads connection required (TikTok Ads, X Ads) or missing linked account. Also returned:\n\n- With code `ad_account_unusable`: Meta refuses writes on the ad account because its status is ineligible to manage ads (see `ErrorResponse.details`).\n- On Reddit: `video_views` without a video, or an ad account with no pixel or no profile.\n- On Reddit, with code `invalid_resource_state`: a pixel that never received the event the ad group optimizes toward.\n"
+            "description": "Platform ads connection required (TikTok Ads, X Ads) or missing linked account. Also returned:\n\n- With code `ad_account_unusable`: Meta refuses writes on the ad account because its status is ineligible to manage ads (see `ErrorResponse.details`).\n- On Reddit: `video_views` without a video, or an ad account with no pixel or no profile.\n- On Reddit, with code `invalid_resource_state`: a pixel that never received the event the ad group optimizes toward.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/MetaAdAccountWriteLimited"
           },
           "501": {
             "x-summary": "The platform does not support the requested option: remove it or change the ad shape, then resend.",
-            "description": "The requested option is not supported on this platform: `validateOnly` outside Meta,\nTikTok, ChatGPT and Google Performance Max / Demand Gen, or a shape the adapter does not implement. Carries code\n`feature_not_available`.\n"
+            "description": "The requested option is not supported on this platform: `validateOnly` outside Meta,\nTikTok, ChatGPT and Google Performance Max / Demand Gen, or a shape the adapter does not implement. Carries code\n`feature_not_available`.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "502": {
             "x-summary": "The platform rejected the request or produced no media, such as a missing video poster: supply `video.thumbnailUrl` and retry.",
-            "description": "The platform rejected the request, or failed to produce media the ad needs (e.g. Meta generated no poster for an uploaded video when no `video.thumbnailUrl` was supplied). An upstream 4xx status is forwarded instead of 502.\n\n- Inspect `platformError` for the upstream payload.\n- Failures we raise carry a `reason`; a payload forwarded verbatim from Meta may not.\n- On the `creatives[]` shape, a missing poster also carries `creativeIndex` and `videoUrl` to identify the entry.\n- On Meta, `details` names the failing `stage`, the `adAccountId` and every created object with its cleanup result (see `ErrorResponse.details`). An `unconfirmedWrite` there means Meta did not confirm a create and Zernio did not retry it.\n"
+            "description": "The platform rejected the request, or failed to produce media the ad needs (e.g. Meta generated no poster for an uploaded video when no `video.thumbnailUrl` was supplied). An upstream 4xx status is forwarded instead of 502.\n\n- Inspect `platformError` for the upstream payload.\n- Failures we raise carry a `reason`; a payload forwarded verbatim from Meta may not.\n- On the `creatives[]` shape, a missing poster also carries `creativeIndex` and `videoUrl` to identify the entry.\n- On Meta, `details` names the failing `stage`, the `adAccountId` and every created object with its cleanup result (see `ErrorResponse.details`). An `unconfirmedWrite` there means Meta did not confirm a create and Zernio did not retry it.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "503": {
             "x-summary": "An upstream service is temporarily unavailable: retry after the indicated delay and clean up any leftover objects named in `details`.",
@@ -224677,7 +224978,14 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Ads access required (included on usage-based plans; legacy plans need the Ads add-on)."
+            "description": "Ads access required (included on usage-based plans; legacy plans need the Ads add-on).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }

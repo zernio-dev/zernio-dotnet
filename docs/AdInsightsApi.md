@@ -1292,6 +1292,7 @@ catch (ApiException e)
 | **422** | Meta: &#x60;query_too_large&#x60; when Meta refuses the query as too much data (code 1). Narrow the date range, level, breakdowns or limit, or run it with POST /v1/ads/insights/reports. |  -  |
 | **429** | Platform rate limit reached. For Google this is the per-user burst limit or a Google rate limit; the message says which and when to retry. For Meta every throttle (codes 4, 17, 32, 613, 80000-80014) returns 429 &#x60;rate_limited&#x60; with &#x60;Retry-After&#x60;, even when Meta answers HTTP 400. |  * Retry-After - Seconds until card payments are tried again. <br>  |
 | **501** | Only supported on Meta (facebook/instagram), Google Ads and TikTok |  -  |
+| **504** | &#x60;temporarily_unavailable&#x60; when Meta, Google Ads or TikTok does not answer before the request deadline. Narrow the date range or breakdowns and retry; on Meta, run a heavy query with POST /v1/ads/insights/reports. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

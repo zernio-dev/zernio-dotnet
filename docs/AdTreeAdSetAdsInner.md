@@ -61,6 +61,11 @@ Name | Type | Description | Notes
 **Tracking** | [**AdTracking**](AdTracking.md) |  | [optional] 
 **AdSetLearning** | [**AdAdSetLearning**](AdAdSetLearning.md) |  | [optional] 
 **LastSyncedAt** | **DateTime** | When the ad was last synced from the platform. | [optional] 
+**InitialBackfillCounted** | **bool** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**NextSyncDueAt** | **DateTime** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**AdsSyncFailureCount** | **int** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**DeletionCheckCount** | **int** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] 
+**LastAdsSyncError** | **string** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed. | [optional] 
 **PreviousMetrics** | [**AdMetrics**](AdMetrics.md) | Only with &#x60;compare&#x3D;previous&#x60;. The same metrics over &#x60;previousRange&#x60;. | [optional] 
 **Daily** | [**List&lt;AdDailyMetrics&gt;**](AdDailyMetrics.md) | Only with &#x60;timeIncrement&#x3D;1&amp;dailyLevel&#x3D;ad&#x60;. Per-day metric series for this ad. | [optional] 
 
