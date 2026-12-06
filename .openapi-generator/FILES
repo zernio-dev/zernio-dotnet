@@ -3772,6 +3772,7 @@ docs/TreasuryTopupPayoutBatch.md
 docs/TreasuryTransfer.md
 docs/TreasuryTransferReference.md
 docs/TriggerApiCallWorkflow201Response.md
+docs/TriggerApiCallWorkflow201ResponseWarningsInner.md
 docs/TriggerApiCallWorkflowRequest.md
 docs/TriggerWorkflow200Response.md
 docs/TriggerWorkflow200ResponseExecution.md
@@ -8339,6 +8340,7 @@ src/Zernio.Test/Model/TreasuryTopupTests.cs
 src/Zernio.Test/Model/TreasuryTransferReferenceTests.cs
 src/Zernio.Test/Model/TreasuryTransferTests.cs
 src/Zernio.Test/Model/TriggerApiCallWorkflow201ResponseTests.cs
+src/Zernio.Test/Model/TriggerApiCallWorkflow201ResponseWarningsInnerTests.cs
 src/Zernio.Test/Model/TriggerApiCallWorkflowRequestTests.cs
 src/Zernio.Test/Model/TriggerWorkflow200ResponseExecutionTests.cs
 src/Zernio.Test/Model/TriggerWorkflow200ResponseTests.cs
@@ -12908,6 +12910,7 @@ src/Zernio/Model/TreasuryTopupPayoutBatch.cs
 src/Zernio/Model/TreasuryTransfer.cs
 src/Zernio/Model/TreasuryTransferReference.cs
 src/Zernio/Model/TriggerApiCallWorkflow201Response.cs
+src/Zernio/Model/TriggerApiCallWorkflow201ResponseWarningsInner.cs
 src/Zernio/Model/TriggerApiCallWorkflowRequest.cs
 src/Zernio/Model/TriggerWorkflow200Response.cs
 src/Zernio/Model/TriggerWorkflow200ResponseExecution.cs

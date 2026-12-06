@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.134709
+  version: 1.20261206.143858
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -57355,6 +57355,11 @@ paths:
         - `to` (WhatsApp workflows only): a phone number, whose conversation is found or created.
 
         `variables` are merged over the standard run variables, so each key is available as `{{key}}`.
+
+        Instagram and Facebook only let a business message someone who wrote in the last 24 hours.
+
+        Outside that window the run still starts, and the response carries an `outside_messaging_window` warning: its
+        messages will fail unless the person writes first.
       operationId: triggerApiCallWorkflow
       parameters:
       - explode: false
@@ -213525,12 +213530,46 @@ components:
         variables:
           additionalProperties: {}
           description: "Seed variables, merged over the standard run variables"
+    triggerApiCallWorkflow_201_response_warnings_inner:
+      example:
+        code: outside_messaging_window
+        message: message
+        lastIncomingAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        code:
+          enum:
+          - outside_messaging_window
+          type: string
+        message:
+          type: string
+        lastIncomingAt:
+          description: "When the person last wrote, or null when they never did"
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - code
+      - lastIncomingAt
+      - message
     triggerApiCallWorkflow_201_response:
       example:
         executionId: executionId
+        warnings:
+        - code: outside_messaging_window
+          message: message
+          lastIncomingAt: 2000-01-23T04:56:07.000+00:00
+        - code: outside_messaging_window
+          message: message
+          lastIncomingAt: 2000-01-23T04:56:07.000+00:00
       properties:
         executionId:
           type: string
+        warnings:
+          description: "Present only when the run's messages will likely fail, for\
+            \ example outside Meta's 24-hour messaging window."
+          items:
+            $ref: "#/components/schemas/triggerApiCallWorkflow_201_response_warnings_inner"
+          type: array
       required:
       - executionId
     listWorkflowExecutionEvents_200_response_execution:
