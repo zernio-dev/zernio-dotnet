@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.185815
+  version: 1.20261206.193956
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -165050,7 +165050,11 @@ components:
           example: Purchase
           type: string
         eventTime:
-          description: "When the conversion happened, in unix seconds."
+          description: "When the conversion happened, in unix seconds. A time in milliseconds\
+            \ (10^11 or more) fails that event alone with `INVALID_EVENT_TIME` and\
+            \ a message giving the divisor, for example \"eventTime must be Unix seconds:\
+            \ 1750000000000 looks like milliseconds. Divide it by 1000.\"; the other\
+            \ events still go out."
           example: 1744732800
           type: integer
         eventId:
