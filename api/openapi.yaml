@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.83614
+  version: 1.20261206.84614
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -79470,6 +79470,7 @@ paths:
             - `ad_account_not_selected`: the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.
             - `ad_account_not_selected` fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected.
             - `insufficient_permissions`: the Facebook user behind the token lacks the Advertise permission on the Meta ad account, or the token lacks `ads_management` (Meta subcode 2490585, 2490591 or 4841020; see `ErrorResponse.details`).
+            - `ads_connection_required`: the profile has no ads connection for the post's platform. `details.connect` is the call that adds it (GET /v1/connect/{platform}/ads?profileId=...).
           x-summary: "Ads access is blocked: enable ads access, add a card, select\
             \ the ad account, or grant the user Advertise permission."
         "404":

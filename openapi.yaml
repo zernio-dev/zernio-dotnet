@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.83614",
+    "version": "1.20261206.84614",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -220662,7 +220662,7 @@
           },
           "403": {
             "x-summary": "Ads access is blocked: enable ads access, add a card, select the ad account, or grant the user Advertise permission.",
-            "description": "Ads access required. Legacy plans need the Ads add-on; it is included by default on usage-based plans. Also returned with these codes:\n\n- `ads_allowance_exceeded`: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume.\n- `ad_account_not_selected`: the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n- `ad_account_not_selected` fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected.\n- `insufficient_permissions`: the Facebook user behind the token lacks the Advertise permission on the Meta ad account, or the token lacks `ads_management` (Meta subcode 2490585, 2490591 or 4841020; see `ErrorResponse.details`).\n"
+            "description": "Ads access required. Legacy plans need the Ads add-on; it is included by default on usage-based plans. Also returned with these codes:\n\n- `ads_allowance_exceeded`: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume.\n- `ad_account_not_selected`: the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.\n- `ad_account_not_selected` fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected.\n- `insufficient_permissions`: the Facebook user behind the token lacks the Advertise permission on the Meta ad account, or the token lacks `ads_management` (Meta subcode 2490585, 2490591 or 4841020; see `ErrorResponse.details`).\n- `ads_connection_required`: the profile has no ads connection for the post's platform. `details.connect` is the call that adds it (GET /v1/connect/{platform}/ads?profileId=...).\n"
           },
           "404": {
             "x-summary": "The account or post was not found: check the ID, or send `platformPostId` for posts published outside Zernio.",
