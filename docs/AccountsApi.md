@@ -50,11 +50,11 @@ All URIs are relative to *https://zernio.com/api*
 
 <a id="deleteaccount"></a>
 # **DeleteAccount**
-> DeleteAccount200Response DeleteAccount (string accountId)
+> DeleteAccount200Response DeleteAccount (string accountId, bool? purge = null)
 
 Disconnect account
 
-Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.  Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.  Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.  A WhatsApp Business app (coexistence) number loses its synced chat history for good: it is deleted when the grace window ends, and Meta shares a number's history only once, so connecting the number again does not bring it back.  The response then carries `warning` with code `whatsapp_history_not_recoverable`. To keep the history, reconnect within the grace window, move the account to another profile with `PATCH /v1/accounts/{accountId}` instead of disconnecting it, or pause the number by disconnecting it in the WhatsApp Business app (Settings > Account > Business Platform).
+Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.  Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.  Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run. With `purge=true` the repeat deletes that account at once instead.  A WhatsApp Business app (coexistence) number is kept for 30 days with its synced chat history, because Meta shares a number's history only once. Connecting the same number again in the same workspace within that time, on any profile, brings the account back with its history.  The response then carries `warning` with code `whatsapp_history_retained`. Another workspace that connects the number gets a new account and never sees this history, which is deleted when the 30 days end.  Pass `purge=true` to skip the grace window and the 30 days: the account, its chat history and the rest of its data are deleted at once, and `gracePeriodEndsAt` is absent. Deleting the Zernio user also deletes everything at once.
 
 ### Example
 ```csharp
@@ -81,11 +81,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AccountsApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | 
+            var purge = false;  // bool? | Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted. (optional)  (default to false)
 
             try
             {
                 // Disconnect account
-                DeleteAccount200Response result = apiInstance.DeleteAccount(accountId);
+                DeleteAccount200Response result = apiInstance.DeleteAccount(accountId, purge);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -106,7 +107,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Disconnect account
-    ApiResponse<DeleteAccount200Response> response = apiInstance.DeleteAccountWithHttpInfo(accountId);
+    ApiResponse<DeleteAccount200Response> response = apiInstance.DeleteAccountWithHttpInfo(accountId, purge);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -124,6 +125,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **accountId** | **string** |  |  |
+| **purge** | **bool?** | Delete the account and all its data now, including the chat history of a WhatsApp Business app number, instead of keeping it through the grace window. Only true or false is accepted. | [optional] [default to false] |
 
 ### Return type
 
@@ -143,6 +145,7 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Disconnected |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Resource not found |  -  |
 

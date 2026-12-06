@@ -1,5 +1,5 @@
 # Zernio.Model.DeleteAccount200ResponseWarning
-Present only when the disconnect loses data that a reconnect cannot bring back.
+Present for a WhatsApp Business app number, whose synced chat history is kept 30 days and comes back only on a reconnect in the same workspace.
 
 ## Properties
 
