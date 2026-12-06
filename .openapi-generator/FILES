@@ -815,6 +815,8 @@ docs/ConnectOutbrainAdsCredentials200Response.md
 docs/ConnectOutbrainAdsCredentialsRequest.md
 docs/ConnectPaddleCredentials200Response.md
 docs/ConnectPaddleCredentialsRequest.md
+docs/ConnectQuoraAdsCredentials200Response.md
+docs/ConnectQuoraAdsCredentialsRequest.md
 docs/ConnectShopifyWithToken200Response.md
 docs/ConnectShopifyWithToken200ResponseAccount.md
 docs/ConnectShopifyWithTokenRequest.md
@@ -5418,6 +5420,8 @@ src/Zernio.Test/Model/ConnectOutbrainAdsCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectOutbrainAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectPaddleCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectPaddleCredentialsRequestTests.cs
+src/Zernio.Test/Model/ConnectQuoraAdsCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectQuoraAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectShopifyWithToken200ResponseAccountTests.cs
 src/Zernio.Test/Model/ConnectShopifyWithToken200ResponseTests.cs
 src/Zernio.Test/Model/ConnectShopifyWithTokenRequestTests.cs
@@ -9972,6 +9976,8 @@ src/Zernio/Model/ConnectOutbrainAdsCredentials200Response.cs
 src/Zernio/Model/ConnectOutbrainAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectPaddleCredentials200Response.cs
 src/Zernio/Model/ConnectPaddleCredentialsRequest.cs
+src/Zernio/Model/ConnectQuoraAdsCredentials200Response.cs
+src/Zernio/Model/ConnectQuoraAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectShopifyWithToken200Response.cs
 src/Zernio/Model/ConnectShopifyWithToken200ResponseAccount.cs
 src/Zernio/Model/ConnectShopifyWithTokenRequest.cs

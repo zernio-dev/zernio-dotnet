@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.84614
+  version: 1.20261206.102311
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -16266,6 +16266,7 @@ paths:
           - outbrainads
           - criteoads
           - spotifyads
+          - quoraads
           - klaviyo
           - attentive
           - mailchimp
@@ -26367,6 +26368,59 @@ paths:
           description: This profile already has another Spotify Ads connection (code
             profile_platform_conflict).
       summary: Connect Spotify Ads conversions
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+  /v1/connect/quora-ads/credentials:
+    post:
+      description: |
+        Connect a Quora Ads account with its Account ID and a Conversion API token from Quora Ads Manager (Conversion API tab, Generate Token). The token is stored encrypted.
+
+        - Quora cannot check a token without an event, so it is not checked here. A token Quora refuses later makes the connection ask to be reconnected.
+
+        The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).
+
+        - Each event needs `clickIds.qclid`, the Quora click id of the ad click. The Quora pixel keeps it in the `quora_qclid` cookie.
+        - `eventId` is sent as Quora's `event_id`, so the same event from the Quora pixel and from Zernio counts once.
+        - `Lead` maps to `GenerateLead`; `Purchase`, `CompleteRegistration`, `ViewContent`, `Search`, `AddToCart`, `AddToWishlist`, `InitiateCheckout` and `AddPaymentInfo` keep their names; `Generic` and `AppInstall` pass through.
+
+        Requires the Ads add-on.
+      operationId: connectQuoraAdsCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              accessToken: QUORA_CONVERSION_API_TOKEN
+              quoraAccountId: "1234567890"
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectQuoraAdsCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                accountId: 6507a1b2c3d4e5f6a7b8c9d0
+                quoraAccountId: "1234567890"
+                accountName: Quora Ads account 1234567890
+              schema:
+                $ref: "#/components/schemas/connectQuoraAdsCredentials_200_response"
+          description: Quora Ads connected
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Ads add-on required.
+        "409":
+          description: This profile already has another Quora Ads connection (code
+            profile_platform_conflict).
+      summary: Connect Quora Ads conversions
       tags:
       - Connect
       x-resource-group: accounts
@@ -84712,6 +84766,7 @@ paths:
         - Outbrain (`outbrainads`) via its S2S pixel (`GET https://tr.outbrain.com/unifiedPixel`), one request per event
         - Criteo (`criteoads`) via its S2S website events endpoint (`POST https://widget.criteo.com/m/event`), one request per event
         - Spotify Ads (`spotifyads`) via the Spotify Conversions API (`POST https://capi.spotify.com/capi-direct/events/`), one request per event
+        - Quora Ads (`quoraads`) via the Quora Conversion API (`POST https://api.quora.com/ads/v0/conversion`), one request per event
         - Klaviyo (`klaviyo`) via the Events API (`POST https://a.klaviyo.com/api/events`)
         - Attentive (`attentive`) via the eCommerce and Custom Events APIs
         - Impact (`impact`) via the Conversions API (`POST /Advertisers/{AccountSID}/Conversions`)
@@ -84745,6 +84800,9 @@ paths:
         - Spotify Ads: the connection's Spotify connection ID, a UUID. Each event needs `ipAddress`, an `email` or a `phone` (sent SHA-256 hashed). Events older than 30 days are refused.
         - Spotify Ads dedup and tests: `eventId` is Spotify's `event_id`, so a server event and the same Spotify Pixel event count once. Spotify has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Spotify Ads events: `PageView` is `VIEW`, `ViewContent` `PRODUCT`, `AddToCart` `ADD_TO_CART`, `InitiateCheckout` `CHECK_OUT`, `Purchase` `PURCHASE`, `Lead` `LEAD`, `CompleteRegistration` `SIGN_UP`; Spotify's own names (`CUSTOM_EVENT_1` to `CUSTOM_EVENT_5`) pass through; any other name is refused. `Purchase` needs `value` other than 0 and `currency`.
+        - Quora Ads: the connection's numeric Quora Ads Account ID, e.g. `1234567890`. Each event needs `clickIds.qclid`, the Quora click id. The email, phone and IP address are sent unhashed, as Quora takes them; `value` goes in the account's currency, with no currency.
+        - Quora Ads dedup and tests: `eventId` is Quora's `event_id`, so a server event and the same Quora pixel event count once. Quora has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
+        - Quora Ads events: `Lead` is `GenerateLead`; `Purchase`, `CompleteRegistration`, `ViewContent`, `Search`, `AddToCart`, `AddToWishlist`, `InitiateCheckout` and `AddPaymentInfo` keep their names; Quora's own `Generic` and `AppInstall` pass through; any other name is refused.
         - Klaviyo: the connection's Klaviyo account id. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`; `eventId` is the `unique_id`. Klaviyo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Klaviyo metrics: `Purchase` is `Placed Order`, `InitiateCheckout` `Started Checkout`, `ViewContent` `Viewed Product`, `AddToCart` `Added to Cart`; any other name is a metric of that name.
         - Attentive: the connection's Attentive company id. `Purchase`, `AddToCart` and `ViewContent` with priced `items` go to the eCommerce endpoints; every other event goes out as a custom event named `eventName`. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`. A `testCode` is refused.
@@ -85818,6 +85876,7 @@ paths:
       - outbrainads
       - criteoads
       - spotifyads
+      - quoraads
       - klaviyo
       - attentive
       - mailchimp
@@ -85944,6 +86003,7 @@ paths:
       - outbrainads
       - criteoads
       - spotifyads
+      - quoraads
       - klaviyo
       - attentive
       - mailchimp
@@ -86707,6 +86767,7 @@ paths:
       - outbrainads
       - criteoads
       - spotifyads
+      - quoraads
       - klaviyo
       - attentive
       - mailchimp
@@ -137292,6 +137353,7 @@ components:
           - outbrainads
           - criteoads
           - spotifyads
+          - quoraads
           - klaviyo
           - attentive
           - mailchimp
@@ -181315,6 +181377,50 @@ components:
         accountId:
           type: string
         spotifyConnectionId:
+          type: string
+        accountName:
+          type: string
+        redirectUrl:
+          type: string
+    connectQuoraAdsCredentials_request:
+      properties:
+        accessToken:
+          description: "The Conversion API token generated in Quora Ads Manager (Conversion\
+            \ API tab, Generate Token)."
+          type: string
+        quoraAccountId:
+          description: "The numeric Quora Ads Account ID, the number after id= in\
+            \ the Quora Ads Manager address."
+          pattern: "^\\d{1,15}$"
+          type: string
+        name:
+          description: Optional display name for the connection.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        state:
+          description: Optional state passthrough for the connect flow.
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - accessToken
+      - profileId
+      - quoraAccountId
+    connectQuoraAdsCredentials_200_response:
+      example:
+        accountId: accountId
+        redirectUrl: redirectUrl
+        accountName: accountName
+        quoraAccountId: quoraAccountId
+      properties:
+        accountId:
+          type: string
+        quoraAccountId:
           type: string
         accountName:
           type: string
@@ -246230,6 +246336,7 @@ components:
           - outbrainads
           - criteoads
           - spotifyads
+          - quoraads
           - googleanalytics
           - klaviyo
           - attentive
@@ -247377,6 +247484,7 @@ components:
           - outbrainads
           - criteoads
           - spotifyads
+          - quoraads
           - googleanalytics
           - klaviyo
           - attentive
@@ -249154,6 +249262,7 @@ components:
           - outbrainads
           - criteoads
           - spotifyads
+          - quoraads
           - googleanalytics
           - klaviyo
           - attentive
@@ -250370,6 +250479,8 @@ components:
             partner ID.
 
             Spotify Ads: connection ID (a UUID).
+
+            Quora Ads: numeric Account ID.
           type: string
         name:
           type: string
@@ -250463,6 +250574,7 @@ components:
           - outbrainads
           - criteoads
           - spotifyads
+          - quoraads
           - googleanalytics
           - klaviyo
           - attentive
@@ -285589,6 +285701,11 @@ components:
           description: "Outbrain click ID (the `ob_click_id` URL param, filled by\
             \ the `{{ob_click_id}}` macro you add to the campaign's Track box). Sent\
             \ to Outbrain as `ob_click_id`, not hashed."
+          type: string
+        qclid:
+          description: "Quora click ID (the `qclid` URL param Quora adds to ad clicks,\
+            \ which the Quora pixel keeps in the `quora_qclid` cookie). Sent to Quora\
+            \ Ads as `click_id`, and required there."
           type: string
         irclickid:
           description: Impact partner click id (the `irclickid` URL param Impact adds
