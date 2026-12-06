@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.160427
+  version: 1.20261206.161337
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -254026,6 +254026,19 @@ components:
       - reason
       - redirectHost
       - status
+    checkTrackingSiteTag_200_response_publishedContainers_inner:
+      example:
+        holdsTag: true
+        id: id
+      properties:
+        id:
+          type: string
+        holdsTag:
+          nullable: true
+          type: boolean
+      required:
+      - holdsTag
+      - id
     checkTrackingSiteTag_200_response:
       example:
         result: tag
@@ -254034,6 +254047,11 @@ components:
           reason: status
           redirectHost: redirectHost
           status: 0
+        publishedContainers:
+        - holdsTag: true
+          id: id
+        - holdsTag: true
+          id: id
         tagManagerIds:
         - tagManagerIds
         - tagManagerIds
@@ -254077,6 +254095,14 @@ components:
           description: The Google Tag Manager containers the page loads (`GTM-XXXX`).
           items:
             type: string
+          type: array
+        publishedContainers:
+          description: "Only when `result` is `tag-manager`: up to three of those\
+            \ containers, with whether their published version holds this site's tag.\
+            \ `holdsTag` is null when the container could not be read. Unpublished\
+            \ changes are not visible."
+          items:
+            $ref: "#/components/schemas/checkTrackingSiteTag_200_response_publishedContainers_inner"
           type: array
         platform:
           description: "What the site is built with (shopify, webflow, wix, squarespace,\

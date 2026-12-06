@@ -675,6 +675,7 @@ docs/CheckPhoneNumberPortability200ResponseResultsInner.md
 docs/CheckPhoneNumberPortabilityRequest.md
 docs/CheckTrackingSiteTag200Response.md
 docs/CheckTrackingSiteTag200ResponseFailure.md
+docs/CheckTrackingSiteTag200ResponsePublishedContainersInner.md
 docs/CheckVerification200Response.md
 docs/CheckVerificationRequest.md
 docs/CheckWhatsAppNumberAvailability200Response.md
@@ -5297,6 +5298,7 @@ src/Zernio.Test/Model/CheckPhoneNumberPortability200ResponseResultsInnerTests.cs
 src/Zernio.Test/Model/CheckPhoneNumberPortability200ResponseTests.cs
 src/Zernio.Test/Model/CheckPhoneNumberPortabilityRequestTests.cs
 src/Zernio.Test/Model/CheckTrackingSiteTag200ResponseFailureTests.cs
+src/Zernio.Test/Model/CheckTrackingSiteTag200ResponsePublishedContainersInnerTests.cs
 src/Zernio.Test/Model/CheckTrackingSiteTag200ResponseTests.cs
 src/Zernio.Test/Model/CheckVerification200ResponseTests.cs
 src/Zernio.Test/Model/CheckVerificationRequestTests.cs
@@ -9868,6 +9870,7 @@ src/Zernio/Model/CheckPhoneNumberPortability200ResponseResultsInner.cs
 src/Zernio/Model/CheckPhoneNumberPortabilityRequest.cs
 src/Zernio/Model/CheckTrackingSiteTag200Response.cs
 src/Zernio/Model/CheckTrackingSiteTag200ResponseFailure.cs
+src/Zernio/Model/CheckTrackingSiteTag200ResponsePublishedContainersInner.cs
 src/Zernio/Model/CheckVerification200Response.cs
 src/Zernio/Model/CheckVerificationRequest.cs
 src/Zernio/Model/CheckWhatsAppNumberAvailability200Response.cs
