@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.111745
+  version: 1.20261206.113601
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -16271,6 +16271,7 @@ paths:
           - criteoads
           - spotifyads
           - quoraads
+          - nextdoorads
           - klaviyo
           - attentive
           - mailchimp
@@ -26425,6 +26426,61 @@ paths:
           description: This profile already has another Quora Ads connection (code
             profile_platform_conflict).
       summary: Connect Quora Ads conversions
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+  /v1/connect/nextdoor-ads/credentials:
+    post:
+      description: |
+        Connect a Nextdoor pixel with its pixel ID and a Conversions API access token. The token is stored encrypted.
+
+        - Nextdoor must first approve Conversions API access for the advertiser: request it with the Ads and Conversion API Request Form (developer.nextdoor.com/reference/applying-for-access); Nextdoor signs a Conversions API agreement per advertiser.
+        - Once approved, generate the token in Nextdoor Ads Manager under Business Settings, Ads API, Generate token. The pixel ID is under Assets, Pixels.
+        - Nextdoor cannot check a token without an event, so it is not checked here. A token Nextdoor refuses later makes the connection ask to be reconnected.
+
+        The pixel then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).
+
+        - Each event needs `clickIds.ndclid` (the Nextdoor click id on the landing URL), an `email` or a US `phone`. Personal details are sent SHA-256 hashed.
+        - `eventId` is sent as Nextdoor's `event_id` and the pixel ID as its `data_source_id`, so the same event from the Nextdoor pixel and from Zernio counts once.
+        - `Purchase`, `Lead`, `CompleteRegistration` (`sign_up`), `AddToCart`, `InitiateCheckout`, `PageView`, `Search`, `ViewContent`, `AddToWishlist` and `Subscribe` map to Nextdoor's names; `custom_conversion_1` to `custom_conversion_10` pass through.
+
+        Requires the Ads add-on.
+      operationId: connectNextdoorAdsCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              accessToken: NEXTDOOR_CAPI_ACCESS_TOKEN
+              nextdoorPixelId: 5b0b9e9a-156a-11ee-be56-0242ac120002
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectNextdoorAdsCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                accountId: 6507a1b2c3d4e5f6a7b8c9d0
+                nextdoorPixelId: 5b0b9e9a-156a-11ee-be56-0242ac120002
+                accountName: Nextdoor pixel 5b0b9e9a-156a-11ee-be56-0242ac120002
+              schema:
+                $ref: "#/components/schemas/connectNextdoorAdsCredentials_200_response"
+          description: Nextdoor Ads connected
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Ads add-on required.
+        "409":
+          description: This profile already has another Nextdoor Ads connection (code
+            profile_platform_conflict).
+      summary: Connect Nextdoor Ads conversions
       tags:
       - Connect
       x-resource-group: accounts
@@ -84891,6 +84947,7 @@ paths:
         - Criteo (`criteoads`) via its S2S website events endpoint (`POST https://widget.criteo.com/m/event`), one request per event
         - Spotify Ads (`spotifyads`) via the Spotify Conversions API (`POST https://capi.spotify.com/capi-direct/events/`), one request per event
         - Quora Ads (`quoraads`) via the Quora Conversion API (`POST https://api.quora.com/ads/v0/conversion`), one request per event
+        - Nextdoor Ads (`nextdoorads`) via the Nextdoor Conversions API (`POST https://ads.nextdoor.com/v2/api/conversions/track`), one request per event
         - Klaviyo (`klaviyo`) via the Events API (`POST https://a.klaviyo.com/api/events`)
         - Attentive (`attentive`) via the eCommerce and Custom Events APIs
         - Impact (`impact`) via the Conversions API (`POST /Advertisers/{AccountSID}/Conversions`)
@@ -84927,6 +84984,10 @@ paths:
         - Quora Ads: the connection's numeric Quora Ads Account ID, e.g. `1234567890`. Each event needs `clickIds.qclid`, the Quora click id. The email, phone and IP address are sent unhashed, as Quora takes them; `value` goes in the account's currency, with no currency.
         - Quora Ads dedup and tests: `eventId` is Quora's `event_id`, so a server event and the same Quora pixel event count once. Quora has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Quora Ads events: `Lead` is `GenerateLead`; `Purchase`, `CompleteRegistration`, `ViewContent`, `Search`, `AddToCart`, `AddToWishlist`, `InitiateCheckout` and `AddPaymentInfo` keep their names; Quora's own `Generic` and `AppInstall` pass through; any other name is refused.
+        - Nextdoor Ads: the connection's Nextdoor pixel ID. Each event needs `clickIds.ndclid` (the Nextdoor click id), an `email` or a US `phone`.
+        - Nextdoor Ads matching: the email, phone, name, birth date and address are sent SHA-256 hashed; the click id, IP address and user agent as they are. A website event without `sourceUrl` and `userAgent` goes as `other`.
+        - Nextdoor Ads dedup and tests: `eventId` is Nextdoor's `event_id` and the pixel ID its `data_source_id`, so a server event and the same Nextdoor pixel event count once. An event with `testCode` is sent as a Nextdoor test event (`test_event`).
+        - Nextdoor Ads events: `Purchase` is `purchase`, `Lead` `lead`, `CompleteRegistration` `sign_up`, `AddToCart` `add_to_cart`, `InitiateCheckout` `initiate_checkout`, `PageView` `page_view`, `Search` `search`, `ViewContent` `view_content`, `AddToWishlist` `add_to_wishlist`, `Subscribe` `subscribe`; Nextdoor's own names (`custom_conversion_1` to `custom_conversion_10`) pass through; any other name is refused. `Purchase` needs `value` and `currency`.
         - Klaviyo: the connection's Klaviyo account id. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`; `eventId` is the `unique_id`. Klaviyo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Klaviyo metrics: `Purchase` is `Placed Order`, `InitiateCheckout` `Started Checkout`, `ViewContent` `Viewed Product`, `AddToCart` `Added to Cart`; any other name is a metric of that name.
         - Attentive: the connection's Attentive company id. `Purchase`, `AddToCart` and `ViewContent` with priced `items` go to the eCommerce endpoints; every other event goes out as a custom event named `eventName`. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`. A `testCode` is refused.
@@ -86001,6 +86062,7 @@ paths:
       - criteoads
       - spotifyads
       - quoraads
+      - nextdoorads
       - klaviyo
       - attentive
       - mailchimp
@@ -86128,6 +86190,7 @@ paths:
       - criteoads
       - spotifyads
       - quoraads
+      - nextdoorads
       - klaviyo
       - attentive
       - mailchimp
@@ -86892,6 +86955,7 @@ paths:
       - criteoads
       - spotifyads
       - quoraads
+      - nextdoorads
       - klaviyo
       - attentive
       - mailchimp
@@ -137526,6 +137590,7 @@ components:
           - criteoads
           - spotifyads
           - quoraads
+          - nextdoorads
           - klaviyo
           - attentive
           - mailchimp
@@ -182215,6 +182280,50 @@ components:
         accountId:
           type: string
         quoraAccountId:
+          type: string
+        accountName:
+          type: string
+        redirectUrl:
+          type: string
+    connectNextdoorAdsCredentials_request:
+      properties:
+        accessToken:
+          description: "The Conversions API access token generated in Nextdoor Ads\
+            \ Manager (Business Settings, Ads API, Generate token)."
+          type: string
+        nextdoorPixelId:
+          description: "The ID of the Nextdoor pixel the events belong to, from Assets,\
+            \ Pixels in Nextdoor Ads Manager."
+          pattern: "^[A-Za-z0-9][A-Za-z0-9-]{4,63}$"
+          type: string
+        name:
+          description: Optional display name for the connection.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        state:
+          description: Optional state passthrough for the connect flow.
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - accessToken
+      - nextdoorPixelId
+      - profileId
+    connectNextdoorAdsCredentials_200_response:
+      example:
+        accountId: accountId
+        redirectUrl: redirectUrl
+        accountName: accountName
+        nextdoorPixelId: nextdoorPixelId
+      properties:
+        accountId:
+          type: string
+        nextdoorPixelId:
           type: string
         accountName:
           type: string
@@ -246550,6 +246659,7 @@ components:
           - criteoads
           - spotifyads
           - quoraads
+          - nextdoorads
           - googleanalytics
           - klaviyo
           - attentive
@@ -247698,6 +247808,7 @@ components:
           - criteoads
           - spotifyads
           - quoraads
+          - nextdoorads
           - googleanalytics
           - klaviyo
           - attentive
@@ -249476,6 +249587,7 @@ components:
           - criteoads
           - spotifyads
           - quoraads
+          - nextdoorads
           - googleanalytics
           - klaviyo
           - attentive
@@ -250694,6 +250806,8 @@ components:
             Spotify Ads: connection ID (a UUID).
 
             Quora Ads: numeric Account ID.
+
+            Nextdoor Ads: pixel ID.
           type: string
         name:
           type: string
@@ -250788,6 +250902,7 @@ components:
           - criteoads
           - spotifyads
           - quoraads
+          - nextdoorads
           - googleanalytics
           - klaviyo
           - attentive
@@ -286021,6 +286136,10 @@ components:
           description: "Quora click ID (the `qclid` URL param Quora adds to ad clicks,\
             \ which the Quora pixel keeps in the `quora_qclid` cookie). Sent to Quora\
             \ Ads as `click_id`, and required there."
+          type: string
+        ndclid:
+          description: "Nextdoor click ID (the `ndclid` URL param Nextdoor adds to\
+            \ ad clicks). Sent to Nextdoor Ads as `customer.click_id`, not hashed."
           type: string
         irclickid:
           description: Impact partner click id (the `irclickid` URL param Impact adds

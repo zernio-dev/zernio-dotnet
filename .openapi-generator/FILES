@@ -809,6 +809,8 @@ docs/ConnectMailchimpCredentialsRequest.md
 docs/ConnectManagedAdAccountConversions200Response.md
 docs/ConnectManagedAdAccountPage200Response.md
 docs/ConnectManagedAdAccountPageRequest.md
+docs/ConnectNextdoorAdsCredentials200Response.md
+docs/ConnectNextdoorAdsCredentialsRequest.md
 docs/ConnectOpenAIAdsCredentials200Response.md
 docs/ConnectOpenAIAdsCredentialsRequest.md
 docs/ConnectOutbrainAdsCredentials200Response.md
@@ -5416,6 +5418,8 @@ src/Zernio.Test/Model/ConnectMailchimpCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectManagedAdAccountConversions200ResponseTests.cs
 src/Zernio.Test/Model/ConnectManagedAdAccountPage200ResponseTests.cs
 src/Zernio.Test/Model/ConnectManagedAdAccountPageRequestTests.cs
+src/Zernio.Test/Model/ConnectNextdoorAdsCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectNextdoorAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectOpenAIAdsCredentials200ResponseTests.cs
 src/Zernio.Test/Model/ConnectOpenAIAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectOutbrainAdsCredentials200ResponseTests.cs
@@ -9974,6 +9978,8 @@ src/Zernio/Model/ConnectMailchimpCredentialsRequest.cs
 src/Zernio/Model/ConnectManagedAdAccountConversions200Response.cs
 src/Zernio/Model/ConnectManagedAdAccountPage200Response.cs
 src/Zernio/Model/ConnectManagedAdAccountPageRequest.cs
+src/Zernio/Model/ConnectNextdoorAdsCredentials200Response.cs
+src/Zernio/Model/ConnectNextdoorAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectOpenAIAdsCredentials200Response.cs
 src/Zernio/Model/ConnectOpenAIAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectOutbrainAdsCredentials200Response.cs
