@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.122454",
+    "version": "1.20261206.123456",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -183048,6 +183048,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -183301,6 +183304,32 @@
                         "name": {
                           "type": "string"
                         },
+                        "platform": {
+                          "type": "string",
+                          "enum": [
+                            "instagram",
+                            "facebook",
+                            "tiktok",
+                            "threads",
+                            "linkedin",
+                            "youtube"
+                          ]
+                        },
+                        "trigger": {
+                          "type": "string",
+                          "enum": [
+                            "comment",
+                            "live_comment",
+                            "story_reply",
+                            "story_mention"
+                          ]
+                        },
+                        "accountId": {
+                          "type": "string"
+                        },
+                        "platformPostId": {
+                          "type": "string"
+                        },
                         "keywords": {
                           "type": "array",
                           "items": {
@@ -183394,6 +183423,13 @@
                         "dmMedia": {
                           "$ref": "#/components/schemas/CommentAutomationDmMedia"
                         },
+                        "linkTracking": {
+                          "type": "boolean"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
                         "isActive": {
                           "type": "boolean"
                         },
@@ -183417,11 +183453,21 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "An active automation already exists for the post this request re-binds to"
+            "description": "An active automation already exists for the post this request re-binds to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -183453,7 +183499,22 @@
         ],
         "responses": {
           "200": {
-            "description": "Automation deleted"
+            "description": "Automation deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -183560,6 +183621,10 @@
                         }
                       }
                     },
+                    "contentNotRetained": {
+                      "type": "boolean",
+                      "description": "Present, and true, when the owner keeps no comment content: the logs and miss samples carry no comment text."
+                    },
                     "misses": {
                       "type": "object",
                       "description": "Comments that reached this automation but matched none of its keywords. These produce no log entry, so this is the only signal that a keyword is catching nothing. Retained for a short window, then dropped.",
@@ -183613,6 +183678,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"

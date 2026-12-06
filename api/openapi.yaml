@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.122454
+  version: 1.20261206.123456
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -58395,7 +58395,13 @@ paths:
         style: simple
       responses:
         "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/updateYoutubeDefaultPlaylist_200_response"
           description: Automation deleted
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":
@@ -58427,6 +58433,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/getCommentAutomation_200_response"
           description: Automation details with stats and recent trigger logs
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":
@@ -58480,9 +58488,15 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: An active automation already exists for the post this request
             re-binds to
       security:
@@ -58550,6 +58564,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -215707,11 +215723,6 @@ components:
         template: ""
         dmMedia: ""
         dmMessage: dmMessage
-        audience:
-          followerStatus: any
-          whenUnknown: send
-          tapToUnlock: false
-          minFollowerCount: 0
         quickReplies:
         - payload: payload
           imageUrl: https://openapi-generator.tech
@@ -215719,17 +215730,6 @@ components:
         - payload: payload
           imageUrl: https://openapi-generator.tech
           title: title
-        buttons:
-        - payload: payload
-          phone: phone
-          type: url
-          title: title
-          url: https://openapi-generator.tech
-        - payload: payload
-          phone: phone
-          type: url
-          title: title
-          url: https://openapi-generator.tech
         repeatPolicy:
           mode: once
           cooldownHours: 1284
@@ -215739,14 +215739,14 @@ components:
         commentReplyVariations:
         - commentReplyVariations
         - commentReplyVariations
-        commentReply: commentReply
         excludeKeywords:
         - excludeKeywords
         - excludeKeywords
-        typoTolerance: true
         alsoMatchInDms: true
         isActive: true
         dedupeSameTextHours: 0
+        platform: instagram
+        createdAt: 2000-01-23T04:56:07.000+00:00
         stats:
           triggered: 2
           read: 1
@@ -215761,12 +215761,35 @@ components:
           audienceSkipped: 1
           trackedSends: 2
           uniqueClicks: 7
-        name: name
         publicReplyPolicy: after_dm
         dmMessageVariations:
         - dmMessageVariations
         - dmMessageVariations
         id: id
+        matchMode: exact
+        updatedAt: 2000-01-23T04:56:07.000+00:00
+        audience:
+          followerStatus: any
+          whenUnknown: send
+          tapToUnlock: false
+          minFollowerCount: 0
+        buttons:
+        - payload: payload
+          phone: phone
+          type: url
+          title: title
+          url: https://openapi-generator.tech
+        - payload: payload
+          phone: phone
+          type: url
+          title: title
+          url: https://openapi-generator.tech
+        commentReply: commentReply
+        typoTolerance: true
+        trigger: comment
+        linkTracking: true
+        accountId: accountId
+        name: name
         followGate:
           profileButtonLabel: profileButtonLabel
           message: message
@@ -215775,12 +215798,31 @@ components:
         actions:
           likeComment: true
           hideComment: true
-        matchMode: exact
-        updatedAt: 2000-01-23T04:56:07.000+00:00
+        platformPostId: platformPostId
       properties:
         id:
           type: string
         name:
+          type: string
+        platform:
+          enum:
+          - instagram
+          - facebook
+          - tiktok
+          - threads
+          - linkedin
+          - youtube
+          type: string
+        trigger:
+          enum:
+          - comment
+          - live_comment
+          - story_reply
+          - story_mention
+          type: string
+        accountId:
+          type: string
+        platformPostId:
           type: string
         keywords:
           items:
@@ -215861,6 +215903,11 @@ components:
           allOf:
           - $ref: "#/components/schemas/CommentAutomationDmMedia"
           nullable: true
+        linkTracking:
+          type: boolean
+        createdAt:
+          format: date-time
+          type: string
         isActive:
           type: boolean
         stats:
@@ -215874,11 +215921,6 @@ components:
           template: ""
           dmMedia: ""
           dmMessage: dmMessage
-          audience:
-            followerStatus: any
-            whenUnknown: send
-            tapToUnlock: false
-            minFollowerCount: 0
           quickReplies:
           - payload: payload
             imageUrl: https://openapi-generator.tech
@@ -215886,17 +215928,6 @@ components:
           - payload: payload
             imageUrl: https://openapi-generator.tech
             title: title
-          buttons:
-          - payload: payload
-            phone: phone
-            type: url
-            title: title
-            url: https://openapi-generator.tech
-          - payload: payload
-            phone: phone
-            type: url
-            title: title
-            url: https://openapi-generator.tech
           repeatPolicy:
             mode: once
             cooldownHours: 1284
@@ -215906,14 +215937,14 @@ components:
           commentReplyVariations:
           - commentReplyVariations
           - commentReplyVariations
-          commentReply: commentReply
           excludeKeywords:
           - excludeKeywords
           - excludeKeywords
-          typoTolerance: true
           alsoMatchInDms: true
           isActive: true
           dedupeSameTextHours: 0
+          platform: instagram
+          createdAt: 2000-01-23T04:56:07.000+00:00
           stats:
             triggered: 2
             read: 1
@@ -215928,12 +215959,35 @@ components:
             audienceSkipped: 1
             trackedSends: 2
             uniqueClicks: 7
-          name: name
           publicReplyPolicy: after_dm
           dmMessageVariations:
           - dmMessageVariations
           - dmMessageVariations
           id: id
+          matchMode: exact
+          updatedAt: 2000-01-23T04:56:07.000+00:00
+          audience:
+            followerStatus: any
+            whenUnknown: send
+            tapToUnlock: false
+            minFollowerCount: 0
+          buttons:
+          - payload: payload
+            phone: phone
+            type: url
+            title: title
+            url: https://openapi-generator.tech
+          - payload: payload
+            phone: phone
+            type: url
+            title: title
+            url: https://openapi-generator.tech
+          commentReply: commentReply
+          typoTolerance: true
+          trigger: comment
+          linkTracking: true
+          accountId: accountId
+          name: name
           followGate:
             profileButtonLabel: profileButtonLabel
             message: message
@@ -215942,8 +215996,7 @@ components:
           actions:
             likeComment: true
             hideComment: true
-          matchMode: exact
-          updatedAt: 2000-01-23T04:56:07.000+00:00
+          platformPostId: platformPostId
         success: true
         warnings:
         - warnings
@@ -216086,6 +216139,7 @@ components:
             subcode: 2
           commentId: commentId
           status: pending
+        contentNotRetained: true
       properties:
         success:
           type: boolean
@@ -216095,6 +216149,10 @@ components:
           type: array
         pagination:
           $ref: "#/components/schemas/listWorkspaces_200_response_pagination"
+        contentNotRetained:
+          description: "Present, and true, when the owner keeps no comment content:\
+            \ the logs and miss samples carry no comment text."
+          type: boolean
         misses:
           $ref: "#/components/schemas/listCommentAutomationLogs_200_response_misses"
     listAds_202_response:

@@ -115,7 +115,7 @@ catch (ApiException e)
 
 <a id="deletecommentautomation"></a>
 # **DeleteCommentAutomation**
-> void DeleteCommentAutomation (string automationId)
+> UpdateYoutubeDefaultPlaylist200Response DeleteCommentAutomation (string automationId)
 
 Delete automation
 
@@ -150,7 +150,8 @@ namespace Example
             try
             {
                 // Delete automation
-                apiInstance.DeleteCommentAutomation(automationId);
+                UpdateYoutubeDefaultPlaylist200Response result = apiInstance.DeleteCommentAutomation(automationId);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -170,7 +171,10 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete automation
-    apiInstance.DeleteCommentAutomationWithHttpInfo(automationId);
+    ApiResponse<UpdateYoutubeDefaultPlaylist200Response> response = apiInstance.DeleteCommentAutomationWithHttpInfo(automationId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -188,7 +192,7 @@ catch (ApiException e)
 
 ### Return type
 
-void (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -204,6 +208,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Automation deleted |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Resource not found |  -  |
 
@@ -304,6 +309,7 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Automation details with stats and recent trigger logs |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Resource not found |  -  |
 
@@ -412,6 +418,7 @@ catch (ApiException e)
 | **200** | Trigger logs with pagination |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -616,6 +623,7 @@ catch (ApiException e)
 | **200** | Automation updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | An active automation already exists for the post this request re-binds to |  -  |
 
