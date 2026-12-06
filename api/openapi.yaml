@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.131559
+  version: 1.20261206.133535
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -162356,6 +162356,7 @@ components:
             dailyBudget: 0.8008281904610115
             name: name
             bidAmount: 6.027456183070403
+            status: active
           subject:
             kind: campaign
             name: name
@@ -162371,6 +162372,7 @@ components:
             dailyBudget: 5.637376656633329
             name: name
             bidAmount: 2.3021358869347655
+            status: active
           status: pending
         - reason: reason
           previous:
@@ -162379,6 +162381,7 @@ components:
             dailyBudget: 0.8008281904610115
             name: name
             bidAmount: 6.027456183070403
+            status: active
           subject:
             kind: campaign
             name: name
@@ -162394,6 +162397,7 @@ components:
             dailyBudget: 5.637376656633329
             name: name
             bidAmount: 2.3021358869347655
+            status: active
           status: pending
         id: id
         to:
@@ -162472,6 +162476,7 @@ components:
           dailyBudget: 0.8008281904610115
           name: name
           bidAmount: 6.027456183070403
+          status: active
         subject:
           kind: campaign
           name: name
@@ -162487,6 +162492,7 @@ components:
           dailyBudget: 5.637376656633329
           name: name
           bidAmount: 2.3021358869347655
+          status: active
         status: pending
       properties:
         actionId:
@@ -220820,6 +220826,7 @@ components:
               dailyBudget: 0.8008281904610115
               name: name
               bidAmount: 6.027456183070403
+              status: active
             subject:
               kind: campaign
               name: name
@@ -220835,6 +220842,7 @@ components:
               dailyBudget: 5.637376656633329
               name: name
               bidAmount: 2.3021358869347655
+              status: active
             status: pending
           - reason: reason
             previous:
@@ -220843,6 +220851,7 @@ components:
               dailyBudget: 0.8008281904610115
               name: name
               bidAmount: 6.027456183070403
+              status: active
             subject:
               kind: campaign
               name: name
@@ -220858,6 +220867,7 @@ components:
               dailyBudget: 5.637376656633329
               name: name
               bidAmount: 2.3021358869347655
+              status: active
             status: pending
           id: id
           to:
@@ -220880,6 +220890,7 @@ components:
               dailyBudget: 0.8008281904610115
               name: name
               bidAmount: 6.027456183070403
+              status: active
             subject:
               kind: campaign
               name: name
@@ -220895,6 +220906,7 @@ components:
               dailyBudget: 5.637376656633329
               name: name
               bidAmount: 2.3021358869347655
+              status: active
             status: pending
           - reason: reason
             previous:
@@ -220903,6 +220915,7 @@ components:
               dailyBudget: 0.8008281904610115
               name: name
               bidAmount: 6.027456183070403
+              status: active
             subject:
               kind: campaign
               name: name
@@ -220918,6 +220931,7 @@ components:
               dailyBudget: 5.637376656633329
               name: name
               bidAmount: 2.3021358869347655
+              status: active
             status: pending
           id: id
           to:
@@ -220950,6 +220964,7 @@ components:
               dailyBudget: 0.8008281904610115
               name: name
               bidAmount: 6.027456183070403
+              status: active
             subject:
               kind: campaign
               name: name
@@ -220965,6 +220980,7 @@ components:
               dailyBudget: 5.637376656633329
               name: name
               bidAmount: 2.3021358869347655
+              status: active
             status: pending
           - reason: reason
             previous:
@@ -220973,6 +220989,7 @@ components:
               dailyBudget: 0.8008281904610115
               name: name
               bidAmount: 6.027456183070403
+              status: active
             subject:
               kind: campaign
               name: name
@@ -220988,6 +221005,7 @@ components:
               dailyBudget: 5.637376656633329
               name: name
               bidAmount: 2.3021358869347655
+              status: active
             status: pending
           id: id
           to:
@@ -288144,14 +288162,15 @@ components:
       - name
     AutomationApprovalChange_previous:
       description: "The value before the change, under one of `dailyBudget`, `name`,\
-        \ `bidAmount`, `targetCpa` or `targetRoas`. Null when the change moves no\
-        \ value."
+        \ `bidAmount`, `targetCpa`, `targetRoas` or `status`. Null when the change\
+        \ moves no value."
       example:
         targetRoas: 5.962133916683182
         targetCpa: 1.4658129805029452
         dailyBudget: 0.8008281904610115
         name: name
         bidAmount: 6.027456183070403
+        status: active
       properties:
         dailyBudget:
           type: number
@@ -288163,6 +288182,12 @@ components:
           type: number
         targetRoas:
           type: number
+        status:
+          description: "The on or off switch of the object, on a pause or an activation."
+          enum:
+          - active
+          - paused
+          type: string
     AutomationApprovalChange_target:
       description: "The value the change sets, keyed like `previous`."
       example:
@@ -288171,6 +288196,7 @@ components:
         dailyBudget: 5.637376656633329
         name: name
         bidAmount: 2.3021358869347655
+        status: active
       properties:
         dailyBudget:
           type: number
@@ -288182,6 +288208,12 @@ components:
           type: number
         targetRoas:
           type: number
+        status:
+          description: "The on or off switch of the object, on a pause or an activation."
+          enum:
+          - active
+          - paused
+          type: string
     AutomationBacktest_totals:
       example:
         budgetChange: 2.3021358869347655
