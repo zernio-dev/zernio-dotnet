@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.123456
+  version: 1.20261206.124327
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -28566,6 +28566,8 @@ paths:
           description: Missing required LinkedIn scope
         "404":
           description: Account not found
+        "502":
+          $ref: "#/components/responses/UpstreamFailure"
       summary: Get LinkedIn aggregate stats
       tags:
       - Analytics
@@ -117850,6 +117852,7 @@ components:
         nodeType: nodeType
         nodeId: nodeId
         durationMs: 0
+        platform: platform
         status: success
       properties:
         action:
@@ -117891,6 +117894,10 @@ components:
         errorMessage:
           description: Failure detail; present on `node_failed` and `execution_exited`
           nullable: true
+          type: string
+        platform:
+          description: "The platform of the account the run talks through, such as\
+            \ instagram or whatsapp."
           type: string
         meta:
           additionalProperties: true
@@ -213080,6 +213087,7 @@ components:
           nodeType: nodeType
           nodeId: nodeId
           durationMs: 0
+          platform: platform
           status: success
         - sourceHandle: sourceHandle
           at: 2000-01-23T04:56:07.000+00:00
@@ -213090,6 +213098,7 @@ components:
           nodeType: nodeType
           nodeId: nodeId
           durationMs: 0
+          platform: platform
           status: success
       properties:
         success:
