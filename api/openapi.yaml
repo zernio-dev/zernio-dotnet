@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.181247
+  version: 1.20261206.185815
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -58234,7 +58234,7 @@ paths:
                 $ref: "#/components/schemas/listCommentAutomations_200_response"
           description: Automations list
         "400":
-          description: Invalid request
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "503":
@@ -61088,7 +61088,12 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Not the owner or an admin of the active workspace (insufficient_permissions).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Code `insufficient_permissions`: not the owner or an admin\
+            \ of the active workspace."
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89517,6 +89522,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
       security:
       - bearerAuth: []
       summary: List tracking sites
@@ -89565,6 +89572,8 @@ paths:
             \ or a store with no known address (code `store_url_unknown`)."
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -89604,6 +89613,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89637,6 +89648,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           content:
             application/json:
@@ -89699,6 +89712,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -89755,6 +89770,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
@@ -89795,6 +89812,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89831,6 +89850,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89890,6 +89911,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89933,6 +89956,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           content:
             application/json:
@@ -89967,6 +89992,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89999,6 +90026,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           content:
             application/json:
@@ -90051,6 +90080,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -90094,6 +90125,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -90148,6 +90181,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -91967,6 +92002,8 @@ paths:
           description: Recent conversion events
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           description: WhatsApp account not found
       security:
@@ -92051,6 +92088,8 @@ paths:
             \ or conflicts with the test code: fix it and resend."
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
           description: Conversation not found.
         "409":
@@ -107810,11 +107849,13 @@ components:
           schema:
             $ref: "#/components/schemas/inline_object_6"
       description: |
-        The API key is a restricted key (zrk_ prefix) and may not perform this operation. Three cases:
+        The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:
 
         1. The operation's resource group (see the operation's x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one.
         2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads "Restricted API keys cannot manage API keys, invites, or member identity." Fix: a full-access key or the dashboard, never a new restricted key.
         3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events).
+        4. The key, or a connected app's grant, can only read the operation's resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads "... can only read the '<group>' resource group". Fix: a read-write key with the group enabled, or reconnect the app and grant it write access.
+        5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads "A handed-over API key can only read and publish." Fix: a current key from the dashboard.
       x-summary: "A restricted key cannot do this: enable the resource group on a\
         \ new key, or use a full-access key for admin operations."
     CampaignManagerReportProcessing:

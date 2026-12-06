@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.181247",
+    "version": "1.20261206.185815",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -1614,7 +1614,7 @@
       },
       "ResourceGroupForbidden": {
         "x-summary": "A restricted key cannot do this: enable the resource group on a new key, or use a full-access key for admin operations.",
-        "description": "The API key is a restricted key (zrk_ prefix) and may not perform this operation. Three cases:\n\n1. The operation's resource group (see the operation's x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one.\n2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \"Restricted API keys cannot manage API keys, invites, or member identity.\" Fix: a full-access key or the dashboard, never a new restricted key.\n3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events).\n",
+        "description": "The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:\n\n1. The operation's resource group (see the operation's x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one.\n2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \"Restricted API keys cannot manage API keys, invites, or member identity.\" Fix: a full-access key or the dashboard, never a new restricted key.\n3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events).\n4. The key, or a connected app's grant, can only read the operation's resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \"... can only read the '<group>' resource group\". Fix: a read-write key with the group enabled, or reconnect the app and grant it write access.\n5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \"A handed-over API key can only read and publish.\" Fix: a current key from the dashboard.\n",
         "content": {
           "application/json": {
             "schema": {
@@ -182785,7 +182785,7 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -188503,7 +188503,14 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Not the owner or an admin of the active workspace (insufficient_permissions)."
+            "description": "Code `insufficient_permissions`: not the owner or an admin of the active workspace.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -241522,6 +241529,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           }
         }
       },
@@ -241635,6 +241645,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
@@ -241703,6 +241716,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "description": "No site with this id in your workspace (code `tracking_site_not_found`).",
@@ -241887,6 +241903,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
@@ -241937,6 +241956,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -242003,6 +242025,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
@@ -242060,6 +242085,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -242224,6 +242252,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -242319,6 +242350,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -242412,6 +242446,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "description": "No site with this id in your workspace (code `tracking_site_not_found`).",
             "content": {
@@ -242474,6 +242511,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "description": "No link with this id in your workspace (code `tracking_link_not_found`).",
@@ -242569,6 +242609,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -242599,6 +242642,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -242664,6 +242710,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -242735,6 +242784,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -246023,6 +246075,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
+          },
           "404": {
             "description": "WhatsApp account not found"
           }
@@ -246228,6 +246283,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResourceGroupForbidden"
           },
           "404": {
             "description": "Conversation not found."
