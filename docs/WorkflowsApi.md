@@ -327,7 +327,7 @@ catch (ApiException e)
 
 <a id="duplicateworkflow"></a>
 # **DuplicateWorkflow**
-> DuplicateWorkflow201Response DuplicateWorkflow (string workflowId)
+> DuplicateWorkflow200Response DuplicateWorkflow (string workflowId)
 
 Duplicate a workflow
 
@@ -362,7 +362,7 @@ namespace Example
             try
             {
                 // Duplicate a workflow
-                DuplicateWorkflow201Response result = apiInstance.DuplicateWorkflow(workflowId);
+                DuplicateWorkflow200Response result = apiInstance.DuplicateWorkflow(workflowId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -383,7 +383,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Duplicate a workflow
-    ApiResponse<DuplicateWorkflow201Response> response = apiInstance.DuplicateWorkflowWithHttpInfo(workflowId);
+    ApiResponse<DuplicateWorkflow200Response> response = apiInstance.DuplicateWorkflowWithHttpInfo(workflowId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -404,7 +404,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**DuplicateWorkflow201Response**](DuplicateWorkflow201Response.md)
+[**DuplicateWorkflow200Response**](DuplicateWorkflow200Response.md)
 
 ### Authorization
 
@@ -419,7 +419,7 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Workflow duplicated |  -  |
+| **200** | Workflow duplicated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
@@ -522,6 +522,7 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Workflow details |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |

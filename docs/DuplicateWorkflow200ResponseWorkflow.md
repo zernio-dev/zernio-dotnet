@@ -1,4 +1,4 @@
-# Zernio.Model.DuplicateWorkflow201ResponseWorkflow
+# Zernio.Model.DuplicateWorkflow200ResponseWorkflow
 
 ## Properties
 

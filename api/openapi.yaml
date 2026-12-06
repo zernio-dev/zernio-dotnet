@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.124327
+  version: 1.20261206.125313
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -57023,6 +57023,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/getWorkflow_200_response"
           description: Workflow details
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -57451,11 +57453,11 @@ paths:
           type: string
         style: simple
       responses:
-        "201":
+        "200":
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/duplicateWorkflow_201_response"
+                $ref: "#/components/schemas/duplicateWorkflow_200_response"
           description: Workflow duplicated
         "400":
           $ref: "#/components/responses/BadRequest"
@@ -88231,6 +88233,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -88352,6 +88356,8 @@ paths:
             \ or conflicts with the test code: fix it and resend."
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -88360,6 +88366,8 @@ paths:
           $ref: "#/components/responses/EventsBodyTooLarge"
         "422":
           $ref: "#/components/responses/IdempotencyKeyReused"
+        "429":
+          $ref: "#/components/responses/EventQuotaExceeded"
         "503":
           $ref: "#/components/responses/TemporarilyUnavailable"
       security:
@@ -88455,6 +88463,10 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
+        "404":
+          $ref: "#/components/responses/NotFound"
       security:
       - bearerAuth: []
       summary: List the touch paths that lead to conversions
@@ -88524,6 +88536,10 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
+        "404":
+          $ref: "#/components/responses/NotFound"
       security:
       - bearerAuth: []
       summary: Get post-purchase survey answers
@@ -88580,6 +88596,10 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
+        "404":
+          $ref: "#/components/responses/NotFound"
       security:
       - bearerAuth: []
       summary: Get buyer cohorts by first purchase month and first channel
@@ -88636,7 +88656,9 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: No ads access on the account (`ads_addon_required`).
+          $ref: "#/components/responses/AdsAccessRequired"
+        "404":
+          $ref: "#/components/responses/NotFound"
       security:
       - bearerAuth: []
       summary: Get delivery accuracy per destination
@@ -88677,6 +88699,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -88761,6 +88785,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -88802,6 +88828,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -88848,6 +88876,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -88890,6 +88920,8 @@ paths:
           description: The event and its deliveries.
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -88933,6 +88965,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -88968,6 +89002,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89001,6 +89037,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -89043,6 +89081,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89077,6 +89117,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89118,6 +89160,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -89191,6 +89235,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89247,6 +89293,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/AdsAccessRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       security:
@@ -89356,6 +89404,8 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "The store already has a site (code `store_already_tracked`,\
             \ with `details.siteId`) or is disconnected (code `reconnect_required`)."
+        "422":
+          $ref: "#/components/responses/IdempotencyKeyReused"
       security:
       - bearerAuth: []
       summary: Turn on server-side tracking for a website
@@ -89537,6 +89587,8 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/IdempotencyKeyReused"
       security:
       - bearerAuth: []
       summary: Rotate a tracking site's key
@@ -107637,6 +107689,36 @@ components:
           style: simple
       x-summary: "The connected account's upstream platform quota is exhausted: wait\
         \ for the limit to reset before retrying, since repeated calls do not succeed."
+    EventQuotaExceeded:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+      description: |
+        The request's events would go over the account's events-per-minute quota, shared by every API key of the billing account. Nothing was taken: send the same request again after `Retry-After`.
+
+        The error carries `code: rate_limited` and `details` with `scope: events_per_minute`, `limit`, `requested` and `retryAfterSeconds`.
+      headers:
+        Retry-After:
+          description: Seconds until enough of the quota is free again.
+          explode: false
+          schema:
+            type: integer
+          style: simple
+        RateLimit-Policy:
+          description: "The quota, in events per 60 seconds (`\"events\";q=<limit>;w=60`)."
+          explode: false
+          schema:
+            type: string
+          style: simple
+        RateLimit:
+          description: Events left and seconds to reset (`"events";r=<remaining>;t=<seconds>`).
+          explode: false
+          schema:
+            type: string
+          style: simple
+      x-summary: "This account's events-per-minute quota is spent: nothing was taken,\
+        \ send the request again after `Retry-After`."
     PaymentAttemptsLimited:
       content:
         application/json:
@@ -126117,6 +126199,13 @@ components:
           googleTagIds:
           - googleTagIds
           - googleTagIds
+          customEvents:
+          - as: as
+            name: name
+            conversion: true
+          - as: as
+            name: name
+            conversion: true
           customHostname:
             hostname: hostname
             dnsRecord:
@@ -126124,10 +126213,12 @@ components:
               type: CNAME
               target: target
             status: pending
+          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
+          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -126159,7 +126250,10 @@ components:
             snippet: snippet
             storeAccountId: storeAccountId
             method: shopify
+            tagManagerContainer: tagManagerContainer
+          conversionValue: revenue
           profileId: profileId
+          captureLeads: true
           name: name
           setup:
             status: pending
@@ -164088,6 +164182,13 @@ components:
         googleTagIds:
         - googleTagIds
         - googleTagIds
+        customEvents:
+        - as: as
+          name: name
+          conversion: true
+        - as: as
+          name: name
+          conversion: true
         customHostname:
           hostname: hostname
           dnsRecord:
@@ -164095,10 +164196,12 @@ components:
             type: CNAME
             target: target
           status: pending
+        captureWidgets: true
         storeOrders: true
         domains:
         - domains
         - domains
+        destinationsMode: auto
         proxy:
           path: path
           checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -164130,7 +164233,10 @@ components:
           snippet: snippet
           storeAccountId: storeAccountId
           method: shopify
+          tagManagerContainer: tagManagerContainer
+        conversionValue: revenue
         profileId: profileId
+        captureLeads: true
         name: name
         setup:
           status: pending
@@ -164179,6 +164285,35 @@ components:
           type: array
         consentMode:
           $ref: "#/components/schemas/TrackingSiteConsentMode"
+        destinationsMode:
+          description: "`auto`: the profile's ad accounts get a forwarding rule for\
+            \ the site's conversions when it is set up. `manual`: only the forwarding\
+            \ rules you create."
+          enum:
+          - auto
+          - manual
+          type: string
+        conversionValue:
+          description: Which amount a purchase carries as its conversion value.
+          enum:
+          - revenue
+          - profit
+          type: string
+        customEvents:
+          description: "The site's own event names, each recorded as `as` and, when\
+            \ `conversion` is true, stored and forwarded as a conversion."
+          items:
+            $ref: "#/components/schemas/TrackingSite_customEvents_inner"
+          type: array
+        captureLeads:
+          description: "A submitted form with an email or phone becomes a lead, besides\
+            \ its Lead conversion."
+          type: boolean
+        captureWidgets:
+          description: "The tag turns a booking or form submission in an embedded\
+            \ widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule`\
+            \ or `Lead`."
+          type: boolean
         pixels:
           description: "The ad pixels the tag loads itself. In the EEA, UK and Switzerland\
             \ none loads before the visitor accepts on the site's consent banner;\
@@ -164403,35 +164538,42 @@ components:
           nullable: true
           type: string
     EventDestination:
+      allOf:
+      - $ref: "#/components/schemas/ForwardingRule"
+      description: "A forwarding rule: `/v1/events/destinations` and `/v1/events/forwarding-rules`\
+        \ answer the same rows."
       example:
+        sources:
+        - api
+        - api
+        valueCondition: ""
+        destinationId: destinationId
+        valueOverride:
+          mode: percent
+          amount: 30
+        eventValues: ""
         accountId: accountId
+        trackingTagProblem: trackingTagProblem
         createdAt: 2000-01-23T04:56:07.000+00:00
+        eventNameMap:
+          key: eventNameMap
+        apiSecretVerified: true
         profileId: profileId
         eventNames:
         - eventNames
         - eventNames
         id: id
-        destinationId: destinationId
+    EventSendWarning:
+      example:
+        code: no_destination
+        message: message
       properties:
-        id:
-          description: "Event destination ID, used to delete it."
+        code:
+          enum:
+          - no_destination
+          - consent_missing
           type: string
-        profileId:
-          type: string
-        accountId:
-          type: string
-        destinationId:
-          description: "Platform destination (pixel, conversion action, rule, ...)."
-          type: string
-        eventNames:
-          description: Event names forwarded to this destination; null forwards every
-            event.
-          items:
-            type: string
-          nullable: true
-          type: array
-        createdAt:
-          format: date-time
+        message:
           type: string
     EventConsent:
       description: |
@@ -213110,7 +213252,7 @@ components:
           items:
             $ref: "#/components/schemas/WorkflowExecutionEvent"
           type: array
-    duplicateWorkflow_201_response_workflow:
+    duplicateWorkflow_200_response_workflow:
       example:
         accountId: accountId
         createdAt: 2000-01-23T04:56:07.000+00:00
@@ -213147,7 +213289,7 @@ components:
         createdAt:
           format: date-time
           type: string
-    duplicateWorkflow_201_response:
+    duplicateWorkflow_200_response:
       example:
         workflow:
           accountId: accountId
@@ -213165,7 +213307,7 @@ components:
         success:
           type: boolean
         workflow:
-          $ref: "#/components/schemas/duplicateWorkflow_201_response_workflow"
+          $ref: "#/components/schemas/duplicateWorkflow_200_response_workflow"
     listWorkflowVersions_200_response_versions_inner:
       example:
         createdByEmail: createdByEmail
@@ -250394,18 +250536,6 @@ components:
       required:
       - events
       - profileId
-    sendEvents_200_response_warnings_inner:
-      example:
-        code: no_destination
-        message: message
-      properties:
-        code:
-          enum:
-          - no_destination
-          - consent_missing
-          type: string
-        message:
-          type: string
     sendEvents_200_response_destinations_inner_skipped_inner:
       example:
         eventId: eventId
@@ -250433,7 +250563,10 @@ components:
         eventId: eventId
         code: sendConversions_200_response_failures_inner_code
         field: field
+        transient: true
         scope: event
+        platformError:
+          key: ""
         eventIndex: 7
         message: message
       properties:
@@ -250465,6 +250598,27 @@ components:
           - batch
           - batch_rejected
           type: string
+        transient:
+          description: "True when the platform refused the event only for now (busy,\
+            \ down, rate-limited); such an event is queued again when `retryingEventIds`\
+            \ names it."
+          type: boolean
+        platformError:
+          additionalProperties: {}
+          description: "The platform's own error object, as it sent it (Meta)."
+    sendEvents_200_response_destinations_inner_processingRequests_inner:
+      example:
+        requestId: requestId
+        eventIds:
+        - eventIds
+        - eventIds
+      properties:
+        requestId:
+          type: string
+        eventIds:
+          items:
+            type: string
+          type: array
     sendEvents_200_response_destinations_inner:
       example:
         eventsDropped: 5
@@ -250473,13 +250627,19 @@ components:
         - eventId: eventId
           code: sendConversions_200_response_failures_inner_code
           field: field
+          transient: true
           scope: event
+          platformError:
+            key: ""
           eventIndex: 7
           message: message
         - eventId: eventId
           code: sendConversions_200_response_failures_inner_code
           field: field
+          transient: true
           scope: event
+          platformError:
+            key: ""
           eventIndex: 7
           message: message
         eventsFailed: 1
@@ -250509,6 +250669,18 @@ components:
         platformMessages:
         - platformMessages
         - platformMessages
+        processingRequests:
+        - requestId: requestId
+          eventIds:
+          - eventIds
+          - eventIds
+        - requestId: requestId
+          eventIds:
+          - eventIds
+          - eventIds
+        retryingEventIds:
+        - retryingEventIds
+        - retryingEventIds
       properties:
         accountId:
           type: string
@@ -250573,6 +250745,18 @@ components:
           items:
             $ref: "#/components/schemas/sendEvents_200_response_destinations_inner_failures_inner"
           type: array
+        retryingEventIds:
+          description: "Events refused only for now that were queued again on their\
+            \ own; their outcome shows on GET /v1/events/{eventId}."
+          items:
+            type: string
+          type: array
+        processingRequests:
+          description: "Google Ads only: requests Google accepted to process later,\
+            \ with the events of each. Their final outcome shows on GET /v1/events/{eventId}."
+          items:
+            $ref: "#/components/schemas/sendEvents_200_response_destinations_inner_processingRequests_inner"
+          type: array
         error:
           description: "Set when the destination could not be reached at all (account\
             \ disconnected, unsupported platform, platform error)."
@@ -250611,13 +250795,19 @@ components:
           - eventId: eventId
             code: sendConversions_200_response_failures_inner_code
             field: field
+            transient: true
             scope: event
+            platformError:
+              key: ""
             eventIndex: 7
             message: message
           - eventId: eventId
             code: sendConversions_200_response_failures_inner_code
             field: field
+            transient: true
             scope: event
+            platformError:
+              key: ""
             eventIndex: 7
             message: message
           eventsFailed: 1
@@ -250647,19 +250837,37 @@ components:
           platformMessages:
           - platformMessages
           - platformMessages
+          processingRequests:
+          - requestId: requestId
+            eventIds:
+            - eventIds
+            - eventIds
+          - requestId: requestId
+            eventIds:
+            - eventIds
+            - eventIds
+          retryingEventIds:
+          - retryingEventIds
+          - retryingEventIds
         - eventsDropped: 5
           traceId: traceId
           failures:
           - eventId: eventId
             code: sendConversions_200_response_failures_inner_code
             field: field
+            transient: true
             scope: event
+            platformError:
+              key: ""
             eventIndex: 7
             message: message
           - eventId: eventId
             code: sendConversions_200_response_failures_inner_code
             field: field
+            transient: true
             scope: event
+            platformError:
+              key: ""
             eventIndex: 7
             message: message
           eventsFailed: 1
@@ -250689,6 +250897,18 @@ components:
           platformMessages:
           - platformMessages
           - platformMessages
+          processingRequests:
+          - requestId: requestId
+            eventIds:
+            - eventIds
+            - eventIds
+          - requestId: requestId
+            eventIds:
+            - eventIds
+            - eventIds
+          retryingEventIds:
+          - retryingEventIds
+          - retryingEventIds
       properties:
         eventsReceived:
           description: Events in the request.
@@ -250709,7 +250929,7 @@ components:
             - `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
             - `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent to some platforms because the request does not grant consent. Send `consent.adUserData` "GRANTED" (`consent.analyticsStorage` for Google Analytics), on the request or on each event, when the visitor agreed.
           items:
-            $ref: "#/components/schemas/sendEvents_200_response_warnings_inner"
+            $ref: "#/components/schemas/EventSendWarning"
           type: array
         destinations:
           items:
@@ -250726,6 +250946,11 @@ components:
         eventsReceived: 3
         stored: true
         destinations: []
+        warnings:
+        - code: no_destination
+          message: message
+        - code: no_destination
+          message: message
       properties:
         eventsReceived:
           type: integer
@@ -250744,6 +250969,11 @@ components:
             \ 200."
           nullable: true
           type: string
+        warnings:
+          description: Left out when there is nothing to warn about; see the 200 answer.
+          items:
+            $ref: "#/components/schemas/EventSendWarning"
+          type: array
     getConversionPaths_200_response_paths_inner:
       example:
         conversions: 0
@@ -252684,22 +252914,46 @@ components:
     listEventDestinations_200_response:
       example:
         destinations:
-        - accountId: accountId
+        - sources:
+          - api
+          - api
+          valueCondition: ""
+          destinationId: destinationId
+          valueOverride:
+            mode: percent
+            amount: 30
+          eventValues: ""
+          accountId: accountId
+          trackingTagProblem: trackingTagProblem
           createdAt: 2000-01-23T04:56:07.000+00:00
+          eventNameMap:
+            key: eventNameMap
+          apiSecretVerified: true
           profileId: profileId
           eventNames:
           - eventNames
           - eventNames
           id: id
+        - sources:
+          - api
+          - api
+          valueCondition: ""
           destinationId: destinationId
-        - accountId: accountId
+          valueOverride:
+            mode: percent
+            amount: 30
+          eventValues: ""
+          accountId: accountId
+          trackingTagProblem: trackingTagProblem
           createdAt: 2000-01-23T04:56:07.000+00:00
+          eventNameMap:
+            key: eventNameMap
+          apiSecretVerified: true
           profileId: profileId
           eventNames:
           - eventNames
           - eventNames
           id: id
-          destinationId: destinationId
       properties:
         destinations:
           items:
@@ -252728,14 +252982,26 @@ components:
     createEventDestination_201_response:
       example:
         destination:
+          sources:
+          - api
+          - api
+          valueCondition: ""
+          destinationId: destinationId
+          valueOverride:
+            mode: percent
+            amount: 30
+          eventValues: ""
           accountId: accountId
+          trackingTagProblem: trackingTagProblem
           createdAt: 2000-01-23T04:56:07.000+00:00
+          eventNameMap:
+            key: eventNameMap
+          apiSecretVerified: true
           profileId: profileId
           eventNames:
           - eventNames
           - eventNames
           id: id
-          destinationId: destinationId
       properties:
         destination:
           $ref: "#/components/schemas/EventDestination"
@@ -252935,6 +253201,13 @@ components:
           googleTagIds:
           - googleTagIds
           - googleTagIds
+          customEvents:
+          - as: as
+            name: name
+            conversion: true
+          - as: as
+            name: name
+            conversion: true
           customHostname:
             hostname: hostname
             dnsRecord:
@@ -252942,10 +253215,12 @@ components:
               type: CNAME
               target: target
             status: pending
+          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
+          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -252977,7 +253252,10 @@ components:
             snippet: snippet
             storeAccountId: storeAccountId
             method: shopify
+            tagManagerContainer: tagManagerContainer
+          conversionValue: revenue
           profileId: profileId
+          captureLeads: true
           name: name
           setup:
             status: pending
@@ -252988,6 +253266,13 @@ components:
           googleTagIds:
           - googleTagIds
           - googleTagIds
+          customEvents:
+          - as: as
+            name: name
+            conversion: true
+          - as: as
+            name: name
+            conversion: true
           customHostname:
             hostname: hostname
             dnsRecord:
@@ -252995,10 +253280,12 @@ components:
               type: CNAME
               target: target
             status: pending
+          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
+          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -253030,7 +253317,10 @@ components:
             snippet: snippet
             storeAccountId: storeAccountId
             method: shopify
+            tagManagerContainer: tagManagerContainer
+          conversionValue: revenue
           profileId: profileId
+          captureLeads: true
           name: name
           setup:
             status: pending
@@ -253087,6 +253377,13 @@ components:
           googleTagIds:
           - googleTagIds
           - googleTagIds
+          customEvents:
+          - as: as
+            name: name
+            conversion: true
+          - as: as
+            name: name
+            conversion: true
           customHostname:
             hostname: hostname
             dnsRecord:
@@ -253094,10 +253391,12 @@ components:
               type: CNAME
               target: target
             status: pending
+          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
+          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -253129,7 +253428,10 @@ components:
             snippet: snippet
             storeAccountId: storeAccountId
             method: shopify
+            tagManagerContainer: tagManagerContainer
+          conversionValue: revenue
           profileId: profileId
+          captureLeads: true
           name: name
           setup:
             status: pending
@@ -253139,6 +253441,26 @@ components:
       properties:
         site:
           $ref: "#/components/schemas/TrackingSite"
+    updateTrackingSite_request_customEvents_inner:
+      additionalProperties: {}
+      properties:
+        name:
+          description: The event name the site sends.
+          maxLength: 64
+          minLength: 1
+          type: string
+        as:
+          description: "The name it is recorded as, such as `Schedule`."
+          maxLength: 64
+          minLength: 1
+          type: string
+        conversion:
+          description: Store and forward it as a conversion.
+          type: boolean
+      required:
+      - as
+      - conversion
+      - name
     updateTrackingSite_request:
       additionalProperties: {}
       minProperties: 1
@@ -253170,6 +253492,36 @@ components:
           type: array
         consentMode:
           $ref: "#/components/schemas/TrackingSiteConsentMode"
+        destinationsMode:
+          description: "`auto`: the profile's ad accounts get a forwarding rule for\
+            \ the site's conversions when it is set up. `manual`: only the forwarding\
+            \ rules you create."
+          enum:
+          - auto
+          - manual
+          type: string
+        conversionValue:
+          description: Which amount a purchase carries as its conversion value.
+          enum:
+          - revenue
+          - profit
+          type: string
+        customEvents:
+          description: "Up to 50, names unique ignoring case. `null` or `[]` removes\
+            \ them."
+          items:
+            $ref: "#/components/schemas/updateTrackingSite_request_customEvents_inner"
+          maxItems: 50
+          nullable: true
+          type: array
+        captureLeads:
+          description: "Turn a submitted form with an email or phone into a lead,\
+            \ besides its Lead conversion."
+          type: boolean
+        captureWidgets:
+          description: "Turn a booking or form submission in an embedded widget (Calendly,\
+            \ Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`."
+          type: boolean
         customHostname:
           description: "A subdomain of one of the site's domains, never the domain\
             \ itself. `null` removes it."
@@ -288616,17 +288968,25 @@ components:
         snippet: snippet
         storeAccountId: storeAccountId
         method: shopify
+        tagManagerContainer: tagManagerContainer
       properties:
         method:
-          description: How the tag is installed. `snippet` means you paste it.
+          description: How the tag is installed. `snippet` means you paste it; `googletagmanager`
+            means it is published in a Google Tag Manager container.
           enum:
           - shopify
           - wordpress
           - wix
           - webflow
+          - googletagmanager
           - snippet
           type: string
         storeAccountId:
+          nullable: true
+          type: string
+        tagManagerContainer:
+          description: "The Google Tag Manager container the tag is published in (`accounts/{id}/containers/{id}`),\
+            \ when installed through Tag Manager."
           nullable: true
           type: string
         snippet:
@@ -288721,6 +289081,22 @@ components:
           items:
             $ref: "#/components/schemas/TrackingSite_proxy_googleTags_inner"
           type: array
+    TrackingSite_customEvents_inner:
+      example:
+        as: as
+        name: name
+        conversion: true
+      properties:
+        name:
+          type: string
+        as:
+          type: string
+        conversion:
+          type: boolean
+      required:
+      - as
+      - conversion
+      - name
     TrackingSite_checks_inner:
       example:
         checkedAt: 2000-01-23T04:56:07.000+00:00

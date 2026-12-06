@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.124327",
+    "version": "1.20261206.125313",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -1674,6 +1674,37 @@
             "description": "Seconds remaining until the upstream quota resets.",
             "schema": {
               "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "EventQuotaExceeded": {
+        "x-summary": "This account's events-per-minute quota is spent: nothing was taken, send the request again after `Retry-After`.",
+        "description": "The request's events would go over the account's events-per-minute quota, shared by every API key of the billing account. Nothing was taken: send the same request again after `Retry-After`.\n\nThe error carries `code: rate_limited` and `details` with `scope: events_per_minute`, `limit`, `requested` and `retryAfterSeconds`.\n",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds until enough of the quota is free again.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "RateLimit-Policy": {
+            "description": "The quota, in events per 60 seconds (`\"events\";q=<limit>;w=60`).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "RateLimit": {
+            "description": "Events left and seconds to reset (`\"events\";r=<remaining>;t=<seconds>`).",
+            "schema": {
+              "type": "string"
             }
           }
         },
@@ -60567,15 +60598,23 @@
                   "wordpress",
                   "wix",
                   "webflow",
+                  "googletagmanager",
                   "snippet"
                 ],
-                "description": "How the tag is installed. `snippet` means you paste it."
+                "description": "How the tag is installed. `snippet` means you paste it; `googletagmanager` means it is published in a Google Tag Manager container."
               },
               "storeAccountId": {
                 "type": [
                   "string",
                   "null"
                 ]
+              },
+              "tagManagerContainer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The Google Tag Manager container the tag is published in (`accounts/{id}/containers/{id}`), when installed through Tag Manager."
               },
               "snippet": {
                 "type": "string",
@@ -60697,6 +60736,53 @@
           },
           "consentMode": {
             "$ref": "#/components/schemas/TrackingSiteConsentMode"
+          },
+          "destinationsMode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "manual"
+            ],
+            "description": "`auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create."
+          },
+          "conversionValue": {
+            "type": "string",
+            "enum": [
+              "revenue",
+              "profit"
+            ],
+            "description": "Which amount a purchase carries as its conversion value."
+          },
+          "customEvents": {
+            "type": "array",
+            "description": "The site's own event names, each recorded as `as` and, when `conversion` is true, stored and forwarded as a conversion.",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "as",
+                "conversion"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "as": {
+                  "type": "string"
+                },
+                "conversion": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "captureLeads": {
+            "type": "boolean",
+            "description": "A submitted form with an email or phone becomes a lead, besides its Lead conversion."
+          },
+          "captureWidgets": {
+            "type": "boolean",
+            "description": "The tag turns a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`."
           },
           "pixels": {
             "type": "array",
@@ -60994,35 +61080,25 @@
         }
       },
       "EventDestination": {
+        "description": "A forwarding rule: `/v1/events/destinations` and `/v1/events/forwarding-rules` answer the same rows.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ForwardingRule"
+          }
+        ]
+      },
+      "EventSendWarning": {
         "type": "object",
         "properties": {
-          "id": {
+          "code": {
             "type": "string",
-            "description": "Event destination ID, used to delete it."
+            "enum": [
+              "no_destination",
+              "consent_missing"
+            ]
           },
-          "profileId": {
+          "message": {
             "type": "string"
-          },
-          "accountId": {
-            "type": "string"
-          },
-          "destinationId": {
-            "type": "string",
-            "description": "Platform destination (pixel, conversion action, rule, ...)."
-          },
-          "eventNames": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": "string"
-            },
-            "description": "Event names forwarded to this destination; null forwards every event."
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
           }
         }
       },
@@ -179414,6 +179490,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -180374,7 +180453,7 @@
           }
         ],
         "responses": {
-          "201": {
+          "200": {
             "description": "Workflow duplicated",
             "content": {
               "application/json": {
@@ -237741,6 +237820,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -237906,19 +237988,7 @@
                       "type": "array",
                       "description": "Left out when there is nothing to warn about.\n\n- `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.\n- `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent to some platforms because the request does not grant consent. Send `consent.adUserData` \"GRANTED\" (`consent.analyticsStorage` for Google Analytics), on the request or on each event, when the visitor agreed.",
                       "items": {
-                        "type": "object",
-                        "properties": {
-                          "code": {
-                            "type": "string",
-                            "enum": [
-                              "no_destination",
-                              "consent_missing"
-                            ]
-                          },
-                          "message": {
-                            "type": "string"
-                          }
-                        }
+                        "$ref": "#/components/schemas/EventSendWarning"
                       }
                     },
                     "destinations": {
@@ -238048,6 +238118,40 @@
                                     "batch_rejected"
                                   ],
                                   "description": "Google Ads and Campaign Manager 360 only, when Google refused the request. Absent for other platforms.\n\n- `event`: Google named this event, and `message` is its own violation.\n- `batch`: the refusal is about the whole request (destination, account, an outage) and is copied to every event of it.\n- `batch_rejected`: Google did not name this event, but its resend without the named events failed too. `message` is that resend's error."
+                                },
+                                "transient": {
+                                  "type": "boolean",
+                                  "description": "True when the platform refused the event only for now (busy, down, rate-limited); such an event is queued again when `retryingEventIds` names it."
+                                },
+                                "platformError": {
+                                  "type": "object",
+                                  "additionalProperties": true,
+                                  "description": "The platform's own error object, as it sent it (Meta)."
+                                }
+                              }
+                            }
+                          },
+                          "retryingEventIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Events refused only for now that were queued again on their own; their outcome shows on GET /v1/events/{eventId}."
+                          },
+                          "processingRequests": {
+                            "type": "array",
+                            "description": "Google Ads only: requests Google accepted to process later, with the events of each. Their final outcome shows on GET /v1/events/{eventId}.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "requestId": {
+                                  "type": "string"
+                                },
+                                "eventIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
                                 }
                               }
                             }
@@ -238114,6 +238218,13 @@
                         "null"
                       ],
                       "description": "Always `null`: requests with a test code send now and answer 200."
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "description": "Left out when there is nothing to warn about; see the 200 answer.",
+                      "items": {
+                        "$ref": "#/components/schemas/EventSendWarning"
+                      }
                     }
                   }
                 }
@@ -238134,6 +238245,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
@@ -238145,6 +238259,9 @@
           },
           "422": {
             "$ref": "#/components/responses/IdempotencyKeyReused"
+          },
+          "429": {
+            "$ref": "#/components/responses/EventQuotaExceeded"
           },
           "503": {
             "$ref": "#/components/responses/TemporarilyUnavailable"
@@ -238276,6 +238393,12 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -238423,6 +238546,12 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -238548,6 +238677,12 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -238754,7 +238889,10 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "No ads access on the account (`ads_addon_required`)."
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         }
       }
@@ -239145,6 +239283,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -239560,6 +239701,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -239629,6 +239773,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -239923,6 +240070,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -240016,6 +240166,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -240088,6 +240241,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -240147,6 +240303,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -240228,6 +240387,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
@@ -240294,6 +240456,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -240352,6 +240517,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -240511,6 +240679,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
@@ -240646,6 +240817,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -240699,6 +240873,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/AdsAccessRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -240912,6 +241089,9 @@
                 }
               }
             }
+          },
+          "422": {
+            "$ref": "#/components/responses/IdempotencyKeyReused"
           }
         }
       }
@@ -241034,6 +241214,65 @@
                   },
                   "consentMode": {
                     "$ref": "#/components/schemas/TrackingSiteConsentMode"
+                  },
+                  "destinationsMode": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "manual"
+                    ],
+                    "description": "`auto`: the profile's ad accounts get a forwarding rule for the site's conversions when it is set up. `manual`: only the forwarding rules you create."
+                  },
+                  "conversionValue": {
+                    "type": "string",
+                    "enum": [
+                      "revenue",
+                      "profit"
+                    ],
+                    "description": "Which amount a purchase carries as its conversion value."
+                  },
+                  "customEvents": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "maxItems": 50,
+                    "description": "Up to 50, names unique ignoring case. `null` or `[]` removes them.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "as",
+                        "conversion"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "The event name the site sends."
+                        },
+                        "as": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "The name it is recorded as, such as `Schedule`."
+                        },
+                        "conversion": {
+                          "type": "boolean",
+                          "description": "Store and forward it as a conversion."
+                        }
+                      }
+                    }
+                  },
+                  "captureLeads": {
+                    "type": "boolean",
+                    "description": "Turn a submitted form with an email or phone into a lead, besides its Lead conversion."
+                  },
+                  "captureWidgets": {
+                    "type": "boolean",
+                    "description": "Turn a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`."
                   },
                   "customHostname": {
                     "type": [
@@ -241208,6 +241447,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/IdempotencyKeyReused"
           }
         }
       }

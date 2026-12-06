@@ -1459,8 +1459,8 @@ docs/DuplicateAdRequest.md
 docs/DuplicateAdSet200Response.md
 docs/DuplicateAdSetRequest.md
 docs/DuplicateCommerceProductRequest.md
-docs/DuplicateWorkflow201Response.md
-docs/DuplicateWorkflow201ResponseWorkflow.md
+docs/DuplicateWorkflow200Response.md
+docs/DuplicateWorkflow200ResponseWorkflow.md
 docs/EditAdNegativeKeywordListKeywordsRequest.md
 docs/EditCampaignNegativeKeywordListsRequest.md
 docs/EditCampaignNegativeKeywords200Response.md
@@ -1535,6 +1535,7 @@ docs/EventAutomationDefinitionStepsInner.md
 docs/EventConsent.md
 docs/EventCorrection.md
 docs/EventDestination.md
+docs/EventSendWarning.md
 docs/Expired.md
 docs/ExternalPostMediaItem.md
 docs/ExternalPostSummary.md
@@ -3484,8 +3485,8 @@ docs/SendEmailRequestAttachmentsInner.md
 docs/SendEvents200Response.md
 docs/SendEvents200ResponseDestinationsInner.md
 docs/SendEvents200ResponseDestinationsInnerFailuresInner.md
+docs/SendEvents200ResponseDestinationsInnerProcessingRequestsInner.md
 docs/SendEvents200ResponseDestinationsInnerSkippedInner.md
-docs/SendEvents200ResponseWarningsInner.md
 docs/SendEvents202Response.md
 docs/SendEventsRequest.md
 docs/SendEventsRequestDestinationsInner.md
@@ -3732,6 +3733,7 @@ docs/TrackingLinksApi.md
 docs/TrackingSite.md
 docs/TrackingSiteChecksInner.md
 docs/TrackingSiteConsentMode.md
+docs/TrackingSiteCustomEventsInner.md
 docs/TrackingSiteCustomHostname.md
 docs/TrackingSiteCustomHostnameDnsRecord.md
 docs/TrackingSiteInstall.md
@@ -4046,6 +4048,7 @@ docs/UpdateStripeSettings200Response.md
 docs/UpdateStripeSettingsRequest.md
 docs/UpdateTrackingLinkRequest.md
 docs/UpdateTrackingSiteRequest.md
+docs/UpdateTrackingSiteRequestCustomEventsInner.md
 docs/UpdateTrackingTagRequest.md
 docs/UpdateValueRuleSet200Response.md
 docs/UpdateValueRuleSetRequest.md
@@ -6059,8 +6062,8 @@ src/Zernio.Test/Model/DuplicateAdRequestTests.cs
 src/Zernio.Test/Model/DuplicateAdSet200ResponseTests.cs
 src/Zernio.Test/Model/DuplicateAdSetRequestTests.cs
 src/Zernio.Test/Model/DuplicateCommerceProductRequestTests.cs
-src/Zernio.Test/Model/DuplicateWorkflow201ResponseTests.cs
-src/Zernio.Test/Model/DuplicateWorkflow201ResponseWorkflowTests.cs
+src/Zernio.Test/Model/DuplicateWorkflow200ResponseTests.cs
+src/Zernio.Test/Model/DuplicateWorkflow200ResponseWorkflowTests.cs
 src/Zernio.Test/Model/EditAdNegativeKeywordListKeywordsRequestTests.cs
 src/Zernio.Test/Model/EditCampaignNegativeKeywordListsRequestTests.cs
 src/Zernio.Test/Model/EditCampaignNegativeKeywords200ResponseTests.cs
@@ -6134,6 +6137,7 @@ src/Zernio.Test/Model/EventAutomationDefinitionTests.cs
 src/Zernio.Test/Model/EventConsentTests.cs
 src/Zernio.Test/Model/EventCorrectionTests.cs
 src/Zernio.Test/Model/EventDestinationTests.cs
+src/Zernio.Test/Model/EventSendWarningTests.cs
 src/Zernio.Test/Model/ExpiredTests.cs
 src/Zernio.Test/Model/ExternalPostMediaItemTests.cs
 src/Zernio.Test/Model/ExternalPostSummaryAnalyticsTests.cs
@@ -8046,10 +8050,10 @@ src/Zernio.Test/Model/SendEmailMessage202ResponseTests.cs
 src/Zernio.Test/Model/SendEmailRequestAttachmentsInnerTests.cs
 src/Zernio.Test/Model/SendEmailRequestTests.cs
 src/Zernio.Test/Model/SendEvents200ResponseDestinationsInnerFailuresInnerTests.cs
+src/Zernio.Test/Model/SendEvents200ResponseDestinationsInnerProcessingRequestsInnerTests.cs
 src/Zernio.Test/Model/SendEvents200ResponseDestinationsInnerSkippedInnerTests.cs
 src/Zernio.Test/Model/SendEvents200ResponseDestinationsInnerTests.cs
 src/Zernio.Test/Model/SendEvents200ResponseTests.cs
-src/Zernio.Test/Model/SendEvents200ResponseWarningsInnerTests.cs
 src/Zernio.Test/Model/SendEvents202ResponseTests.cs
 src/Zernio.Test/Model/SendEventsRequestDestinationsInnerTests.cs
 src/Zernio.Test/Model/SendEventsRequestTests.cs
@@ -8291,6 +8295,7 @@ src/Zernio.Test/Model/TrackingLinkStatsTests.cs
 src/Zernio.Test/Model/TrackingLinkTests.cs
 src/Zernio.Test/Model/TrackingSiteChecksInnerTests.cs
 src/Zernio.Test/Model/TrackingSiteConsentModeTests.cs
+src/Zernio.Test/Model/TrackingSiteCustomEventsInnerTests.cs
 src/Zernio.Test/Model/TrackingSiteCustomHostnameDnsRecordTests.cs
 src/Zernio.Test/Model/TrackingSiteCustomHostnameTests.cs
 src/Zernio.Test/Model/TrackingSiteInstallTests.cs
@@ -8602,6 +8607,7 @@ src/Zernio.Test/Model/UpdateStoreSettingsRequestTests.cs
 src/Zernio.Test/Model/UpdateStripeSettings200ResponseTests.cs
 src/Zernio.Test/Model/UpdateStripeSettingsRequestTests.cs
 src/Zernio.Test/Model/UpdateTrackingLinkRequestTests.cs
+src/Zernio.Test/Model/UpdateTrackingSiteRequestCustomEventsInnerTests.cs
 src/Zernio.Test/Model/UpdateTrackingSiteRequestTests.cs
 src/Zernio.Test/Model/UpdateTrackingTagRequestTests.cs
 src/Zernio.Test/Model/UpdateValueRuleSet200ResponseTests.cs
@@ -10619,8 +10625,8 @@ src/Zernio/Model/DuplicateAdRequest.cs
 src/Zernio/Model/DuplicateAdSet200Response.cs
 src/Zernio/Model/DuplicateAdSetRequest.cs
 src/Zernio/Model/DuplicateCommerceProductRequest.cs
-src/Zernio/Model/DuplicateWorkflow201Response.cs
-src/Zernio/Model/DuplicateWorkflow201ResponseWorkflow.cs
+src/Zernio/Model/DuplicateWorkflow200Response.cs
+src/Zernio/Model/DuplicateWorkflow200ResponseWorkflow.cs
 src/Zernio/Model/EditAdNegativeKeywordListKeywordsRequest.cs
 src/Zernio/Model/EditCampaignNegativeKeywordListsRequest.cs
 src/Zernio/Model/EditCampaignNegativeKeywords200Response.cs
@@ -10694,6 +10700,7 @@ src/Zernio/Model/EventAutomationDefinitionStepsInner.cs
 src/Zernio/Model/EventConsent.cs
 src/Zernio/Model/EventCorrection.cs
 src/Zernio/Model/EventDestination.cs
+src/Zernio/Model/EventSendWarning.cs
 src/Zernio/Model/Expired.cs
 src/Zernio/Model/ExternalPostMediaItem.cs
 src/Zernio/Model/ExternalPostSummary.cs
@@ -12608,8 +12615,8 @@ src/Zernio/Model/SendEmailRequestAttachmentsInner.cs
 src/Zernio/Model/SendEvents200Response.cs
 src/Zernio/Model/SendEvents200ResponseDestinationsInner.cs
 src/Zernio/Model/SendEvents200ResponseDestinationsInnerFailuresInner.cs
+src/Zernio/Model/SendEvents200ResponseDestinationsInnerProcessingRequestsInner.cs
 src/Zernio/Model/SendEvents200ResponseDestinationsInnerSkippedInner.cs
-src/Zernio/Model/SendEvents200ResponseWarningsInner.cs
 src/Zernio/Model/SendEvents202Response.cs
 src/Zernio/Model/SendEventsRequest.cs
 src/Zernio/Model/SendEventsRequestDestinationsInner.cs
@@ -12852,6 +12859,7 @@ src/Zernio/Model/TrackingLinkStatsRevenueInner.cs
 src/Zernio/Model/TrackingSite.cs
 src/Zernio/Model/TrackingSiteChecksInner.cs
 src/Zernio/Model/TrackingSiteConsentMode.cs
+src/Zernio/Model/TrackingSiteCustomEventsInner.cs
 src/Zernio/Model/TrackingSiteCustomHostname.cs
 src/Zernio/Model/TrackingSiteCustomHostnameDnsRecord.cs
 src/Zernio/Model/TrackingSiteInstall.cs
@@ -13163,6 +13171,7 @@ src/Zernio/Model/UpdateStripeSettings200Response.cs
 src/Zernio/Model/UpdateStripeSettingsRequest.cs
 src/Zernio/Model/UpdateTrackingLinkRequest.cs
 src/Zernio/Model/UpdateTrackingSiteRequest.cs
+src/Zernio/Model/UpdateTrackingSiteRequestCustomEventsInner.cs
 src/Zernio/Model/UpdateTrackingTagRequest.cs
 src/Zernio/Model/UpdateValueRuleSet200Response.cs
 src/Zernio/Model/UpdateValueRuleSetRequest.cs
