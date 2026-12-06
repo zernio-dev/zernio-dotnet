@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.30643
+  version: 1.20261206.64519
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -65920,7 +65920,11 @@ paths:
           - twitter
           - openai
           - reddit
+          - microsoft
+          - amazon
+          - tradedesk
           - snapchat
+          - taboola
           type: string
         style: form
       - description: "Filter by the ad set's stored `status`, the value each row returns.\
