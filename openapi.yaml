@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.143858",
+    "version": "1.20261206.160427",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -196397,7 +196397,7 @@
           "snapchat"
         ],
         "summary": "Pause or resume many campaigns",
-        "description": "Pauses or resumes up to 50 campaigns in one call, with a separate result per campaign so one failure does not block the rest.\n\nEach campaign is updated concurrently, and the response contains a per-campaign result so a single bad row does not fail the whole batch.\n\nEach campaign is read, written and re-read exactly as PUT /v1/ads/campaigns/{campaignId}/status describes: only the campaign's own switch is written, never its ad sets' or ads' (The Trade Desk excepted: pausing switches off its ad groups and resuming answers 422).\n\n`updated` / `skipped` count campaigns.\n",
+        "description": "Pauses or resumes up to 50 campaigns in one call, with a separate result per campaign so one failure does not block the rest.\n\nCampaigns are updated concurrently, at most 3 at a time per ad account within one request, and the response contains a per-campaign result so a single bad row does not fail the whole batch.\n\nA row the platform throttled has `errorCode: rate_limited` and `retryAfterSeconds`: resend only the failed rows after that wait.\n\nEach campaign is read, written and re-read exactly as PUT /v1/ads/campaigns/{campaignId}/status describes: only the campaign's own switch is written, never its ad sets' or ads' (The Trade Desk excepted: pausing switches off its ad groups and resuming answers 422).\n\n`updated` / `skipped` count campaigns.\n",
         "security": [
           {
             "bearerAuth": []
@@ -196554,6 +196554,14 @@
                           },
                           "error": {
                             "type": "string"
+                          },
+                          "errorCode": {
+                            "type": "string",
+                            "description": "Stable machine-readable reason for `error`, present on failed rows: `rate_limited` when the platform throttled the change, `not_found`, `reconnect_required`, `platform_api_error`, or `update_failed` when no finer code applies. New values may be added."
+                          },
+                          "retryAfterSeconds": {
+                            "type": "integer",
+                            "description": "Seconds to wait before resending this row. Present on throttled rows (`errorCode: rate_limited`) and other retryable failures."
                           }
                         }
                       }

@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.143858
+  version: 1.20261206.160427
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -65886,7 +65886,9 @@ paths:
       description: |
         Pauses or resumes up to 50 campaigns in one call, with a separate result per campaign so one failure does not block the rest.
 
-        Each campaign is updated concurrently, and the response contains a per-campaign result so a single bad row does not fail the whole batch.
+        Campaigns are updated concurrently, at most 3 at a time per ad account within one request, and the response contains a per-campaign result so a single bad row does not fail the whole batch.
+
+        A row the platform throttled has `errorCode: rate_limited` and `retryAfterSeconds`: resend only the failed rows after that wait.
 
         Each campaign is read, written and re-read exactly as PUT /v1/ads/campaigns/{campaignId}/status describes: only the campaign's own switch is written, never its ad sets' or ads' (The Trade Desk excepted: pausing switches off its ad groups and resuming answers 422).
 
@@ -224704,7 +224706,9 @@ components:
           type: integer
     bulkUpdateAdCampaignStatus_200_response_results_inner:
       example:
+        retryAfterSeconds: 2
         platformCampaignId: platformCampaignId
+        errorCode: errorCode
         platformCampaignStatus: platformCampaignStatus
         error: error
         updated: 5
@@ -224732,6 +224736,16 @@ components:
           type: string
         error:
           type: string
+        errorCode:
+          description: "Stable machine-readable reason for `error`, present on failed\
+            \ rows: `rate_limited` when the platform throttled the change, `not_found`,\
+            \ `reconnect_required`, `platform_api_error`, or `update_failed` when\
+            \ no finer code applies. New values may be added."
+          type: string
+        retryAfterSeconds:
+          description: "Seconds to wait before resending this row. Present on throttled\
+            \ rows (`errorCode: rate_limited`) and other retryable failures."
+          type: integer
     bulkUpdateAdCampaignStatus_200_response:
       example:
         totals:
@@ -224739,13 +224753,17 @@ components:
           updated: 0
           skipped: 6
         results:
-        - platformCampaignId: platformCampaignId
+        - retryAfterSeconds: 2
+          platformCampaignId: platformCampaignId
+          errorCode: errorCode
           platformCampaignStatus: platformCampaignStatus
           error: error
           updated: 5
           platform: platform
           skipped: 5
-        - platformCampaignId: platformCampaignId
+        - retryAfterSeconds: 2
+          platformCampaignId: platformCampaignId
+          errorCode: errorCode
           platformCampaignStatus: platformCampaignStatus
           error: error
           updated: 5
