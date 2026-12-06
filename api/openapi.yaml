@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.65924
+  version: 1.20261206.74527
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -82762,8 +82762,9 @@ paths:
           format: date
           type: string
         style: form
-      - description: Meta only. Whether q matches words in any order or as an exact
-          phrase (comma-separate phrases to match all of them).
+      - description: "Meta only. Whether q matches words in any order or as an exact\
+          \ phrase (comma-separate phrases to match all of them). It applies only\
+          \ with q: a search by pageIds alone ignores it."
         explode: true
         in: query
         name: searchType
