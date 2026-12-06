@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.113601",
+    "version": "1.20261206.115515",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -18618,16 +18618,22 @@
                 "type": "string"
               },
               "displayName": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "platformUserId": {
                 "type": "string",
                 "description": "The platform-side account/ad-account ID (e.g. Meta ad account ID)."
               },
               "profilePicture": {
-                "type": "string",
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "format": "uri",
-                "description": "URL of the account's profile picture, when available."
+                "description": "URL of the account's profile picture, or null when the account has none."
               },
               "platformAdAccountId": {
                 "type": "string",
@@ -23799,6 +23805,14 @@
               "campaignMatch": {
                 "type": "string",
                 "description": "`matched`, or why there is no campaign: `no_hint`, `no_campaign`, `ambiguous`, `not_counted` or `match_failed`."
+              },
+              "profileId": {
+                "type": "string",
+                "description": "The profile the event belongs to, the same as the top-level `profileId`."
+              },
+              "counted": {
+                "type": "boolean",
+                "description": "Always `true` on this event. Whether the event counts in campaign results is `campaignMatch`: `not_counted` when it does not."
               }
             }
           },
@@ -29944,8 +29958,11 @@
                 "description": "Display username of the connected ad-platform account."
               },
               "displayName": {
-                "type": "string",
-                "description": "Human-readable display name of the account, when available."
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Human-readable display name of the account, or null when it has none."
               }
             }
           },
@@ -71354,7 +71371,9 @@
                     "adAccountId": "1234567890",
                     "campaignId": "987654321"
                   },
-                  "campaignMatch": "matched"
+                  "campaignMatch": "matched",
+                  "profileId": "507f1f77bcf86cd799439012",
+                  "counted": true
                 },
                 "profileId": "507f1f77bcf86cd799439012",
                 "profiles": [
@@ -167164,7 +167183,7 @@
                         "object",
                         "null"
                       ],
-                      "description": "Present when a number on the requested profile already holds a reusable verification for the country (skip the form). Without `profileId` it covers the whole account, except for keys and team members limited to some profiles, who get none.\n\n- `fromPhoneNumber`/`details` mirror the first option.\n- `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.\n- Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).\n",
+                      "description": "Present when a number on the requested profile already holds a reusable verification for the country (skip the form). Without `profileId` it covers the whole account, except for keys and team members limited to some profiles, who get none.\n\n- `fromPhoneNumber`/`details` mirror the first option.\n- `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.\n- Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).\n- Always null for a country and type that needs no KYC (Israeli mobile numbers, for example): buy those with POST /v1/phone-numbers/purchase. POST here answers 400 for them.\n",
                       "properties": {
                         "available": {
                           "type": "boolean"
@@ -167203,7 +167222,7 @@
                               },
                               "instant": {
                                 "type": "boolean",
-                                "description": "true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days)."
+                                "description": "true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days). Always false in IL and CL, where the carrier reviews every order even on an approved verification."
                               },
                               "details": {
                                 "type": "array",
@@ -167492,7 +167511,7 @@
             }
           },
           "400": {
-            "description": "Validation error (e.g. address not in-country, file too large)"
+            "description": "Validation error (e.g. address not in-country, file too large), or a country and type that needs no KYC (code invalid_field_value; buy it with POST /v1/phone-numbers/purchase)."
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -169520,7 +169539,7 @@
                         "object",
                         "null"
                       ],
-                      "description": "Present when a number on the requested profile already holds a reusable verification for the country (skip the form). Without `profileId` it covers the whole account, except for keys and team members limited to some profiles, who get none.\n\n- `fromPhoneNumber`/`details` mirror the first option.\n- `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.\n- Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).\n",
+                      "description": "Present when a number on the requested profile already holds a reusable verification for the country (skip the form). Without `profileId` it covers the whole account, except for keys and team members limited to some profiles, who get none.\n\n- `fromPhoneNumber`/`details` mirror the first option.\n- `options` lists the reusable verifications held by numbers on `profileId` (all of the account's when omitted), approved-first. Pass the chosen option's `id` as `reuseOptionId` on POST.\n- Each option's `instant` says whether it activates in minutes (group-approved) or still queues for carrier review (1-3 days).\n- Always null for a country and type that needs no KYC (Israeli mobile numbers, for example): buy those with POST /v1/phone-numbers/purchase. POST here answers 400 for them.\n",
                       "properties": {
                         "available": {
                           "type": "boolean"
@@ -169559,7 +169578,7 @@
                               },
                               "instant": {
                                 "type": "boolean",
-                                "description": "true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days)."
+                                "description": "true = group-approved, a new order activates in minutes; false = documents are reused but the order still queues for carrier review (1-3 days). Always false in IL and CL, where the carrier reviews every order even on an approved verification."
                               },
                               "details": {
                                 "type": "array",
@@ -169844,7 +169863,7 @@
             }
           },
           "400": {
-            "description": "Validation error (e.g. address not in-country, file too large)"
+            "description": "Validation error (e.g. address not in-country, file too large), or a country and type that needs no KYC (code invalid_field_value; buy it with POST /v1/phone-numbers/purchase)."
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
