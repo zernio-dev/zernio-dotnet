@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.211744
+  version: 1.20261206.3137
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -231104,6 +231104,9 @@ components:
     reserveRfPrediction_201_response:
       example:
         adAccountId: adAccountId
+        warnings:
+        - warnings
+        - warnings
         prediction:
           reach: 6
           maxBudget: 5.637376656633329
@@ -231123,6 +231126,13 @@ components:
           type: string
         prediction:
           $ref: "#/components/schemas/RfPrediction"
+        warnings:
+          description: "Present only when the reserve succeeded but its details could\
+            \ not be read back from Meta. `prediction` then holds only `predictionId`:\
+            \ the reservation exists, so use it or release it with DELETE."
+          items:
+            type: string
+          type: array
     listAdStudies_200_response:
       example:
         data:
