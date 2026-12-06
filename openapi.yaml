@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.74527",
+    "version": "1.20261206.83614",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -47702,7 +47702,7 @@
             "items": {
               "type": "string"
             },
-            "description": "ISO 3166-1 alpha-2 country codes (e.g. ['US'])."
+            "description": "ISO 3166-1 alpha-2 country codes (e.g. ['US']). On Google only ISO codes are accepted: a Google geo target id goes in regions, cities, zips or metros as { key }."
           },
           "regions": {
             "type": "array",
@@ -48115,7 +48115,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Language codes restricting the audience by language. Applied on Meta, Google, TikTok, LinkedIn, X, Pinterest and Reddit; rejected with 400 on OpenAI. A code the platform cannot target returns 400 listing the ones it can.\n\nOn Meta: ISO 639-1 codes (e.g. ['en']). A bare code targets all regional variants (\"en\" = all English); use a region-qualified code (\"en_GB\", \"pt_BR\") for a specific one. Meta numeric locale ids (e.g. \"24\" for English UK) are also accepted. Unknown values are rejected.\n\nPOST /v1/ads/create and POST /v1/ads/boost take the same format."
+            "description": "Language codes restricting the audience by language. Applied on Meta, Google, TikTok, LinkedIn, X, Pinterest and Reddit; rejected with 400 on OpenAI. A code the platform cannot target returns 400 listing the ones it can.\n\nOn Meta: ISO 639-1 codes (e.g. ['en']). A bare code targets all regional variants (\"en\" = all English); use a region-qualified code (\"en_GB\", \"pt_BR\") for a specific one. Meta numeric locale ids (e.g. \"24\" for English UK) are also accepted. Unknown values are rejected.\n\nOn LinkedIn: one language per campaign, and the campaign locale follows it. Languages that map to more than one LinkedIn locale return 400 when creating or editing a campaign.\n\nPOST /v1/ads/create and POST /v1/ads/boost take the same format."
           },
           "interests": {
             "type": "array",
@@ -183303,9 +183303,25 @@
                 "amazon",
                 "tradedesk",
                 "snapchat",
-                "taboola"
+                "taboola",
+                "applovin",
+                "metaads",
+                "tiktokads",
+                "linkedinads",
+                "pinterestads",
+                "googleads",
+                "xads",
+                "openaiads",
+                "redditads",
+                "microsoftads",
+                "amazonads",
+                "tradedeskdsp",
+                "snapchatads",
+                "taboolaads",
+                "applovinads"
               ]
-            }
+            },
+            "description": "A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram."
           },
           {
             "name": "accountId",
@@ -192708,9 +192724,25 @@
                 "amazon",
                 "tradedesk",
                 "snapchat",
-                "taboola"
+                "taboola",
+                "applovin",
+                "metaads",
+                "tiktokads",
+                "linkedinads",
+                "pinterestads",
+                "googleads",
+                "xads",
+                "openaiads",
+                "redditads",
+                "microsoftads",
+                "amazonads",
+                "tradedeskdsp",
+                "snapchatads",
+                "taboolaads",
+                "applovinads"
               ]
-            }
+            },
+            "description": "A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram."
           },
           {
             "name": "status",
@@ -196288,9 +196320,25 @@
                 "amazon",
                 "tradedesk",
                 "snapchat",
-                "taboola"
+                "taboola",
+                "applovin",
+                "metaads",
+                "tiktokads",
+                "linkedinads",
+                "pinterestads",
+                "googleads",
+                "xads",
+                "openaiads",
+                "redditads",
+                "microsoftads",
+                "amazonads",
+                "tradedeskdsp",
+                "snapchatads",
+                "taboolaads",
+                "applovinads"
               ]
-            }
+            },
+            "description": "A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram."
           },
           {
             "name": "status",
@@ -198356,9 +198404,25 @@
                 "amazon",
                 "tradedesk",
                 "snapchat",
-                "taboola"
+                "taboola",
+                "applovin",
+                "metaads",
+                "tiktokads",
+                "linkedinads",
+                "pinterestads",
+                "googleads",
+                "xads",
+                "openaiads",
+                "redditads",
+                "microsoftads",
+                "amazonads",
+                "tradedeskdsp",
+                "snapchatads",
+                "taboolaads",
+                "applovinads"
               ]
-            }
+            },
+            "description": "A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram."
           },
           {
             "name": "status",

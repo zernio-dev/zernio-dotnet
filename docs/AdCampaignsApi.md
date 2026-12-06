@@ -3106,7 +3106,7 @@ namespace Example
             var page = 1;  // int? | Page number (1-based) (optional)  (default to 1)
             var limit = 20;  // int? | Campaigns per page (optional)  (default to 20)
             var source = "zernio";  // string? | `all` (default) returns both Zernio-created ads and those discovered from the platform's ad manager. Matches the web UI's default view. Pass `zernio` to restrict to isExternal=false only. Status is NOT filtered by default; use the `status` param for that. (optional)  (default to all)
-            var platform = "facebook";  // string? |  (optional) 
+            var platform = "facebook";  // string? | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. (optional) 
             var status = "active";  // string? | Filter by derived campaign status (post-aggregation). `not_deleted` keeps every status except `cancelled`. (optional) 
             var adAccountId = "adAccountId_example";  // string? | One or more platform ad account IDs to scope the tree to (agency profiles connect a whole Business Manager, but a team usually cares about a subset).  - Comma-separate for multiple (`?adAccountId=act_1,act_2,act_3`); a single value keeps its old shape. - Max 50 accounts per request. - The plural aliases `adAccountIds` and `platformAdAccountIds` are rejected with a 400, so they cannot silently return the unfiltered fleet. (optional) 
             var pageId = "pageId_example";  // string? | Meta only: Facebook Page ID. Prunes the tree to ads whose creative is backed by this Page: campaigns and ad sets with no ad on the Page drop out, and rolled-up metrics cover only the Page's ads. Mirrors the same filter on /v1/ads and /v1/ads/campaigns. (optional) 
@@ -3171,7 +3171,7 @@ catch (ApiException e)
 | **page** | **int?** | Page number (1-based) | [optional] [default to 1] |
 | **limit** | **int?** | Campaigns per page | [optional] [default to 20] |
 | **source** | **string?** | &#x60;all&#x60; (default) returns both Zernio-created ads and those discovered from the platform&#39;s ad manager. Matches the web UI&#39;s default view. Pass &#x60;zernio&#x60; to restrict to isExternal&#x3D;false only. Status is NOT filtered by default; use the &#x60;status&#x60; param for that. | [optional] [default to all] |
-| **platform** | **string?** |  | [optional]  |
+| **platform** | **string?** | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. | [optional]  |
 | **status** | **string?** | Filter by derived campaign status (post-aggregation). &#x60;not_deleted&#x60; keeps every status except &#x60;cancelled&#x60;. | [optional]  |
 | **adAccountId** | **string?** | One or more platform ad account IDs to scope the tree to (agency profiles connect a whole Business Manager, but a team usually cares about a subset).  - Comma-separate for multiple (&#x60;?adAccountId&#x3D;act_1,act_2,act_3&#x60;); a single value keeps its old shape. - Max 50 accounts per request. - The plural aliases &#x60;adAccountIds&#x60; and &#x60;platformAdAccountIds&#x60; are rejected with a 400, so they cannot silently return the unfiltered fleet. | [optional]  |
 | **pageId** | **string?** | Meta only: Facebook Page ID. Prunes the tree to ads whose creative is backed by this Page: campaigns and ad sets with no ad on the Page drop out, and rolled-up metrics cover only the Page&#39;s ads. Mirrors the same filter on /v1/ads and /v1/ads/campaigns. | [optional]  |
@@ -4015,7 +4015,7 @@ namespace Example
             var page = 1;  // int? | Page number (1-based) (optional)  (default to 1)
             var limit = 20;  // int? |  (optional)  (default to 20)
             var source = "zernio";  // string? | `all` (default) returns both Zernio-created ads and those discovered from the platform's ad manager. Matches the web UI's default view. Pass `zernio` to restrict to isExternal=false only. Status is NOT filtered by default; use the `status` param for that. (optional)  (default to all)
-            var platform = "facebook";  // string? |  (optional) 
+            var platform = "facebook";  // string? | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. (optional) 
             var status = "active";  // string? | Filter by derived campaign status (post-aggregation). `not_deleted` keeps every status except `cancelled`. (optional) 
             var adAccountId = "adAccountId_example";  // string? | Platform ad account ID (e.g. act_123 for Meta) (optional) 
             var campaignId = "campaignId_example";  // string? | Platform campaign ID (the `platformCampaignId` on each returned campaign), or up to 100 comma-separated (`?campaignId=123,456`). Returns only those campaigns, or an empty list when none is visible to the caller. Same list format as on /v1/ads/tree. (optional) 
@@ -4074,7 +4074,7 @@ catch (ApiException e)
 | **page** | **int?** | Page number (1-based) | [optional] [default to 1] |
 | **limit** | **int?** |  | [optional] [default to 20] |
 | **source** | **string?** | &#x60;all&#x60; (default) returns both Zernio-created ads and those discovered from the platform&#39;s ad manager. Matches the web UI&#39;s default view. Pass &#x60;zernio&#x60; to restrict to isExternal&#x3D;false only. Status is NOT filtered by default; use the &#x60;status&#x60; param for that. | [optional] [default to all] |
-| **platform** | **string?** |  | [optional]  |
+| **platform** | **string?** | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. | [optional]  |
 | **status** | **string?** | Filter by derived campaign status (post-aggregation). &#x60;not_deleted&#x60; keeps every status except &#x60;cancelled&#x60;. | [optional]  |
 | **adAccountId** | **string?** | Platform ad account ID (e.g. act_123 for Meta) | [optional]  |
 | **campaignId** | **string?** | Platform campaign ID (the &#x60;platformCampaignId&#x60; on each returned campaign), or up to 100 comma-separated (&#x60;?campaignId&#x3D;123,456&#x60;). Returns only those campaigns, or an empty list when none is visible to the caller. Same list format as on /v1/ads/tree. | [optional]  |
@@ -4383,7 +4383,7 @@ namespace Example
             var adAccountId = "adAccountId_example";  // string? | Platform ad account id (Meta act_<n>). Lists every synced ad set of that ad account; no campaignId needed. (optional) 
             var campaignId = "campaignId_example";  // string? | Platform campaign ID (optional) 
             var adSetId = "adSetId_example";  // string? | Platform ad set ID, or up to 100 comma-separated (`?adSetId=123,456`). (optional) 
-            var platform = "facebook";  // string? |  (optional) 
+            var platform = "facebook";  // string? | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. (optional) 
             var status = new AdStatus?(); // AdStatus? | Filter by the ad set's stored `status`, the value each row returns. A live read does not change it. Rows whose `status` is null match no filter. (optional) 
             var page = 1;  // int? |  (optional)  (default to 1)
             var limit = 500;  // int? |  (optional)  (default to 500)
@@ -4435,7 +4435,7 @@ catch (ApiException e)
 | **adAccountId** | **string?** | Platform ad account id (Meta act_&lt;n&gt;). Lists every synced ad set of that ad account; no campaignId needed. | [optional]  |
 | **campaignId** | **string?** | Platform campaign ID | [optional]  |
 | **adSetId** | **string?** | Platform ad set ID, or up to 100 comma-separated (&#x60;?adSetId&#x3D;123,456&#x60;). | [optional]  |
-| **platform** | **string?** |  | [optional]  |
+| **platform** | **string?** | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. | [optional]  |
 | **status** | [**AdStatus?**](AdStatus?.md) | Filter by the ad set&#39;s stored &#x60;status&#x60;, the value each row returns. A live read does not change it. Rows whose &#x60;status&#x60; is null match no filter. | [optional]  |
 | **page** | **int?** |  | [optional] [default to 1] |
 | **limit** | **int?** |  | [optional] [default to 500] |
@@ -4502,7 +4502,7 @@ namespace Example
             var limit = 50;  // int? |  (optional)  (default to 50)
             var source = "zernio";  // string? | all (default) = Zernio-created + platform-discovered ads. zernio = restrict to Zernio-created only. (optional)  (default to all)
             var status = new AdStatus?(); // AdStatus? |  (optional) 
-            var platform = "facebook";  // string? |  (optional) 
+            var platform = "facebook";  // string? | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. (optional) 
             var accountId = "accountId_example";  // string? | Account ID (optional) 
             var adAccountId = "adAccountId_example";  // string? | Platform ad account ID (e.g. act_123 for Meta). Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree. (optional) 
             var pageId = "pageId_example";  // string? | Meta only: Facebook Page ID. Returns only ads whose creative is backed by this Page (a Meta ad account serves ads for every Page in the Business Manager). Matches each ad's `creative.pageId`; ads with no page signal (rare IG-only creatives) never match. Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree. (optional) 
@@ -4562,7 +4562,7 @@ catch (ApiException e)
 | **limit** | **int?** |  | [optional] [default to 50] |
 | **source** | **string?** | all (default) &#x3D; Zernio-created + platform-discovered ads. zernio &#x3D; restrict to Zernio-created only. | [optional] [default to all] |
 | **status** | [**AdStatus?**](AdStatus?.md) |  | [optional]  |
-| **platform** | **string?** |  | [optional]  |
+| **platform** | **string?** | A content name filters that platform only. An ads connection name covers all its rows: metaads matches facebook and instagram. | [optional]  |
 | **accountId** | **string?** | Account ID | [optional]  |
 | **adAccountId** | **string?** | Platform ad account ID (e.g. act_123 for Meta). Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree. | [optional]  |
 | **pageId** | **string?** | Meta only: Facebook Page ID. Returns only ads whose creative is backed by this Page (a Meta ad account serves ads for every Page in the Business Manager). Matches each ad&#39;s &#x60;creative.pageId&#x60;; ads with no page signal (rare IG-only creatives) never match. Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree. | [optional]  |

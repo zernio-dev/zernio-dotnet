@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.74527
+  version: 1.20261206.83614
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -58499,7 +58499,9 @@ paths:
         schema:
           $ref: "#/components/schemas/AdStatus"
         style: form
-      - explode: true
+      - description: "A content name filters that platform only. An ads connection\
+          \ name covers all its rows: metaads matches facebook and instagram."
+        explode: true
         in: query
         name: platform
         required: false
@@ -58519,6 +58521,21 @@ paths:
           - tradedesk
           - snapchat
           - taboola
+          - applovin
+          - metaads
+          - tiktokads
+          - linkedinads
+          - pinterestads
+          - googleads
+          - xads
+          - openaiads
+          - redditads
+          - microsoftads
+          - amazonads
+          - tradedeskdsp
+          - snapchatads
+          - taboolaads
+          - applovinads
           type: string
         style: form
       - description: Account ID
@@ -64029,7 +64046,9 @@ paths:
           - all
           type: string
         style: form
-      - explode: true
+      - description: "A content name filters that platform only. An ads connection\
+          \ name covers all its rows: metaads matches facebook and instagram."
+        explode: true
         in: query
         name: platform
         required: false
@@ -64049,6 +64068,21 @@ paths:
           - tradedesk
           - snapchat
           - taboola
+          - applovin
+          - metaads
+          - tiktokads
+          - linkedinads
+          - pinterestads
+          - googleads
+          - xads
+          - openaiads
+          - redditads
+          - microsoftads
+          - amazonads
+          - tradedeskdsp
+          - snapchatads
+          - taboolaads
+          - applovinads
           type: string
         style: form
       - description: Filter by derived campaign status (post-aggregation). `not_deleted`
@@ -65905,7 +65939,9 @@ paths:
         schema:
           type: string
         style: form
-      - explode: true
+      - description: "A content name filters that platform only. An ads connection\
+          \ name covers all its rows: metaads matches facebook and instagram."
+        explode: true
         in: query
         name: platform
         required: false
@@ -65925,6 +65961,21 @@ paths:
           - tradedesk
           - snapchat
           - taboola
+          - applovin
+          - metaads
+          - tiktokads
+          - linkedinads
+          - pinterestads
+          - googleads
+          - xads
+          - openaiads
+          - redditads
+          - microsoftads
+          - amazonads
+          - tradedeskdsp
+          - snapchatads
+          - taboolaads
+          - applovinads
           type: string
         style: form
       - description: "Filter by the ad set's stored `status`, the value each row returns.\
@@ -66917,7 +66968,9 @@ paths:
           - all
           type: string
         style: form
-      - explode: true
+      - description: "A content name filters that platform only. An ads connection\
+          \ name covers all its rows: metaads matches facebook and instagram."
+        explode: true
         in: query
         name: platform
         required: false
@@ -66937,6 +66990,21 @@ paths:
           - tradedesk
           - snapchat
           - taboola
+          - applovin
+          - metaads
+          - tiktokads
+          - linkedinads
+          - pinterestads
+          - googleads
+          - xads
+          - openaiads
+          - redditads
+          - microsoftads
+          - amazonads
+          - tradedeskdsp
+          - snapchatads
+          - taboolaads
+          - applovinads
           type: string
         style: form
       - description: Filter by derived campaign status (post-aggregation). `not_deleted`
@@ -148985,7 +149053,9 @@ components:
           minItems: 1
           type: array
         countries:
-          description: "ISO 3166-1 alpha-2 country codes (e.g. ['US'])."
+          description: "ISO 3166-1 alpha-2 country codes (e.g. ['US']). On Google\
+            \ only ISO codes are accepted: a Google geo target id goes in regions,\
+            \ cities, zips or metros as { key }."
           items:
             type: string
           type: array
@@ -149121,6 +149191,8 @@ components:
             Language codes restricting the audience by language. Applied on Meta, Google, TikTok, LinkedIn, X, Pinterest and Reddit; rejected with 400 on OpenAI. A code the platform cannot target returns 400 listing the ones it can.
 
             On Meta: ISO 639-1 codes (e.g. ['en']). A bare code targets all regional variants ("en" = all English); use a region-qualified code ("en_GB", "pt_BR") for a specific one. Meta numeric locale ids (e.g. "24" for English UK) are also accepted. Unknown values are rejected.
+
+            On LinkedIn: one language per campaign, and the campaign locale follows it. Languages that map to more than one LinkedIn locale return 400 when creating or editing a campaign.
 
             POST /v1/ads/create and POST /v1/ads/boost take the same format.
           items:
