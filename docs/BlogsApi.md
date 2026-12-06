@@ -117,7 +117,7 @@ catch (ApiException e)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found). |  -  |
 | **405** | Platform does not support creating blogs. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -229,7 +229,7 @@ catch (ApiException e)
 | **405** | Platform does not support creating articles. |  -  |
 | **409** | Same Idempotency-Key still processing; retry after a short backoff |  -  |
 | **422** | Idempotency-Key reused with a different request |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article mutations are not blindly retried. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -332,7 +332,7 @@ void (empty response body)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support deleting a blog. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -436,7 +436,7 @@ void (empty response body)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support deleting an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article deletion is not blindly retried. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -543,7 +543,7 @@ catch (ApiException e)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support fetching a blog. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -652,7 +652,7 @@ catch (ApiException e)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support fetching an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -765,7 +765,7 @@ catch (ApiException e)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support listing articles. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -874,7 +874,7 @@ catch (ApiException e)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found). |  -  |
 | **405** | Platform does not support listing blogs. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -983,7 +983,7 @@ catch (ApiException e)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support updating a blog. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1093,7 +1093,7 @@ catch (ApiException e)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support updating an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article mutations are not blindly retried. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

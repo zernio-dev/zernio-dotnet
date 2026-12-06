@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Error** | **string** | Human-readable error message. | [optional] 
+**Error** | **string** |  | 
 **Type** | **string** | Error class for programmatic handling. | [optional] 
 **Code** | **string** | Stable machine-readable error code. | [optional] 
 **Param** | **string** | The request field that caused the error, when applicable. | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **Retryable** | **bool** | Email API: whether the same request can succeed if retried (with the same &#x60;Idempotency-Key&#x60; for sends). | [optional] 
 **RequestId** | **string** | Email API: the request id, also in the &#x60;X-Request-Id&#x60; header. Quote it when you contact support. | [optional] 
 **DocsUrl** | **string** | Email API: where this &#x60;code&#x60; is documented. | [optional] 
-**Details** | [**InlineObjectAllOfDetails**](InlineObjectAllOfDetails.md) |  | [optional] 
+**Details** | [**ApiKeyRateLimitErrorDetails**](ApiKeyRateLimitErrorDetails.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

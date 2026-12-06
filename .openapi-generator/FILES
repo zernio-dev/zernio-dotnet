@@ -270,6 +270,8 @@ docs/ApiChangelogOperationRef.md
 docs/ApiKey.md
 docs/ApiKeyCreatedBy.md
 docs/ApiKeyProfileIdsInner.md
+docs/ApiKeyRateLimitError.md
+docs/ApiKeyRateLimitErrorDetails.md
 docs/AppLovinAdsPlatformData.md
 docs/AppLovinAdsPlatformDataAssetsInner.md
 docs/AppLovinAdsPlatformDataAssetsInnerOneOf.md
@@ -521,6 +523,7 @@ docs/BulkUpdateAdCampaignStatus200ResponseResultsInner.md
 docs/BulkUpdateAdCampaignStatus200ResponseTotals.md
 docs/BulkUpdateAdCampaignStatusRequest.md
 docs/BulkUpdateAdCampaignStatusRequestCampaignsInner.md
+docs/BulkUploadPosts429Response.md
 docs/BulkUploadResult.md
 docs/BulkUploadResultRateLimitedAccountsInner.md
 docs/BulkUploadResultResultsInner.md
@@ -1112,7 +1115,8 @@ docs/CreateInboxConversation409Response.md
 docs/CreateInboxConversation422Response.md
 docs/CreateInboxConversation422ResponseAnyOf.md
 docs/CreateInboxConversation429Response.md
-docs/CreateInboxConversation429ResponseAnyOf.md
+docs/CreateInboxConversation429ResponseOneOf.md
+docs/CreateInboxConversation429ResponseOneOfAnyOf.md
 docs/CreateInboxConversation502Response.md
 docs/CreateInboxConversationRequest.md
 docs/CreateInboxConversationRequestHeaderLocation.md
@@ -1176,6 +1180,7 @@ docs/CreatePost409ResponseDetails.md
 docs/CreatePost422Response.md
 docs/CreatePost422ResponseDetails.md
 docs/CreatePost429Response.md
+docs/CreatePost429ResponseOneOf.md
 docs/CreatePostRequest.md
 docs/CreatePostRequestPlatformsInner.md
 docs/CreatePostRequestPlatformsInnerPlatformSpecificData.md
@@ -2107,6 +2112,7 @@ docs/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowComment
 docs/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowDuet.md
 docs/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch.md
 docs/GetTikTokCreatorInfo200ResponsePrivacyLevelsInner.md
+docs/GetTikTokCreatorInfo429Response.md
 docs/GetTikTokDemographics200Response.md
 docs/GetTikTokDemographics200ResponseDemographicsValueInner.md
 docs/GetTikTokDemographics412Response.md
@@ -2127,6 +2133,7 @@ docs/GetTrackingTagStoreInstall200ResponseInstallAllOfPreflight.md
 docs/GetTweet200Response.md
 docs/GetTweet200ResponseTweet.md
 docs/GetUsage200Response.md
+docs/GetUsage429Response.md
 docs/GetUser200Response.md
 docs/GetUser200ResponseUser.md
 docs/GetValueRuleSet200Response.md
@@ -2367,6 +2374,8 @@ docs/InitiateWhatsAppCall200Response.md
 docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
+docs/InlineObject10.md
+docs/InlineObject10Details.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -2375,10 +2384,10 @@ docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
 docs/InlineObject8.md
-docs/InlineObject8Details.md
 docs/InlineObject9.md
 docs/InlineObject9Details.md
-docs/InlineObjectAllOfDetails.md
+docs/InlineObjectOneOf.md
+docs/InlineObjectOneOfAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
 docs/InsightMetricsResponseMeta.md
@@ -3505,6 +3514,7 @@ docs/SendInboxMessage200ResponseDataPartialFailurePlatformError.md
 docs/SendInboxMessage200ResponseWarningsInner.md
 docs/SendInboxMessage400Response.md
 docs/SendInboxMessage400ResponsePlatformError.md
+docs/SendInboxMessage429Response.md
 docs/SendInboxMessageRequest.md
 docs/SendInboxMessageRequestButtonsInner.md
 docs/SendInboxMessageRequestContactsInner.md
@@ -4902,6 +4912,8 @@ src/Zernio.Test/Model/ApiChangelogEntryTests.cs
 src/Zernio.Test/Model/ApiChangelogOperationRefTests.cs
 src/Zernio.Test/Model/ApiKeyCreatedByTests.cs
 src/Zernio.Test/Model/ApiKeyProfileIdsInnerTests.cs
+src/Zernio.Test/Model/ApiKeyRateLimitErrorDetailsTests.cs
+src/Zernio.Test/Model/ApiKeyRateLimitErrorTests.cs
 src/Zernio.Test/Model/ApiKeyTests.cs
 src/Zernio.Test/Model/AppLovinAdsPlatformDataAssetsInnerOneOfTests.cs
 src/Zernio.Test/Model/AppLovinAdsPlatformDataAssetsInnerTests.cs
@@ -5150,6 +5162,7 @@ src/Zernio.Test/Model/BulkUpdateAdCampaignStatus200ResponseTests.cs
 src/Zernio.Test/Model/BulkUpdateAdCampaignStatus200ResponseTotalsTests.cs
 src/Zernio.Test/Model/BulkUpdateAdCampaignStatusRequestCampaignsInnerTests.cs
 src/Zernio.Test/Model/BulkUpdateAdCampaignStatusRequestTests.cs
+src/Zernio.Test/Model/BulkUploadPosts429ResponseTests.cs
 src/Zernio.Test/Model/BulkUploadResultRateLimitedAccountsInnerTests.cs
 src/Zernio.Test/Model/BulkUploadResultResultsInnerTests.cs
 src/Zernio.Test/Model/BulkUploadResultTests.cs
@@ -5726,7 +5739,8 @@ src/Zernio.Test/Model/CreateInboxConversation404ResponseTests.cs
 src/Zernio.Test/Model/CreateInboxConversation409ResponseTests.cs
 src/Zernio.Test/Model/CreateInboxConversation422ResponseAnyOfTests.cs
 src/Zernio.Test/Model/CreateInboxConversation422ResponseTests.cs
-src/Zernio.Test/Model/CreateInboxConversation429ResponseAnyOfTests.cs
+src/Zernio.Test/Model/CreateInboxConversation429ResponseOneOfAnyOfTests.cs
+src/Zernio.Test/Model/CreateInboxConversation429ResponseOneOfTests.cs
 src/Zernio.Test/Model/CreateInboxConversation429ResponseTests.cs
 src/Zernio.Test/Model/CreateInboxConversation502ResponseTests.cs
 src/Zernio.Test/Model/CreateInboxConversationRequestHeaderLocationTests.cs
@@ -5790,6 +5804,7 @@ src/Zernio.Test/Model/CreatePost409ResponseDetailsTests.cs
 src/Zernio.Test/Model/CreatePost409ResponseTests.cs
 src/Zernio.Test/Model/CreatePost422ResponseDetailsTests.cs
 src/Zernio.Test/Model/CreatePost422ResponseTests.cs
+src/Zernio.Test/Model/CreatePost429ResponseOneOfTests.cs
 src/Zernio.Test/Model/CreatePost429ResponseTests.cs
 src/Zernio.Test/Model/CreatePostRequestPlatformsInnerPlatformSpecificDataTests.cs
 src/Zernio.Test/Model/CreatePostRequestPlatformsInnerTests.cs
@@ -6707,6 +6722,7 @@ src/Zernio.Test/Model/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSet
 src/Zernio.Test/Model/GetTikTokCreatorInfo200ResponsePostingLimitsTests.cs
 src/Zernio.Test/Model/GetTikTokCreatorInfo200ResponsePrivacyLevelsInnerTests.cs
 src/Zernio.Test/Model/GetTikTokCreatorInfo200ResponseTests.cs
+src/Zernio.Test/Model/GetTikTokCreatorInfo429ResponseTests.cs
 src/Zernio.Test/Model/GetTikTokDemographics200ResponseDemographicsValueInnerTests.cs
 src/Zernio.Test/Model/GetTikTokDemographics200ResponseTests.cs
 src/Zernio.Test/Model/GetTikTokDemographics412ResponseScopeStatusTests.cs
@@ -6727,6 +6743,7 @@ src/Zernio.Test/Model/GetTrackingTagStoreInstall200ResponseTests.cs
 src/Zernio.Test/Model/GetTweet200ResponseTests.cs
 src/Zernio.Test/Model/GetTweet200ResponseTweetTests.cs
 src/Zernio.Test/Model/GetUsage200ResponseTests.cs
+src/Zernio.Test/Model/GetUsage429ResponseTests.cs
 src/Zernio.Test/Model/GetUser200ResponseTests.cs
 src/Zernio.Test/Model/GetUser200ResponseUserTests.cs
 src/Zernio.Test/Model/GetValueRuleSet200ResponseTests.cs
@@ -6963,6 +6980,8 @@ src/Zernio.Test/Model/InitiateTelegramConnect200ResponseTests.cs
 src/Zernio.Test/Model/InitiateTelegramConnectRequestTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCall200ResponseTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCallRequestTests.cs
+src/Zernio.Test/Model/InlineObject10DetailsTests.cs
+src/Zernio.Test/Model/InlineObject10Tests.cs
 src/Zernio.Test/Model/InlineObject1Tests.cs
 src/Zernio.Test/Model/InlineObject2Tests.cs
 src/Zernio.Test/Model/InlineObject3DataTests.cs
@@ -6971,11 +6990,11 @@ src/Zernio.Test/Model/InlineObject4Tests.cs
 src/Zernio.Test/Model/InlineObject5Tests.cs
 src/Zernio.Test/Model/InlineObject6Tests.cs
 src/Zernio.Test/Model/InlineObject7Tests.cs
-src/Zernio.Test/Model/InlineObject8DetailsTests.cs
 src/Zernio.Test/Model/InlineObject8Tests.cs
 src/Zernio.Test/Model/InlineObject9DetailsTests.cs
 src/Zernio.Test/Model/InlineObject9Tests.cs
-src/Zernio.Test/Model/InlineObjectAllOfDetailsTests.cs
+src/Zernio.Test/Model/InlineObjectOneOfAllOfDetailsTests.cs
+src/Zernio.Test/Model/InlineObjectOneOfTests.cs
 src/Zernio.Test/Model/InlineObjectTests.cs
 src/Zernio.Test/Model/InsightMetricRowTests.cs
 src/Zernio.Test/Model/InsightMetricsResponseMetaTests.cs
@@ -8080,6 +8099,7 @@ src/Zernio.Test/Model/SendInboxMessage200ResponseTests.cs
 src/Zernio.Test/Model/SendInboxMessage200ResponseWarningsInnerTests.cs
 src/Zernio.Test/Model/SendInboxMessage400ResponsePlatformErrorTests.cs
 src/Zernio.Test/Model/SendInboxMessage400ResponseTests.cs
+src/Zernio.Test/Model/SendInboxMessage429ResponseTests.cs
 src/Zernio.Test/Model/SendInboxMessageRequestButtonsInnerTests.cs
 src/Zernio.Test/Model/SendInboxMessageRequestContactsInnerEmailsInnerTests.cs
 src/Zernio.Test/Model/SendInboxMessageRequestContactsInnerNameTests.cs
@@ -9474,6 +9494,8 @@ src/Zernio/Model/ApiChangelogOperationRef.cs
 src/Zernio/Model/ApiKey.cs
 src/Zernio/Model/ApiKeyCreatedBy.cs
 src/Zernio/Model/ApiKeyProfileIdsInner.cs
+src/Zernio/Model/ApiKeyRateLimitError.cs
+src/Zernio/Model/ApiKeyRateLimitErrorDetails.cs
 src/Zernio/Model/AppLovinAdsPlatformData.cs
 src/Zernio/Model/AppLovinAdsPlatformDataAssetsInner.cs
 src/Zernio/Model/AppLovinAdsPlatformDataAssetsInnerOneOf.cs
@@ -9721,6 +9743,7 @@ src/Zernio/Model/BulkUpdateAdCampaignStatus200ResponseResultsInner.cs
 src/Zernio/Model/BulkUpdateAdCampaignStatus200ResponseTotals.cs
 src/Zernio/Model/BulkUpdateAdCampaignStatusRequest.cs
 src/Zernio/Model/BulkUpdateAdCampaignStatusRequestCampaignsInner.cs
+src/Zernio/Model/BulkUploadPosts429Response.cs
 src/Zernio/Model/BulkUploadResult.cs
 src/Zernio/Model/BulkUploadResultRateLimitedAccountsInner.cs
 src/Zernio/Model/BulkUploadResultResultsInner.cs
@@ -10298,7 +10321,8 @@ src/Zernio/Model/CreateInboxConversation409Response.cs
 src/Zernio/Model/CreateInboxConversation422Response.cs
 src/Zernio/Model/CreateInboxConversation422ResponseAnyOf.cs
 src/Zernio/Model/CreateInboxConversation429Response.cs
-src/Zernio/Model/CreateInboxConversation429ResponseAnyOf.cs
+src/Zernio/Model/CreateInboxConversation429ResponseOneOf.cs
+src/Zernio/Model/CreateInboxConversation429ResponseOneOfAnyOf.cs
 src/Zernio/Model/CreateInboxConversation502Response.cs
 src/Zernio/Model/CreateInboxConversationRequest.cs
 src/Zernio/Model/CreateInboxConversationRequestHeaderLocation.cs
@@ -10362,6 +10386,7 @@ src/Zernio/Model/CreatePost409ResponseDetails.cs
 src/Zernio/Model/CreatePost422Response.cs
 src/Zernio/Model/CreatePost422ResponseDetails.cs
 src/Zernio/Model/CreatePost429Response.cs
+src/Zernio/Model/CreatePost429ResponseOneOf.cs
 src/Zernio/Model/CreatePostRequest.cs
 src/Zernio/Model/CreatePostRequestPlatformsInner.cs
 src/Zernio/Model/CreatePostRequestPlatformsInnerPlatformSpecificData.cs
@@ -11278,6 +11303,7 @@ src/Zernio/Model/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettings
 src/Zernio/Model/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowDuet.cs
 src/Zernio/Model/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch.cs
 src/Zernio/Model/GetTikTokCreatorInfo200ResponsePrivacyLevelsInner.cs
+src/Zernio/Model/GetTikTokCreatorInfo429Response.cs
 src/Zernio/Model/GetTikTokDemographics200Response.cs
 src/Zernio/Model/GetTikTokDemographics200ResponseDemographicsValueInner.cs
 src/Zernio/Model/GetTikTokDemographics412Response.cs
@@ -11298,6 +11324,7 @@ src/Zernio/Model/GetTrackingTagStoreInstall200ResponseInstallAllOfPreflight.cs
 src/Zernio/Model/GetTweet200Response.cs
 src/Zernio/Model/GetTweet200ResponseTweet.cs
 src/Zernio/Model/GetUsage200Response.cs
+src/Zernio/Model/GetUsage429Response.cs
 src/Zernio/Model/GetUser200Response.cs
 src/Zernio/Model/GetUser200ResponseUser.cs
 src/Zernio/Model/GetValueRuleSet200Response.cs
@@ -11536,6 +11563,8 @@ src/Zernio/Model/InitiateWhatsAppCall200Response.cs
 src/Zernio/Model/InitiateWhatsAppCallRequest.cs
 src/Zernio/Model/InlineObject.cs
 src/Zernio/Model/InlineObject1.cs
+src/Zernio/Model/InlineObject10.cs
+src/Zernio/Model/InlineObject10Details.cs
 src/Zernio/Model/InlineObject2.cs
 src/Zernio/Model/InlineObject3.cs
 src/Zernio/Model/InlineObject3Data.cs
@@ -11544,10 +11573,10 @@ src/Zernio/Model/InlineObject5.cs
 src/Zernio/Model/InlineObject6.cs
 src/Zernio/Model/InlineObject7.cs
 src/Zernio/Model/InlineObject8.cs
-src/Zernio/Model/InlineObject8Details.cs
 src/Zernio/Model/InlineObject9.cs
 src/Zernio/Model/InlineObject9Details.cs
-src/Zernio/Model/InlineObjectAllOfDetails.cs
+src/Zernio/Model/InlineObjectOneOf.cs
+src/Zernio/Model/InlineObjectOneOfAllOfDetails.cs
 src/Zernio/Model/InsightMetricRow.cs
 src/Zernio/Model/InsightMetricsResponse.cs
 src/Zernio/Model/InsightMetricsResponseMeta.cs
@@ -12651,6 +12680,7 @@ src/Zernio/Model/SendInboxMessage200ResponseDataPartialFailurePlatformError.cs
 src/Zernio/Model/SendInboxMessage200ResponseWarningsInner.cs
 src/Zernio/Model/SendInboxMessage400Response.cs
 src/Zernio/Model/SendInboxMessage400ResponsePlatformError.cs
+src/Zernio/Model/SendInboxMessage429Response.cs
 src/Zernio/Model/SendInboxMessageRequest.cs
 src/Zernio/Model/SendInboxMessageRequestButtonsInner.cs
 src/Zernio/Model/SendInboxMessageRequestContactsInner.cs

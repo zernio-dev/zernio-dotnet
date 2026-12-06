@@ -1,13 +1,11 @@
-# Zernio.Model.InlineObjectAllOfDetails
+# Zernio.Model.CreateInboxConversation429ResponseOneOfAnyOf
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Scope** | **string** |  | [optional] 
-**Limit** | **decimal** |  | [optional] 
-**Window** | **string** |  | [optional] 
-**RetryAfterSeconds** | **int** |  | [optional] 
+**Error** | **string** |  | [optional] 
+**Code** | **string** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
