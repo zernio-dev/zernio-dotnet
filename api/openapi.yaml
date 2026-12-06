@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.125313
+  version: 1.20261206.130516
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -218670,6 +218670,9 @@ components:
         - filterOperators
         scope: "{}"
         boost: "{}"
+        orTriggers:
+        - orTriggers
+        - orTriggers
         every:
         - every
         - every
@@ -218725,6 +218728,12 @@ components:
         platforms:
           description: "The platforms a sequence, comment to DM or flow trigger runs\
             \ on."
+          items:
+            type: string
+          type: array
+        orTriggers:
+          description: "The trigger types that can be added as `orTriggers` beside\
+            \ this one, so a DM with the keywords also starts it."
           items:
             type: string
           type: array
@@ -218800,6 +218809,9 @@ components:
           type: array
     getAutomationCatalog_200_response_subjects_inner:
       example:
+        compareTo:
+        - compareTo
+        - compareTo
         metrics:
         - metric: metric
           platforms:
@@ -218835,6 +218847,13 @@ components:
           items:
             type: string
           type: array
+        compareTo:
+          description: "The only baselines a condition on this subject may compare\
+            \ with, when it is restricted (keyword and search-term rules compare with\
+            \ their campaign)."
+          items:
+            type: string
+          type: array
         metrics:
           items:
             $ref: "#/components/schemas/getAutomationCatalog_200_response_subjects_inner_metrics_inner"
@@ -218849,7 +218868,10 @@ components:
         alert: "{}"
         approval: "{}"
         subjects:
-        - metrics:
+        - compareTo:
+          - compareTo
+          - compareTo
+          metrics:
           - metric: metric
             platforms:
             - platforms
@@ -218871,7 +218893,10 @@ components:
           platforms:
           - platforms
           - platforms
-        - metrics:
+        - compareTo:
+          - compareTo
+          - compareTo
+          metrics:
           - metric: metric
             platforms:
             - platforms
@@ -218924,6 +218949,9 @@ components:
           - filterOperators
           scope: "{}"
           boost: "{}"
+          orTriggers:
+          - orTriggers
+          - orTriggers
           every:
           - every
           - every
@@ -218959,6 +218987,9 @@ components:
           - filterOperators
           scope: "{}"
           boost: "{}"
+          orTriggers:
+          - orTriggers
+          - orTriggers
           every:
           - every
           - every
