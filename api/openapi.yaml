@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.11036
+  version: 1.20261206.30643
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -56804,6 +56804,8 @@ paths:
           description: Workflows list
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
       summary: List workflows
       tags:
       - Workflows
@@ -56829,6 +56831,10 @@ paths:
                 $ref: "#/components/schemas/createWorkflow_200_response"
           description: Workflow created
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: "Invalid graph (duplicate node ids, edges referencing missing\
             \ nodes, a WhatsApp-only node on another platform, or a WhatsApp interactive\
             \ list node whose sections carry no rows)"
@@ -56836,6 +56842,8 @@ paths:
             \ node settings, then resend."
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
       summary: Create workflow
       tags:
       - Workflows
@@ -56860,9 +56868,15 @@ paths:
         style: simple
       responses:
         "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/updateYoutubeDefaultPlaylist_200_response"
           description: Workflow deleted
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Delete workflow
@@ -56891,6 +56905,8 @@ paths:
           description: Workflow details
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Get workflow with graph
@@ -56940,6 +56956,10 @@ paths:
                 $ref: "#/components/schemas/updateWorkflow_200_response"
           description: Workflow updated
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: "Invalid graph (including a WhatsApp interactive list node\
             \ whose sections carry no rows), or an account swap to an inactive account\
             \ or to a platform workflows do not support"
@@ -56947,6 +56967,8 @@ paths:
             \ fix the graph or pick another account."
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Update workflow
@@ -56980,9 +57002,15 @@ paths:
                 $ref: "#/components/schemas/activateWorkflow_200_response"
           description: Workflow activated
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Incomplete or invalid graph
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Activate workflow
@@ -57015,6 +57043,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Pause workflow
@@ -57050,6 +57080,10 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Not the owner or an admin of the active workspace (insufficient_permissions).
         "404":
           $ref: "#/components/responses/NotFound"
@@ -57119,9 +57153,15 @@ paths:
                 $ref: "#/components/schemas/listWorkflowExecutions_200_response"
           description: Executions list
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: List workflow runs
@@ -57157,11 +57197,19 @@ paths:
                 $ref: "#/components/schemas/triggerWorkflow_200_response"
           description: Run started
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: "Missing target, invalid graph, or `to` used on a non-WhatsApp\
             \ workflow"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: "Code `automation_runs_allowance_exceeded`: the team used its\
             \ 2,000 free automation runs this month with no payment method on file.\
             \ Add a card to resume."
@@ -57212,6 +57260,10 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: "Code `automation_runs_allowance_exceeded`: the team used its\
             \ 2,000 free automation runs this month with no payment method on file.\
             \ Add a card to resume."
@@ -57254,6 +57306,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Get an execution's timeline
@@ -57287,6 +57341,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Duplicate a workflow
@@ -57319,6 +57375,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: List a workflow's version history
@@ -57359,6 +57417,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Get a specific workflow version
@@ -57400,10 +57460,16 @@ paths:
                 $ref: "#/components/schemas/restoreWorkflowVersion_200_response"
           description: Workflow restored to the named version
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: "Workflow is active, or the named version's graph is invalid\
             \ for the current platform"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Restore a workflow version
@@ -57461,9 +57527,15 @@ paths:
                 $ref: "#/components/schemas/listSequences_200_response"
           description: Sequences list
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
       summary: List sequences
       tags:
       - Sequences
@@ -57503,9 +57575,15 @@ paths:
                 $ref: "#/components/schemas/createSequence_200_response"
           description: Sequence created
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
       summary: Create sequence
       tags:
       - Sequences
@@ -57540,11 +57618,21 @@ paths:
         style: simple
       responses:
         "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/updateYoutubeDefaultPlaylist_200_response"
           description: Sequence deleted
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Delete sequence
@@ -57586,9 +57674,15 @@ paths:
                 $ref: "#/components/schemas/getSequence_200_response"
           description: Sequence details with steps
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Get sequence with steps
@@ -57637,9 +57731,15 @@ paths:
                 $ref: "#/components/schemas/updateSequence_200_response"
           description: Sequence updated
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Update sequence
@@ -57683,9 +57783,15 @@ paths:
                 $ref: "#/components/schemas/activateSequence_200_response"
           description: Sequence activated
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Activate sequence
@@ -57729,9 +57835,15 @@ paths:
                 $ref: "#/components/schemas/activateSequence_200_response"
           description: Sequence paused
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Pause sequence
@@ -57781,10 +57893,18 @@ paths:
                 $ref: "#/components/schemas/enrollContacts_200_response"
           description: Enrollment results
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: "Code `automation_runs_allowance_exceeded`: the team used its\
             \ 2,000 free automation runs this month with no payment method on file.\
             \ Add a card to resume."
@@ -57832,11 +57952,21 @@ paths:
         style: simple
       responses:
         "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/updateYoutubeDefaultPlaylist_200_response"
           description: Contact unenrolled
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: Unenroll contact
@@ -57908,9 +58038,15 @@ paths:
                 $ref: "#/components/schemas/listSequenceEnrollments_200_response"
           description: Enrollments list with progress
         "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: Invalid request
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/InboxRequired"
         "404":
           $ref: "#/components/responses/NotFound"
       summary: List enrollments for a sequence
@@ -104481,11 +104617,20 @@ components:
         \ is unknown, revoked or expired."
       x-summary: "The API key is missing or invalid: send a valid key in the Authorization\
         \ header."
-    NotFound:
+    InboxRequired:
       content:
         application/json:
           schema:
             $ref: "#/components/schemas/inline_object_3"
+      description: The account has no Inbox add-on (`code` is `INBOX_REQUIRED`). `trialAvailable`
+        says whether a free trial can be started.
+      x-summary: "The Inbox add-on is required for workflows and sequences: add it,\
+        \ or start its trial when `trialAvailable` is true."
+    NotFound:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/inline_object_4"
       description: Resource not found
     AutomationsAdsRequired:
       content:
@@ -104536,7 +104681,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_4"
+            $ref: "#/components/schemas/inline_object_5"
       description: |
         The API key is a restricted key (zrk_ prefix) and may not perform this operation. Three cases:
 
@@ -104549,7 +104694,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_5"
+            $ref: "#/components/schemas/inline_object_6"
       description: CM360 is still building the report. Send the same request again
         after `Retry-After` seconds to collect it; the run is not started twice.
       headers:
@@ -104642,7 +104787,7 @@ components:
               scope: campaign-analytics
               window: 30 s
           schema:
-            $ref: "#/components/schemas/inline_object_6"
+            $ref: "#/components/schemas/inline_object_7"
       description: |
         A limit on your request rate was reached. `details.scope` says which one:
 
@@ -104769,7 +104914,7 @@ components:
                   effective_account_limit: 2000
                   current_account_count: 2000
           schema:
-            $ref: "#/components/schemas/inline_object_7"
+            $ref: "#/components/schemas/inline_object_8"
       description: |
         Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on `reason` to render the right prompt:
 
@@ -156731,6 +156876,19 @@ components:
       - $ref: "#/components/schemas/AdRuleAutomationCheck"
       - $ref: "#/components/schemas/EventAutomationCheck"
       - $ref: "#/components/schemas/ScheduledAutomationCheck"
+      - $ref: "#/components/schemas/CommentAutomationCheck"
+    CommentAutomationCheck:
+      allOf:
+      - $ref: "#/components/schemas/CommentAutomationLog"
+      - required:
+        - commentId
+        - commenterId
+        - createdAt
+        - id
+        - status
+        type: object
+      description: "One check of a comment automation: a comment that matched it,\
+        \ the same entry `GET /v1/comment-automations/{automationId}/logs` lists."
     AutomationTestDecision:
       description: "What the automation would do with the sample, decided by the code\
         \ its live runs use."
@@ -208801,6 +208959,7 @@ components:
         name:
           type: string
         description:
+          nullable: true
           type: string
         platform:
           type: string
@@ -208815,6 +208974,7 @@ components:
           - paused
           type: string
         entryNodeId:
+          nullable: true
           type: string
         nodes:
           items:
@@ -208922,10 +209082,12 @@ components:
         name:
           type: string
         description:
+          nullable: true
           type: string
         status:
           type: string
         entryNodeId:
+          nullable: true
           type: string
         nodeCount:
           type: integer
@@ -209046,6 +209208,7 @@ components:
           - failed
           type: string
         currentNodeId:
+          nullable: true
           type: string
         waitingFor:
           $ref: "#/components/schemas/listWorkflowExecutions_200_response_executions_inner_waitingFor"
@@ -209177,6 +209340,7 @@ components:
         status:
           type: string
         currentNodeId:
+          nullable: true
           type: string
         waitingFor:
           nullable: true
@@ -209595,6 +209759,7 @@ components:
         name:
           type: string
         description:
+          nullable: true
           type: string
         platform:
           type: string
@@ -209769,6 +209934,7 @@ components:
         name:
           type: string
         description:
+          nullable: true
           type: string
         platform:
           type: string
@@ -209864,6 +210030,7 @@ components:
         name:
           type: string
         description:
+          nullable: true
           type: string
         platform:
           type: string
@@ -209990,6 +210157,7 @@ components:
         name:
           type: string
         description:
+          nullable: true
           type: string
         status:
           type: string
@@ -286736,13 +286904,52 @@ components:
         data:
           $ref: "#/components/schemas/inline_object_2_data"
     inline_object_3:
+      allOf:
+      - $ref: "#/components/schemas/ErrorResponse"
+      - properties:
+          trialAvailable:
+            type: boolean
+      example:
+        retryable: true
+        code: code
+        error: error
+        type: invalid_request_error
+        platform: platform
+        providerError:
+          code: code
+          message: message
+        param: param
+        provider: provider
+        docsUrl: docsUrl
+        requestId: requestId
+        platformError:
+          key: ""
+        docUrl: docUrl
+        details:
+          quotaScope: DEVELOPER
+          stage: media
+          unconfirmedWrite:
+            type: campaign
+            parentId: parentId
+          adAccountId: adAccountId
+          quotaExhausted: true
+          budgetScope: account
+          createdObjects:
+          - cleanup: deleted
+            id: id
+            type: campaign
+          - cleanup: deleted
+            id: id
+            type: campaign
+        trialAvailable: true
+    inline_object_4:
       example:
         error: Not found
       properties:
         error:
           example: Not found
           type: string
-    inline_object_4:
+    inline_object_5:
       example:
         code: insufficient_permissions
         error: This API key has the 'messages' resource group disabled. GET /api/v1/inbox/conversations
@@ -286780,7 +286987,7 @@ components:
           - calendar
           - files
           type: string
-    inline_object_5:
+    inline_object_6:
       example:
         meta:
           fromDate: 2000-01-23
@@ -286802,7 +287009,7 @@ components:
           type: integer
         meta:
           $ref: "#/components/schemas/CampaignManagerReportMeta"
-    inline_object_6_details:
+    inline_object_7_details:
       example:
         currentCount: 9
         retryAfterSeconds: 2
@@ -286827,7 +287034,7 @@ components:
           type: string
         window:
           type: string
-    inline_object_6:
+    inline_object_7:
       example:
         details:
           currentCount: 9
@@ -286840,8 +287047,8 @@ components:
         error:
           type: string
         details:
-          $ref: "#/components/schemas/inline_object_6_details"
-    inline_object_7_details:
+          $ref: "#/components/schemas/inline_object_7_details"
+    inline_object_8_details:
       description: Structured context for SDK clients that want to render their own
         UX. Keys vary by `reason`.
       example:
@@ -286883,7 +287090,7 @@ components:
             set when reason=enterprise_required.
           example: 2000
           type: integer
-    inline_object_7:
+    inline_object_8:
       example:
         reason: free_tier_exceeded
         code: PAYMENT_REQUIRED
@@ -286934,7 +287141,7 @@ components:
           format: uri
           type: string
         details:
-          $ref: "#/components/schemas/inline_object_7_details"
+          $ref: "#/components/schemas/inline_object_8_details"
       required:
       - code
       - error

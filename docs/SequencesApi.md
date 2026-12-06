@@ -112,6 +112,7 @@ catch (ApiException e)
 | **200** | Sequence activated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -213,12 +214,13 @@ catch (ApiException e)
 | **200** | Sequence created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="deletesequence"></a>
 # **DeleteSequence**
-> void DeleteSequence (string sequenceId)
+> UpdateYoutubeDefaultPlaylist200Response DeleteSequence (string sequenceId)
 
 Delete sequence
 
@@ -253,7 +255,8 @@ namespace Example
             try
             {
                 // Delete sequence
-                apiInstance.DeleteSequence(sequenceId);
+                UpdateYoutubeDefaultPlaylist200Response result = apiInstance.DeleteSequence(sequenceId);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -273,7 +276,10 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete sequence
-    apiInstance.DeleteSequenceWithHttpInfo(sequenceId);
+    ApiResponse<UpdateYoutubeDefaultPlaylist200Response> response = apiInstance.DeleteSequenceWithHttpInfo(sequenceId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -291,7 +297,7 @@ catch (ApiException e)
 
 ### Return type
 
-void (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -309,6 +315,7 @@ void (empty response body)
 | **200** | Sequence deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -514,6 +521,7 @@ catch (ApiException e)
 | **200** | Sequence details with steps |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -621,6 +629,7 @@ catch (ApiException e)
 | **200** | Enrollments list with progress |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -728,6 +737,7 @@ catch (ApiException e)
 | **200** | Sequences list |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -828,13 +838,14 @@ catch (ApiException e)
 | **200** | Sequence paused |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="unenrollcontact"></a>
 # **UnenrollContact**
-> void UnenrollContact (string sequenceId, string contactId)
+> UpdateYoutubeDefaultPlaylist200Response UnenrollContact (string sequenceId, string contactId)
 
 Unenroll contact
 
@@ -870,7 +881,8 @@ namespace Example
             try
             {
                 // Unenroll contact
-                apiInstance.UnenrollContact(sequenceId, contactId);
+                UpdateYoutubeDefaultPlaylist200Response result = apiInstance.UnenrollContact(sequenceId, contactId);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -890,7 +902,10 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Unenroll contact
-    apiInstance.UnenrollContactWithHttpInfo(sequenceId, contactId);
+    ApiResponse<UpdateYoutubeDefaultPlaylist200Response> response = apiInstance.UnenrollContactWithHttpInfo(sequenceId, contactId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -909,7 +924,7 @@ catch (ApiException e)
 
 ### Return type
 
-void (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -927,6 +942,7 @@ void (empty response body)
 | **200** | Contact unenrolled |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1030,6 +1046,7 @@ catch (ApiException e)
 | **200** | Sequence updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

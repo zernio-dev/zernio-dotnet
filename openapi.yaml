@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.11036",
+    "version": "1.20261206.30643",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -1404,6 +1404,29 @@
               "type": "authentication_error",
               "code": "missing_credentials",
               "docUrl": "https://docs.zernio.com"
+            }
+          }
+        }
+      },
+      "InboxRequired": {
+        "x-summary": "The Inbox add-on is required for workflows and sequences: add it, or start its trial when `trialAvailable` is true.",
+        "description": "The account has no Inbox add-on (`code` is `INBOX_REQUIRED`). `trialAvailable` says whether a free trial can be started.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "trialAvailable": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              ]
             }
           }
         }
@@ -56885,6 +56908,27 @@
           },
           {
             "$ref": "#/components/schemas/ScheduledAutomationCheck"
+          },
+          {
+            "$ref": "#/components/schemas/CommentAutomationCheck"
+          }
+        ]
+      },
+      "CommentAutomationCheck": {
+        "description": "One check of a comment automation: a comment that matched it, the same entry `GET /v1/comment-automations/{automationId}/logs` lists.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CommentAutomationLog"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "commentId",
+              "commenterId",
+              "status",
+              "createdAt"
+            ]
           }
         ]
       },
@@ -178702,6 +178746,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           }
         }
       },
@@ -178833,10 +178880,20 @@
           },
           "400": {
             "x-summary": "The workflow graph is invalid: fix its nodes, edges and platform-specific node settings, then resend.",
-            "description": "Invalid graph (duplicate node ids, edges referencing missing nodes, a WhatsApp-only node on another platform, or a WhatsApp interactive list node whose sections carry no rows)"
+            "description": "Invalid graph (duplicate node ids, edges referencing missing nodes, a WhatsApp-only node on another platform, or a WhatsApp interactive list node whose sections carry no rows)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           }
         }
       }
@@ -178885,7 +178942,10 @@
                           "type": "string"
                         },
                         "description": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "platform": {
                           "type": "string"
@@ -178905,7 +178965,10 @@
                           ]
                         },
                         "entryNodeId": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "nodes": {
                           "type": "array",
@@ -178945,6 +179008,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179037,13 +179103,19 @@
                           "type": "string"
                         },
                         "description": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "status": {
                           "type": "string"
                         },
                         "entryNodeId": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "nodeCount": {
                           "type": "integer"
@@ -179061,10 +179133,20 @@
           },
           "400": {
             "x-summary": "The graph is invalid or the new account is inactive or unsupported: fix the graph or pick another account.",
-            "description": "Invalid graph (including a WhatsApp interactive list node whose sections carry no rows), or an account swap to an inactive account or to a platform workflows do not support"
+            "description": "Invalid graph (including a WhatsApp interactive list node whose sections carry no rows), or an account swap to an inactive account or to a platform workflows do not support",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179094,10 +179176,25 @@
         ],
         "responses": {
           "200": {
-            "description": "Workflow deleted"
+            "description": "Workflow deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179158,10 +179255,20 @@
             }
           },
           "400": {
-            "description": "Incomplete or invalid graph"
+            "description": "Incomplete or invalid graph",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179223,6 +179330,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179287,7 +179397,14 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Not the owner or an admin of the active workspace (insufficient_permissions)."
+            "description": "Not the owner or an admin of the active workspace (insufficient_permissions).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179386,7 +179503,10 @@
                             ]
                           },
                           "currentNodeId": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "waitingFor": {
                             "type": [
@@ -179485,10 +179605,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179565,7 +179695,10 @@
                           "type": "string"
                         },
                         "currentNodeId": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "waitingFor": {
                           "type": [
@@ -179588,13 +179721,27 @@
             }
           },
           "400": {
-            "description": "Missing target, invalid graph, or `to` used on a non-WhatsApp workflow"
+            "description": "Missing target, invalid graph, or `to` used on a non-WhatsApp workflow",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Code `automation_runs_allowance_exceeded`: the team used its 2,000 free automation runs this month with no payment method on file. Add a card to resume."
+            "description": "Code `automation_runs_allowance_exceeded`: the team used its 2,000 free automation runs this month with no payment method on file. Add a card to resume.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179680,7 +179827,14 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Code `automation_runs_allowance_exceeded`: the team used its 2,000 free automation runs this month with no payment method on file. Add a card to resume."
+            "description": "Code `automation_runs_allowance_exceeded`: the team used its 2,000 free automation runs this month with no payment method on file. Add a card to resume.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179780,6 +179934,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -179871,6 +180028,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -179969,6 +180129,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -180095,6 +180258,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
+          },
           "404": {
             "$ref": "#/components/responses/NotFound"
           }
@@ -180181,10 +180347,20 @@
             }
           },
           "400": {
-            "description": "Workflow is active, or the named version's graph is invalid for the current platform"
+            "description": "Workflow is active, or the named version's graph is invalid for the current platform",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -180281,7 +180457,10 @@
                             "type": "string"
                           },
                           "description": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "platform": {
                             "type": "string"
@@ -180353,10 +180532,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           }
         }
       },
@@ -180523,7 +180712,10 @@
                           "type": "string"
                         },
                         "description": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "platform": {
                           "type": "string"
@@ -180546,10 +180738,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           }
         }
       }
@@ -180613,7 +180815,10 @@
                           "type": "string"
                         },
                         "description": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "platform": {
                           "type": "string"
@@ -180696,10 +180901,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -180845,7 +181060,10 @@
                           "type": "string"
                         },
                         "description": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "status": {
                           "type": "string"
@@ -180874,10 +181092,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -180922,13 +181150,35 @@
         ],
         "responses": {
           "200": {
-            "description": "Sequence deleted"
+            "description": "Sequence deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -181001,10 +181251,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -181077,10 +181337,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -181197,13 +181467,27 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Code `automation_runs_allowance_exceeded`: the team used its 2,000 free automation runs this month with no payment method on file. Add a card to resume."
+            "description": "Code `automation_runs_allowance_exceeded`: the team used its 2,000 free automation runs this month with no payment method on file. Add a card to resume.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -181258,13 +181542,35 @@
         ],
         "responses": {
           "200": {
-            "description": "Contact unenrolled"
+            "description": "Contact unenrolled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -181438,10 +181744,20 @@
             }
           },
           "400": {
-            "description": "Invalid request"
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/InboxRequired"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"

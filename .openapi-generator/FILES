@@ -681,6 +681,7 @@ docs/CoexistenceHistorySync.md
 docs/CommentAttachment.md
 docs/CommentAutomationActions.md
 docs/CommentAutomationAudience.md
+docs/CommentAutomationCheck.md
 docs/CommentAutomationDefinition.md
 docs/CommentAutomationDefinitionGraph.md
 docs/CommentAutomationDefinitionGraphEdgesInner.md
@@ -2364,9 +2365,10 @@ docs/InlineObject3.md
 docs/InlineObject4.md
 docs/InlineObject5.md
 docs/InlineObject6.md
-docs/InlineObject6Details.md
 docs/InlineObject7.md
 docs/InlineObject7Details.md
+docs/InlineObject8.md
+docs/InlineObject8Details.md
 docs/InlineObjectAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
@@ -5286,6 +5288,7 @@ src/Zernio.Test/Model/CoexistenceHistorySyncTests.cs
 src/Zernio.Test/Model/CommentAttachmentTests.cs
 src/Zernio.Test/Model/CommentAutomationActionsTests.cs
 src/Zernio.Test/Model/CommentAutomationAudienceTests.cs
+src/Zernio.Test/Model/CommentAutomationCheckTests.cs
 src/Zernio.Test/Model/CommentAutomationDefinitionGraphEdgesInnerTests.cs
 src/Zernio.Test/Model/CommentAutomationDefinitionGraphNodesInnerTests.cs
 src/Zernio.Test/Model/CommentAutomationDefinitionGraphTests.cs
@@ -6941,10 +6944,11 @@ src/Zernio.Test/Model/InlineObject2Tests.cs
 src/Zernio.Test/Model/InlineObject3Tests.cs
 src/Zernio.Test/Model/InlineObject4Tests.cs
 src/Zernio.Test/Model/InlineObject5Tests.cs
-src/Zernio.Test/Model/InlineObject6DetailsTests.cs
 src/Zernio.Test/Model/InlineObject6Tests.cs
 src/Zernio.Test/Model/InlineObject7DetailsTests.cs
 src/Zernio.Test/Model/InlineObject7Tests.cs
+src/Zernio.Test/Model/InlineObject8DetailsTests.cs
+src/Zernio.Test/Model/InlineObject8Tests.cs
 src/Zernio.Test/Model/InlineObjectAllOfDetailsTests.cs
 src/Zernio.Test/Model/InlineObjectTests.cs
 src/Zernio.Test/Model/InsightMetricRowTests.cs
@@ -9838,6 +9842,7 @@ src/Zernio/Model/CoexistenceHistorySync.cs
 src/Zernio/Model/CommentAttachment.cs
 src/Zernio/Model/CommentAutomationActions.cs
 src/Zernio/Model/CommentAutomationAudience.cs
+src/Zernio/Model/CommentAutomationCheck.cs
 src/Zernio/Model/CommentAutomationDefinition.cs
 src/Zernio/Model/CommentAutomationDefinitionGraph.cs
 src/Zernio/Model/CommentAutomationDefinitionGraphEdgesInner.cs
@@ -11495,9 +11500,10 @@ src/Zernio/Model/InlineObject3.cs
 src/Zernio/Model/InlineObject4.cs
 src/Zernio/Model/InlineObject5.cs
 src/Zernio/Model/InlineObject6.cs
-src/Zernio/Model/InlineObject6Details.cs
 src/Zernio/Model/InlineObject7.cs
 src/Zernio/Model/InlineObject7Details.cs
+src/Zernio/Model/InlineObject8.cs
+src/Zernio/Model/InlineObject8Details.cs
 src/Zernio/Model/InlineObjectAllOfDetails.cs
 src/Zernio/Model/InsightMetricRow.cs
 src/Zernio/Model/InsightMetricsResponse.cs

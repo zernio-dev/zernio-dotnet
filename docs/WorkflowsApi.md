@@ -118,6 +118,7 @@ catch (ApiException e)
 | **200** | Workflow activated |  -  |
 | **400** | Incomplete or invalid graph |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -219,12 +220,13 @@ catch (ApiException e)
 | **200** | Workflow created |  -  |
 | **400** | Invalid graph (duplicate node ids, edges referencing missing nodes, a WhatsApp-only node on another platform, or a WhatsApp interactive list node whose sections carry no rows) |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="deleteworkflow"></a>
 # **DeleteWorkflow**
-> void DeleteWorkflow (string workflowId)
+> UpdateYoutubeDefaultPlaylist200Response DeleteWorkflow (string workflowId)
 
 Delete workflow
 
@@ -259,7 +261,8 @@ namespace Example
             try
             {
                 // Delete workflow
-                apiInstance.DeleteWorkflow(workflowId);
+                UpdateYoutubeDefaultPlaylist200Response result = apiInstance.DeleteWorkflow(workflowId);
+                Debug.WriteLine(result);
             }
             catch (ApiException  e)
             {
@@ -279,7 +282,10 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete workflow
-    apiInstance.DeleteWorkflowWithHttpInfo(workflowId);
+    ApiResponse<UpdateYoutubeDefaultPlaylist200Response> response = apiInstance.DeleteWorkflowWithHttpInfo(workflowId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
 }
 catch (ApiException e)
 {
@@ -297,7 +303,7 @@ catch (ApiException e)
 
 ### Return type
 
-void (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -314,6 +320,7 @@ void (empty response body)
 |-------------|-------------|------------------|
 | **200** | Workflow deleted |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -415,6 +422,7 @@ catch (ApiException e)
 | **201** | Workflow duplicated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -515,6 +523,7 @@ catch (ApiException e)
 |-------------|-------------|------------------|
 | **200** | Workflow details |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -618,6 +627,7 @@ catch (ApiException e)
 | **200** | Version snapshot |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -721,6 +731,7 @@ catch (ApiException e)
 | **200** | Timeline events for the execution |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -830,6 +841,7 @@ catch (ApiException e)
 | **200** | Executions list |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -931,6 +943,7 @@ catch (ApiException e)
 | **200** | Versions list |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1037,6 +1050,7 @@ catch (ApiException e)
 |-------------|-------------|------------------|
 | **200** | Workflows list |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1137,6 +1151,7 @@ catch (ApiException e)
 | **200** | Workflow paused |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1240,6 +1255,7 @@ catch (ApiException e)
 | **200** | Workflow restored to the named version |  -  |
 | **400** | Workflow is active, or the named version&#39;s graph is invalid for the current platform |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1653,6 +1669,7 @@ catch (ApiException e)
 | **200** | Workflow updated |  -  |
 | **400** | Invalid graph (including a WhatsApp interactive list node whose sections carry no rows), or an account swap to an inactive account or to a platform workflows do not support |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The account has no Inbox add-on (&#x60;code&#x60; is &#x60;INBOX_REQUIRED&#x60;). &#x60;trialAvailable&#x60; says whether a free trial can be started. |  -  |
 | **404** | Resource not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
