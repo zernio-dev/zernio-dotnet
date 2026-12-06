@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.3137
+  version: 1.20261206.11036
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -232826,8 +232826,9 @@ components:
           - MONTHLY
           type: string
         currency:
-          description: "Ad account currency, for the ABSOLUTE minor-unit conversion.\
-            \ Ignored for MULTIPLIER."
+          description: "Optional. The ABSOLUTE amount is always read in the ad account's\
+            \ currency, taken from Meta; a currency that would convert it differently\
+            \ (one zero-decimal, the other not) is a 400. Ignored for MULTIPLIER."
           type: string
       required:
       - accountId

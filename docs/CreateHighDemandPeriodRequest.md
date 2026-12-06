@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **TimeStart** | **int** | Unix seconds, on a 15-minute boundary (:00, :15, :30, :45). | 
 **TimeEnd** | **int** | Unix seconds, on a 15-minute boundary and after timeStart. | 
 **RecurrenceType** | **string** |  | [optional] 
-**Currency** | **string** | Ad account currency, for the ABSOLUTE minor-unit conversion. Ignored for MULTIPLIER. | [optional] 
+**Currency** | **string** | Optional. The ABSOLUTE amount is always read in the ad account&#39;s currency, taken from Meta; a currency that would convert it differently (one zero-decimal, the other not) is a 400. Ignored for MULTIPLIER. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
