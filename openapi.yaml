@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.102311",
+    "version": "1.20261206.103625",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -100176,7 +100176,7 @@
           "Accounts"
         ],
         "summary": "Disconnect account",
-        "description": "Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.\n\nThe account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.\n\nReconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.\n\nRepeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.",
+        "description": "Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.\n\nThe account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.\n\nReconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.\n\nRepeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.\n\nA WhatsApp Business app (coexistence) number loses its synced chat history for good: it is deleted when the grace window ends, and Meta shares a number's history only once, so connecting the number again does not bring it back.\n\nThe response then carries `warning` with code `whatsapp_history_not_recoverable`. To keep the history, reconnect within the grace window, move the account to another profile with `PATCH /v1/accounts/{accountId}` instead of disconnecting it, or pause the number by disconnecting it in the WhatsApp Business app (Settings > Account > Business Platform).",
         "parameters": [
           {
             "name": "accountId",
@@ -100197,6 +100197,30 @@
                   "properties": {
                     "message": {
                       "type": "string"
+                    },
+                    "gracePeriodEndsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When the account is deleted for good unless reconnected"
+                    },
+                    "warning": {
+                      "type": "object",
+                      "description": "Present only when the disconnect loses data that a reconnect cannot bring back.",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "whatsapp_history_not_recoverable"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
                     }
                   }
                 },

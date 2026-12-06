@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.102311
+  version: 1.20261206.103625
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -16001,6 +16001,10 @@ paths:
         Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.
 
         Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.
+
+        A WhatsApp Business app (coexistence) number loses its synced chat history for good: it is deleted when the grace window ends, and Meta shares a number's history only once, so connecting the number again does not bring it back.
+
+        The response then carries `warning` with code `whatsapp_history_not_recoverable`. To keep the history, reconnect within the grace window, move the account to another profile with `PATCH /v1/accounts/{accountId}` instead of disconnecting it, or pause the number by disconnecting it in the WhatsApp Business app (Settings > Account > Business Platform).
       operationId: deleteAccount
       parameters:
       - explode: false
@@ -16017,7 +16021,7 @@ paths:
               example:
                 message: Account disconnected successfully
               schema:
-                $ref: "#/components/schemas/deleteAccountGroup_200_response"
+                $ref: "#/components/schemas/deleteAccount_200_response"
           description: Disconnected
         "401":
           $ref: "#/components/responses/Unauthorized"
@@ -172567,6 +172571,38 @@ components:
           description: "The resulting setting, returned only when the request body\
             \ included `metaAdsSyncEnabled`."
           type: boolean
+    deleteAccount_200_response_warning:
+      description: Present only when the disconnect loses data that a reconnect cannot
+        bring back.
+      example:
+        code: whatsapp_history_not_recoverable
+        message: message
+      properties:
+        code:
+          enum:
+          - whatsapp_history_not_recoverable
+          type: string
+        message:
+          type: string
+      required:
+      - code
+      - message
+    deleteAccount_200_response:
+      example:
+        warning:
+          code: whatsapp_history_not_recoverable
+          message: message
+        message: message
+        gracePeriodEndsAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        message:
+          type: string
+        gracePeriodEndsAt:
+          description: When the account is deleted for good unless reconnected
+          format: date-time
+          type: string
+        warning:
+          $ref: "#/components/schemas/deleteAccount_200_response_warning"
     moveAccountToProfile_request:
       properties:
         profileId:

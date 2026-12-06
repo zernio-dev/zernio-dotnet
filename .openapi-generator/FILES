@@ -1365,6 +1365,8 @@ docs/DeactivateSmsRegistration200Response.md
 docs/DeclareEmailSendAs200Response.md
 docs/DeclareEmailSendAsRequest.md
 docs/DeclineCampaignSampleRequest.md
+docs/DeleteAccount200Response.md
+docs/DeleteAccount200ResponseWarning.md
 docs/DeleteAccountGroup200Response.md
 docs/DeleteAdCampaign200Response.md
 docs/DeleteAdCampaignRequest.md
@@ -5962,6 +5964,8 @@ src/Zernio.Test/Model/DeactivateSmsRegistration200ResponseTests.cs
 src/Zernio.Test/Model/DeclareEmailSendAs200ResponseTests.cs
 src/Zernio.Test/Model/DeclareEmailSendAsRequestTests.cs
 src/Zernio.Test/Model/DeclineCampaignSampleRequestTests.cs
+src/Zernio.Test/Model/DeleteAccount200ResponseTests.cs
+src/Zernio.Test/Model/DeleteAccount200ResponseWarningTests.cs
 src/Zernio.Test/Model/DeleteAccountGroup200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAdCampaign200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAdCampaignRequestTests.cs
@@ -10518,6 +10522,8 @@ src/Zernio/Model/DeactivateSmsRegistration200Response.cs
 src/Zernio/Model/DeclareEmailSendAs200Response.cs
 src/Zernio/Model/DeclareEmailSendAsRequest.cs
 src/Zernio/Model/DeclineCampaignSampleRequest.cs
+src/Zernio/Model/DeleteAccount200Response.cs
+src/Zernio/Model/DeleteAccount200ResponseWarning.cs
 src/Zernio/Model/DeleteAccountGroup200Response.cs
 src/Zernio/Model/DeleteAdCampaign200Response.cs
 src/Zernio/Model/DeleteAdCampaignRequest.cs

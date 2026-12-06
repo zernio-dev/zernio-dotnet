@@ -50,11 +50,11 @@ All URIs are relative to *https://zernio.com/api*
 
 <a id="deleteaccount"></a>
 # **DeleteAccount**
-> DeleteAccountGroup200Response DeleteAccount (string accountId)
+> DeleteAccount200Response DeleteAccount (string accountId)
 
 Disconnect account
 
-Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.  Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.  Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.
+Disconnects and removes a connected account, and fires account.disconnected with disconnectionType intentional.  The account is kept for a 1h grace window, 7 days for a WhatsApp Business app number that Meta had already disconnected (after a phone move, for example). After that it is deleted permanently and its remaining scheduled posts are cancelled.  Reconnecting the same account within the grace window restores it with the same accountId and its scheduled posts. Posts that came due in the meantime then publish late, if their scheduled time is less than 7 days past.  Repeating the call for an account already disconnected returns 404, the account stays in its grace window and the disconnect is not re-run.  A WhatsApp Business app (coexistence) number loses its synced chat history for good: it is deleted when the grace window ends, and Meta shares a number's history only once, so connecting the number again does not bring it back.  The response then carries `warning` with code `whatsapp_history_not_recoverable`. To keep the history, reconnect within the grace window, move the account to another profile with `PATCH /v1/accounts/{accountId}` instead of disconnecting it, or pause the number by disconnecting it in the WhatsApp Business app (Settings > Account > Business Platform).
 
 ### Example
 ```csharp
@@ -85,7 +85,7 @@ namespace Example
             try
             {
                 // Disconnect account
-                DeleteAccountGroup200Response result = apiInstance.DeleteAccount(accountId);
+                DeleteAccount200Response result = apiInstance.DeleteAccount(accountId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -106,7 +106,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Disconnect account
-    ApiResponse<DeleteAccountGroup200Response> response = apiInstance.DeleteAccountWithHttpInfo(accountId);
+    ApiResponse<DeleteAccount200Response> response = apiInstance.DeleteAccountWithHttpInfo(accountId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -127,7 +127,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**DeleteAccountGroup200Response**](DeleteAccountGroup200Response.md)
+[**DeleteAccount200Response**](DeleteAccount200Response.md)
 
 ### Authorization
 
