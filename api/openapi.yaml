@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.201323
+  version: 1.20261206.212120
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -16452,6 +16452,7 @@ paths:
           - spotifyads
           - quoraads
           - nextdoorads
+          - adrollads
           - klaviyo
           - attentive
           - mailchimp
@@ -26940,6 +26941,66 @@ paths:
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       summary: Connect Nextdoor Ads conversions
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+  /v1/connect/adroll-ads/credentials:
+    post:
+      description: |
+        Connect an AdRoll advertisable with its Advertisable EID, its Pixel EID and the Server Access Token for the AdRoll Conversions and Events API. The token is stored encrypted.
+
+        - Your AdRoll account manager (or AdRoll Customer Support) issues the Server Access Token on request. It is not self-serve, and it is not a Personal Access Token.
+        - Both EIDs are in your AdRoll Pixel code (Analytics, Insights, Website, View Pixel), as `adroll_adv_id` and `adroll_pix_id`.
+        - AdRoll cannot check a token without an event, so it is not checked here. A token AdRoll refuses makes the connection ask to be reconnected.
+
+        The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).
+
+        - Each event needs the AdRoll click id (`clickIds.adct`) or first-party cookie (`clickIds.adroll_fpc`), `ipAddress` and `sourceUrl`.
+        - `PageView`, `Search`, `AddToCart` and `Purchase` map to AdRoll's events; AdRoll's own event names pass through.
+        - AdRoll has no dedup: send each event once, from the server or the AdRoll Pixel.
+
+        Ads access is included on usage-based plans; legacy plans need the Ads add-on.
+      operationId: connectAdRollAdsCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              accessToken: SERVER_ACCESS_TOKEN
+              advertisableEid: JNMPRDBQL5CVBAIXDLO6JA
+              pixelEid: KNAIYSWNWFEIZPHIGNC7GZ
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectAdRollAdsCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                accountId: 6507a1b2c3d4e5f6a7b8c9d0
+                advertisableEid: JNMPRDBQL5CVBAIXDLO6JA
+                pixelEid: KNAIYSWNWFEIZPHIGNC7GZ
+                accountName: AdRoll advertisable JNMPRDBQL5CVBAIXDLO6JA
+              schema:
+                $ref: "#/components/schemas/connectAdRollAdsCredentials_200_response"
+          description: AdRoll connected
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Ads access required (included on usage-based plans; legacy
+            plans need the Ads add-on).
+        "409":
+          description: This profile already has another AdRoll advertisable connected
+            (code profile_platform_conflict).
+        "429":
+          $ref: "#/components/responses/ApiKeyRateLimited"
+      summary: Connect AdRoll conversions
       tags:
       - Connect
       x-resource-group: accounts
@@ -89395,6 +89456,7 @@ paths:
         - Spotify Ads (`spotifyads`) via the Spotify Conversions API (`POST https://capi.spotify.com/capi-direct/events/`), one request per event
         - Quora Ads (`quoraads`) via the Quora Conversion API (`POST https://api.quora.com/ads/v0/conversion`), one request per event
         - Nextdoor Ads (`nextdoorads`) via the Nextdoor Conversions API (`POST https://ads.nextdoor.com/v2/api/conversions/track`), one request per event
+        - AdRoll (`adrollads`) via the AdRoll Conversions and Events API (`POST https://srv.adroll.com/api`), one request per event
         - Klaviyo (`klaviyo`) via the Events API (`POST https://a.klaviyo.com/api/events`)
         - Attentive (`attentive`) via the eCommerce and Custom Events APIs
         - Impact (`impact`) via the Conversions API (`POST /Advertisers/{AccountSID}/Conversions`)
@@ -89435,6 +89497,8 @@ paths:
         - Nextdoor Ads matching: the email, phone, name, birth date and address are sent SHA-256 hashed; the click id, IP address and user agent as they are. A website event without `sourceUrl` and `userAgent` goes as `other`.
         - Nextdoor Ads dedup and tests: `eventId` is Nextdoor's `event_id` and the pixel ID its `data_source_id`, so a server event and the same Nextdoor pixel event count once. An event with `testCode` is sent as a Nextdoor test event (`test_event`).
         - Nextdoor Ads events: `Purchase` is `purchase`, `Lead` `lead`, `CompleteRegistration` `sign_up`, `AddToCart` `add_to_cart`, `InitiateCheckout` `initiate_checkout`, `PageView` `page_view`, `Search` `search`, `ViewContent` `view_content`, `AddToWishlist` `add_to_wishlist`, `Subscribe` `subscribe`; Nextdoor's own names (`custom_conversion_1` to `custom_conversion_10`) pass through; any other name is refused. `Purchase` needs `value` and `currency`.
+        - AdRoll: the connection's Advertisable EID, e.g. `JNMPRDBQL5CVBAIXDLO6JA`. Each event needs `clickIds.adct` (the AdRoll click id) or `clickIds.adroll_fpc` (the `__adroll_fpc` cookie), `ipAddress` and `sourceUrl`; the email is sent SHA-256 hashed. AdRoll has no dedup: send each event once, from the server or the AdRoll Pixel.
+        - AdRoll events: `PageView` is `pageView`, `Search` `productSearch`, `AddToCart` `addToCart` (needs `items` with `id`), `Purchase` `purchase`; AdRoll's own names (`homeView`, `formFill`, `signupTrial` and the rest) pass through; any other name is refused. With `testCode`, events are sent as a dry run, validated and not recorded.
         - Klaviyo: the connection's Klaviyo account id. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`; `eventId` is the `unique_id`. Klaviyo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Klaviyo metrics: `Purchase` is `Placed Order`, `InitiateCheckout` `Started Checkout`, `ViewContent` `Viewed Product`, `AddToCart` `Added to Cart`; any other name is a metric of that name.
         - Attentive: the connection's Attentive company id. `Purchase`, `AddToCart` and `ViewContent` with priced `items` go to the eCommerce endpoints; every other event goes out as a custom event named `eventName`. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`. A `testCode` is refused.
@@ -90636,6 +90700,7 @@ paths:
       - spotifyads
       - quoraads
       - nextdoorads
+      - adrollads
       - klaviyo
       - attentive
       - mailchimp
@@ -90768,6 +90833,7 @@ paths:
       - spotifyads
       - quoraads
       - nextdoorads
+      - adrollads
       - klaviyo
       - attentive
       - mailchimp
@@ -91601,6 +91667,7 @@ paths:
       - spotifyads
       - quoraads
       - nextdoorads
+      - adrollads
       - klaviyo
       - attentive
       - mailchimp
@@ -143912,6 +143979,7 @@ components:
           - spotifyads
           - quoraads
           - nextdoorads
+          - adrollads
           - klaviyo
           - attentive
           - mailchimp
@@ -188823,6 +188891,57 @@ components:
         accountId:
           type: string
         nextdoorPixelId:
+          type: string
+        accountName:
+          type: string
+        redirectUrl:
+          type: string
+    connectAdRollAdsCredentials_request:
+      properties:
+        accessToken:
+          description: The Server Access Token your AdRoll account manager issued
+            for the Conversions and Events API.
+          type: string
+        advertisableEid:
+          description: "The Advertisable EID (`adroll_adv_id` in your AdRoll Pixel\
+            \ code), upper-case letters and digits."
+          type: string
+        pixelEid:
+          description: "The Pixel EID (`adroll_pix_id` in your AdRoll Pixel code),\
+            \ upper-case letters and digits."
+          type: string
+        name:
+          description: Optional display name for the connection.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        state:
+          description: Optional state passthrough for the connect flow.
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - accessToken
+      - advertisableEid
+      - pixelEid
+      - profileId
+    connectAdRollAdsCredentials_200_response:
+      example:
+        accountId: accountId
+        pixelEid: pixelEid
+        redirectUrl: redirectUrl
+        accountName: accountName
+        advertisableEid: advertisableEid
+      properties:
+        accountId:
+          type: string
+        advertisableEid:
+          type: string
+        pixelEid:
           type: string
         accountName:
           type: string
@@ -253449,6 +253568,7 @@ components:
           - spotifyads
           - quoraads
           - nextdoorads
+          - adrollads
           - googleanalytics
           - klaviyo
           - attentive
@@ -254628,6 +254748,7 @@ components:
           - spotifyads
           - quoraads
           - nextdoorads
+          - adrollads
           - googleanalytics
           - klaviyo
           - attentive
@@ -256465,6 +256586,7 @@ components:
           - spotifyads
           - quoraads
           - nextdoorads
+          - adrollads
           - googleanalytics
           - klaviyo
           - attentive
@@ -257833,6 +257955,8 @@ components:
             Quora Ads: numeric Account ID.
 
             Nextdoor Ads: pixel ID.
+
+            AdRoll: Advertisable EID.
           type: string
         name:
           type: string
@@ -257928,6 +258052,7 @@ components:
           - spotifyads
           - quoraads
           - nextdoorads
+          - adrollads
           - googleanalytics
           - klaviyo
           - attentive
@@ -293246,6 +293371,15 @@ components:
         tdid:
           description: The Trade Desk browser id (TDID) from a TTD cookie sync. Sent
             to The Trade Desk as `adid` of type `TDID`.
+          type: string
+        adct:
+          description: "AdRoll click ID (the `adct` URL param AdRoll adds to ad clicks).\
+            \ Sent to AdRoll as `identifiers.adct`, not hashed."
+          type: string
+        adroll_fpc:
+          description: "AdRoll first-party cookie (the `__adroll_fpc` cookie the AdRoll\
+            \ Pixel sets). Sent to AdRoll as `identifiers.first_party_cookie`, not\
+            \ hashed."
           type: string
         uid2:
           description: "A raw UID2 for the person, from your UID2 integration. Sent\

@@ -778,6 +778,8 @@ docs/CompleteWhatsAppPhoneSelectionRequest.md
 docs/ConfigureTikTokAdsBrandIdentity200Response.md
 docs/ConfigureTikTokAdsBrandIdentityRequest.md
 docs/ConfirmBrandedCallingAuthorizerEmailRequest.md
+docs/ConnectAdRollAdsCredentials200Response.md
+docs/ConnectAdRollAdsCredentialsRequest.md
 docs/ConnectAds200Response.md
 docs/ConnectAds200ResponseOneOf.md
 docs/ConnectAds200ResponseOneOf1.md
@@ -5409,6 +5411,8 @@ src/Zernio.Test/Model/CompleteWhatsAppPhoneSelectionRequestTests.cs
 src/Zernio.Test/Model/ConfigureTikTokAdsBrandIdentity200ResponseTests.cs
 src/Zernio.Test/Model/ConfigureTikTokAdsBrandIdentityRequestTests.cs
 src/Zernio.Test/Model/ConfirmBrandedCallingAuthorizerEmailRequestTests.cs
+src/Zernio.Test/Model/ConnectAdRollAdsCredentials200ResponseTests.cs
+src/Zernio.Test/Model/ConnectAdRollAdsCredentialsRequestTests.cs
 src/Zernio.Test/Model/ConnectAds200ResponseOneOf1Tests.cs
 src/Zernio.Test/Model/ConnectAds200ResponseOneOfTests.cs
 src/Zernio.Test/Model/ConnectAds200ResponseTests.cs
@@ -9990,6 +9994,8 @@ src/Zernio/Model/CompleteWhatsAppPhoneSelectionRequest.cs
 src/Zernio/Model/ConfigureTikTokAdsBrandIdentity200Response.cs
 src/Zernio/Model/ConfigureTikTokAdsBrandIdentityRequest.cs
 src/Zernio/Model/ConfirmBrandedCallingAuthorizerEmailRequest.cs
+src/Zernio/Model/ConnectAdRollAdsCredentials200Response.cs
+src/Zernio/Model/ConnectAdRollAdsCredentialsRequest.cs
 src/Zernio/Model/ConnectAds200Response.cs
 src/Zernio/Model/ConnectAds200ResponseOneOf.cs
 src/Zernio/Model/ConnectAds200ResponseOneOf1.cs
