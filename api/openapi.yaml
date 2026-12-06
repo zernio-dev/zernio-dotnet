@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.161337
+  version: 1.20261206.162225
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -197110,12 +197110,16 @@ components:
             Defaults to true, which is how every WhatsApp text has been sent to date. Accepted on the JSON body only, not on multipart requests.
           type: boolean
         attachmentType:
-          description: Type of attachment. Defaults to file if not specified.
+          description: "Type of attachment. Defaults to file if not specified. `sticker`\
+            \ is WhatsApp only: attachmentUrl must be a WebP image (up to 100 KB static,\
+            \ 500 KB animated) and the sticker is sent alone, without message, buttons,\
+            \ quickReplies, template, interactive, location or contacts."
           enum:
           - image
           - video
           - audio
           - file
+          - sticker
           type: string
         attachmentName:
           description: "WhatsApp only. Display name for a document sent via attachmentUrl\
