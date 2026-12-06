@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.212120
+  version: 1.20261206.213345
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -291,7 +291,7 @@ tags:
   name: Metrics
 - description: |
     Inbox messaging analytics: message volume, a day by hour heatmap, source breakdown, response
-    times, top accounts and per-conversation stats. Requires Inbox addon.
+    times, top accounts and per-conversation stats. Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
   name: Inbox Analytics
 - description: |
     Check and manage inbox feature access.
@@ -299,23 +299,24 @@ tags:
 - description: |
     Unified inbox API for managing conversations and direct messages across all connected accounts.
     All endpoints aggregate data from multiple accounts in a single API call.
-    Requires Inbox addon.
+    Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
   name: Messages
 - description: |
     Unified inbox API for managing comments on posts across all connected accounts.
     Supports commenting on third-party posts for platforms that allow it (YouTube, X, Reddit, Bluesky, Threads).
     All endpoints aggregate data from multiple accounts in a single API call.
-    Requires Inbox addon.
+
+    Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
   name: Comments
 - description: |
     Unified inbox API for managing reviews on Facebook Pages and Google Business Profile accounts.
     All endpoints aggregate data from multiple accounts in a single API call.
-    Requires Inbox addon.
+    Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
   name: Reviews
 - description: |
     Unified inbox API for managing mentions across connected accounts.
     Currently supports LinkedIn organization mentions.
-    Requires Inbox addon.
+    Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
   name: Mentions
 - description: |
     X-specific engagement endpoints for retweeting, bookmarking, and following.
@@ -40364,7 +40365,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -40531,7 +40533,7 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           description: |
-            Inbox addon required, profile limit reached, or a sandbox send with a template other than the locked sandbox template.
+            Inbox add-on required (legacy plans only; usage-based plans include the Inbox), profile limit reached, or a sandbox send with a template other than the locked sandbox template.
 
             A Bluesky account whose App Password lacks DM access returns code BAD_TOKEN_SCOPE: reconnect it with an App Password that has "Allow access to your direct messages" checked.
 
@@ -40704,7 +40706,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -40830,7 +40833,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -40892,7 +40896,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account or conversation not found
         "429":
@@ -40938,7 +40943,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Conversation not found
         "429":
@@ -40983,7 +40989,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Conversation not found (WhatsApp only; other platforms upsert)
         "429":
@@ -41102,7 +41109,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           content:
             application/json:
@@ -41279,7 +41287,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: |
-            Inbox addon required, a sandbox send with a template other than the locked sandbox template, or Meta rejected the send outside the messaging window (type platform_error, code platform_api_error, platform, platformError with code/subcode/fbtraceId/type).
+            Inbox add-on required (legacy plans only; usage-based plans include the Inbox), a sandbox send with a template other than the locked sandbox template, or Meta rejected the send outside the messaging window (type platform_error, code platform_api_error, platform, platformError with code/subcode/fbtraceId/type).
 
             A Bluesky account whose App Password lacks DM access returns code BAD_TOKEN_SCOPE: reconnect it with an App Password that has "Allow access to your direct messages" checked.
 
@@ -41487,7 +41495,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account or conversation not found
         "429":
@@ -41549,7 +41558,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -41610,7 +41620,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account or conversation not found
         "429":
@@ -41695,7 +41706,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account or conversation not found
         "429":
@@ -41760,7 +41772,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account or conversation not found
         "429":
@@ -41829,7 +41842,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required or plan limit reached
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox) or plan limit reached
         "404":
           description: Account or conversation not found
         "409":
@@ -41894,7 +41908,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account not found
         "422":
@@ -41948,7 +41963,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account not found
         "422":
@@ -42013,7 +42029,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: "Account not found, or the label is not one of the Page's custom\
             \ labels"
@@ -42076,7 +42093,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account or conversation not found
         "422":
@@ -42139,7 +42157,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: "Account or conversation not found, or the label is not one\
             \ of the Page's custom labels"
@@ -42211,7 +42230,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: "Account or conversation not found, or the label is not one\
             \ of the Page's custom labels"
@@ -42275,7 +42295,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account or conversation not found
         "429":
@@ -42345,7 +42366,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: "Account, conversation or message not found (message_not_found\
             \ when messageId does not resolve to a message in this conversation)"
@@ -42419,7 +42441,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: "Account, conversation or message not found (message_not_found\
             \ when messageId does not resolve to a message in this conversation)"
@@ -43305,7 +43328,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: "Account, conversation, message or attachment not found, or\
             \ the platform no longer serves the media"
@@ -43495,7 +43519,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -43562,13 +43587,15 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, the connected account is not permitted\
-            \ to delete this comment on the platform (code platform_api_error, type\
-            \ platform_error), or code `account_read_only` (`details.requiredScope:\
-            \ comments`) when the account was connected read-only: reconnect it without\
-            \ `scopes`, or with `comments`."
-          x-summary: "The Inbox addon is required, or the connected account is not\
-            \ permitted to delete this comment on the platform."
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), the connected account is not permitted to delete\
+            \ this comment on the platform (code platform_api_error, type platform_error),\
+            \ or code `account_read_only` (`details.requiredScope: comments`) when\
+            \ the account was connected read-only: reconnect it without `scopes`,\
+            \ or with `comments`."
+          x-summary: "On a legacy plan the Inbox add-on is required (usage-based plans\
+            \ include it), or the connected account is not permitted to delete this\
+            \ comment on the platform."
         "429":
           $ref: "#/components/responses/RateLimited"
         "502":
@@ -43720,10 +43747,12 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or the connected account is not permitted\
-            \ to read this post on the platform (code platform_api_error, type platform_error)"
-          x-summary: "The Inbox addon is required, or the connected account is not\
-            \ permitted to read this post on the platform."
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), or the connected account is not permitted to read\
+            \ this post on the platform (code platform_api_error, type platform_error)"
+          x-summary: "On a legacy plan the Inbox add-on is required (usage-based plans\
+            \ include it), or the connected account is not permitted to read this\
+            \ post on the platform."
         "429":
           $ref: "#/components/responses/RateLimited"
         "502":
@@ -43800,13 +43829,15 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, the connected account is not permitted\
-            \ to comment on this post on the platform (code platform_api_error, type\
-            \ platform_error), or code `account_read_only` (`details.requiredScope:\
-            \ comments`) when the account was connected read-only: reconnect it without\
-            \ `scopes`, or with `comments`."
-          x-summary: "The Inbox addon is required, or the connected account is not\
-            \ permitted to comment on this post on the platform."
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), the connected account is not permitted to comment\
+            \ on this post on the platform (code platform_api_error, type platform_error),\
+            \ or code `account_read_only` (`details.requiredScope: comments`) when\
+            \ the account was connected read-only: reconnect it without `scopes`,\
+            \ or with `comments`."
+          x-summary: "On a legacy plan the Inbox add-on is required (usage-based plans\
+            \ include it), or the connected account is not permitted to comment on\
+            \ this post on the platform."
         "409":
           $ref: "#/components/responses/IdempotencyKeyInFlight"
         "422":
@@ -43881,7 +43912,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or code `account_read_only` (`details.requiredScope:\
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), or code `account_read_only` (`details.requiredScope:\
             \ comments`) when the account was connected read-only: reconnect it without\
             \ `scopes`, or with `comments`."
         "404":
@@ -43958,7 +43990,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account not found
         "429":
@@ -44023,7 +44056,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -44088,7 +44122,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or code `account_read_only` (`details.requiredScope:\
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), or code `account_read_only` (`details.requiredScope:\
             \ comments`) when the account was connected read-only: reconnect it without\
             \ `scopes`, or with `comments`."
         "429":
@@ -44147,7 +44182,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -44198,7 +44234,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or code `account_read_only` (`details.requiredScope:\
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), or code `account_read_only` (`details.requiredScope:\
             \ comments`) when the account was connected read-only: reconnect it without\
             \ `scopes`, or with `comments`."
         "429":
@@ -44265,8 +44302,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or the account is missing the platform\
-            \ permission"
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), or the account is missing the platform permission"
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -44339,9 +44376,10 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, the account is missing the platform\
-            \ permission, or code `account_read_only` (`details.requiredScope: comments`)\
-            \ when the account was connected read-only: reconnect it without `scopes`,\
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), the account is missing the platform permission,\
+            \ or code `account_read_only` (`details.requiredScope: comments`) when\
+            \ the account was connected read-only: reconnect it without `scopes`,\
             \ or with `comments`."
         "409":
           description: "LinkedIn only: the account already holds a reaction on this\
@@ -44416,8 +44454,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or the account is missing the platform\
-            \ scope"
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), or the account is missing the platform scope"
         "404":
           description: Account or post not found
         "429":
@@ -44493,8 +44531,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or the account is missing the platform\
-            \ scope"
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), or the account is missing the platform scope"
         "404":
           description: Account or post not found
         "409":
@@ -44720,13 +44758,15 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, code `message_allowance_exceeded` when\
-            \ the team has no payment method on file and has used its free monthly\
-            \ messages, or code `account_read_only` (`details.requiredScope: comments`)\
-            \ when the account was connected read-only: reconnect it without `scopes`,\
+          description: "Inbox add-on required (legacy plans only; usage-based plans\
+            \ include the Inbox), code `message_allowance_exceeded` when the team\
+            \ has no payment method on file and has used its free monthly messages,\
+            \ or code `account_read_only` (`details.requiredScope: comments`) when\
+            \ the account was connected read-only: reconnect it without `scopes`,\
             \ or with `comments`."
-          x-summary: "The Inbox addon is required, or the team has no payment method\
-            \ and used its free monthly messages: add a payment method."
+          x-summary: "On a legacy plan the Inbox add-on is required (usage-based plans\
+            \ include it), or the team has no payment method and used its free monthly\
+            \ messages: add a payment method."
         "404":
           description: Account not found
         "429":
@@ -45253,7 +45293,7 @@ paths:
   /v1/inbox/mentions:
     get:
       description: |
-        Returns mentions of your connected accounts from the last 7 days. Requires Inbox addon.
+        Returns mentions of your connected accounts from the last 7 days. Requires Inbox access (the Inbox add-on on legacy plans; usage-based plans include it).
 
         ### LinkedIn
 
@@ -45333,7 +45373,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -45389,7 +45430,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           description: Account not found
         "429":
@@ -45527,7 +45569,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -45568,7 +45611,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           content:
             application/json:
@@ -45659,7 +45703,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "404":
           content:
             application/json:
@@ -55598,7 +55643,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -55651,7 +55697,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -55694,7 +55741,8 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: Inbox add-on required (legacy plans only; usage-based plans
+            include the Inbox)
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -111154,10 +111202,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/inline_object_4"
-      description: The account has no Inbox add-on (`code` is `INBOX_REQUIRED`). `trialAvailable`
-        says whether a free trial can be started.
-      x-summary: "The Inbox add-on is required for workflows and sequences: add it,\
-        \ or start its trial when `trialAvailable` is true."
+      description: "The account has no Inbox access (`code` is `INBOX_REQUIRED`):\
+        \ legacy plans need the Inbox add-on, usage-based plans include it. `trialAvailable`\
+        \ says whether a free trial can be started."
+      x-summary: "On a legacy plan the Inbox add-on is required for workflows and\
+        \ sequences (usage-based plans include it): add it, or start its trial when\
+        \ `trialAvailable` is true."
     NotFound:
       content:
         application/json:
