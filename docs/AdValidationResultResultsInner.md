@@ -1,4 +1,4 @@
-# Zernio.Model.CreateMessagingAd200ResponseResultsInner
+# Zernio.Model.AdValidationResultResultsInner
 
 ## Properties
 

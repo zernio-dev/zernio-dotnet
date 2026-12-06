@@ -11,7 +11,7 @@ All URIs are relative to *https://zernio.com/api*
 
 <a id="createcallad"></a>
 # **CreateCallAd**
-> CreateMessagingAd201Response CreateCallAd (CreateCallAdRequest createCallAdRequest, string? idempotencyKey = null)
+> AdValidationResult CreateCallAd (CreateCallAdRequest createCallAdRequest, string? idempotencyKey = null)
 
 Create Click-to-Call ad
 
@@ -47,7 +47,7 @@ namespace Example
             try
             {
                 // Create Click-to-Call ad
-                CreateMessagingAd201Response result = apiInstance.CreateCallAd(createCallAdRequest, idempotencyKey);
+                AdValidationResult result = apiInstance.CreateCallAd(createCallAdRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -68,7 +68,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create Click-to-Call ad
-    ApiResponse<CreateMessagingAd201Response> response = apiInstance.CreateCallAdWithHttpInfo(createCallAdRequest, idempotencyKey);
+    ApiResponse<AdValidationResult> response = apiInstance.CreateCallAdWithHttpInfo(createCallAdRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -90,7 +90,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**CreateMessagingAd201Response**](CreateMessagingAd201Response.md)
+[**AdValidationResult**](AdValidationResult.md)
 
 ### Authorization
 
@@ -105,7 +105,9 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **200** | &#x60;validateOnly: true&#x60; only. Meta accepted every node; nothing was created. |  -  |
 | **201** | Ad(s) created and submitted for review. The route shares its handler with &#x60;POST /v1/ads/ctwa&#x60;, so the body is the same tagged union discriminated by &#x60;adType&#x60;: &#x60;single&#x60; carries &#x60;{ adType, ad, message }&#x60;, and &#x60;multi&#x60; carries &#x60;{ adType, ads, platformCampaignId, platformAdSetId, message }&#x60;.  |  -  |
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **400** | Invalid input |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Returned with one of these codes:  - &#x60;ads_allowance_exceeded&#x60;: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume. - &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;. - &#x60;ad_account_not_selected&#x60;, fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. - &#x60;insufficient_permissions&#x60;: the Facebook user behind the connection&#39;s token lacks the Advertise permission on the Meta ad account, or the token lacks &#x60;ads_management&#x60; (Meta subcode 2490585, 2490591 or 4841020; see &#x60;ErrorResponse.details&#x60;).  |  -  |
@@ -119,7 +121,7 @@ catch (ApiException e)
 
 <a id="createctwaad"></a>
 # **CreateCtwaAd**
-> CreateMessagingAd201Response CreateCtwaAd (CtwaAdRequestBody ctwaAdRequestBody, string? idempotencyKey = null)
+> AdValidationResult CreateCtwaAd (CtwaAdRequestBody ctwaAdRequestBody, string? idempotencyKey = null)
 
 Create CTWA ad (deprecated)
 
@@ -155,7 +157,7 @@ namespace Example
             try
             {
                 // Create CTWA ad (deprecated)
-                CreateMessagingAd201Response result = apiInstance.CreateCtwaAd(ctwaAdRequestBody, idempotencyKey);
+                AdValidationResult result = apiInstance.CreateCtwaAd(ctwaAdRequestBody, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -176,7 +178,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create CTWA ad (deprecated)
-    ApiResponse<CreateMessagingAd201Response> response = apiInstance.CreateCtwaAdWithHttpInfo(ctwaAdRequestBody, idempotencyKey);
+    ApiResponse<AdValidationResult> response = apiInstance.CreateCtwaAdWithHttpInfo(ctwaAdRequestBody, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -198,7 +200,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**CreateMessagingAd201Response**](CreateMessagingAd201Response.md)
+[**AdValidationResult**](AdValidationResult.md)
 
 ### Authorization
 
@@ -213,7 +215,9 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **200** | &#x60;validateOnly: true&#x60; only. Meta accepted every node; nothing was created. |  -  |
 | **201** | CTWA ad(s) created and submitted to Meta for review. Response is a tagged union discriminated by &#x60;adType&#x60;:  - &#x60;adType: \&quot;single\&quot;&#x60; → single-creative request: &#x60;{ adType, ad,   message }&#x60; where &#x60;ad&#x60; is the persisted Ad document. - &#x60;adType: \&quot;multi\&quot;&#x60; → multi-creative request: &#x60;{ adType, ads,   platformCampaignId, platformAdSetId, message }&#x60; where &#x60;ads&#x60; is   the array of N persisted Ad documents all sharing the returned   campaign and ad set IDs.  Generated SDK clients can narrow on &#x60;adType&#x60; instead of sniffing for field presence.  |  -  |
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **400** | Invalid body. |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Forbidden. Also returned with these codes:  - &#x60;ads_allowance_exceeded&#x60;: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume. - &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;. - &#x60;ad_account_not_selected&#x60; fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected. - &#x60;insufficient_permissions&#x60;: the Facebook user behind the token lacks the Advertise permission on the Meta ad account, or the token lacks &#x60;ads_management&#x60; (Meta subcode 2490585, 2490591 or 4841020; see &#x60;ErrorResponse.details&#x60;).  |  -  |
@@ -227,7 +231,7 @@ catch (ApiException e)
 
 <a id="createmessagingad"></a>
 # **CreateMessagingAd**
-> CreateMessagingAd200Response CreateMessagingAd (CreateMessagingAdRequest createMessagingAdRequest, string? idempotencyKey = null)
+> InlineObject1 CreateMessagingAd (CreateMessagingAdRequest createMessagingAdRequest, string? idempotencyKey = null)
 
 Create messaging ad
 
@@ -263,7 +267,7 @@ namespace Example
             try
             {
                 // Create messaging ad
-                CreateMessagingAd200Response result = apiInstance.CreateMessagingAd(createMessagingAdRequest, idempotencyKey);
+                InlineObject1 result = apiInstance.CreateMessagingAd(createMessagingAdRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -284,7 +288,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create messaging ad
-    ApiResponse<CreateMessagingAd200Response> response = apiInstance.CreateMessagingAdWithHttpInfo(createMessagingAdRequest, idempotencyKey);
+    ApiResponse<InlineObject1> response = apiInstance.CreateMessagingAdWithHttpInfo(createMessagingAdRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -306,7 +310,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**CreateMessagingAd200Response**](CreateMessagingAd200Response.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -323,6 +327,7 @@ catch (ApiException e)
 |-------------|-------------|------------------|
 | **200** | &#x60;validateOnly: true&#x60; only. Meta accepted every node; nothing was created. |  -  |
 | **201** | Ad(s) created and submitted for review. The route shares its handler with &#x60;POST /v1/ads/ctwa&#x60;, so the body is the same tagged union discriminated by &#x60;adType&#x60;: &#x60;single&#x60; carries &#x60;{ adType, ad, message }&#x60;, and &#x60;multi&#x60; carries &#x60;{ adType, ads, platformCampaignId, platformAdSetId, message }&#x60;.  |  -  |
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **400** | Invalid input |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Returned with these codes:  - &#x60;ads_allowance_exceeded&#x60;: the team has no payment method on file and has reached the 500 free live ads. Add a card to resume. - &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;. - &#x60;ad_account_not_selected&#x60; fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected.  |  -  |

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.133535",
+    "version": "1.20261206.134709",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -1182,6 +1182,51 @@
           }
         }
       },
+      "AdValidated": {
+        "x-summary": "Meta accepted every node of the validation-only request and nothing was created.",
+        "description": "`validateOnly: true` only. Meta accepted every node; nothing was created.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AdValidationResult"
+            }
+          }
+        }
+      },
+      "MessagingAdValidated": {
+        "x-summary": "Meta accepted every node of the validation-only request and nothing was created.",
+        "description": "`validateOnly: true` only. Meta accepted every node; nothing was created.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/AdValidationResult"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "ignoredFields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Request fields this endpoint does not accept, top level or per creative (as `creatives[1].bodies`). Nothing is applied from them."
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Present with `ignoredFields` and names the ignored fields."
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
       "IdempotencyKeyInFlight": {
         "description": "Same Idempotency-Key still processing; retry after a short backoff",
         "content": {
@@ -1986,6 +2031,56 @@
       }
     },
     "schemas": {
+      "AdValidationResult": {
+        "type": "object",
+        "required": [
+          "validateOnly",
+          "results",
+          "message"
+        ],
+        "properties": {
+          "validateOnly": {
+            "type": "boolean",
+            "description": "Always true."
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "node",
+                "status"
+              ],
+              "properties": {
+                "node": {
+                  "type": "string",
+                  "enum": [
+                    "campaign",
+                    "adSet",
+                    "creative",
+                    "ad"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "validated",
+                    "skipped",
+                    "unverified"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "On unverified: why Meta could not dry-run this node although the other nodes passed."
+                }
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
       "CampaignManagerReportMeta": {
         "type": "object",
         "properties": {
@@ -12064,8 +12159,75 @@
           }
         }
       },
+      "LinkedInLeadForm": {
+        "type": "object",
+        "description": "A LinkedIn lead form as LinkedIn's leadForms API returns it, in LinkedIn's own shape. Read through GET /v1/ads/lead-forms/{formId}.",
+        "required": [
+          "id",
+          "owner",
+          "name",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Lead form id. Ids beyond the JavaScript safe integer range are strings."
+          },
+          "owner": {
+            "type": "object",
+            "description": "The owner: `sponsoredAccount` or `organization` URN.",
+            "properties": {
+              "sponsoredAccount": {
+                "type": "string",
+                "example": "urn:li:sponsoredAccount:123456"
+              },
+              "organization": {
+                "type": "string",
+                "example": "urn:li:organization:123456"
+              }
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "description": "One of DRAFT, PUBLISHED or ARCHIVED."
+          },
+          "versionTag": {
+            "type": "string"
+          },
+          "creationLocale": {
+            "type": "object",
+            "properties": {
+              "country": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string"
+              }
+            }
+          },
+          "content": {
+            "type": "object",
+            "description": "The form's questions, legal disclaimer and post-submission page, in LinkedIn's shape."
+          },
+          "hiddenFields": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
       "MetaLeadForm": {
         "type": "object",
+        "required": [
+          "id"
+        ],
         "description": "A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through GET /v1/ads/lead-forms/{formId}.\n\nEvery setting POST /v1/ads/lead-forms writes is present here, so you can diff a form against what was created and detect drift from edits made in Meta's form builder.\n\nA compound field is omitted entirely when the form has no value for it, and `fields` narrows the selection.\n",
         "properties": {
           "id": {
@@ -47797,6 +47959,87 @@
           }
         },
         "additionalProperties": false
+      },
+      "LeadFormMeta": {
+        "type": "object",
+        "description": "The connection and the Page or ad account the lead form answer comes from.",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "facebook",
+              "linkedin"
+            ]
+          },
+          "accountId": {
+            "type": "string",
+            "description": "The Zernio account id the request named."
+          },
+          "pageId": {
+            "type": "string",
+            "description": "Meta only: the Facebook Page of the forms."
+          },
+          "adAccountId": {
+            "type": "string",
+            "description": "LinkedIn only: the ad account of the forms."
+          },
+          "formId": {
+            "type": "string",
+            "description": "Test leads only: the form the test lead was sent to."
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TargetingSearchResult": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros) or an entity `id` (interests/behaviors) in TargetingSpec. A `country` result is the exception on every platform: its id is the ISO 3166-1 alpha-2 code, which is what `targeting.countries` takes."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable label."
+          },
+          "type": {
+            "type": "string",
+            "description": "What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword), or the location level for geo (country, region, city, zip, metro, ...)."
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional breadcrumb of parent labels (e.g. ['United States', 'California', 'Los Angeles']). Disambiguates same-named results."
+          },
+          "audienceSize": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Optional estimated reachable users for this option, when the platform returns it."
+          },
+          "status": {
+            "type": "string",
+            "description": "TikTok `interestKeyword` and `hashtag` results only: TikTok's availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests, `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids can be targeted."
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "ISO-3166 alpha-2 of the country a sub-country geo result (city, region, zip, metro) belongs to, when the platform reports it (Meta does). Useful to know whether a location falls under the EU DSA disclosure rules before creating the ad."
+          },
+          "platformId": {
+            "type": "string",
+            "description": "The platform's own id for the result.\n\n- Reddit `community` results: Reddit's own subreddit id (the `id` is the name).\n- `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.\n- Other results: absent.\n\nUse it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read."
+          }
+        }
       },
       "TargetingSpec": {
         "type": "object",
@@ -184603,6 +184846,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -184731,6 +184977,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -185033,6 +185282,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "x-summary": "The input is invalid or Google rejected the strategy, such as a shared-budget alignment problem.",
             "description": "Invalid input, or Google rejected the strategy (e.g. shared-budget alignment). The message carries Google's error.",
@@ -185204,6 +185456,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -185468,6 +185723,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -186253,6 +186511,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -186361,6 +186622,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -186467,6 +186731,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -195288,6 +195555,10 @@
                       "type": "integer",
                       "description": "Local Ad documents mirrored. 0 on the empty-campaign path."
                     },
+                    "name": {
+                      "type": "string",
+                      "description": "The new campaign name, when the request renamed it."
+                    },
                     "budget": {
                       "$ref": "#/components/schemas/AdCampaignBudget"
                     },
@@ -195851,6 +196122,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -196019,6 +196293,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -196454,6 +196731,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input",
@@ -198214,6 +198494,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "description": "Invalid input",
             "content": {
@@ -198388,6 +198671,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input",
@@ -199285,6 +199571,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -201577,6 +201866,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -201772,6 +202064,9 @@
           },
           "409": {
             "$ref": "#/components/responses/IdempotencyKeyInFlight"
+          },
+          "422": {
+            "$ref": "#/components/responses/IdempotencyKeyReused"
           }
         }
       }
@@ -206138,6 +206433,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -210165,6 +210463,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "description": "Invalid input, or Meta rejected the request",
             "content": {
@@ -210303,13 +210604,31 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "oneOf": [
+                        "anyOf": [
                           {
                             "$ref": "#/components/schemas/GoogleAdLabel"
                           },
                           {
                             "type": "object",
-                            "description": "Raw Meta ad label row (id, name, created_time, updated_time)."
+                            "description": "Raw Meta ad label row (id, name, created_time, updated_time).",
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "created_time": {
+                                "type": "string"
+                              },
+                              "updated_time": {
+                                "type": "string"
+                              }
+                            }
                           }
                         ]
                       }
@@ -210464,6 +210783,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -210593,6 +210915,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -210718,6 +211043,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -210821,6 +211149,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -211015,6 +211346,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -211293,6 +211627,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input, or Meta rejected the schedule",
@@ -211681,6 +212018,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "description": "Invalid input, or Meta rejected the create",
             "content": {
@@ -211940,6 +212280,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "description": "Invalid input, or Meta rejected the update",
             "content": {
@@ -212040,6 +212383,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input, the creative is in use, or Meta rejected the delete",
@@ -212520,6 +212866,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "x-summary": "The input is invalid or Meta rejected the create: check the per-account cap, criteria and value rules access.",
@@ -213216,6 +213565,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -213621,6 +213973,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -213802,6 +214157,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -214003,6 +214361,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -214211,6 +214572,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -214556,6 +214920,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -214739,6 +215106,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -215047,6 +215417,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -215210,6 +215583,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -215342,6 +215718,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -215665,6 +216044,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -215850,6 +216232,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -215982,6 +216367,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -216314,6 +216702,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -216472,6 +216863,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -216604,6 +216998,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -216918,6 +217315,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -217072,6 +217472,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -217204,6 +217607,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -217567,6 +217973,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -217686,6 +218095,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -218144,6 +218556,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "x-summary": "The input is invalid, the payments account is unusable, or Google rejected it: fix it, and resend if only the budget failed.",
             "description": "Invalid input, a payments account the customer cannot use (the message lists the available ones), or a Google rejection. A rejected budget after a created setup carries details.billingSetupId: resend the same request to finish.",
@@ -218403,6 +218818,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -218519,6 +218937,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -218751,6 +219172,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -219015,6 +219439,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "description": "Invalid input, or Meta rejected the request",
             "content": {
@@ -219145,6 +219572,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input, or Meta rejected the request",
@@ -224475,6 +224905,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "x-summary": "Required fields are missing, values are invalid, or the platform rejected validation: fix the request and resend.",
             "description": "Missing required fields or invalid values, `validateOnly: true` outside Meta, `dryRun` sent, or a Meta validateOnly validation failure (verbatim)",
@@ -224847,6 +225280,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -225146,6 +225582,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -225268,6 +225707,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -225429,6 +225871,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -225568,6 +226013,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -229072,6 +229520,9 @@
                           ]
                         }
                       }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/LeadFormMeta"
                     }
                   }
                 }
@@ -229617,11 +230068,17 @@
                           "type": "string"
                         }
                       }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/LeadFormMeta"
                     }
                   }
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -229728,12 +230185,12 @@
                       "example": "success"
                     },
                     "form": {
-                      "oneOf": [
+                      "anyOf": [
                         {
                           "$ref": "#/components/schemas/MetaLeadForm"
                         },
                         {
-                          "type": "object"
+                          "$ref": "#/components/schemas/LinkedInLeadForm"
                         }
                       ]
                     }
@@ -229841,6 +230298,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -230170,6 +230630,9 @@
                           "type": "string"
                         }
                       }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/LeadFormMeta"
                     }
                   }
                 }
@@ -231110,6 +231573,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -231191,18 +231657,19 @@
                     "interests": {
                       "type": "array",
                       "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string"
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/TargetingSearchResult"
                           },
-                          "name": {
-                            "type": "string"
-                          },
-                          "category": {
-                            "type": "string"
+                          {
+                            "type": "object",
+                            "properties": {
+                              "category": {
+                                "type": "string"
+                              }
+                            }
                           }
-                        }
+                        ]
                       }
                     }
                   }
@@ -231393,52 +231860,7 @@
                     "results": {
                       "type": "array",
                       "items": {
-                        "type": "object",
-                        "required": [
-                          "id",
-                          "name",
-                          "type"
-                        ],
-                        "properties": {
-                          "id": {
-                            "type": "string",
-                            "description": "The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros) or an entity `id` (interests/behaviors) in TargetingSpec. A `country` result is the exception on every platform: its id is the ISO 3166-1 alpha-2 code, which is what `targeting.countries` takes."
-                          },
-                          "name": {
-                            "type": "string",
-                            "description": "Human-readable label."
-                          },
-                          "type": {
-                            "type": "string",
-                            "description": "What the result is. Equals the requested dimension (interest, interestSuggestion, interestKeyword, behavior, hashtag, income, language, workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle, seniority, companySize, skill, community, conversationKeyword), or the location level for geo (country, region, city, zip, metro, ...)."
-                          },
-                          "path": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "description": "Optional breadcrumb of parent labels (e.g. ['United States', 'California', 'Los Angeles']). Disambiguates same-named results."
-                          },
-                          "audienceSize": {
-                            "type": [
-                              "integer",
-                              "null"
-                            ],
-                            "description": "Optional estimated reachable users for this option, when the platform returns it."
-                          },
-                          "status": {
-                            "type": "string",
-                            "description": "TikTok `interestKeyword` and `hashtag` results only: TikTok's availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests, `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids can be targeted."
-                          },
-                          "countryCode": {
-                            "type": "string",
-                            "description": "ISO-3166 alpha-2 of the country a sub-country geo result (city, region, zip, metro) belongs to, when the platform reports it (Meta does). Useful to know whether a location falls under the EU DSA disclosure rules before creating the ad."
-                          },
-                          "platformId": {
-                            "type": "string",
-                            "description": "The platform's own id for the result.\n\n- Reddit `community` results: Reddit's own subreddit id (the `id` is the name).\n- `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.\n- Other results: absent.\n\nUse it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read."
-                          }
-                        }
+                        "$ref": "#/components/schemas/TargetingSearchResult"
                       }
                     }
                   }
@@ -232229,6 +232651,10 @@
                         "null"
                       ],
                       "description": "Meta only. False when Meta is still computing the estimate (the audience is too new); retry shortly."
+                    },
+                    "estimable": {
+                      "type": "boolean",
+                      "description": "Meta only. False when Meta returned a row but will never estimate this targeting, for example a geo_locations that lists a country together with a city or region inside it: stop polling and fix the targeting. Absent or true when the targeting can be estimated."
                     }
                   }
                 }
@@ -234928,6 +235354,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "description": "Missing required fields",
             "content": {
@@ -235254,6 +235683,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -235633,6 +236065,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input (malformed audienceId, empty companies array, a row with no identifier)",
@@ -245929,76 +246364,7 @@
         },
         "responses": {
           "200": {
-            "x-summary": "Meta accepted every node of the validation-only request and nothing was created.",
-            "description": "`validateOnly: true` only. Meta accepted every node; nothing was created.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "validateOnly",
-                    "results",
-                    "message"
-                  ],
-                  "properties": {
-                    "validateOnly": {
-                      "type": "boolean",
-                      "description": "Always true."
-                    },
-                    "results": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "required": [
-                          "node",
-                          "status"
-                        ],
-                        "properties": {
-                          "node": {
-                            "type": "string",
-                            "enum": [
-                              "campaign",
-                              "adSet",
-                              "creative",
-                              "ad"
-                            ]
-                          },
-                          "status": {
-                            "type": "string",
-                            "enum": [
-                              "validated",
-                              "skipped",
-                              "unverified"
-                            ]
-                          },
-                          "reason": {
-                            "type": "string",
-                            "description": "On unverified: why Meta could not dry-run this node although the other nodes passed."
-                          }
-                        }
-                      }
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "ignoredFields": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Request fields this endpoint does not accept, top level or per creative (as `creatives[1].bodies`). Nothing is applied from them."
-                    },
-                    "warnings": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Present with `ignoredFields` and names the ignored fields."
-                    }
-                  }
-                }
-              }
-            }
+            "$ref": "#/components/responses/MessagingAdValidated"
           },
           "201": {
             "x-summary": "The ads were created and submitted for review: read the response by its `adType` value.",
@@ -246024,6 +246390,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input",
@@ -246311,6 +246680,9 @@
           }
         },
         "responses": {
+          "200": {
+            "$ref": "#/components/responses/AdValidated"
+          },
           "201": {
             "x-summary": "The ads were created and submitted for review: read the response by its `adType` value.",
             "description": "Ad(s) created and submitted for review. The route shares its handler with\n`POST /v1/ads/ctwa`, so the body is the same tagged union discriminated by\n`adType`: `single` carries `{ adType, ad, message }`, and `multi` carries\n`{ adType, ads, platformCampaignId, platformAdSetId, message }`.\n",
@@ -246335,6 +246707,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid input",
@@ -246443,6 +246818,9 @@
           }
         },
         "responses": {
+          "200": {
+            "$ref": "#/components/responses/AdValidated"
+          },
           "201": {
             "x-summary": "The CTWA ads were created and submitted to Meta for review: read the response by its `adType` value.",
             "description": "CTWA ad(s) created and submitted to Meta for review. Response is a\ntagged union discriminated by `adType`:\n\n- `adType: \"single\"` → single-creative request: `{ adType, ad,\n  message }` where `ad` is the persisted Ad document.\n- `adType: \"multi\"` → multi-creative request: `{ adType, ads,\n  platformCampaignId, platformAdSetId, message }` where `ads` is\n  the array of N persisted Ad documents all sharing the returned\n  campaign and ad set IDs.\n\nGenerated SDK clients can narrow on `adType` instead of sniffing\nfor field presence.\n",
@@ -246467,6 +246845,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "description": "Invalid body.",

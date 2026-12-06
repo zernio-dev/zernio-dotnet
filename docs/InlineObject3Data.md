@@ -1,4 +1,4 @@
-# Zernio.Model.InlineObject2Data
+# Zernio.Model.InlineObject3Data
 
 ## Properties
 

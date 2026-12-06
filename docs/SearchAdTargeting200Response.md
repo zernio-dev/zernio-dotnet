@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Results** | [**List&lt;SearchAdTargeting200ResponseResultsInner&gt;**](SearchAdTargeting200ResponseResultsInner.md) |  | [optional] 
+**Results** | [**List&lt;TargetingSearchResult&gt;**](TargetingSearchResult.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -6,6 +6,7 @@ Echoes back only the fields you sent, plus `updated`.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Updated** | **int** | Local Ad documents mirrored. 0 on the empty-campaign path. | [optional] 
+**Name** | **string** | The new campaign name, when the request renamed it. | [optional] 
 **Budget** | [**AdCampaignBudget**](AdCampaignBudget.md) |  | [optional] 
 **BudgetLevel** | **string** |  | [optional] 
 **BidStrategy** | **BidStrategy** |  | [optional] 

@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.133535
+  version: 1.20261206.134709
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -59150,6 +59150,8 @@ paths:
             others.
           x-summary: "Each recommendation has its own outcome, so check every item\
             \ because a failed one does not stop the others."
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -59210,6 +59212,8 @@ paths:
             others.
           x-summary: "Each recommendation has its own outcome, so check every item\
             \ because a failed one does not stop the others."
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -59364,6 +59368,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createBidStrategy_201_response"
           description: Bid strategy created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -59450,6 +59456,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateBidStrategy_200_response"
           description: Bid strategy updated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -59565,6 +59573,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createSharedBudget_201_response"
           description: Shared budget created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -60000,6 +60010,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/addAdKeywords_201_response"
           description: Keywords added
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -60067,6 +60079,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeAdKeyword_200_response"
           description: Keyword removed
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -60127,6 +60141,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAdKeyword_200_response"
           description: Keyword updated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -65739,6 +65755,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/editCampaignNegativeKeywords_200_response"
           description: Campaign-level negative keywords changed
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -65819,6 +65837,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/replaceCampaignNegativeKeywords_200_response"
           description: Campaign-level negative keywords replaced
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -66031,6 +66051,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/duplicateAdCampaign_200_response"
           description: Campaign duplicated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -66709,6 +66731,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/duplicateAdSet_200_response"
           description: Ad set duplicated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -66816,6 +66840,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/duplicateAd_200_response"
           description: Ad duplicated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -66912,6 +66938,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/deleteAdSet_200_response"
           description: Ad set deleted
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -68302,6 +68330,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/deleteAccountGroup_200_response"
           description: Ad cancelled
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -68888,6 +68918,8 @@ paths:
             \ is 409 `ambiguous_account`."
         "409":
           $ref: "#/components/responses/IdempotencyKeyInFlight"
+        "422":
+          $ref: "#/components/responses/IdempotencyKeyReused"
       security:
       - bearerAuth: []
       summary: Pause or resume a single ad
@@ -71325,6 +71357,8 @@ paths:
             `finalUrlSuffix`. A field the platform does not support is absent.
           x-summary: "The tags as they now stand are returned, with only the fields\
             \ the platform supports."
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -73728,6 +73762,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removePageUser_200_response"
           description: User removed
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -74042,6 +74078,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createAdLabel_201_response"
           description: Label created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -74130,6 +74168,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeAdLabel_200_response"
           description: Label removed
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -74189,6 +74229,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAdLabel_200_response"
           description: Label updated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -74338,6 +74380,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/detachAdLabel_200_response"
           description: Label detached
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -74406,6 +74450,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/attachAdLabel_200_response"
           description: Label attached
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -74554,6 +74600,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createHighDemandPeriod_201_response"
           description: Budget schedule created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -74740,6 +74788,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createAdCreative_201_response"
           description: Creative created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -74829,6 +74879,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/deleteAdCreative_200_response"
           description: Creative deleted
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -74989,6 +75041,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAdCreative_200_response"
           description: Creative renamed
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -75336,6 +75390,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createValueRuleSet_201_response"
           description: Value rule set created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -75764,6 +75820,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createAdNegativeKeywordList_201_response"
           description: Successful response.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -75908,6 +75966,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/deleteAdNegativeKeywordList_200_response"
           description: Successful response.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -76151,6 +76211,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAdNegativeKeywordList_200_response"
           description: Successful response.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -76258,6 +76320,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/replaceAdNegativeKeywordListKeywords_200_response"
           description: Successful response.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -76364,6 +76428,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/replaceAdNegativeKeywordListKeywords_200_response"
           description: Successful response.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -76574,6 +76640,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/replaceAdNegativeKeywordListKeywords_200_response"
           description: Successful response.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -76670,6 +76738,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/replaceAdNegativeKeywordListKeywords_200_response"
           description: Successful response.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -76791,6 +76861,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeAccountCallout_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -76938,6 +77010,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/addAccountCallouts_201_response"
           description: Assets created and attached.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77007,6 +77081,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAccountCallouts_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77113,6 +77189,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeAccountCallout_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77261,6 +77339,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/addAccountSitelinks_201_response"
           description: Assets created and attached.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77332,6 +77412,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAccountCallouts_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77439,6 +77521,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeAccountCallout_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77590,6 +77674,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/addAccountStructuredSnippets_201_response"
           description: Assets created and attached.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77663,6 +77749,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAccountCallouts_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77769,6 +77857,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeAccountCallout_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77923,6 +78013,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/addAccountCallAssets_201_response"
           description: Assets created and attached.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -77993,6 +78085,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAccountCallouts_200_response"
           description: Assets returned.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -78156,6 +78250,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/GoogleAdsManagerLink"
           description: "Link updated, or validated only when validateOnly is true"
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -78220,6 +78316,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/GoogleAdsManagerLink"
           description: Invitation sent
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -78384,6 +78482,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/setUpAdAccountBilling_201_response"
           description: Billing setup created (or reused) and account budget proposed.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -78489,6 +78589,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/revokeAdAccountUserInvitation_200_response"
           description: Invitation revoked
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -78637,6 +78739,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/GoogleAdsUserAccessInvitationResult"
           description: "Invitation sent, or held for multi-party approval"
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -78723,6 +78827,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/withdrawAdAccountUserInvitationApproval_200_response"
           description: Approval request withdrawn
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -78872,6 +78978,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeAdAccountUser_200_response"
           description: User removed
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -79031,6 +79139,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/assignAdAccountUser_201_response"
           description: User assigned
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -81411,6 +81521,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/boostPost_201_response"
           description: Ad created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -81623,6 +81735,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createGoogleAssetGroup_201_response"
           description: Asset group created.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -81709,6 +81823,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeGoogleAssetGroup_200_response"
           description: Removed (or validated).
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -81858,6 +81974,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateGoogleAssetGroup_200_response"
           description: Updated (or validated).
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -81945,6 +82063,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/editGoogleAssetGroupAssets_200_response"
           description: Links applied (or validated).
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -82024,6 +82144,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/replaceGoogleListingGroupFilters_200_response"
           description: Tree replaced (or validated).
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -83303,6 +83425,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createLeadForm_200_response"
           description: Created form.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -83399,6 +83523,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/archiveLeadForm_200_response"
           description: Archived.
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -84195,6 +84321,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/deleteAdVideo_200_response"
           description: Video deleted
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -86388,6 +86516,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createAdAudience_201_response"
           description: Audience created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -86483,6 +86613,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/deleteAccountGroup_200_response"
           description: Audience deleted
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -86918,6 +87050,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/replaceAdAudienceCompanies_200_response"
           description: Companies uploaded
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -92072,14 +92206,7 @@ paths:
         required: true
       responses:
         "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/createMessagingAd_200_response"
-          description: "`validateOnly: true` only. Meta accepted every node; nothing\
-            \ was created."
-          x-summary: Meta accepted every node of the validation-only request and nothing
-            was created.
+          $ref: "#/components/responses/MessagingAdValidated"
         "201":
           content:
             application/json:
@@ -92092,6 +92219,8 @@ paths:
             `{ adType, ads, platformCampaignId, platformAdSetId, message }`.
           x-summary: "The ads were created and submitted for review: read the response\
             \ by its `adType` value."
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -92261,6 +92390,8 @@ paths:
               $ref: "#/components/schemas/createCallAd_request"
         required: true
       responses:
+        "200":
+          $ref: "#/components/responses/AdValidated"
         "201":
           content:
             application/json:
@@ -92273,6 +92404,8 @@ paths:
             `{ adType, ads, platformCampaignId, platformAdSetId, message }`.
           x-summary: "The ads were created and submitted for review: read the response\
             \ by its `adType` value."
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -92406,6 +92539,8 @@ paths:
               $ref: "#/components/schemas/CtwaAdRequestBody"
         required: true
       responses:
+        "200":
+          $ref: "#/components/responses/AdValidated"
         "201":
           content:
             application/json:
@@ -92426,6 +92561,8 @@ paths:
             for field presence.
           x-summary: "The CTWA ads were created and submitted to Meta for review:\
             \ read the response by its `adType` value."
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           content:
             application/json:
@@ -107359,6 +107496,24 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
       description: The platform returned a server error.
+    AdValidated:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AdValidationResult"
+      description: "`validateOnly: true` only. Meta accepted every node; nothing was\
+        \ created."
+      x-summary: Meta accepted every node of the validation-only request and nothing
+        was created.
+    MessagingAdValidated:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/inline_object_1"
+      description: "`validateOnly: true` only. Meta accepted every node; nothing was\
+        \ created."
+      x-summary: Meta accepted every node of the validation-only request and nothing
+        was created.
     IdempotencyKeyInFlight:
       content:
         application/json:
@@ -107409,7 +107564,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_1"
+            $ref: "#/components/schemas/inline_object_2"
       description: Deleted
     CreatorCampaignForbidden:
       content:
@@ -107544,7 +107699,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_2"
+            $ref: "#/components/schemas/inline_object_3"
       description: The mailbox account
     BadRequest:
       content:
@@ -107571,7 +107726,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_3"
+            $ref: "#/components/schemas/inline_object_4"
       description: The account has no Inbox add-on (`code` is `INBOX_REQUIRED`). `trialAvailable`
         says whether a free trial can be started.
       x-summary: "The Inbox add-on is required for workflows and sequences: add it,\
@@ -107580,7 +107735,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_4"
+            $ref: "#/components/schemas/inline_object_5"
       description: Resource not found
     AutomationsAdsRequired:
       content:
@@ -107631,7 +107786,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_5"
+            $ref: "#/components/schemas/inline_object_6"
       description: |
         The API key is a restricted key (zrk_ prefix) and may not perform this operation. Three cases:
 
@@ -107644,7 +107799,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_6"
+            $ref: "#/components/schemas/inline_object_7"
       description: CM360 is still building the report. Send the same request again
         after `Retry-After` seconds to collect it; the run is not started twice.
       headers:
@@ -107767,7 +107922,7 @@ components:
               scope: campaign-analytics
               window: 30 s
           schema:
-            $ref: "#/components/schemas/inline_object_7"
+            $ref: "#/components/schemas/inline_object_8"
       description: |
         A limit on your request rate was reached. `details.scope` says which one:
 
@@ -107894,7 +108049,7 @@ components:
                   effective_account_limit: 2000
                   current_account_count: 2000
           schema:
-            $ref: "#/components/schemas/inline_object_8"
+            $ref: "#/components/schemas/inline_object_9"
       description: |
         Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on `reason` to render the right prompt:
 
@@ -107911,6 +108066,31 @@ components:
       x-summary: "Billing blocked the request: redirect the user to `dashboard_url`\
         \ to add or verify a card or use the enterprise form."
   schemas:
+    AdValidationResult:
+      example:
+        validateOnly: true
+        message: message
+        results:
+        - node: campaign
+          reason: reason
+          status: validated
+        - node: campaign
+          reason: reason
+          status: validated
+      properties:
+        validateOnly:
+          description: Always true.
+          type: boolean
+        results:
+          items:
+            $ref: "#/components/schemas/AdValidationResult_results_inner"
+          type: array
+        message:
+          type: string
+      required:
+      - message
+      - results
+      - validateOnly
     CampaignManagerReportMeta:
       example:
         fromDate: 2000-01-23
@@ -116046,6 +116226,36 @@ components:
 
             Existing ads are never changed. `false` creates the ad with no Zernio tag, whatever the setting.
           type: boolean
+    LinkedInLeadForm:
+      description: "A LinkedIn lead form as LinkedIn's leadForms API returns it, in\
+        \ LinkedIn's own shape. Read through GET /v1/ads/lead-forms/{formId}."
+      properties:
+        id:
+          $ref: "#/components/schemas/LinkedInLeadForm_id"
+        owner:
+          $ref: "#/components/schemas/LinkedInLeadForm_owner"
+        name:
+          type: string
+        state:
+          description: "One of DRAFT, PUBLISHED or ARCHIVED."
+          type: string
+        versionTag:
+          type: string
+        creationLocale:
+          $ref: "#/components/schemas/LinkedInLeadFormPlatformData_locale"
+        content:
+          description: "The form's questions, legal disclaimer and post-submission\
+            \ page, in LinkedIn's shape."
+          type: object
+        hiddenFields:
+          items:
+            type: object
+          type: array
+      required:
+      - id
+      - name
+      - owner
+      - state
     MetaLeadForm:
       description: |
         A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through GET /v1/ads/lead-forms/{formId}.
@@ -116196,6 +116406,8 @@ components:
           items:
             $ref: "#/components/schemas/MetaLeadForm_questions_inner"
           type: array
+      required:
+      - id
     MetaInstagramIdentityRef:
       example:
         profilePictureUrl: profilePictureUrl
@@ -152353,6 +152565,103 @@ components:
         whatsappPhoneNumber:
           description: Meta only. WhatsApp number on messaging-destination ad sets.
           type: string
+    LeadFormMeta:
+      description: The connection and the Page or ad account the lead form answer
+        comes from.
+      example:
+        formId: formId
+        accountId: accountId
+        lastUpdated: 2000-01-23T04:56:07.000+00:00
+        adAccountId: adAccountId
+        pageId: pageId
+        platform: facebook
+      properties:
+        platform:
+          enum:
+          - facebook
+          - linkedin
+          type: string
+        accountId:
+          description: The Zernio account id the request named.
+          type: string
+        pageId:
+          description: "Meta only: the Facebook Page of the forms."
+          type: string
+        adAccountId:
+          description: "LinkedIn only: the ad account of the forms."
+          type: string
+        formId:
+          description: "Test leads only: the form the test lead was sent to."
+          type: string
+        lastUpdated:
+          format: date-time
+          type: string
+    TargetingSearchResult:
+      example:
+        path:
+        - path
+        - path
+        audienceSize: 0
+        countryCode: countryCode
+        name: name
+        id: id
+        platformId: platformId
+        type: type
+        status: status
+      properties:
+        id:
+          description: "The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros)\
+            \ or an entity `id` (interests/behaviors) in TargetingSpec. A `country`\
+            \ result is the exception on every platform: its id is the ISO 3166-1\
+            \ alpha-2 code, which is what `targeting.countries` takes."
+          type: string
+        name:
+          description: Human-readable label.
+          type: string
+        type:
+          description: "What the result is. Equals the requested dimension (interest,\
+            \ interestSuggestion, interestKeyword, behavior, hashtag, income, language,\
+            \ workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle,\
+            \ seniority, companySize, skill, community, conversationKeyword), or the\
+            \ location level for geo (country, region, city, zip, metro, ...)."
+          type: string
+        path:
+          description: "Optional breadcrumb of parent labels (e.g. ['United States',\
+            \ 'California', 'Los Angeles']). Disambiguates same-named results."
+          items:
+            type: string
+          type: array
+        audienceSize:
+          description: "Optional estimated reachable users for this option, when the\
+            \ platform returns it."
+          nullable: true
+          type: integer
+        status:
+          description: "TikTok `interestKeyword` and `hashtag` results only: TikTok's\
+            \ availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests,\
+            \ `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids\
+            \ can be targeted."
+          type: string
+        countryCode:
+          description: "ISO-3166 alpha-2 of the country a sub-country geo result (city,\
+            \ region, zip, metro) belongs to, when the platform reports it (Meta does).\
+            \ Useful to know whether a location falls under the EU DSA disclosure\
+            \ rules before creating the ad."
+          type: string
+        platformId:
+          description: |-
+            The platform's own id for the result.
+
+            - Reddit `community` results: Reddit's own subreddit id (the `id` is the name).
+            - `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.
+            - Other results: absent.
+
+            Use it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read.
+          type: string
+      required:
+      - id
+      - name
+      - type
     TargetingSpec:
       description: |
         Normalized, platform-agnostic ad-targeting spec. Every field is optional; an empty object targets the platform's default broadest audience.
@@ -224035,6 +224344,7 @@ components:
         roasAverageFloor: 5.962133916683182
         trackingUrlTemplate: trackingUrlTemplate
         portfolioBidStrategyId: portfolioBidStrategyId
+        name: name
         sharedBudgetId: sharedBudgetId
         updated: 0
         finalUrlSuffix: finalUrlSuffix
@@ -224053,6 +224363,9 @@ components:
         updated:
           description: Local Ad documents mirrored. 0 on the empty-campaign path.
           type: integer
+        name:
+          description: "The new campaign name, when the request renamed it."
+          type: string
         budget:
           $ref: "#/components/schemas/AdCampaignBudget"
         budgetLevel:
@@ -236642,11 +236955,24 @@ components:
           type: string
         removed:
           type: boolean
+    listAdLabels_200_response_data_inner_anyOf:
+      description: "Raw Meta ad label row (id, name, created_time, updated_time)."
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        created_time:
+          type: string
+        updated_time:
+          type: string
+      required:
+      - id
+      - name
     listAdLabels_200_response_data_inner:
-      oneOf:
+      anyOf:
       - $ref: "#/components/schemas/GoogleAdLabel"
-      - description: "Raw Meta ad label row (id, name, created_time, updated_time)."
-        type: object
+      - $ref: "#/components/schemas/listAdLabels_200_response_data_inner_anyOf"
     listAdLabels_200_response_paging:
       example:
         after: after
@@ -246587,6 +246913,13 @@ components:
         pagination:
           cursor: cursor
           hasMore: true
+        meta:
+          formId: formId
+          accountId: accountId
+          lastUpdated: 2000-01-23T04:56:07.000+00:00
+          adAccountId: adAccountId
+          pageId: pageId
+          platform: facebook
         forms:
         - "{}"
         - "{}"
@@ -246601,6 +246934,8 @@ components:
           type: array
         pagination:
           $ref: "#/components/schemas/searchTweets_200_response_pagination"
+        meta:
+          $ref: "#/components/schemas/LeadFormMeta"
     createLeadForm_request_questions_inner:
       properties:
         type:
@@ -246958,6 +247293,13 @@ components:
         form:
           name: name
           id: id
+        meta:
+          formId: formId
+          accountId: accountId
+          lastUpdated: 2000-01-23T04:56:07.000+00:00
+          adAccountId: adAccountId
+          pageId: pageId
+          platform: facebook
         status: success
       properties:
         status:
@@ -246965,10 +247307,12 @@ components:
           type: string
         form:
           $ref: "#/components/schemas/connectTradeDeskAdsPartner_200_response_advertisers_inner"
+        meta:
+          $ref: "#/components/schemas/LeadFormMeta"
     getLeadForm_200_response_form:
-      oneOf:
+      anyOf:
       - $ref: "#/components/schemas/MetaLeadForm"
-      - type: object
+      - $ref: "#/components/schemas/LinkedInLeadForm"
     getLeadForm_200_response:
       example:
         form:
@@ -247278,6 +247622,13 @@ components:
           type: string
     createTestLead_200_response:
       example:
+        meta:
+          formId: formId
+          accountId: accountId
+          lastUpdated: 2000-01-23T04:56:07.000+00:00
+          adAccountId: adAccountId
+          pageId: pageId
+          platform: facebook
         status: status
         testLead:
           id: id
@@ -247286,6 +247637,8 @@ components:
           type: string
         testLead:
           $ref: "#/components/schemas/createTestLead_200_response_testLead"
+        meta:
+          $ref: "#/components/schemas/LeadFormMeta"
     deleteTestLead_200_response:
       example:
         deleted:
@@ -247554,32 +247907,11 @@ components:
         success:
           type: boolean
     searchAdInterests_200_response_interests_inner:
-      example:
-        name: name
-        id: id
-        category: category
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        category:
-          type: string
-    searchAdInterests_200_response:
-      example:
-        interests:
-        - name: name
-          id: id
-          category: category
-        - name: name
-          id: id
-          category: category
-      properties:
-        interests:
-          items:
-            $ref: "#/components/schemas/searchAdInterests_200_response_interests_inner"
-          type: array
-    searchAdTargeting_200_response_results_inner:
+      allOf:
+      - $ref: "#/components/schemas/TargetingSearchResult"
+      - properties:
+          category:
+            type: string
       example:
         path:
         - path
@@ -247590,61 +247922,38 @@ components:
         id: id
         platformId: platformId
         type: type
+        category: category
         status: status
+    searchAdInterests_200_response:
+      example:
+        interests:
+        - path:
+          - path
+          - path
+          audienceSize: 0
+          countryCode: countryCode
+          name: name
+          id: id
+          platformId: platformId
+          type: type
+          category: category
+          status: status
+        - path:
+          - path
+          - path
+          audienceSize: 0
+          countryCode: countryCode
+          name: name
+          id: id
+          platformId: platformId
+          type: type
+          category: category
+          status: status
       properties:
-        id:
-          description: "The platform's opaque id. Use as a geo `key` (regions/cities/zips/metros)\
-            \ or an entity `id` (interests/behaviors) in TargetingSpec. A `country`\
-            \ result is the exception on every platform: its id is the ISO 3166-1\
-            \ alpha-2 code, which is what `targeting.countries` takes."
-          type: string
-        name:
-          description: Human-readable label.
-          type: string
-        type:
-          description: "What the result is. Equals the requested dimension (interest,\
-            \ interestSuggestion, interestKeyword, behavior, hashtag, income, language,\
-            \ workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle,\
-            \ seniority, companySize, skill, community, conversationKeyword), or the\
-            \ location level for geo (country, region, city, zip, metro, ...)."
-          type: string
-        path:
-          description: "Optional breadcrumb of parent labels (e.g. ['United States',\
-            \ 'California', 'Los Angeles']). Disambiguates same-named results."
+        interests:
           items:
-            type: string
+            $ref: "#/components/schemas/searchAdInterests_200_response_interests_inner"
           type: array
-        audienceSize:
-          description: "Optional estimated reachable users for this option, when the\
-            \ platform returns it."
-          nullable: true
-          type: integer
-        status:
-          description: "TikTok `interestKeyword` and `hashtag` results only: TikTok's\
-            \ availability status. `EFFECTIVE` / `INEFFECTIVE` for additional interests,\
-            \ `ONLINE` / `OFFLINE` for hashtags. Only `EFFECTIVE` and `ONLINE` ids\
-            \ can be targeted."
-          type: string
-        countryCode:
-          description: "ISO-3166 alpha-2 of the country a sub-country geo result (city,\
-            \ region, zip, metro) belongs to, when the platform reports it (Meta does).\
-            \ Useful to know whether a location falls under the EU DSA disclosure\
-            \ rules before creating the ad."
-          type: string
-        platformId:
-          description: |-
-            The platform's own id for the result.
-
-            - Reddit `community` results: Reddit's own subreddit id (the `id` is the name).
-            - `country` results: the platform's own id for the country, which `id` replaced with the ISO code. TikTok's native location_id (a GeoNames id such as 2635167 for GB), Meta's country key, Google's geo target constant id, X's targeting value, LinkedIn's geo URN.
-            - Other results: absent.
-
-            Use it to match a country against what the platform reports back, e.g. `location_ids` in a TikTok `nativeSettings` read.
-          type: string
-      required:
-      - id
-      - name
-      - type
     searchAdTargeting_200_response:
       example:
         results:
@@ -247671,7 +247980,7 @@ components:
       properties:
         results:
           items:
-            $ref: "#/components/schemas/searchAdTargeting_200_response_results_inner"
+            $ref: "#/components/schemas/TargetingSearchResult"
           type: array
     browseAdTargeting_200_response_nodes_inner:
       example:
@@ -247868,6 +248177,7 @@ components:
       - adAccountId
     estimateAdReach_200_response:
       example:
+        estimable: true
         lower: 0
         upper: 6
         daily: 1
@@ -247910,6 +248220,12 @@ components:
           description: Meta only. False when Meta is still computing the estimate
             (the audience is too new); retry shortly.
           nullable: true
+          type: boolean
+        estimable:
+          description: "Meta only. False when Meta returned a row but will never estimate\
+            \ this targeting, for example a geo_locations that lists a country together\
+            \ with a city or region inside it: stop polling and fix the targeting.\
+            \ Absent or true when the targeting can be estimated."
           type: boolean
       required:
       - available
@@ -255016,74 +255332,6 @@ components:
 
               Success returns 200 with per-node results; a Meta rejection returns the Meta error.
             type: boolean
-    createMessagingAd_200_response_results_inner:
-      example:
-        node: campaign
-        reason: reason
-        status: validated
-      properties:
-        node:
-          enum:
-          - campaign
-          - adSet
-          - creative
-          - ad
-          type: string
-        status:
-          enum:
-          - validated
-          - skipped
-          - unverified
-          type: string
-        reason:
-          description: "On unverified: why Meta could not dry-run this node although\
-            \ the other nodes passed."
-          type: string
-      required:
-      - node
-      - status
-    createMessagingAd_200_response:
-      example:
-        validateOnly: true
-        ignoredFields:
-        - ignoredFields
-        - ignoredFields
-        warnings:
-        - warnings
-        - warnings
-        message: message
-        results:
-        - node: campaign
-          reason: reason
-          status: validated
-        - node: campaign
-          reason: reason
-          status: validated
-      properties:
-        validateOnly:
-          description: Always true.
-          type: boolean
-        results:
-          items:
-            $ref: "#/components/schemas/createMessagingAd_200_response_results_inner"
-          type: array
-        message:
-          type: string
-        ignoredFields:
-          description: "Request fields this endpoint does not accept, top level or\
-            \ per creative (as `creatives[1].bodies`). Nothing is applied from them."
-          items:
-            type: string
-          type: array
-        warnings:
-          description: Present with `ignoredFields` and names the ignored fields.
-          items:
-            type: string
-          type: array
-      required:
-      - message
-      - results
-      - validateOnly
     createMessagingAd_201_response:
       discriminator:
         mapping:
@@ -265398,6 +265646,32 @@ components:
         reason:
           description: "Our review note on changes_requested, the reason on rejected,\
             \ or why a launch filing bounced back to testing."
+    AdValidationResult_results_inner:
+      example:
+        node: campaign
+        reason: reason
+        status: validated
+      properties:
+        node:
+          enum:
+          - campaign
+          - adSet
+          - creative
+          - ad
+          type: string
+        status:
+          enum:
+          - validated
+          - skipped
+          - unverified
+          type: string
+        reason:
+          description: "On unverified: why Meta could not dry-run this node although\
+            \ the other nodes passed."
+          type: string
+      required:
+      - node
+      - status
     AudienceUploadUser_consent:
       properties:
         adUserData:
@@ -268949,6 +269223,22 @@ components:
       required:
       - endpoint
       - phase
+    LinkedInLeadForm_id:
+      anyOf:
+      - type: string
+      - format: int32
+        type: integer
+      description: Lead form id. Ids beyond the JavaScript safe integer range are
+        strings.
+    LinkedInLeadForm_owner:
+      description: "The owner: `sponsoredAccount` or `organization` URN."
+      properties:
+        sponsoredAccount:
+          example: urn:li:sponsoredAccount:123456
+          type: string
+        organization:
+          example: urn:li:organization:123456
+          type: string
     MetaLeadForm_legal_content_privacy_policy:
       example:
         link_text: link_text
@@ -290707,6 +290997,38 @@ components:
           limit: 1.2315135367772556
           window: window
     inline_object_1:
+      allOf:
+      - $ref: "#/components/schemas/AdValidationResult"
+      - properties:
+          ignoredFields:
+            description: "Request fields this endpoint does not accept, top level\
+              \ or per creative (as `creatives[1].bodies`). Nothing is applied from\
+              \ them."
+            items:
+              type: string
+            type: array
+          warnings:
+            description: Present with `ignoredFields` and names the ignored fields.
+            items:
+              type: string
+            type: array
+      example:
+        validateOnly: true
+        ignoredFields:
+        - ignoredFields
+        - ignoredFields
+        warnings:
+        - warnings
+        - warnings
+        message: message
+        results:
+        - node: campaign
+          reason: reason
+          status: validated
+        - node: campaign
+          reason: reason
+          status: validated
+    inline_object_2:
       example:
         success: true
       properties:
@@ -290714,7 +291036,7 @@ components:
           type: boolean
       required:
       - success
-    inline_object_2_data:
+    inline_object_3_data:
       example:
         displayName: displayName
         profileId: profileId
@@ -290740,7 +291062,7 @@ components:
           type: string
         orgConnectionId:
           type: string
-    inline_object_2:
+    inline_object_3:
       example:
         data:
           displayName: displayName
@@ -290751,8 +291073,8 @@ components:
           username: username
       properties:
         data:
-          $ref: "#/components/schemas/inline_object_2_data"
-    inline_object_3:
+          $ref: "#/components/schemas/inline_object_3_data"
+    inline_object_4:
       allOf:
       - $ref: "#/components/schemas/ErrorResponse"
       - properties:
@@ -290791,14 +291113,14 @@ components:
             id: id
             type: campaign
         trialAvailable: true
-    inline_object_4:
+    inline_object_5:
       example:
         error: Not found
       properties:
         error:
           example: Not found
           type: string
-    inline_object_5:
+    inline_object_6:
       example:
         code: insufficient_permissions
         error: This API key has the 'messages' resource group disabled. GET /api/v1/inbox/conversations
@@ -290836,7 +291158,7 @@ components:
           - calendar
           - files
           type: string
-    inline_object_6:
+    inline_object_7:
       example:
         meta:
           fromDate: 2000-01-23
@@ -290858,7 +291180,7 @@ components:
           type: integer
         meta:
           $ref: "#/components/schemas/CampaignManagerReportMeta"
-    inline_object_7_details:
+    inline_object_8_details:
       example:
         currentCount: 9
         retryAfterSeconds: 2
@@ -290883,7 +291205,7 @@ components:
           type: string
         window:
           type: string
-    inline_object_7:
+    inline_object_8:
       example:
         details:
           currentCount: 9
@@ -290896,8 +291218,8 @@ components:
         error:
           type: string
         details:
-          $ref: "#/components/schemas/inline_object_7_details"
-    inline_object_8_details:
+          $ref: "#/components/schemas/inline_object_8_details"
+    inline_object_9_details:
       description: Structured context for SDK clients that want to render their own
         UX. Keys vary by `reason`.
       example:
@@ -290939,7 +291261,7 @@ components:
             set when reason=enterprise_required.
           example: 2000
           type: integer
-    inline_object_8:
+    inline_object_9:
       example:
         reason: free_tier_exceeded
         code: PAYMENT_REQUIRED
@@ -290990,7 +291312,7 @@ components:
           format: uri
           type: string
         details:
-          $ref: "#/components/schemas/inline_object_8_details"
+          $ref: "#/components/schemas/inline_object_9_details"
       required:
       - code
       - error

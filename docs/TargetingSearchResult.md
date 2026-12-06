@@ -1,4 +1,4 @@
-# Zernio.Model.SearchAdTargeting200ResponseResultsInner
+# Zernio.Model.TargetingSearchResult
 
 ## Properties
 

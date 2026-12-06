@@ -133,7 +133,7 @@ All URIs are relative to *https://zernio.com/api*
 
 <a id="addorgconnectionmailbox"></a>
 # **AddOrgConnectionMailbox**
-> InlineObject2 AddOrgConnectionMailbox (string orgConnectionId, AddOrgConnectionMailboxRequest addOrgConnectionMailboxRequest)
+> InlineObject3 AddOrgConnectionMailbox (string orgConnectionId, AddOrgConnectionMailboxRequest addOrgConnectionMailboxRequest)
 
 Add a mailbox from an organization connection
 
@@ -169,7 +169,7 @@ namespace Example
             try
             {
                 // Add a mailbox from an organization connection
-                InlineObject2 result = apiInstance.AddOrgConnectionMailbox(orgConnectionId, addOrgConnectionMailboxRequest);
+                InlineObject3 result = apiInstance.AddOrgConnectionMailbox(orgConnectionId, addOrgConnectionMailboxRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -190,7 +190,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add a mailbox from an organization connection
-    ApiResponse<InlineObject2> response = apiInstance.AddOrgConnectionMailboxWithHttpInfo(orgConnectionId, addOrgConnectionMailboxRequest);
+    ApiResponse<InlineObject3> response = apiInstance.AddOrgConnectionMailboxWithHttpInfo(orgConnectionId, addOrgConnectionMailboxRequest);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -212,7 +212,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 

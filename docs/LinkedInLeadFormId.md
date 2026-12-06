@@ -1,14 +1,10 @@
-# Zernio.Model.InlineObject7Details
+# Zernio.Model.LinkedInLeadFormId
+Lead form id. Ids beyond the JavaScript safe integer range are strings.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CurrentCount** | **int** |  | [optional] 
-**Limit** | **int** |  | [optional] 
-**RetryAfterSeconds** | **int** |  | [optional] 
-**Scope** | **string** |  | [optional] 
-**Window** | **string** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

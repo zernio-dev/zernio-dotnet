@@ -147,6 +147,8 @@ docs/AdTreeCampaignPromotedObject.md
 docs/AdTreeCampaignSchedule.md
 docs/AdTreeResponse.md
 docs/AdTreeResponsePreviousRange.md
+docs/AdValidationResult.md
+docs/AdValidationResultResultsInner.md
 docs/AdWithIssues.md
 docs/AdWithIssuesAllOfIssuesInfo.md
 docs/AdWriteValidation.md
@@ -1137,8 +1139,6 @@ docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
 docs/CreateManagedAdsEnrollmentRequest.md
-docs/CreateMessagingAd200Response.md
-docs/CreateMessagingAd200ResponseResultsInner.md
 docs/CreateMessagingAd201Response.md
 docs/CreateMessagingAdRequest.md
 docs/CreateMetaAdAccountRequest.md
@@ -2367,15 +2367,16 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject2.md
-docs/InlineObject2Data.md
 docs/InlineObject3.md
+docs/InlineObject3Data.md
 docs/InlineObject4.md
 docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
-docs/InlineObject7Details.md
 docs/InlineObject8.md
 docs/InlineObject8Details.md
+docs/InlineObject9.md
+docs/InlineObject9Details.md
 docs/InlineObjectAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
@@ -2435,6 +2436,7 @@ docs/KeywordEntryOneOf.md
 docs/LaunchCampaignAds200Response.md
 docs/LaunchCampaignAds200ResponseResultsInner.md
 docs/LaunchCampaignAdsRequest.md
+docs/LeadFormMeta.md
 docs/LeadGenApi.md
 docs/LedgerAccountSide.md
 docs/LedgerApi.md
@@ -2465,6 +2467,9 @@ docs/LinkedInAggregateAnalyticsDailyResponseAnalytics.md
 docs/LinkedInAggregateAnalyticsDailyResponseAnalyticsImpressionsInner.md
 docs/LinkedInAggregateAnalyticsTotalResponse.md
 docs/LinkedInAggregateAnalyticsTotalResponseAnalytics.md
+docs/LinkedInLeadForm.md
+docs/LinkedInLeadFormId.md
+docs/LinkedInLeadFormOwner.md
 docs/LinkedInLeadFormPlatformData.md
 docs/LinkedInLeadFormPlatformDataConsentsInner.md
 docs/LinkedInLeadFormPlatformDataLocale.md
@@ -2525,6 +2530,7 @@ docs/ListAdImages200Response.md
 docs/ListAdKeywords200Response.md
 docs/ListAdLabels200Response.md
 docs/ListAdLabels200ResponseDataInner.md
+docs/ListAdLabels200ResponseDataInnerAnyOf.md
 docs/ListAdLabels200ResponsePaging.md
 docs/ListAdNegativeKeywordLists200Response.md
 docs/ListAdPresets200Response.md
@@ -3394,7 +3400,6 @@ docs/SearchAdInterests200ResponseInterestsInner.md
 docs/SearchAdLibrary200Response.md
 docs/SearchAdLibrary200ResponsePaging.md
 docs/SearchAdTargeting200Response.md
-docs/SearchAdTargeting200ResponseResultsInner.md
 docs/SearchAvailablePhoneNumbers200Response.md
 docs/SearchAvailablePhoneNumbers200ResponseNumbersInner.md
 docs/SearchAvailableWhatsAppNumbers200Response.md
@@ -3700,6 +3705,7 @@ docs/SyncExternalPostsRequest.md
 docs/TakeOverAutomation200Response.md
 docs/TakeOverWorkflow200Response.md
 docs/TakeOverWorkflow200ResponseWorkflow.md
+docs/TargetingSearchResult.md
 docs/TargetingSpec.md
 docs/TargetingSpecCitiesInner.md
 docs/TargetingSpecCitiesInnerOneOf.md
@@ -4773,6 +4779,8 @@ src/Zernio.Test/Model/AdTreeCampaignScheduleTests.cs
 src/Zernio.Test/Model/AdTreeCampaignTests.cs
 src/Zernio.Test/Model/AdTreeResponsePreviousRangeTests.cs
 src/Zernio.Test/Model/AdTreeResponseTests.cs
+src/Zernio.Test/Model/AdValidationResultResultsInnerTests.cs
+src/Zernio.Test/Model/AdValidationResultTests.cs
 src/Zernio.Test/Model/AdWithIssuesAllOfIssuesInfoTests.cs
 src/Zernio.Test/Model/AdWithIssuesTests.cs
 src/Zernio.Test/Model/AdWriteValidationResultTests.cs
@@ -5744,8 +5752,6 @@ src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment202ResponseBillingSwitchTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment202ResponseTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollmentRequestTests.cs
-src/Zernio.Test/Model/CreateMessagingAd200ResponseResultsInnerTests.cs
-src/Zernio.Test/Model/CreateMessagingAd200ResponseTests.cs
 src/Zernio.Test/Model/CreateMessagingAd201ResponseTests.cs
 src/Zernio.Test/Model/CreateMessagingAdRequestTests.cs
 src/Zernio.Test/Model/CreateMetaAdAccountRequestTests.cs
@@ -6955,16 +6961,17 @@ src/Zernio.Test/Model/InitiateTelegramConnectRequestTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCall200ResponseTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCallRequestTests.cs
 src/Zernio.Test/Model/InlineObject1Tests.cs
-src/Zernio.Test/Model/InlineObject2DataTests.cs
 src/Zernio.Test/Model/InlineObject2Tests.cs
+src/Zernio.Test/Model/InlineObject3DataTests.cs
 src/Zernio.Test/Model/InlineObject3Tests.cs
 src/Zernio.Test/Model/InlineObject4Tests.cs
 src/Zernio.Test/Model/InlineObject5Tests.cs
 src/Zernio.Test/Model/InlineObject6Tests.cs
-src/Zernio.Test/Model/InlineObject7DetailsTests.cs
 src/Zernio.Test/Model/InlineObject7Tests.cs
 src/Zernio.Test/Model/InlineObject8DetailsTests.cs
 src/Zernio.Test/Model/InlineObject8Tests.cs
+src/Zernio.Test/Model/InlineObject9DetailsTests.cs
+src/Zernio.Test/Model/InlineObject9Tests.cs
 src/Zernio.Test/Model/InlineObjectAllOfDetailsTests.cs
 src/Zernio.Test/Model/InlineObjectTests.cs
 src/Zernio.Test/Model/InsightMetricRowTests.cs
@@ -7023,6 +7030,7 @@ src/Zernio.Test/Model/KeywordEntryTests.cs
 src/Zernio.Test/Model/LaunchCampaignAds200ResponseResultsInnerTests.cs
 src/Zernio.Test/Model/LaunchCampaignAds200ResponseTests.cs
 src/Zernio.Test/Model/LaunchCampaignAdsRequestTests.cs
+src/Zernio.Test/Model/LeadFormMetaTests.cs
 src/Zernio.Test/Model/LedgerAccountSideTests.cs
 src/Zernio.Test/Model/LikeInboxComment200ResponseTests.cs
 src/Zernio.Test/Model/LikeInboxCommentRequestTests.cs
@@ -7051,6 +7059,8 @@ src/Zernio.Test/Model/LinkedInAggregateAnalyticsDailyResponseAnalyticsTests.cs
 src/Zernio.Test/Model/LinkedInAggregateAnalyticsDailyResponseTests.cs
 src/Zernio.Test/Model/LinkedInAggregateAnalyticsTotalResponseAnalyticsTests.cs
 src/Zernio.Test/Model/LinkedInAggregateAnalyticsTotalResponseTests.cs
+src/Zernio.Test/Model/LinkedInLeadFormIdTests.cs
+src/Zernio.Test/Model/LinkedInLeadFormOwnerTests.cs
 src/Zernio.Test/Model/LinkedInLeadFormPlatformDataConsentsInnerTests.cs
 src/Zernio.Test/Model/LinkedInLeadFormPlatformDataLocaleTests.cs
 src/Zernio.Test/Model/LinkedInLeadFormPlatformDataQuestionsInnerOneOf1ChoicesInnerTests.cs
@@ -7058,6 +7068,7 @@ src/Zernio.Test/Model/LinkedInLeadFormPlatformDataQuestionsInnerOneOf1Tests.cs
 src/Zernio.Test/Model/LinkedInLeadFormPlatformDataQuestionsInnerOneOfTests.cs
 src/Zernio.Test/Model/LinkedInLeadFormPlatformDataQuestionsInnerTests.cs
 src/Zernio.Test/Model/LinkedInLeadFormPlatformDataTests.cs
+src/Zernio.Test/Model/LinkedInLeadFormTests.cs
 src/Zernio.Test/Model/LinkedInMentionIssueTests.cs
 src/Zernio.Test/Model/LinkedInPlatformDataAudienceInterfaceLocalesInnerTests.cs
 src/Zernio.Test/Model/LinkedInPlatformDataAudienceTests.cs
@@ -7108,6 +7119,7 @@ src/Zernio.Test/Model/ListAdGroupAssets200ResponseStructuredSnippetsInnerTests.c
 src/Zernio.Test/Model/ListAdGroupAssets200ResponseTests.cs
 src/Zernio.Test/Model/ListAdImages200ResponseTests.cs
 src/Zernio.Test/Model/ListAdKeywords200ResponseTests.cs
+src/Zernio.Test/Model/ListAdLabels200ResponseDataInnerAnyOfTests.cs
 src/Zernio.Test/Model/ListAdLabels200ResponseDataInnerTests.cs
 src/Zernio.Test/Model/ListAdLabels200ResponsePagingTests.cs
 src/Zernio.Test/Model/ListAdLabels200ResponseTests.cs
@@ -7960,7 +7972,6 @@ src/Zernio.Test/Model/SearchAdInterests200ResponseInterestsInnerTests.cs
 src/Zernio.Test/Model/SearchAdInterests200ResponseTests.cs
 src/Zernio.Test/Model/SearchAdLibrary200ResponsePagingTests.cs
 src/Zernio.Test/Model/SearchAdLibrary200ResponseTests.cs
-src/Zernio.Test/Model/SearchAdTargeting200ResponseResultsInnerTests.cs
 src/Zernio.Test/Model/SearchAdTargeting200ResponseTests.cs
 src/Zernio.Test/Model/SearchAvailablePhoneNumbers200ResponseNumbersInnerTests.cs
 src/Zernio.Test/Model/SearchAvailablePhoneNumbers200ResponseTests.cs
@@ -8264,6 +8275,7 @@ src/Zernio.Test/Model/SyncExternalPostsRequestTests.cs
 src/Zernio.Test/Model/TakeOverAutomation200ResponseTests.cs
 src/Zernio.Test/Model/TakeOverWorkflow200ResponseTests.cs
 src/Zernio.Test/Model/TakeOverWorkflow200ResponseWorkflowTests.cs
+src/Zernio.Test/Model/TargetingSearchResultTests.cs
 src/Zernio.Test/Model/TargetingSpecCitiesInnerOneOfTests.cs
 src/Zernio.Test/Model/TargetingSpecCitiesInnerTests.cs
 src/Zernio.Test/Model/TargetingSpecCustomLocationsInnerTests.cs
@@ -9336,6 +9348,8 @@ src/Zernio/Model/AdTreeCampaignPromotedObject.cs
 src/Zernio/Model/AdTreeCampaignSchedule.cs
 src/Zernio/Model/AdTreeResponse.cs
 src/Zernio/Model/AdTreeResponsePreviousRange.cs
+src/Zernio/Model/AdValidationResult.cs
+src/Zernio/Model/AdValidationResultResultsInner.cs
 src/Zernio/Model/AdWithIssues.cs
 src/Zernio/Model/AdWithIssuesAllOfIssuesInfo.cs
 src/Zernio/Model/AdWriteValidation.cs
@@ -10307,8 +10321,6 @@ src/Zernio/Model/CreateManagedAdsEnrollment201ResponseBillingSwitch.cs
 src/Zernio/Model/CreateManagedAdsEnrollment202Response.cs
 src/Zernio/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.cs
 src/Zernio/Model/CreateManagedAdsEnrollmentRequest.cs
-src/Zernio/Model/CreateMessagingAd200Response.cs
-src/Zernio/Model/CreateMessagingAd200ResponseResultsInner.cs
 src/Zernio/Model/CreateMessagingAd201Response.cs
 src/Zernio/Model/CreateMessagingAdRequest.cs
 src/Zernio/Model/CreateMetaAdAccountRequest.cs
@@ -11520,15 +11532,16 @@ src/Zernio/Model/InitiateWhatsAppCallRequest.cs
 src/Zernio/Model/InlineObject.cs
 src/Zernio/Model/InlineObject1.cs
 src/Zernio/Model/InlineObject2.cs
-src/Zernio/Model/InlineObject2Data.cs
 src/Zernio/Model/InlineObject3.cs
+src/Zernio/Model/InlineObject3Data.cs
 src/Zernio/Model/InlineObject4.cs
 src/Zernio/Model/InlineObject5.cs
 src/Zernio/Model/InlineObject6.cs
 src/Zernio/Model/InlineObject7.cs
-src/Zernio/Model/InlineObject7Details.cs
 src/Zernio/Model/InlineObject8.cs
 src/Zernio/Model/InlineObject8Details.cs
+src/Zernio/Model/InlineObject9.cs
+src/Zernio/Model/InlineObject9Details.cs
 src/Zernio/Model/InlineObjectAllOfDetails.cs
 src/Zernio/Model/InsightMetricRow.cs
 src/Zernio/Model/InsightMetricsResponse.cs
@@ -11586,6 +11599,7 @@ src/Zernio/Model/KeywordEntryOneOf.cs
 src/Zernio/Model/LaunchCampaignAds200Response.cs
 src/Zernio/Model/LaunchCampaignAds200ResponseResultsInner.cs
 src/Zernio/Model/LaunchCampaignAdsRequest.cs
+src/Zernio/Model/LeadFormMeta.cs
 src/Zernio/Model/LedgerAccountSide.cs
 src/Zernio/Model/LikeInboxComment200Response.cs
 src/Zernio/Model/LikeInboxCommentRequest.cs
@@ -11614,6 +11628,9 @@ src/Zernio/Model/LinkedInAggregateAnalyticsDailyResponseAnalytics.cs
 src/Zernio/Model/LinkedInAggregateAnalyticsDailyResponseAnalyticsImpressionsInner.cs
 src/Zernio/Model/LinkedInAggregateAnalyticsTotalResponse.cs
 src/Zernio/Model/LinkedInAggregateAnalyticsTotalResponseAnalytics.cs
+src/Zernio/Model/LinkedInLeadForm.cs
+src/Zernio/Model/LinkedInLeadFormId.cs
+src/Zernio/Model/LinkedInLeadFormOwner.cs
 src/Zernio/Model/LinkedInLeadFormPlatformData.cs
 src/Zernio/Model/LinkedInLeadFormPlatformDataConsentsInner.cs
 src/Zernio/Model/LinkedInLeadFormPlatformDataLocale.cs
@@ -11673,6 +11690,7 @@ src/Zernio/Model/ListAdImages200Response.cs
 src/Zernio/Model/ListAdKeywords200Response.cs
 src/Zernio/Model/ListAdLabels200Response.cs
 src/Zernio/Model/ListAdLabels200ResponseDataInner.cs
+src/Zernio/Model/ListAdLabels200ResponseDataInnerAnyOf.cs
 src/Zernio/Model/ListAdLabels200ResponsePaging.cs
 src/Zernio/Model/ListAdNegativeKeywordLists200Response.cs
 src/Zernio/Model/ListAdPresets200Response.cs
@@ -12524,7 +12542,6 @@ src/Zernio/Model/SearchAdInterests200ResponseInterestsInner.cs
 src/Zernio/Model/SearchAdLibrary200Response.cs
 src/Zernio/Model/SearchAdLibrary200ResponsePaging.cs
 src/Zernio/Model/SearchAdTargeting200Response.cs
-src/Zernio/Model/SearchAdTargeting200ResponseResultsInner.cs
 src/Zernio/Model/SearchAvailablePhoneNumbers200Response.cs
 src/Zernio/Model/SearchAvailablePhoneNumbers200ResponseNumbersInner.cs
 src/Zernio/Model/SearchAvailableWhatsAppNumbers200Response.cs
@@ -12827,6 +12844,7 @@ src/Zernio/Model/SyncExternalPostsRequest.cs
 src/Zernio/Model/TakeOverAutomation200Response.cs
 src/Zernio/Model/TakeOverWorkflow200Response.cs
 src/Zernio/Model/TakeOverWorkflow200ResponseWorkflow.cs
+src/Zernio/Model/TargetingSearchResult.cs
 src/Zernio/Model/TargetingSpec.cs
 src/Zernio/Model/TargetingSpecCitiesInner.cs
 src/Zernio/Model/TargetingSpecCitiesInnerOneOf.cs

@@ -794,7 +794,7 @@ catch (ApiException e)
 
 <a id="deletebusinessagentconnector"></a>
 # **DeleteBusinessAgentConnector**
-> InlineObject1 DeleteBusinessAgentConnector (string accountId, string connectorId)
+> InlineObject2 DeleteBusinessAgentConnector (string accountId, string connectorId)
 
 Delete a connector
 
@@ -828,7 +828,7 @@ namespace Example
             try
             {
                 // Delete a connector
-                InlineObject1 result = apiInstance.DeleteBusinessAgentConnector(accountId, connectorId);
+                InlineObject2 result = apiInstance.DeleteBusinessAgentConnector(accountId, connectorId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -849,7 +849,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a connector
-    ApiResponse<InlineObject1> response = apiInstance.DeleteBusinessAgentConnectorWithHttpInfo(accountId, connectorId);
+    ApiResponse<InlineObject2> response = apiInstance.DeleteBusinessAgentConnectorWithHttpInfo(accountId, connectorId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -871,7 +871,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -896,7 +896,7 @@ catch (ApiException e)
 
 <a id="deletebusinessagentconnectortool"></a>
 # **DeleteBusinessAgentConnectorTool**
-> InlineObject1 DeleteBusinessAgentConnectorTool (string accountId, string connectorId, string toolId)
+> InlineObject2 DeleteBusinessAgentConnectorTool (string accountId, string connectorId, string toolId)
 
 Delete a connector tool
 
@@ -931,7 +931,7 @@ namespace Example
             try
             {
                 // Delete a connector tool
-                InlineObject1 result = apiInstance.DeleteBusinessAgentConnectorTool(accountId, connectorId, toolId);
+                InlineObject2 result = apiInstance.DeleteBusinessAgentConnectorTool(accountId, connectorId, toolId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -952,7 +952,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a connector tool
-    ApiResponse<InlineObject1> response = apiInstance.DeleteBusinessAgentConnectorToolWithHttpInfo(accountId, connectorId, toolId);
+    ApiResponse<InlineObject2> response = apiInstance.DeleteBusinessAgentConnectorToolWithHttpInfo(accountId, connectorId, toolId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -975,7 +975,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -1000,7 +1000,7 @@ catch (ApiException e)
 
 <a id="deletebusinessagentfaq"></a>
 # **DeleteBusinessAgentFaq**
-> InlineObject1 DeleteBusinessAgentFaq (string accountId, string faqId)
+> InlineObject2 DeleteBusinessAgentFaq (string accountId, string faqId)
 
 Delete a FAQ
 
@@ -1034,7 +1034,7 @@ namespace Example
             try
             {
                 // Delete a FAQ
-                InlineObject1 result = apiInstance.DeleteBusinessAgentFaq(accountId, faqId);
+                InlineObject2 result = apiInstance.DeleteBusinessAgentFaq(accountId, faqId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1055,7 +1055,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a FAQ
-    ApiResponse<InlineObject1> response = apiInstance.DeleteBusinessAgentFaqWithHttpInfo(accountId, faqId);
+    ApiResponse<InlineObject2> response = apiInstance.DeleteBusinessAgentFaqWithHttpInfo(accountId, faqId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1077,7 +1077,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -1102,7 +1102,7 @@ catch (ApiException e)
 
 <a id="deletebusinessagentfile"></a>
 # **DeleteBusinessAgentFile**
-> InlineObject1 DeleteBusinessAgentFile (string accountId, string fileId)
+> InlineObject2 DeleteBusinessAgentFile (string accountId, string fileId)
 
 Delete a knowledge file
 
@@ -1136,7 +1136,7 @@ namespace Example
             try
             {
                 // Delete a knowledge file
-                InlineObject1 result = apiInstance.DeleteBusinessAgentFile(accountId, fileId);
+                InlineObject2 result = apiInstance.DeleteBusinessAgentFile(accountId, fileId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1157,7 +1157,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a knowledge file
-    ApiResponse<InlineObject1> response = apiInstance.DeleteBusinessAgentFileWithHttpInfo(accountId, fileId);
+    ApiResponse<InlineObject2> response = apiInstance.DeleteBusinessAgentFileWithHttpInfo(accountId, fileId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1179,7 +1179,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -1204,7 +1204,7 @@ catch (ApiException e)
 
 <a id="deletebusinessagentskill"></a>
 # **DeleteBusinessAgentSkill**
-> InlineObject1 DeleteBusinessAgentSkill (string accountId, string skillId)
+> InlineObject2 DeleteBusinessAgentSkill (string accountId, string skillId)
 
 Delete a skill
 
@@ -1238,7 +1238,7 @@ namespace Example
             try
             {
                 // Delete a skill
-                InlineObject1 result = apiInstance.DeleteBusinessAgentSkill(accountId, skillId);
+                InlineObject2 result = apiInstance.DeleteBusinessAgentSkill(accountId, skillId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1259,7 +1259,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a skill
-    ApiResponse<InlineObject1> response = apiInstance.DeleteBusinessAgentSkillWithHttpInfo(accountId, skillId);
+    ApiResponse<InlineObject2> response = apiInstance.DeleteBusinessAgentSkillWithHttpInfo(accountId, skillId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1281,7 +1281,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -1306,7 +1306,7 @@ catch (ApiException e)
 
 <a id="deletebusinessagentuiskill"></a>
 # **DeleteBusinessAgentUiSkill**
-> InlineObject1 DeleteBusinessAgentUiSkill (string accountId, string uiSkillId)
+> InlineObject2 DeleteBusinessAgentUiSkill (string accountId, string uiSkillId)
 
 Delete a UI skill
 
@@ -1340,7 +1340,7 @@ namespace Example
             try
             {
                 // Delete a UI skill
-                InlineObject1 result = apiInstance.DeleteBusinessAgentUiSkill(accountId, uiSkillId);
+                InlineObject2 result = apiInstance.DeleteBusinessAgentUiSkill(accountId, uiSkillId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1361,7 +1361,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a UI skill
-    ApiResponse<InlineObject1> response = apiInstance.DeleteBusinessAgentUiSkillWithHttpInfo(accountId, uiSkillId);
+    ApiResponse<InlineObject2> response = apiInstance.DeleteBusinessAgentUiSkillWithHttpInfo(accountId, uiSkillId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1383,7 +1383,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -1408,7 +1408,7 @@ catch (ApiException e)
 
 <a id="deletebusinessagentwebsite"></a>
 # **DeleteBusinessAgentWebsite**
-> InlineObject1 DeleteBusinessAgentWebsite (string accountId, string websiteId)
+> InlineObject2 DeleteBusinessAgentWebsite (string accountId, string websiteId)
 
 Remove a crawled website
 
@@ -1442,7 +1442,7 @@ namespace Example
             try
             {
                 // Remove a crawled website
-                InlineObject1 result = apiInstance.DeleteBusinessAgentWebsite(accountId, websiteId);
+                InlineObject2 result = apiInstance.DeleteBusinessAgentWebsite(accountId, websiteId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1463,7 +1463,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove a crawled website
-    ApiResponse<InlineObject1> response = apiInstance.DeleteBusinessAgentWebsiteWithHttpInfo(accountId, websiteId);
+    ApiResponse<InlineObject2> response = apiInstance.DeleteBusinessAgentWebsiteWithHttpInfo(accountId, websiteId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1485,7 +1485,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -3985,7 +3985,7 @@ catch (ApiException e)
 
 <a id="removebusinessagentallowlistentry"></a>
 # **RemoveBusinessAgentAllowlistEntry**
-> InlineObject1 RemoveBusinessAgentAllowlistEntry (string accountId, string entryId)
+> InlineObject2 RemoveBusinessAgentAllowlistEntry (string accountId, string entryId)
 
 Remove an allowlisted consumer
 
@@ -4019,7 +4019,7 @@ namespace Example
             try
             {
                 // Remove an allowlisted consumer
-                InlineObject1 result = apiInstance.RemoveBusinessAgentAllowlistEntry(accountId, entryId);
+                InlineObject2 result = apiInstance.RemoveBusinessAgentAllowlistEntry(accountId, entryId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -4040,7 +4040,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove an allowlisted consumer
-    ApiResponse<InlineObject1> response = apiInstance.RemoveBusinessAgentAllowlistEntryWithHttpInfo(accountId, entryId);
+    ApiResponse<InlineObject2> response = apiInstance.RemoveBusinessAgentAllowlistEntryWithHttpInfo(accountId, entryId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -4062,7 +4062,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -4295,7 +4295,7 @@ catch (ApiException e)
 
 <a id="resetbusinessagentbusinessinformation"></a>
 # **ResetBusinessAgentBusinessInformation**
-> InlineObject1 ResetBusinessAgentBusinessInformation (string accountId)
+> InlineObject2 ResetBusinessAgentBusinessInformation (string accountId)
 
 Reset business information
 
@@ -4328,7 +4328,7 @@ namespace Example
             try
             {
                 // Reset business information
-                InlineObject1 result = apiInstance.ResetBusinessAgentBusinessInformation(accountId);
+                InlineObject2 result = apiInstance.ResetBusinessAgentBusinessInformation(accountId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -4349,7 +4349,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Reset business information
-    ApiResponse<InlineObject1> response = apiInstance.ResetBusinessAgentBusinessInformationWithHttpInfo(accountId);
+    ApiResponse<InlineObject2> response = apiInstance.ResetBusinessAgentBusinessInformationWithHttpInfo(accountId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -4370,7 +4370,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

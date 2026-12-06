@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** |  | [optional] 
-**Name** | **string** |  | [optional] 
+**Id** | [**LinkedInLeadFormId**](LinkedInLeadFormId.md) |  | 
+**Name** | **string** |  | 
 **Status** | **string** | One of ACTIVE, ARCHIVED, DELETED or DRAFT. | [optional] 
 **Locale** | **string** |  | [optional] 
 **CreatedTime** | **DateTime** |  | [optional] 
@@ -25,6 +25,12 @@ Name | Type | Description | Notes
 **ContextCard** | [**MetaLeadFormContextCard**](MetaLeadFormContextCard.md) |  | [optional] 
 **ThankYouPage** | [**MetaLeadFormThankYouPage**](MetaLeadFormThankYouPage.md) |  | [optional] 
 **Questions** | [**List&lt;MetaLeadFormQuestionsInner&gt;**](MetaLeadFormQuestionsInner.md) |  | [optional] 
+**Owner** | [**LinkedInLeadFormOwner**](LinkedInLeadFormOwner.md) |  | 
+**State** | **string** | One of DRAFT, PUBLISHED or ARCHIVED. | 
+**VersionTag** | **string** |  | [optional] 
+**CreationLocale** | [**LinkedInLeadFormPlatformDataLocale**](LinkedInLeadFormPlatformDataLocale.md) |  | [optional] 
+**Content** | **Object** | The form&#39;s questions, legal disclaimer and post-submission page, in LinkedIn&#39;s shape. | [optional] 
+**HiddenFields** | **List&lt;Object&gt;** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
