@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261206.130516
+  version: 1.20261206.131559
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -87578,6 +87578,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createConversionAction_201_response"
           description: "The created conversion action, with its tag snippets."
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -87732,6 +87734,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateAdConversionGoals_200_response"
           description: Goals updated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -87799,6 +87803,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateConversionAction_200_response"
           description: Action updated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -87914,6 +87920,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/createSharedBudget_201_response_budget"
           description: Custom goal created
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -88002,6 +88010,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/removeCustomConversionGoal_200_response"
           description: Custom goal removed
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -88061,6 +88071,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateCustomConversionGoal_200_response"
           description: Custom goal updated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -88918,6 +88930,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/getEvent_200_response"
           description: The event and its deliveries.
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -90093,6 +90107,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/updateCampaignConversionGoals_200_response"
           description: Campaign goals updated
+        "202":
+          $ref: "#/components/responses/AdChangeStaged"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -127909,12 +127925,14 @@ components:
           automationId: automationId
           attachments:
           - originalType: originalType
+            unavailableReason: platform_access
             payload:
               voice: true
             mimeType: mimeType
             type: type
             url: url
           - originalType: originalType
+            unavailableReason: platform_access
             payload:
               voice: true
             mimeType: mimeType
@@ -195524,6 +195542,7 @@ components:
         filename: filename
         previewUrl: previewUrl
         originalType: originalType
+        unavailableReason: platform_access
         refreshUrl: refreshUrl
         payload:
           key: ""
@@ -195560,6 +195579,13 @@ components:
           description: "Direct media link. On Instagram and Facebook this is a signed\
             \ Meta CDN url that EXPIRES: use it now, do not store it. Persist `refreshUrl`\
             \ instead."
+          type: string
+        unavailableReason:
+          description: "Set when the media has no `url` because the platform refuses\
+            \ Zernio its download: `platform_access` on TikTok when the account lacks\
+            \ TikTok's Advanced Access for direct message media. Show a placeholder."
+          enum:
+          - platform_access
           type: string
         refreshUrl:
           description: |
@@ -195640,6 +195666,7 @@ components:
         - filename: filename
           previewUrl: previewUrl
           originalType: originalType
+          unavailableReason: platform_access
           refreshUrl: refreshUrl
           payload:
             key: ""
@@ -195650,6 +195677,7 @@ components:
         - filename: filename
           previewUrl: previewUrl
           originalType: originalType
+          unavailableReason: platform_access
           refreshUrl: refreshUrl
           payload:
             key: ""
@@ -195890,6 +195918,7 @@ components:
           - filename: filename
             previewUrl: previewUrl
             originalType: originalType
+            unavailableReason: platform_access
             refreshUrl: refreshUrl
             payload:
               key: ""
@@ -195900,6 +195929,7 @@ components:
           - filename: filename
             previewUrl: previewUrl
             originalType: originalType
+            unavailableReason: platform_access
             refreshUrl: refreshUrl
             payload:
               key: ""
@@ -195972,6 +196002,7 @@ components:
           - filename: filename
             previewUrl: previewUrl
             originalType: originalType
+            unavailableReason: platform_access
             refreshUrl: refreshUrl
             payload:
               key: ""
@@ -195982,6 +196013,7 @@ components:
           - filename: filename
             previewUrl: previewUrl
             originalType: originalType
+            unavailableReason: platform_access
             refreshUrl: refreshUrl
             payload:
               key: ""
@@ -273291,6 +273323,7 @@ components:
     WebhookPayloadMessage_message_attachments_inner:
       example:
         originalType: originalType
+        unavailableReason: platform_access
         payload:
           voice: true
         mimeType: mimeType
@@ -273329,6 +273362,13 @@ components:
             MIME type of the media when Zernio knows it. On Instagram and
             Facebook it is set for shares resolved by content type
             (`originalType: "unsupported_type"`).
+          type: string
+        unavailableReason:
+          description: Set when the media has no `url` because the platform refuses
+            Zernio its download (TikTok without Advanced Access for direct message
+            media).
+          enum:
+          - platform_access
           type: string
         url:
           description: |
@@ -273446,12 +273486,14 @@ components:
         automationId: automationId
         attachments:
         - originalType: originalType
+          unavailableReason: platform_access
           payload:
             voice: true
           mimeType: mimeType
           type: type
           url: url
         - originalType: originalType
+          unavailableReason: platform_access
           payload:
             voice: true
           mimeType: mimeType

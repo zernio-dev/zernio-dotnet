@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.130516",
+    "version": "1.20261206.131559",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -25558,6 +25558,13 @@
                     "mimeType": {
                       "type": "string",
                       "description": "MIME type of the media when Zernio knows it. On Instagram and\nFacebook it is set for shares resolved by content type\n(`originalType: \"unsupported_type\"`).\n"
+                    },
+                    "unavailableReason": {
+                      "type": "string",
+                      "enum": [
+                        "platform_access"
+                      ],
+                      "description": "Set when the media has no `url` because the platform refuses Zernio its download (TikTok without Advanced Access for direct message media)."
                     },
                     "url": {
                       "type": "string",
@@ -143420,6 +143427,13 @@
                                   "type": "string",
                                   "description": "Direct media link. On Instagram and Facebook this is a signed Meta CDN url that EXPIRES: use it now, do not store it. Persist `refreshUrl` instead."
                                 },
+                                "unavailableReason": {
+                                  "type": "string",
+                                  "enum": [
+                                    "platform_access"
+                                  ],
+                                  "description": "Set when the media has no `url` because the platform refuses Zernio its download: `platform_access` on TikTok when the account lacks TikTok's Advanced Access for direct message media. Show a placeholder."
+                                },
                                 "refreshUrl": {
                                   "type": [
                                     "string",
@@ -236601,6 +236615,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -236843,6 +236860,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -237069,6 +237089,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -237300,6 +237323,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -237430,6 +237456,9 @@
               }
             }
           },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
           },
@@ -237554,6 +237583,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -240081,6 +240113,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -242376,6 +242411,9 @@
                 }
               }
             }
+          },
+          "202": {
+            "$ref": "#/components/responses/AdChangeStaged"
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
