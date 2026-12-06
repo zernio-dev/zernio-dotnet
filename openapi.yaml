@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261206.222710",
+    "version": "1.20261206.231225",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -100924,7 +100924,7 @@
                     "properties": {
                       "analytics": {
                         "type": "boolean",
-                        "description": "Enable periodic analytics reads (impressions, likes, etc.)\nfor this X account. Each X API call is metered as\n`posts_read` and billed pass-through (~$0.005/call at the\ntime of writing; the actual rate depends on X's pricing tier).\n"
+                        "description": "Enable periodic analytics reads (impressions, likes, etc.)\nfor this X account. Each X API call is metered as\n`posts_read` and billed pass-through (~$0.005/call at the\ntime of writing; the actual rate depends on X's pricing tier).\n\nAlso required for on-demand `GET /v1/twitter/search` and\n`GET /v1/twitter/tweet`, which return 403\n`X_ANALYTICS_NOT_ENABLED` while it is off.\n"
                       },
                       "inbox": {
                         "type": "boolean",
@@ -153095,7 +153095,7 @@
         ],
         "operationId": "searchTweets",
         "summary": "Search recent tweets",
-        "description": "Search public tweets from the last 7 days matching an X search query, e.g. to discover tweets to reply to.\n\n### Query syntax\n\nThe query string is passed through to X unchanged and supports X's search operators: `from:user`, `-is:retweet`, `is:reply`, `lang:en`, `\"exact phrase\"`, `conversation_id:123`, boolean `OR`, ...\n\nStandalone operators like `is:` / `has:` / `lang:` must be combined with a keyword or `from:` clause.\n\n### Replying\n\nTo reply to a found tweet, pass its `id` as the twitter platform entry's `platformSpecificData.replyToTweetId` when creating a post.\n\n### Rate limit\n\n300 requests per 15-min window per connected account.\n",
+        "description": "Search public tweets from the last 7 days matching an X search query, e.g. to discover tweets to reply to.\n\n### Query syntax\n\nThe query string is passed through to X unchanged and supports X's search operators: `from:user`, `-is:retweet`, `is:reply`, `lang:en`, `\"exact phrase\"`, `conversation_id:123`, boolean `OR`, ...\n\nStandalone operators like `is:` / `has:` / `lang:` must be combined with a keyword or `from:` clause.\n\n### Replying\n\nTo reply to a found tweet, pass its `id` as the twitter platform entry's `platformSpecificData.replyToTweetId` when creating a post.\n\n### Opt-in and billing\n\nOn usage-based billing, search needs the account's `xCapabilities.analytics` opt-in, set with `PUT /v1/accounts/{accountId}` or in the account's X settings in the dashboard. Until it is on, search returns 403 `X_ANALYTICS_NOT_ENABLED`.\n\nTurning the opt-in on also starts the account's periodic analytics sync, which is billed at X's pass-through rate.\n\nSearch is billed as one X posts read per tweet returned. A tweet read again on the same UTC day is charged once.\n\n### Rate limit\n\n300 requests per 15-min window per connected account.\n",
         "tags": [
           "Twitter Engagement"
         ],
