@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.110839",
+    "version": "1.20261207.121933",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -51988,53 +51988,88 @@
             "$ref": "#/components/schemas/Ad"
           },
           {
+            "$ref": "#/components/schemas/AdIssues"
+          }
+        ]
+      },
+      "SingleAdWithIssues": {
+        "type": "object",
+        "description": "An ad as single-ad responses return it (create, boost, update and GET /v1/ads/{adId}): its id in `id`, with `issuesInfo`.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AdFields"
+          },
+          {
             "type": "object",
             "properties": {
-              "issuesInfo": {
-                "type": [
-                  "array",
-                  "null"
-                ],
-                "maxItems": 10,
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "level": {
-                      "type": "string",
-                      "description": "Meta's `level`, verbatim."
-                    },
-                    "error_code": {
-                      "type": "integer",
-                      "format": "int64"
-                    },
-                    "error_type": {
-                      "type": "string"
-                    },
-                    "error_message": {
-                      "type": "string"
-                    },
-                    "error_summary": {
-                      "type": "string"
-                    }
-                  }
+              "id": {
+                "type": "string",
+                "description": "The ad id."
+              }
+            }
+          },
+          {
+            "$ref": "#/components/schemas/AdIssues"
+          }
+        ]
+      },
+      "AdIssues": {
+        "type": "object",
+        "properties": {
+          "issuesInfo": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "description": "Meta's `level`, verbatim."
                 },
-                "description": "Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.\n\nIt can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.\n\nReturned by `GET /v1/ads`, `GET /v1/ads/{adId}`, the ad of the boost and update responses and the ads of `POST /v1/ads/create`. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.\n\n`null` when that read found no issues, when no read has stored them yet, and on every other network.\n\nThe sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.\n\nA resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.\n"
+                "error_code": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "error_type": {
+                  "type": "string"
+                },
+                "error_message": {
+                  "type": "string"
+                },
+                "error_summary": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Meta only. The ad's `issues_info` from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.\n\nIt can include ad set and account level issues (see `level`), which are not necessarily why an ad was rejected.\n\nReturned by `GET /v1/ads`, `GET /v1/ads/{adId}`, the ad of the boost and update responses and the ads of `POST /v1/ads/create`. An ad with `synced: false` carries the issues just read from Meta, and nothing is stored.\n\n`null` when that read found no issues, when no read has stored them yet, and on every other network.\n\nThe sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.\n\nA resolved issue can stay here until a later read of the ad finds none, so `null` or a listed issue is not a live answer. Read `GET /v1/ads/{adId}/review` for the issues Meta reports now.\n"
+          }
+        }
+      },
+      "Ad": {
+        "type": "object",
+        "description": "An ad as list responses return it (GET /v1/ads, the ad nodes of GET /v1/ads/tree), its id in `_id`.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AdFields"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "_id": {
+                "type": "string",
+                "description": "The ad id."
               }
             }
           }
         ]
       },
-      "Ad": {
+      "AdFields": {
         "type": "object",
+        "description": "The fields every ad response carries. The id is in `_id` on list responses (`Ad`) and in `id` on single-ad responses (`SingleAdWithIssues`).",
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ad id, on single-ad responses (create, boost, update and GET /v1/ads/{adId})."
-          },
-          "_id": {
-            "type": "string",
-            "description": "The ad id, on list responses (GET /v1/ads, the ad nodes of GET /v1/ads/tree)."
-          },
           "name": {
             "type": "string"
           },
@@ -191871,7 +191906,7 @@
           "snapchat"
         ],
         "summary": "List ads",
-        "description": "Lists your ads with their performance over a date range, including ads created directly in each platform's ads manager.\n\nReturns a paginated list of ads with metrics computed over an optional date range. Use source=all to include externally-synced ads from platform ad managers.\n\nIf no date range is provided, it defaults to the last 90 days. The date range is capped at 730 days max.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics, so the metrics hold no data for days before that.\n\nWhen `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.\n\n### Finding the ad behind a comment\n\nTo find the Zernio ad behind a comment you see in Meta Business Manager:\n\n1. Filter by platformAdId (the Meta ad ID), effectiveObjectStoryId (Facebook), or effectiveInstagramMediaId (Instagram). Those are the post/media the ad's engagement lives on, and are also returned on each ad's `creative` object.\n2. Call GET /v1/ads/{adId}/comments with the returned ad id.\n",
+        "description": "Lists your ads with their performance over a date range, including ads created directly in each platform's ads manager.\n\nReturns a paginated list of ads with metrics computed over an optional date range. Use source=all to include externally-synced ads from platform ad managers.\n\nIf no date range is provided, it defaults to the last 90 days. The date range is capped at 730 days max.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics, so the metrics hold no data for days before that.\n\nWhen `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, LinkedIn, Snapchat, Reddit, X, TikTok or OpenAI, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft, Pinterest, LinkedIn and Snapchat, 400 on Reddit and X, 365 on TikTok and 360 on OpenAI. Other platforms never return `202`.\n\n### Finding the ad behind a comment\n\nTo find the Zernio ad behind a comment you see in Meta Business Manager:\n\n1. Filter by platformAdId (the Meta ad ID), effectiveObjectStoryId (Facebook), or effectiveInstagramMediaId (Instagram). Those are the post/media the ad's engagement lives on, and are also returned on each ad's `creative` object.\n2. Call GET /v1/ads/{adId}/comments with the returned ad id.\n",
         "security": [
           {
             "bearerAuth": []
@@ -208243,7 +208278,7 @@
           "snapchat"
         ],
         "summary": "Get campaign tree",
-        "description": "Shows your campaigns with their ad sets and ads nested inside, with spend and results rolled up at every level.\n\n### How it aggregates\n\nUses a two-stage aggregation: ads are grouped into ad sets, then ad sets into campaigns. Metrics are computed over an optional date range, then rolled up from ad level to ad set and campaign levels.\n\n- Pagination is at the campaign level.\n- Ads without a campaign or ad set ID are grouped into synthetic \"Ungrouped\" buckets.\n- If no date range is provided, defaults to the last 90 days. Date range is capped at 730 days max.\n\n### How fresh the numbers are\n\nThe tree reads metrics Zernio stored, never the network live. Zernio re-reads each active ad account about once an hour: one read per ad account on Meta, LinkedIn, X, TikTok, Pinterest, Snapchat, Reddit and Amazon, one per customer on Google.\n\nMicrosoft, OpenAI and The Trade Desk are re-read ad by ad every 15 minutes. The scheduler checks every 15 minutes, so two hourly reads of an active ad account are normally at most about 75 minutes apart.\n\nEach regular read covers the last 7 days, today's unfinished day included, and replaces the stored figures for those days with the network's latest totals.\n\nOnce a day Meta, Google, TikTok, LinkedIn, X, Pinterest, Reddit, Snapchat, Microsoft, OpenAI and The Trade Desk re-read 30 days instead, to pick up late conversions. Amazon only reads the 7 days.\n\nA read that fails is retried after a growing delay (2, 4, 8 minutes and so on, up to about a day), picked up at the scheduler's next 15-minute check, instead of waiting for the next hourly slot.\n\nPaused ads are re-read every 3 hours while they delivered in the last 7 days.\n\nA tree page is cached for 90 seconds (send `Cache-Control: no-cache` to skip it; the list of campaigns it pages through stays cached up to 90 seconds either way). A status change made through Zernio clears the page cache.\n\nThe metrics behind a page are cached for 5 minutes, and an expired copy can answer while it refreshes.\n\n`syncedAt` is the newest read among the page's ads (or a later metrics refresh of an ad account behind them), so some ads on a page can have older reads. The tree does not return each ad's own read time; `GET /v1/ads` does, as `lastSyncedAt`.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics, so the metrics hold no data for days before that.\n\nWhen `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part.\n\nThe older days are imported in the background; repeat the request until it returns 200. How far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.\n\n### Daily breakdown\n\nPass `timeIncrement=1` to also get a daily breakdown: each node gains a `daily[]` array of per-day metrics (same fields as the aggregated `metrics`) in the same call.\n\nUse `dailyLevel` (`campaign` default, or `adset` / `ad`) to choose which levels carry the series. This replaces calling the tree once per day for per-campaign daily trends.\n\n### Deleted objects stay in the tree\n\nDeleting an ad or a campaign is a soft delete: the Ad documents move to `status: cancelled` and are kept indefinitely. Their historical spend still counts toward the metrics of any date range they fall in. There is no pruning job and no retention window.\n\nPass `status=not_deleted` if your view should hide them, but do that after reading the totals, not before.\n",
+        "description": "Shows your campaigns with their ad sets and ads nested inside, with spend and results rolled up at every level.\n\n### How it aggregates\n\nUses a two-stage aggregation: ads are grouped into ad sets, then ad sets into campaigns. Metrics are computed over an optional date range, then rolled up from ad level to ad set and campaign levels.\n\n- Pagination is at the campaign level.\n- Ads without a campaign or ad set ID are grouped into synthetic \"Ungrouped\" buckets.\n- If no date range is provided, defaults to the last 90 days. Date range is capped at 730 days max.\n\n### How fresh the numbers are\n\nThe tree reads metrics Zernio stored, never the network live. Zernio re-reads each active ad account about once an hour: one read per ad account on Meta, LinkedIn, X, TikTok, Pinterest, Snapchat, Reddit and Amazon, one per customer on Google.\n\nMicrosoft, OpenAI and The Trade Desk are re-read ad by ad every 15 minutes. The scheduler checks every 15 minutes, so two hourly reads of an active ad account are normally at most about 75 minutes apart.\n\nEach regular read covers the last 7 days, today's unfinished day included, and replaces the stored figures for those days with the network's latest totals.\n\nOnce a day Meta, Google, TikTok, LinkedIn, X, Pinterest, Reddit, Snapchat, Microsoft, OpenAI and The Trade Desk re-read 30 days instead, to pick up late conversions. Amazon only reads the 7 days.\n\nA read that fails is retried after a growing delay (2, 4, 8 minutes and so on, up to about a day), picked up at the scheduler's next 15-minute check, instead of waiting for the next hourly slot.\n\nPaused ads are re-read every 3 hours while they delivered in the last 7 days.\n\nA tree page is cached for 90 seconds (send `Cache-Control: no-cache` to skip it; the list of campaigns it pages through stays cached up to 90 seconds either way). A status change made through Zernio clears the page cache.\n\nThe metrics behind a page are cached for 5 minutes, and an expired copy can answer while it refreshes.\n\n`syncedAt` is the newest read among the page's ads (or a later metrics refresh of an ad account behind them), so some ads on a page can have older reads. The tree does not return each ad's own read time; `GET /v1/ads` does, as `lastSyncedAt`.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics, so the metrics hold no data for days before that.\n\nWhen `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, LinkedIn, Snapchat, Reddit, X, TikTok or OpenAI, a range reaching further back answers `202` with `backfillPending: true` and the covered part.\n\nThe older days are imported in the background; repeat the request until it returns 200. How far back: 730 days on Meta, Google, Microsoft, Pinterest, LinkedIn and Snapchat, 400 on Reddit and X, 365 on TikTok and 360 on OpenAI. Other platforms never return `202`.\n\n### Daily breakdown\n\nPass `timeIncrement=1` to also get a daily breakdown: each node gains a `daily[]` array of per-day metrics (same fields as the aggregated `metrics`) in the same call.\n\nUse `dailyLevel` (`campaign` default, or `adset` / `ad`) to choose which levels carry the series. This replaces calling the tree once per day for per-campaign daily trends.\n\n### Deleted objects stay in the tree\n\nDeleting an ad or a campaign is a soft delete: the Ad documents move to `status: cancelled` and are kept indefinitely. Their historical spend still counts toward the metrics of any date range they fall in. There is no pruning job and no retention window.\n\nPass `status=not_deleted` if your view should hide them, but do that after reading the totals, not before.\n",
         "security": [
           {
             "bearerAuth": []
@@ -208803,7 +208838,7 @@
           "snapchat"
         ],
         "summary": "Get daily account metrics",
-        "description": "Returns an ads account's spend, results and other metrics day by day, ready for a daily performance chart.\n\nThe result is a single time series of daily aggregate metrics across all ads in a SocialAccount: one row per calendar day and currency in the requested range (one row per day unless the account's ad accounts bill in different currencies).\n\nUse this for dashboards that draw a daily-spend or daily-conversions chart, instead of calling `/v1/ads/tree` once per day.\n\n### Parameters\n\n- `accountId` is required. The lookup is sibling-expanded, so passing the `metaads` ID also includes ads under the linked `facebook` / `instagram` posting account (and vice-versa), the same convention as `/v1/ads/tree` and `/v1/ads`.\n- Without `adAccountId` the timeline sums only the ad accounts the connection reaches: its `scopedAdAccountIds` when it selects some, every reachable one otherwise.\n- Date range defaults to the last 90 days. Capped at 730 days.\n- With adAccountId set to a Google customer id this is the customer-level performance report (clicks, cost, impressions, conversions, all conversions per day).\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics, so `rows` hold no data for days before that.\n\nWhen `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.\n",
+        "description": "Returns an ads account's spend, results and other metrics day by day, ready for a daily performance chart.\n\nThe result is a single time series of daily aggregate metrics across all ads in a SocialAccount: one row per calendar day and currency in the requested range (one row per day unless the account's ad accounts bill in different currencies).\n\nUse this for dashboards that draw a daily-spend or daily-conversions chart, instead of calling `/v1/ads/tree` once per day.\n\n### Parameters\n\n- `accountId` is required. The lookup is sibling-expanded, so passing the `metaads` ID also includes ads under the linked `facebook` / `instagram` posting account (and vice-versa), the same convention as `/v1/ads/tree` and `/v1/ads`.\n- Without `adAccountId` the timeline sums only the ad accounts the connection reaches: its `scopedAdAccountIds` when it selects some, every reachable one otherwise.\n- Date range defaults to the last 90 days. Capped at 730 days.\n- With adAccountId set to a Google customer id this is the customer-level performance report (clicks, cost, impressions, conversions, all conversions per day).\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics, so `rows` hold no data for days before that.\n\nWhen `accountId` or `adAccountId` resolves to an ad account on Meta, Google, Microsoft, Pinterest, LinkedIn, Snapchat, Reddit, X, TikTok or OpenAI, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft, Pinterest, LinkedIn and Snapchat, 400 on Reddit and X, 365 on TikTok and 360 on OpenAI. Other platforms never return `202`.\n",
         "security": [
           {
             "bearerAuth": []
@@ -209052,7 +209087,7 @@
                     "ad": {
                       "anyOf": [
                         {
-                          "$ref": "#/components/schemas/AdWithIssues"
+                          "$ref": "#/components/schemas/SingleAdWithIssues"
                         },
                         {
                           "type": "null"
@@ -209869,7 +209904,7 @@
                       }
                     },
                     "ad": {
-                      "$ref": "#/components/schemas/AdWithIssues"
+                      "$ref": "#/components/schemas/SingleAdWithIssues"
                     },
                     "message": {
                       "type": "string"
@@ -212064,7 +212099,7 @@
           "snapchat"
         ],
         "summary": "Get campaign analytics",
-        "description": "Returns a campaign's performance summary and daily timeline, with optional breakdowns by age, gender and other audience dimensions.\n\nOne call returns analytics for a whole campaign:\n\n- summary metrics\n- a daily timeline over the requested date range (summed across the campaign's ads)\n- optional demographic breakdowns\n\nBreakdowns are fetched live from Meta, TikTok or LinkedIn at the campaign level (one call per dimension, no per-ad fan-out). So an agency dashboard gets campaign-level age/gender/placement/etc. without summing thousands of per-ad reads.\n\n`campaignId` is the platform campaign id; pass `platform` when a campaign id could be ambiguous across platforms.\n\nIf no date range is provided, it defaults to the last 90 days. The date range is capped at 730 days max.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics. `summary` and `daily` come from those synced metrics, so they hold no data for days before that.\n\nBreakdowns and Google's impression share are read live from the platform over the requested range, so they are not limited by the import.\n\nWhen the campaign belongs to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.\n\n### Google impression share\n\nGoogle adds these under analytics.summary for the requested inclusive range:\n\n- searchImpressionShare\n- searchBudgetLostImpressionShare\n- searchRankLostImpressionShare\n- searchTopImpressionShare\n- searchAbsoluteTopImpressionShare\n\nThese ratios are queried together without daily segmentation and cached for 10 minutes. Unavailable values are null. analytics.impressionShareCache reports cachedAt and stale independently of synced metrics.\n",
+        "description": "Returns a campaign's performance summary and daily timeline, with optional breakdowns by age, gender and other audience dimensions.\n\nOne call returns analytics for a whole campaign:\n\n- summary metrics\n- a daily timeline over the requested date range (summed across the campaign's ads)\n- optional demographic breakdowns\n\nBreakdowns are fetched live from Meta, TikTok or LinkedIn at the campaign level (one call per dimension, no per-ad fan-out). So an agency dashboard gets campaign-level age/gender/placement/etc. without summing thousands of per-ad reads.\n\n`campaignId` is the platform campaign id; pass `platform` when a campaign id could be ambiguous across platforms.\n\nIf no date range is provided, it defaults to the last 90 days. The date range is capped at 730 days max.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics. `summary` and `daily` come from those synced metrics, so they hold no data for days before that.\n\nBreakdowns and Google's impression share are read live from the platform over the requested range, so they are not limited by the import.\n\nWhen the campaign belongs to an ad account on Meta, Google, Microsoft, Pinterest, LinkedIn, Snapchat, Reddit, X, TikTok or OpenAI, a range reaching further back answers `202` with `backfillPending: true` and the covered part. The older days are imported in the background; repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft, Pinterest, LinkedIn and Snapchat, 400 on Reddit and X, 365 on TikTok and 360 on OpenAI. Other platforms never return `202`.\n\n### Google impression share\n\nGoogle adds these under analytics.summary for the requested inclusive range:\n\n- searchImpressionShare\n- searchBudgetLostImpressionShare\n- searchRankLostImpressionShare\n- searchTopImpressionShare\n- searchAbsoluteTopImpressionShare\n\nThese ratios are queried together without daily segmentation and cached for 10 minutes. Unavailable values are null. analytics.impressionShareCache reports cachedAt and stale independently of synced metrics.\n",
         "security": [
           {
             "bearerAuth": []
@@ -214307,7 +214342,7 @@
           "snapchat"
         ],
         "summary": "Get ad analytics",
-        "description": "Returns one ad's performance summary and daily timeline, with optional audience breakdowns on Meta, TikTok and LinkedIn.\n\nIt includes summary metrics, a daily timeline over the requested date range, and optional demographic breakdowns (Meta, TikTok and LinkedIn only). If no date range is provided, defaults to the last 90 days. Date range is capped at 730 days max.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics.\n\n- `summary` and `daily` come from those synced metrics, so they hold no data for days before that.\n- Breakdowns are read live from the platform over the requested range, so they are not limited by the import.\n\nWhen the ad belongs to an ad account on Meta, Google, Microsoft, Pinterest, Reddit or TikTok, a range reaching further back answers `202` with `backfillPending: true` and the covered part, while the older days are imported in the background. Repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft and Pinterest, 400 on Reddit and 365 on TikTok. Other platforms never return `202`.\n\nThe newer way to read this is `GET /v1/metrics/ads`, which reads up to 100 ads in one request, or one ad day by day with `granularity=day`.\n",
+        "description": "Returns one ad's performance summary and daily timeline, with optional audience breakdowns on Meta, TikTok and LinkedIn.\n\nIt includes summary metrics, a daily timeline over the requested date range, and optional demographic breakdowns (Meta, TikTok and LinkedIn only). If no date range is provided, defaults to the last 90 days. Date range is capped at 730 days max.\n\n### History\n\nWhen an ad account connects, Zernio imports its last 90 days of metrics.\n\n- `summary` and `daily` come from those synced metrics, so they hold no data for days before that.\n- Breakdowns are read live from the platform over the requested range, so they are not limited by the import.\n\nWhen the ad belongs to an ad account on Meta, Google, Microsoft, Pinterest, LinkedIn, Snapchat, Reddit, X, TikTok or OpenAI, a range reaching further back answers `202` with `backfillPending: true` and the covered part, while the older days are imported in the background. Repeat the request until it returns 200.\n\nHow far back: 730 days on Meta, Google, Microsoft, Pinterest, LinkedIn and Snapchat, 400 on Reddit and X, 365 on TikTok and 360 on OpenAI. Other platforms never return `202`.\n\nThe newer way to read this is `GET /v1/metrics/ads`, which reads up to 100 ads in one request, or one ad day by day with `granularity=day`.\n",
         "security": [
           {
             "bearerAuth": []
@@ -233887,7 +233922,7 @@
                   "type": "object",
                   "properties": {
                     "ad": {
-                      "$ref": "#/components/schemas/AdWithIssues"
+                      "$ref": "#/components/schemas/SingleAdWithIssues"
                     },
                     "message": {
                       "type": "string"
@@ -237589,7 +237624,7 @@
                       ],
                       "properties": {
                         "ad": {
-                          "$ref": "#/components/schemas/AdWithIssues"
+                          "$ref": "#/components/schemas/SingleAdWithIssues"
                         },
                         "appliedDefaults": {
                           "$ref": "#/components/schemas/AdAppliedDefaults"
@@ -237622,7 +237657,7 @@
                         "ads": {
                           "type": "array",
                           "items": {
-                            "$ref": "#/components/schemas/AdWithIssues"
+                            "$ref": "#/components/schemas/SingleAdWithIssues"
                           }
                         },
                         "platformCampaignId": {
