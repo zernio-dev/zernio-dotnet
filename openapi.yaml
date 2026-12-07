@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.175428",
+    "version": "1.20261207.182641",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -244143,7 +244143,7 @@
           "microsoft"
         ],
         "summary": "List custom audiences",
-        "description": "Lists the custom audiences in an ad account so you can reuse them for targeting.\n\nSupports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.\n\nOn Reddit, `size` is the lower bound of Reddit's matched-users range, and `status` is `too_small`\nwhile the list has matched fewer than 1,000 people.\n",
+        "description": "Lists the custom audiences in an ad account so you can reuse them for targeting.\n\nSupports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.\n\nOn Reddit, `size` is the lower bound of Reddit's matched-users range, and `status` is `too_small`\nwhile the list has matched fewer than 1,000 people.\n\nOn Google Ads, every user list the account can change has an `id`, also a list made in Google Ads.\nThe first listing stores it in Zernio, so GET, PUT and DELETE /v1/ads/audiences/{audienceId} take it.\n\n`platformAudienceId` is the Google list id, the id campaign targeting takes (`audienceInclude`,\n`audienceExclude`), and those routes take it too.\n\nA list Google keeps read-only (a Google system list, or a list another account shares with this one)\nhas `id: null`.\n\nThe exception is a list Zernio stored under another ad account of the same connection\n(made under a manager and shared into this customer): it has that row's `id`, and a write through it\nchanges the list in the ad account that owns it.\n",
         "security": [
           {
             "bearerAuth": []
@@ -244801,7 +244801,7 @@
           "microsoft"
         ],
         "summary": "Get audience details",
-        "description": "Shows a custom audience's details, including its latest data from the ad platform when available.\n\nReturns the local audience record and fresh data from Meta (if available).\n",
+        "description": "Shows a custom audience's details, including its latest data from the ad platform when available.\n\nReturns the Zernio audience record and fresh data from the ad platform where Zernio reads it (Meta, Google Ads, Microsoft Ads and Snapchat).\n",
         "security": [
           {
             "bearerAuth": []
@@ -244815,7 +244815,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The Zernio audience id (the id field of GET /v1/ads/audiences), not the platform segment id."
+            "description": "The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account."
           }
         ],
         "responses": {
@@ -244884,7 +244884,7 @@
           "x"
         ],
         "summary": "Update an audience",
-        "description": "Renames or redescribes an audience, or replaces a saved targeting audience's rules; platform audience rules cannot change.\n\n### `saved_targeting` audiences\n\nThey accept `name`, `description`, and `spec`. `spec` is a full replacement (no merge), Zernio-only, with no platform call.\n\nAds already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.\n\n### Platform audiences (uploaded/website/lookalike)\n\n- They accept `name` and `description` only, updated on the platform first and then mirrored locally.\n- Their rules are immutable, so `spec` returns 400 for them.\n- Platform audience updates are Meta-only for now (other platforms return 501).\n",
+        "description": "Renames or redescribes an audience, or replaces a saved targeting audience's rules; platform audience rules cannot change.\n\n### `saved_targeting` audiences\n\nThey accept `name`, `description`, and `spec`. `spec` is a full replacement (no merge), Zernio-only, with no platform call.\n\nAds already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.\n\n### Platform audiences (uploaded/website/lookalike)\n\n- They accept `name` and `description` only, updated on the platform first and then mirrored locally.\n- Their rules are immutable, so `spec` returns 400 for them.\n- Meta and Google Ads update them; other platforms return 501.\n\n### Google Ads user lists\n\n- A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.\n- A name another list of the account already uses returns 400 on `name`.\n- A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 `feature_not_available`.\n\nWith `stage: true`, the staged change shows the audience's live name and description as the values the update replaces.\n",
         "security": [
           {
             "bearerAuth": []
@@ -244897,7 +244897,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account."
           }
         ],
         "requestBody": {
@@ -244982,7 +244983,7 @@
             "$ref": "#/components/responses/NotFound"
           },
           "422": {
-            "description": "The audience has no platform counterpart to update",
+            "description": "The audience has no platform counterpart to update, or Google Ads keeps the user list read-only (code `feature_not_available`)",
             "content": {
               "application/json": {
                 "schema": {
@@ -244995,7 +244996,7 @@
             "$ref": "#/components/responses/ApiKeyRateLimited"
           },
           "501": {
-            "description": "Platform audience updates are only supported on Meta",
+            "description": "Platform audience updates are only supported on Meta and Google Ads",
             "content": {
               "application/json": {
                 "schema": {
@@ -245027,7 +245028,7 @@
           "microsoft"
         ],
         "summary": "Delete custom audience",
-        "description": "Removes a custom audience from its ad platform (archiving it where the platform does not delete).\n\nRemoves the audience on its ad platform, then deletes the Zernio record.\n\n### By platform\n\n- Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads.\n- Archived (how those platforms remove them): Pinterest audiences and LinkedIn `website_retargeting` segments.\n- Local only: `saved_targeting` audiences exist only on Zernio, so only the local record is removed.\n\nGoogle Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`.\n\n### Failures and retries\n\nIf the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed.\n",
+        "description": "Removes a custom audience from its ad platform (archiving it where the platform does not delete).\n\nRemoves the audience on its ad platform, then deletes the Zernio record.\n\n### By platform\n\n- Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads.\n- Archived (how those platforms remove them): Pinterest audiences and LinkedIn `website_retargeting` segments.\n- Local only: `saved_targeting` audiences exist only on Zernio, so only the local record is removed.\n\nGoogle Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`. A list Google keeps read-only (a Google system list, or a list another account shares with this one) returns the same 422.\n\nA Google list made in Google Ads is deleted the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.\n\nWith `stage: true`, the staged change shows the audience's live name, so the person who confirms sees which list goes.\n\n### Failures and retries\n\nIf the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed.\n",
         "security": [
           {
             "bearerAuth": []
@@ -245049,7 +245050,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account."
           }
         ],
         "responses": {
