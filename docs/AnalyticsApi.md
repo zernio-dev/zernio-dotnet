@@ -8,10 +8,13 @@ All URIs are relative to *https://zernio.com/api*
 | [**GetAnalytics**](AnalyticsApi.md#getanalytics) | **GET** /v1/analytics | Get post analytics |
 | [**GetAnalyticsDashboard**](AnalyticsApi.md#getanalyticsdashboard) | **GET** /v1/analytics/dashboard | Get an analytics dashboard |
 | [**GetAnalyticsDelta**](AnalyticsApi.md#getanalyticsdelta) | **GET** /v1/analytics/delta | Analytics changed since a cursor |
+| [**GetAnalyticsShareCard**](AnalyticsApi.md#getanalyticssharecard) | **GET** /v1/analytics/share-card | Get a period&#39;s shareable stats |
+| [**GetAnalyticsShareCardImage**](AnalyticsApi.md#getanalyticssharecardimage) | **GET** /v1/analytics/share-card/image | Get a period&#39;s share card image |
 | [**GetBestTimeToPost**](AnalyticsApi.md#getbesttimetopost) | **GET** /v1/analytics/best-time | Get best times to post |
 | [**GetCampaignManagerFloodlightReport**](AnalyticsApi.md#getcampaignmanagerfloodlightreport) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report |
 | [**GetCampaignManagerStandardReport**](AnalyticsApi.md#getcampaignmanagerstandardreport) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report |
 | [**GetContentDecay**](AnalyticsApi.md#getcontentdecay) | **GET** /v1/analytics/content-decay | Get content performance decay |
+| [**GetContentFormatBreakdown**](AnalyticsApi.md#getcontentformatbreakdown) | **GET** /v1/analytics/format-breakdown | Get performance by content format |
 | [**GetDailyMetrics**](AnalyticsApi.md#getdailymetrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics |
 | [**GetFacebookDemographics**](AnalyticsApi.md#getfacebookdemographics) | **GET** /v1/analytics/facebook/demographics | Get Facebook Page demographics |
 | [**GetFacebookPageInsights**](AnalyticsApi.md#getfacebookpageinsights) | **GET** /v1/analytics/facebook/page-insights | Get Facebook Page insights |
@@ -516,6 +519,247 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="getanalyticssharecard"></a>
+# **GetAnalyticsShareCard**
+> AnalyticsShareCard GetAnalyticsShareCard (DateOnly fromDate, DateOnly? toDate = null, string? platform = null, string? profileId = null, string? accountId = null, string? source = null)
+
+Get a period's shareable stats
+
+The figures of a shareable summary card for one period: exposure (views, or impressions on platforms that report no views), followers, engagement rate, interactions, posts published and the top post by views.  With `accountId`, or when the scope holds a single account, the card is about that account (`subject.kind` `account`). Otherwise it covers the workspace (`subject.kind` `workspace`) and ranks up to 6 platforms by exposure.  `GET /v1/analytics/share-card/image` draws the same figures as a PNG. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetAnalyticsShareCardExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AnalyticsApi(httpClient, config, httpClientHandler);
+            var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly | First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+            var toDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC). (optional) 
+            var platform = "\"all\"";  // string? | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms. (optional)  (default to "all")
+            var profileId = "\"all\"";  // string? | Filter by profile ID. Omit for all profiles. (optional)  (default to "all")
+            var accountId = "accountId_example";  // string? | One account to make the card about. Omit for the whole scope. (optional) 
+            var source = "all";  // string? | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms. (optional)  (default to all)
+
+            try
+            {
+                // Get a period's shareable stats
+                AnalyticsShareCard result = apiInstance.GetAnalyticsShareCard(fromDate, toDate, platform, profileId, accountId, source);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsShareCard: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetAnalyticsShareCardWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get a period's shareable stats
+    ApiResponse<AnalyticsShareCard> response = apiInstance.GetAnalyticsShareCardWithHttpInfo(fromDate, toDate, platform, profileId, accountId, source);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsShareCardWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **fromDate** | **DateOnly** | First day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). The period covers at most 366 days. |  |
+| **toDate** | **DateOnly?** | Last day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). Defaults to today (UTC). | [optional]  |
+| **platform** | **string?** | Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional] [default to &quot;all&quot;] |
+| **profileId** | **string?** | Filter by profile ID. Omit for all profiles. | [optional] [default to &quot;all&quot;] |
+| **accountId** | **string?** | One account to make the card about. Omit for the whole scope. | [optional]  |
+| **source** | **string?** | Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional] [default to all] |
+
+### Return type
+
+[**AnalyticsShareCard**](AnalyticsShareCard.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The card&#39;s figures. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Analytics access required. Legacy plans need the Analytics add-on; included by default on usage-based plans. |  -  |
+| **403** | The caller cannot read the requested profile, the API key is scoped to other profiles, or the profile sits outside the plan&#39;s profile limit (&#x60;code&#x60; &#x60;PROFILE_OVER_LIMIT&#x60;). |  -  |
+| **404** | The profile was not found, or &#x60;accountId&#x60; is not an account in this scope (&#x60;account_not_found&#x60;). |  -  |
+| **429** | A limit on your request rate was reached. &#x60;details.scope&#x60; says which one:  - absent: your plan&#39;s API limit. - &#x60;campaign-analytics&#x60;, &#x60;ad-analytics&#x60;, &#x60;ads-listings&#x60;, &#x60;post-analytics&#x60; or &#x60;account-insights&#x60;: the team&#39;s analytics read cap for that group, on a 30-second sliding window. - &#x60;account_route&#x60;: 120 reads per hour of one account on one account-level analytics endpoint.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getanalyticssharecardimage"></a>
+# **GetAnalyticsShareCardImage**
+> FileParameter GetAnalyticsShareCardImage (DateOnly fromDate, DateOnly? toDate = null, string? platform = null, string? profileId = null, string? accountId = null, string? source = null, string? format = null, string? theme = null, string? hero = null, string? stats = null, bool? topPost = null, bool? download = null)
+
+Get a period's share card image
+
+Draws the figures of `GET /v1/analytics/share-card` as a PNG to post or send: 1080x1080 (`square`), 1080x1350 (`portrait`) or 1080x1920 (`story`).  `hero`, `stats` and `topPost` pick what the card shows. Every one is optional, so a URL without them draws the default card. A stat with no value in the period (a 0) is left out, and `bestPlatform` is never the headline. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetAnalyticsShareCardImageExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AnalyticsApi(httpClient, config, httpClientHandler);
+            var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly | First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+            var toDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC). (optional) 
+            var platform = "\"all\"";  // string? | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms. (optional)  (default to "all")
+            var profileId = "\"all\"";  // string? | Filter by profile ID. Omit for all profiles. (optional)  (default to "all")
+            var accountId = "accountId_example";  // string? | One account to make the card about. Omit for the whole scope. (optional) 
+            var source = "all";  // string? | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms. (optional)  (default to all)
+            var format = "square";  // string? | The image size. (optional)  (default to square)
+            var theme = "coral";  // string? |  (optional)  (default to coral)
+            var hero = "views";  // string? | The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value. (optional) 
+            var stats = "stats_example";  // string? | Up to 4 stats under the headline, comma-separated, in the order drawn, from the `hero` values (e.g. `followersGained,engagementRate,posts,bestPlatform`). The headline is not repeated. (optional) 
+            var topPost = true;  // bool? | Whether to draw the top post. Defaults to true. (optional) 
+            var download = true;  // bool? | With true, the response carries `Content-Disposition` attachment with a file name naming the period and format. (optional) 
+
+            try
+            {
+                // Get a period's share card image
+                FileParameter result = apiInstance.GetAnalyticsShareCardImage(fromDate, toDate, platform, profileId, accountId, source, format, theme, hero, stats, topPost, download);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsShareCardImage: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetAnalyticsShareCardImageWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get a period's share card image
+    ApiResponse<FileParameter> response = apiInstance.GetAnalyticsShareCardImageWithHttpInfo(fromDate, toDate, platform, profileId, accountId, source, format, theme, hero, stats, topPost, download);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AnalyticsApi.GetAnalyticsShareCardImageWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **fromDate** | **DateOnly** | First day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). The period covers at most 366 days. |  |
+| **toDate** | **DateOnly?** | Last day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). Defaults to today (UTC). | [optional]  |
+| **platform** | **string?** | Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional] [default to &quot;all&quot;] |
+| **profileId** | **string?** | Filter by profile ID. Omit for all profiles. | [optional] [default to &quot;all&quot;] |
+| **accountId** | **string?** | One account to make the card about. Omit for the whole scope. | [optional]  |
+| **source** | **string?** | Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional] [default to all] |
+| **format** | **string?** | The image size. | [optional] [default to square] |
+| **theme** | **string?** |  | [optional] [default to coral] |
+| **hero** | **string?** | The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value. | [optional]  |
+| **stats** | **string?** | Up to 4 stats under the headline, comma-separated, in the order drawn, from the &#x60;hero&#x60; values (e.g. &#x60;followersGained,engagementRate,posts,bestPlatform&#x60;). The headline is not repeated. | [optional]  |
+| **topPost** | **bool?** | Whether to draw the top post. Defaults to true. | [optional]  |
+| **download** | **bool?** | With true, the response carries &#x60;Content-Disposition&#x60; attachment with a file name naming the period and format. | [optional]  |
+
+### Return type
+
+[**FileParameter**](FileParameter.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: image/png, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The card as a PNG. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Analytics access required. Legacy plans need the Analytics add-on; included by default on usage-based plans. |  -  |
+| **403** | The caller cannot read the requested profile, the API key is scoped to other profiles, or the profile sits outside the plan&#39;s profile limit (&#x60;code&#x60; &#x60;PROFILE_OVER_LIMIT&#x60;). |  -  |
+| **404** | The profile was not found, or &#x60;accountId&#x60; is not an account in this scope (&#x60;account_not_found&#x60;). |  -  |
+| **422** | The period has no views, impressions or posts to draw (&#x60;share_card_empty&#x60;). |  -  |
+| **429** | A limit on your request rate was reached. &#x60;details.scope&#x60; says which one:  - absent: your plan&#39;s API limit. - &#x60;campaign-analytics&#x60;, &#x60;ad-analytics&#x60;, &#x60;ads-listings&#x60;, &#x60;post-analytics&#x60; or &#x60;account-insights&#x60;: the team&#39;s analytics read cap for that group, on a 30-second sliding window. - &#x60;account_route&#x60;: 120 reads per hour of one account on one account-level analytics endpoint.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="getbesttimetopost"></a>
 # **GetBestTimeToPost**
 > GetBestTimeToPost200Response GetBestTimeToPost (string? platform = null, string? profileId = null, string? accountId = null, string? source = null)
@@ -951,6 +1195,120 @@ catch (ApiException e)
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Analytics access required. Legacy plans need the Analytics add-on; included by default on usage-based plans. |  -  |
+| **429** | A limit on your request rate was reached. &#x60;details.scope&#x60; says which one:  - absent: your plan&#39;s API limit. - &#x60;campaign-analytics&#x60;, &#x60;ad-analytics&#x60;, &#x60;ads-listings&#x60;, &#x60;post-analytics&#x60; or &#x60;account-insights&#x60;: the team&#39;s analytics read cap for that group, on a 30-second sliding window. - &#x60;account_route&#x60;: 120 reads per hour of one account on one account-level analytics endpoint.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getcontentformatbreakdown"></a>
+# **GetContentFormatBreakdown**
+> GetContentFormatBreakdown200Response GetContentFormatBreakdown (string? platform = null, string? profileId = null, string? accountId = null, string? source = null, DateOnly? fromDate = null, DateOnly? toDate = null)
+
+Get performance by content format
+
+Compares content formats (image, video, carousel, text) over a date range: how many posts of each format were published and what they received. A GIF counts as `image` and a document as `text`. `formats` is sorted by `avgEngagementRate`, the best first, and lists only formats with posts in the range.  `postCount` counts every post in the range. The metric totals and engagement rates read the newest 4,000 posts of the range.  Defaults to the last 30 days. Accounts on Telegram are left out when `platform` is omitted. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetContentFormatBreakdownExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AnalyticsApi(httpClient, config, httpClientHandler);
+            var platform = "\"all\"";  // string? | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms. (optional)  (default to "all")
+            var profileId = "\"all\"";  // string? | Filter by profile ID. Omit for all profiles. (optional)  (default to "all")
+            var accountId = "accountId_example";  // string? | Filter by account ID. Omit for all accounts. (optional) 
+            var source = "all";  // string? | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms. (optional)  (default to all)
+            var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Inclusive start day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago. (optional) 
+            var toDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Inclusive end day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to today. (optional) 
+
+            try
+            {
+                // Get performance by content format
+                GetContentFormatBreakdown200Response result = apiInstance.GetContentFormatBreakdown(platform, profileId, accountId, source, fromDate, toDate);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AnalyticsApi.GetContentFormatBreakdown: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetContentFormatBreakdownWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get performance by content format
+    ApiResponse<GetContentFormatBreakdown200Response> response = apiInstance.GetContentFormatBreakdownWithHttpInfo(platform, profileId, accountId, source, fromDate, toDate);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AnalyticsApi.GetContentFormatBreakdownWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **platform** | **string?** | Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional] [default to &quot;all&quot;] |
+| **profileId** | **string?** | Filter by profile ID. Omit for all profiles. | [optional] [default to &quot;all&quot;] |
+| **accountId** | **string?** | Filter by account ID. Omit for all accounts. | [optional]  |
+| **source** | **string?** | Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional] [default to all] |
+| **fromDate** | **DateOnly?** | Inclusive start day (&#x60;YYYY-MM-DD&#x60; or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago. | [optional]  |
+| **toDate** | **DateOnly?** | Inclusive end day (&#x60;YYYY-MM-DD&#x60; or an ISO 8601 timestamp, read as its UTC day). Defaults to today. | [optional]  |
+
+### Return type
+
+[**GetContentFormatBreakdown200Response**](GetContentFormatBreakdown200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One row per content format. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Analytics access required. Legacy plans need the Analytics add-on; included by default on usage-based plans. |  -  |
+| **403** | The profile is not accessible with this API key or caller. |  -  |
+| **404** | Resource not found |  -  |
 | **429** | A limit on your request rate was reached. &#x60;details.scope&#x60; says which one:  - absent: your plan&#39;s API limit. - &#x60;campaign-analytics&#x60;, &#x60;ad-analytics&#x60;, &#x60;ads-listings&#x60;, &#x60;post-analytics&#x60; or &#x60;account-insights&#x60;: the team&#39;s analytics read cap for that group, on a 30-second sliding window. - &#x60;account_route&#x60;: 120 reads per hour of one account on one account-level analytics endpoint.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

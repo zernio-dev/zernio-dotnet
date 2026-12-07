@@ -259,6 +259,17 @@ docs/AnalyticsOff.md
 docs/AnalyticsOffAccount.md
 docs/AnalyticsOverview.md
 docs/AnalyticsOverviewDataStaleness.md
+docs/AnalyticsShareCard.md
+docs/AnalyticsShareCardExposure.md
+docs/AnalyticsShareCardFollowers.md
+docs/AnalyticsShareCardInteractions.md
+docs/AnalyticsShareCardPeriod.md
+docs/AnalyticsShareCardSubject.md
+docs/AnalyticsShareCardSubjectOneOf.md
+docs/AnalyticsShareCardSubjectOneOf1.md
+docs/AnalyticsShareCardSubjectOneOf1PlatformsInner.md
+docs/AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.md
+docs/AnalyticsShareCardTopPost.md
 docs/AnalyticsSinglePostResponse.md
 docs/AnalyticsSinglePostResponseMediaItemsInner.md
 docs/AnyWebsite.md
@@ -521,6 +532,11 @@ docs/BudgetLevel.md
 docs/BulkCreateContacts200Response.md
 docs/BulkCreateContactsRequest.md
 docs/BulkCreateContactsRequestContactsInner.md
+docs/BulkDeletePosts200Response.md
+docs/BulkDeletePosts400Response.md
+docs/BulkDeletePosts400ResponseOneOf.md
+docs/BulkDeletePostsRequest.md
+docs/BulkDeletePostsRequestFilters.md
 docs/BulkUpdateAdCampaignStatus200Response.md
 docs/BulkUpdateAdCampaignStatus200ResponseResultsInner.md
 docs/BulkUpdateAdCampaignStatus200ResponseTotals.md
@@ -1392,6 +1408,7 @@ docs/DeleteAdCreative200Response.md
 docs/DeleteAdNegativeKeywordList200Response.md
 docs/DeleteAdSet200Response.md
 docs/DeleteAdVideo200Response.md
+docs/DeleteAiProviderKey200Response.md
 docs/DeleteAutomationTemplate200Response.md
 docs/DeleteBrandedCallingEnterprise200Response.md
 docs/DeleteCommerceCatalogSync200Response.md
@@ -1670,6 +1687,7 @@ docs/GetAdAudience200Response.md
 docs/GetAdBudget200Response.md
 docs/GetAdBudget200ResponseAdBudget.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInner.md
+docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md
 docs/GetAdBudget200ResponseAdBudgetEnrollment.md
 docs/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md
@@ -1718,6 +1736,7 @@ docs/GetAdVideoStatus200Response.md
 docs/GetAdVideoStatus200ResponseVideo.md
 docs/GetAdsActivityLog200Response.md
 docs/GetAdsActivityLog200ResponsePaging.md
+docs/GetAdsAddonAccess200Response.md
 docs/GetAdsSearchTerms200Response.md
 docs/GetAdsSearchTerms200ResponseDataInner.md
 docs/GetAdsSearchTerms200ResponsePaging.md
@@ -1732,6 +1751,10 @@ docs/GetAmazonAdsConnectUrl200Response.md
 docs/GetAnalytics200Response.md
 docs/GetAnalytics400Response.md
 docs/GetAnalytics402Response.md
+docs/GetAnalyticsAddonAccess200Response.md
+docs/GetAnalyticsAddonAccess200ResponseAnalytics.md
+docs/GetAnalyticsAddonAccess200ResponseAppSumoTier.md
+docs/GetAnalyticsAddonAccess200ResponsePlan.md
 docs/GetAnalyticsDashboard200Response.md
 docs/GetAnalyticsDashboard200ResponseDailyInner.md
 docs/GetAnalyticsDashboard200ResponseDateRange.md
@@ -1795,6 +1818,7 @@ docs/GetCampaignTargeting200ResponseLanguagesInner.md
 docs/GetCampaignTargeting200ResponseLocationsInner.md
 docs/GetCommentAutomation200Response.md
 docs/GetCommentAutomation200ResponseAutomation.md
+docs/GetCommentLinkTracking200Response.md
 docs/GetCommerceCustomer200Response.md
 docs/GetCommerceOrder200Response.md
 docs/GetCommerceStore200Response.md
@@ -1806,6 +1830,9 @@ docs/GetContactChannels200Response.md
 docs/GetContactChannels200ResponseChannelsInner.md
 docs/GetContentDecay200Response.md
 docs/GetContentDecay200ResponseBucketsInner.md
+docs/GetContentFormatBreakdown200Response.md
+docs/GetContentFormatBreakdown200ResponseFormatsInner.md
+docs/GetContentFormatBreakdown200ResponseOverall.md
 docs/GetConversionPaths200Response.md
 docs/GetConversionPaths200ResponsePathsInner.md
 docs/GetConversionsQuality200Response.md
@@ -1934,6 +1961,8 @@ docs/GetImessageGroup200Response.md
 docs/GetImessageGroup200ResponseGroup.md
 docs/GetImessageSender200Response.md
 docs/GetImessageSender200ResponseHealth.md
+docs/GetInboxAddonAccess200Response.md
+docs/GetInboxAddonAccess200ResponseSubscription.md
 docs/GetInboxConversation200Response.md
 docs/GetInboxConversation200ResponseData.md
 docs/GetInboxConversationAnalytics200Response.md
@@ -2016,6 +2045,8 @@ docs/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInner.md
 docs/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInnerAdForecastRange.md
 docs/GetLinkedInSupplyForecastRequest.md
 docs/GetLinkedInSupplyForecastRequestCompetingBid.md
+docs/GetLogFacets200Response.md
+docs/GetLogFacets200ResponseFacets.md
 docs/GetLtvCohorts200Response.md
 docs/GetLtvCohorts200ResponseCohortsInner.md
 docs/GetLtvCohorts200ResponseCohortsInnerRevenue.md
@@ -2132,6 +2163,7 @@ docs/GetTikTokSmartPlusMaterialReport200ResponseRowsInner.md
 docs/GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics.md
 docs/GetTopupInvoice200Response.md
 docs/GetTopupReceipt200Response.md
+docs/GetTrackingSiteDnsSetup200Response.md
 docs/GetTrackingTag200Response.md
 docs/GetTrackingTagDiagnostics200Response.md
 docs/GetTrackingTagStats200Response.md
@@ -2153,6 +2185,11 @@ docs/GetVoiceCallEstimate200ResponseBreakdown.md
 docs/GetVoiceCallEstimate200ResponseRates.md
 docs/GetVoiceCallEstimate200ResponseTrunk.md
 docs/GetWebflowConnectUrl200Response.md
+docs/GetWebhookDeliveryStats200Response.md
+docs/GetWebhookDeliveryStats200ResponseStatsValue.md
+docs/GetWebhookLogFacets200Response.md
+docs/GetWebhookLogFacets200ResponseFacets.md
+docs/GetWebhookLogHistogram200Response.md
 docs/GetWebhookLogs200Response.md
 docs/GetWebhookLogs200ResponsePagination.md
 docs/GetWebhookSettings200Response.md
@@ -2334,6 +2371,7 @@ docs/HideAdComment200Response.md
 docs/HideAdCommentRequest.md
 docs/HideInboxComment200Response.md
 docs/HideInboxCommentRequest.md
+docs/HidePost200Response.md
 docs/HubSpotContactProperty.md
 docs/HubSpotContactPropertyOptionsInner.md
 docs/HubSpotQualifiedLeads.md
@@ -2440,6 +2478,7 @@ docs/InstagramVideoFallback.md
 docs/InstagramVideoFallbackPlatformError.md
 docs/InstallAutomationTemplate207Response.md
 docs/InstallAutomationTemplate400Response.md
+docs/InstallTrackingSiteWithTagManagerRequest.md
 docs/InstallTrackingTagOnStore200Response.md
 docs/InstallTrackingTagOnStore200ResponseInstall.md
 docs/InstallTrackingTagOnStore422Response.md
@@ -2463,6 +2502,8 @@ docs/LikeInboxComment200Response.md
 docs/LikeInboxCommentRequest.md
 docs/LikePost200Response.md
 docs/LikePostRequest.md
+docs/LinkTrackingSiteAdAccount201Response.md
+docs/LinkTrackingSiteAdAccountRequest.md
 docs/LinkWhatsAppCatalogRequest.md
 docs/LinkedInAdsPlatformData.md
 docs/LinkedInAdsPlatformDataCarousel.md
@@ -2585,6 +2626,8 @@ docs/ListAdsTikTokIdentities200Response.md
 docs/ListAdsTikTokIdentities200ResponseIdentitiesInner.md
 docs/ListAdvertisableApplications200Response.md
 docs/ListAdvertisableApplications200ResponseApplicationsInner.md
+docs/ListAiProviderKeys200Response.md
+docs/ListAiProviderKeys200ResponseProviders.md
 docs/ListApiKeys200Response.md
 docs/ListAutomationActions200Response.md
 docs/ListAutomationApprovals200Response.md
@@ -2875,6 +2918,8 @@ docs/ListSmsSenderIds200ResponseSenderIdsInner.md
 docs/ListSnapchatProfiles200Response.md
 docs/ListSnapchatProfiles200ResponsePublicProfilesInner.md
 docs/ListSupportAnswers200Response.md
+docs/ListTagManagerContainers200Response.md
+docs/ListTagManagerContainers200ResponseContainersInner.md
 docs/ListTikTokAdPixels200Response.md
 docs/ListTikTokAdPixels200ResponsePixelsInner.md
 docs/ListTikTokAdPixels200ResponsePixelsInnerEventDetailsInner.md
@@ -2891,6 +2936,16 @@ docs/ListTikTokSmartPlusReviews200ResponseListingError.md
 docs/ListTikTokSmartPlusReviews200ResponseReviewError.md
 docs/ListTopups200Response.md
 docs/ListTrackingLinks200Response.md
+docs/ListTrackingSiteAdAccounts200Response.md
+docs/ListTrackingSiteAdAccounts200ResponseAdAccountsInner.md
+docs/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner.md
+docs/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerRulesInner.md
+docs/ListTrackingSiteAdClicks200Response.md
+docs/ListTrackingSiteAdClicks200ResponseAdClicksInner.md
+docs/ListTrackingSiteRecentHits200Response.md
+docs/ListTrackingSiteRecentHits200ResponseHitsInner.md
+docs/ListTrackingSiteSeenEvents200Response.md
+docs/ListTrackingSiteSeenEvents200ResponseEventsInner.md
 docs/ListTrackingSites200Response.md
 docs/ListTrackingSites200ResponsePagination.md
 docs/ListTrackingTagEvents200Response.md
@@ -2943,6 +2998,7 @@ docs/ListWorkflows200ResponseWorkflowsInner.md
 docs/ListWorkspaces200Response.md
 docs/ListWorkspaces200ResponsePagination.md
 docs/ListedAccount.md
+docs/LogHistogramBucket.md
 docs/LogsApi.md
 docs/LookupSmsNumber200Response.md
 docs/ManagedAdAccount.md
@@ -3041,6 +3097,7 @@ docs/MoveCampaignParticipantRequest.md
 docs/MoveWhatsAppNumberToProfile200Response.md
 docs/MoveWhatsAppNumberToProfileRequest.md
 docs/NameOrGoal.md
+docs/NotSupported.md
 docs/OAuthApp.md
 docs/OAuthAppSetup.md
 docs/OAuthAppSetupScopeAreasInner.md
@@ -3579,6 +3636,8 @@ docs/SendRcsMessage200Response.md
 docs/SendRcsMessageRequest.md
 docs/SendSms200Response.md
 docs/SendSmsRequest.md
+docs/SendTrackingSiteInstallEmail200Response.md
+docs/SendTrackingSiteInstallEmailRequest.md
 docs/SendTypingIndicatorRequest.md
 docs/SendWhatsAppConversion200Response.md
 docs/SendWhatsAppConversion200ResponseFailuresInner.md
@@ -3591,6 +3650,8 @@ docs/SequenceAutomationDefinition.md
 docs/SequenceAutomationDefinitionLimits.md
 docs/SequenceAutomationDefinitionTrigger.md
 docs/SequencesApi.md
+docs/SetAiProviderKey200Response.md
+docs/SetAiProviderKeyRequest.md
 docs/SetBusinessAgentConnectorCredentialsRequest.md
 docs/SetBusinessAgentConnectorCredentialsRequestOneOf.md
 docs/SetBusinessAgentConnectorCredentialsRequestOneOf1.md
@@ -3630,7 +3691,6 @@ docs/SetPartnershipBoostAccessRequest.md
 docs/SetPostCommentsEnabledRequest.md
 docs/SetPostCommentsEnabledResponse.md
 docs/SetRedditPostFlairRequest.md
-docs/SetTagNewAds200Response.md
 docs/SetTagNewAdsRequest.md
 docs/SetTelegramCommandsRequest.md
 docs/SetTelegramCommandsRequestCommandsInner.md
@@ -3722,6 +3782,7 @@ docs/SupportRun.md
 docs/SupportRunDiagnosis.md
 docs/SupportRunSupportTicket.md
 docs/SupportRunUsage.md
+docs/Supported.md
 docs/SyncExternalPosts200Response.md
 docs/SyncExternalPosts200ResponseSynced.md
 docs/SyncExternalPostsRequest.md
@@ -3894,7 +3955,11 @@ docs/UpdateAdTrackingTags200Response.md
 docs/UpdateAdTrackingTagsRequest.md
 docs/UpdateAdTrackingTagsRequestCreative.md
 docs/UpdateAdTrackingTagsRequestUrlTagsInner.md
+docs/UpdateAiProviderFallback200Response.md
+docs/UpdateAiProviderFallbackRequest.md
 docs/UpdateAutoRechargeRequest.md
+docs/UpdateAutoUpgrade200Response.md
+docs/UpdateAutoUpgradeRequest.md
 docs/UpdateAutomationAdAccountControlsRequest.md
 docs/UpdateAutomationControlsRequest.md
 docs/UpdateAutomationRequest.md
@@ -4917,6 +4982,17 @@ src/Zernio.Test/Model/AnalyticsOffAccountTests.cs
 src/Zernio.Test/Model/AnalyticsOffTests.cs
 src/Zernio.Test/Model/AnalyticsOverviewDataStalenessTests.cs
 src/Zernio.Test/Model/AnalyticsOverviewTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardExposureTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardFollowersTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardInteractionsTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardPeriodTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardSubjectOneOf1PlatformsInnerExposureTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardSubjectOneOf1PlatformsInnerTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardSubjectOneOf1Tests.cs
+src/Zernio.Test/Model/AnalyticsShareCardSubjectOneOfTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardSubjectTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardTests.cs
+src/Zernio.Test/Model/AnalyticsShareCardTopPostTests.cs
 src/Zernio.Test/Model/AnalyticsSinglePostResponseMediaItemsInnerTests.cs
 src/Zernio.Test/Model/AnalyticsSinglePostResponseTests.cs
 src/Zernio.Test/Model/AnyWebsiteTests.cs
@@ -5175,6 +5251,11 @@ src/Zernio.Test/Model/BudgetLevelTests.cs
 src/Zernio.Test/Model/BulkCreateContacts200ResponseTests.cs
 src/Zernio.Test/Model/BulkCreateContactsRequestContactsInnerTests.cs
 src/Zernio.Test/Model/BulkCreateContactsRequestTests.cs
+src/Zernio.Test/Model/BulkDeletePosts200ResponseTests.cs
+src/Zernio.Test/Model/BulkDeletePosts400ResponseOneOfTests.cs
+src/Zernio.Test/Model/BulkDeletePosts400ResponseTests.cs
+src/Zernio.Test/Model/BulkDeletePostsRequestFiltersTests.cs
+src/Zernio.Test/Model/BulkDeletePostsRequestTests.cs
 src/Zernio.Test/Model/BulkUpdateAdCampaignStatus200ResponseResultsInnerTests.cs
 src/Zernio.Test/Model/BulkUpdateAdCampaignStatus200ResponseTests.cs
 src/Zernio.Test/Model/BulkUpdateAdCampaignStatus200ResponseTotalsTests.cs
@@ -6029,6 +6110,7 @@ src/Zernio.Test/Model/DeleteAdCreative200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAdNegativeKeywordList200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAdSet200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAdVideo200ResponseTests.cs
+src/Zernio.Test/Model/DeleteAiProviderKey200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAutomationTemplate200ResponseTests.cs
 src/Zernio.Test/Model/DeleteBrandedCallingEnterprise200ResponseTests.cs
 src/Zernio.Test/Model/DeleteCommerceCatalogSync200ResponseTests.cs
@@ -6292,6 +6374,7 @@ src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponsePagingTests.cs
 src/Zernio.Test/Model/GetAdAccountLiveEntities200ResponseTests.cs
 src/Zernio.Test/Model/GetAdAnalytics202ResponseTests.cs
 src/Zernio.Test/Model/GetAdAudience200ResponseTests.cs
+src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimitTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPauseTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetAccountsInnerTests.cs
 src/Zernio.Test/Model/GetAdBudget200ResponseAdBudgetEnrollmentTests.cs
@@ -6343,6 +6426,7 @@ src/Zernio.Test/Model/GetAdVideoStatus200ResponseTests.cs
 src/Zernio.Test/Model/GetAdVideoStatus200ResponseVideoTests.cs
 src/Zernio.Test/Model/GetAdsActivityLog200ResponsePagingTests.cs
 src/Zernio.Test/Model/GetAdsActivityLog200ResponseTests.cs
+src/Zernio.Test/Model/GetAdsAddonAccess200ResponseTests.cs
 src/Zernio.Test/Model/GetAdsSearchTerms200ResponseDataInnerTests.cs
 src/Zernio.Test/Model/GetAdsSearchTerms200ResponsePagingTests.cs
 src/Zernio.Test/Model/GetAdsSearchTerms200ResponseTests.cs
@@ -6357,6 +6441,10 @@ src/Zernio.Test/Model/GetAmazonAdsConnectUrl200ResponseTests.cs
 src/Zernio.Test/Model/GetAnalytics200ResponseTests.cs
 src/Zernio.Test/Model/GetAnalytics400ResponseTests.cs
 src/Zernio.Test/Model/GetAnalytics402ResponseTests.cs
+src/Zernio.Test/Model/GetAnalyticsAddonAccess200ResponseAnalyticsTests.cs
+src/Zernio.Test/Model/GetAnalyticsAddonAccess200ResponseAppSumoTierTests.cs
+src/Zernio.Test/Model/GetAnalyticsAddonAccess200ResponsePlanTests.cs
+src/Zernio.Test/Model/GetAnalyticsAddonAccess200ResponseTests.cs
 src/Zernio.Test/Model/GetAnalyticsDashboard200ResponseDailyInnerTests.cs
 src/Zernio.Test/Model/GetAnalyticsDashboard200ResponseDateRangeTests.cs
 src/Zernio.Test/Model/GetAnalyticsDashboard200ResponseTests.cs
@@ -6420,6 +6508,7 @@ src/Zernio.Test/Model/GetCampaignTargeting200ResponseLocationsInnerTests.cs
 src/Zernio.Test/Model/GetCampaignTargeting200ResponseTests.cs
 src/Zernio.Test/Model/GetCommentAutomation200ResponseAutomationTests.cs
 src/Zernio.Test/Model/GetCommentAutomation200ResponseTests.cs
+src/Zernio.Test/Model/GetCommentLinkTracking200ResponseTests.cs
 src/Zernio.Test/Model/GetCommerceCustomer200ResponseTests.cs
 src/Zernio.Test/Model/GetCommerceOrder200ResponseTests.cs
 src/Zernio.Test/Model/GetCommerceStore200ResponseTests.cs
@@ -6431,6 +6520,9 @@ src/Zernio.Test/Model/GetContactChannels200ResponseChannelsInnerTests.cs
 src/Zernio.Test/Model/GetContactChannels200ResponseTests.cs
 src/Zernio.Test/Model/GetContentDecay200ResponseBucketsInnerTests.cs
 src/Zernio.Test/Model/GetContentDecay200ResponseTests.cs
+src/Zernio.Test/Model/GetContentFormatBreakdown200ResponseFormatsInnerTests.cs
+src/Zernio.Test/Model/GetContentFormatBreakdown200ResponseOverallTests.cs
+src/Zernio.Test/Model/GetContentFormatBreakdown200ResponseTests.cs
 src/Zernio.Test/Model/GetConversionPaths200ResponsePathsInnerTests.cs
 src/Zernio.Test/Model/GetConversionPaths200ResponseTests.cs
 src/Zernio.Test/Model/GetConversionsQuality200ResponseRowsInnerMatchKeysInnerTests.cs
@@ -6559,6 +6651,8 @@ src/Zernio.Test/Model/GetImessageGroup200ResponseGroupTests.cs
 src/Zernio.Test/Model/GetImessageGroup200ResponseTests.cs
 src/Zernio.Test/Model/GetImessageSender200ResponseHealthTests.cs
 src/Zernio.Test/Model/GetImessageSender200ResponseTests.cs
+src/Zernio.Test/Model/GetInboxAddonAccess200ResponseSubscriptionTests.cs
+src/Zernio.Test/Model/GetInboxAddonAccess200ResponseTests.cs
 src/Zernio.Test/Model/GetInboxConversation200ResponseDataTests.cs
 src/Zernio.Test/Model/GetInboxConversation200ResponseTests.cs
 src/Zernio.Test/Model/GetInboxConversationAnalytics200ResponseBySourceInnerTests.cs
@@ -6641,6 +6735,8 @@ src/Zernio.Test/Model/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSerie
 src/Zernio.Test/Model/GetLinkedInSupplyForecast200ResponseTests.cs
 src/Zernio.Test/Model/GetLinkedInSupplyForecastRequestCompetingBidTests.cs
 src/Zernio.Test/Model/GetLinkedInSupplyForecastRequestTests.cs
+src/Zernio.Test/Model/GetLogFacets200ResponseFacetsTests.cs
+src/Zernio.Test/Model/GetLogFacets200ResponseTests.cs
 src/Zernio.Test/Model/GetLtvCohorts200ResponseCohortsInnerRevenueTests.cs
 src/Zernio.Test/Model/GetLtvCohorts200ResponseCohortsInnerTests.cs
 src/Zernio.Test/Model/GetLtvCohorts200ResponseTests.cs
@@ -6757,6 +6853,7 @@ src/Zernio.Test/Model/GetTikTokSmartPlusMaterialReport200ResponseRowsInnerTests.
 src/Zernio.Test/Model/GetTikTokSmartPlusMaterialReport200ResponseTests.cs
 src/Zernio.Test/Model/GetTopupInvoice200ResponseTests.cs
 src/Zernio.Test/Model/GetTopupReceipt200ResponseTests.cs
+src/Zernio.Test/Model/GetTrackingSiteDnsSetup200ResponseTests.cs
 src/Zernio.Test/Model/GetTrackingTag200ResponseTests.cs
 src/Zernio.Test/Model/GetTrackingTagDiagnostics200ResponseTests.cs
 src/Zernio.Test/Model/GetTrackingTagStats200ResponseStatsTests.cs
@@ -6778,6 +6875,11 @@ src/Zernio.Test/Model/GetVoiceCallEstimate200ResponseRatesTests.cs
 src/Zernio.Test/Model/GetVoiceCallEstimate200ResponseTests.cs
 src/Zernio.Test/Model/GetVoiceCallEstimate200ResponseTrunkTests.cs
 src/Zernio.Test/Model/GetWebflowConnectUrl200ResponseTests.cs
+src/Zernio.Test/Model/GetWebhookDeliveryStats200ResponseStatsValueTests.cs
+src/Zernio.Test/Model/GetWebhookDeliveryStats200ResponseTests.cs
+src/Zernio.Test/Model/GetWebhookLogFacets200ResponseFacetsTests.cs
+src/Zernio.Test/Model/GetWebhookLogFacets200ResponseTests.cs
+src/Zernio.Test/Model/GetWebhookLogHistogram200ResponseTests.cs
 src/Zernio.Test/Model/GetWebhookLogs200ResponsePaginationTests.cs
 src/Zernio.Test/Model/GetWebhookLogs200ResponseTests.cs
 src/Zernio.Test/Model/GetWebhookSettings200ResponseTests.cs
@@ -6959,6 +7061,7 @@ src/Zernio.Test/Model/HideAdComment200ResponseTests.cs
 src/Zernio.Test/Model/HideAdCommentRequestTests.cs
 src/Zernio.Test/Model/HideInboxComment200ResponseTests.cs
 src/Zernio.Test/Model/HideInboxCommentRequestTests.cs
+src/Zernio.Test/Model/HidePost200ResponseTests.cs
 src/Zernio.Test/Model/HubSpotContactPropertyOptionsInnerTests.cs
 src/Zernio.Test/Model/HubSpotContactPropertyTests.cs
 src/Zernio.Test/Model/HubSpotQualifiedLeadsTests.cs
@@ -7062,6 +7165,7 @@ src/Zernio.Test/Model/InstagramVideoFallbackPlatformErrorTests.cs
 src/Zernio.Test/Model/InstagramVideoFallbackTests.cs
 src/Zernio.Test/Model/InstallAutomationTemplate207ResponseTests.cs
 src/Zernio.Test/Model/InstallAutomationTemplate400ResponseTests.cs
+src/Zernio.Test/Model/InstallTrackingSiteWithTagManagerRequestTests.cs
 src/Zernio.Test/Model/InstallTrackingTagOnStore200ResponseInstallTests.cs
 src/Zernio.Test/Model/InstallTrackingTagOnStore200ResponseTests.cs
 src/Zernio.Test/Model/InstallTrackingTagOnStore422ResponseDetailsTests.cs
@@ -7082,6 +7186,8 @@ src/Zernio.Test/Model/LikeInboxComment200ResponseTests.cs
 src/Zernio.Test/Model/LikeInboxCommentRequestTests.cs
 src/Zernio.Test/Model/LikePost200ResponseTests.cs
 src/Zernio.Test/Model/LikePostRequestTests.cs
+src/Zernio.Test/Model/LinkTrackingSiteAdAccount201ResponseTests.cs
+src/Zernio.Test/Model/LinkTrackingSiteAdAccountRequestTests.cs
 src/Zernio.Test/Model/LinkWhatsAppCatalogRequestTests.cs
 src/Zernio.Test/Model/LinkedInAdsPlatformDataCarouselCardsInnerTests.cs
 src/Zernio.Test/Model/LinkedInAdsPlatformDataCarouselTests.cs
@@ -7203,6 +7309,8 @@ src/Zernio.Test/Model/ListAdsTikTokIdentities200ResponseIdentitiesInnerTests.cs
 src/Zernio.Test/Model/ListAdsTikTokIdentities200ResponseTests.cs
 src/Zernio.Test/Model/ListAdvertisableApplications200ResponseApplicationsInnerTests.cs
 src/Zernio.Test/Model/ListAdvertisableApplications200ResponseTests.cs
+src/Zernio.Test/Model/ListAiProviderKeys200ResponseProvidersTests.cs
+src/Zernio.Test/Model/ListAiProviderKeys200ResponseTests.cs
 src/Zernio.Test/Model/ListApiKeys200ResponseTests.cs
 src/Zernio.Test/Model/ListAutomationActions200ResponseTests.cs
 src/Zernio.Test/Model/ListAutomationApprovals200ResponseTests.cs
@@ -7493,6 +7601,8 @@ src/Zernio.Test/Model/ListSmsSenderIds200ResponseTests.cs
 src/Zernio.Test/Model/ListSnapchatProfiles200ResponsePublicProfilesInnerTests.cs
 src/Zernio.Test/Model/ListSnapchatProfiles200ResponseTests.cs
 src/Zernio.Test/Model/ListSupportAnswers200ResponseTests.cs
+src/Zernio.Test/Model/ListTagManagerContainers200ResponseContainersInnerTests.cs
+src/Zernio.Test/Model/ListTagManagerContainers200ResponseTests.cs
 src/Zernio.Test/Model/ListTikTokAdPixels200ResponsePixelsInnerEventDetailsInnerTests.cs
 src/Zernio.Test/Model/ListTikTokAdPixels200ResponsePixelsInnerTests.cs
 src/Zernio.Test/Model/ListTikTokAdPixels200ResponseTests.cs
@@ -7509,6 +7619,16 @@ src/Zernio.Test/Model/ListTikTokSmartPlusReviews200ResponseReviewErrorTests.cs
 src/Zernio.Test/Model/ListTikTokSmartPlusReviews200ResponseTests.cs
 src/Zernio.Test/Model/ListTopups200ResponseTests.cs
 src/Zernio.Test/Model/ListTrackingLinks200ResponseTests.cs
+src/Zernio.Test/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInnerTests.cs
+src/Zernio.Test/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerRulesInnerTests.cs
+src/Zernio.Test/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerTests.cs
+src/Zernio.Test/Model/ListTrackingSiteAdAccounts200ResponseTests.cs
+src/Zernio.Test/Model/ListTrackingSiteAdClicks200ResponseAdClicksInnerTests.cs
+src/Zernio.Test/Model/ListTrackingSiteAdClicks200ResponseTests.cs
+src/Zernio.Test/Model/ListTrackingSiteRecentHits200ResponseHitsInnerTests.cs
+src/Zernio.Test/Model/ListTrackingSiteRecentHits200ResponseTests.cs
+src/Zernio.Test/Model/ListTrackingSiteSeenEvents200ResponseEventsInnerTests.cs
+src/Zernio.Test/Model/ListTrackingSiteSeenEvents200ResponseTests.cs
 src/Zernio.Test/Model/ListTrackingSites200ResponsePaginationTests.cs
 src/Zernio.Test/Model/ListTrackingSites200ResponseTests.cs
 src/Zernio.Test/Model/ListTrackingTagEvents200ResponseTests.cs
@@ -7561,6 +7681,7 @@ src/Zernio.Test/Model/ListWorkflows200ResponseWorkflowsInnerTests.cs
 src/Zernio.Test/Model/ListWorkspaces200ResponsePaginationTests.cs
 src/Zernio.Test/Model/ListWorkspaces200ResponseTests.cs
 src/Zernio.Test/Model/ListedAccountTests.cs
+src/Zernio.Test/Model/LogHistogramBucketTests.cs
 src/Zernio.Test/Model/LookupSmsNumber200ResponseTests.cs
 src/Zernio.Test/Model/ManagedAdAccountStateTests.cs
 src/Zernio.Test/Model/ManagedAdAccountStatusTests.cs
@@ -7653,6 +7774,7 @@ src/Zernio.Test/Model/MoveCampaignParticipantRequestTests.cs
 src/Zernio.Test/Model/MoveWhatsAppNumberToProfile200ResponseTests.cs
 src/Zernio.Test/Model/MoveWhatsAppNumberToProfileRequestTests.cs
 src/Zernio.Test/Model/NameOrGoalTests.cs
+src/Zernio.Test/Model/NotSupportedTests.cs
 src/Zernio.Test/Model/OAuthAppSetupScopeAreasInnerTests.cs
 src/Zernio.Test/Model/OAuthAppSetupTests.cs
 src/Zernio.Test/Model/OAuthAppSlackEventsTests.cs
@@ -8179,6 +8301,8 @@ src/Zernio.Test/Model/SendRcsMessage200ResponseTests.cs
 src/Zernio.Test/Model/SendRcsMessageRequestTests.cs
 src/Zernio.Test/Model/SendSms200ResponseTests.cs
 src/Zernio.Test/Model/SendSmsRequestTests.cs
+src/Zernio.Test/Model/SendTrackingSiteInstallEmail200ResponseTests.cs
+src/Zernio.Test/Model/SendTrackingSiteInstallEmailRequestTests.cs
 src/Zernio.Test/Model/SendTypingIndicatorRequestTests.cs
 src/Zernio.Test/Model/SendWhatsAppConversion200ResponseFailuresInnerTests.cs
 src/Zernio.Test/Model/SendWhatsAppConversion200ResponseTests.cs
@@ -8190,6 +8314,8 @@ src/Zernio.Test/Model/SendWhatsAppFlowMessageRequestTests.cs
 src/Zernio.Test/Model/SequenceAutomationDefinitionLimitsTests.cs
 src/Zernio.Test/Model/SequenceAutomationDefinitionTests.cs
 src/Zernio.Test/Model/SequenceAutomationDefinitionTriggerTests.cs
+src/Zernio.Test/Model/SetAiProviderKey200ResponseTests.cs
+src/Zernio.Test/Model/SetAiProviderKeyRequestTests.cs
 src/Zernio.Test/Model/SetBusinessAgentConnectorCredentialsRequestOneOf1Tests.cs
 src/Zernio.Test/Model/SetBusinessAgentConnectorCredentialsRequestOneOf2Tests.cs
 src/Zernio.Test/Model/SetBusinessAgentConnectorCredentialsRequestOneOfTests.cs
@@ -8229,7 +8355,6 @@ src/Zernio.Test/Model/SetPartnershipBoostAccessRequestTests.cs
 src/Zernio.Test/Model/SetPostCommentsEnabledRequestTests.cs
 src/Zernio.Test/Model/SetPostCommentsEnabledResponseTests.cs
 src/Zernio.Test/Model/SetRedditPostFlairRequestTests.cs
-src/Zernio.Test/Model/SetTagNewAds200ResponseTests.cs
 src/Zernio.Test/Model/SetTagNewAdsRequestTests.cs
 src/Zernio.Test/Model/SetTelegramCommandsRequestCommandsInnerTests.cs
 src/Zernio.Test/Model/SetTelegramCommandsRequestTests.cs
@@ -8319,6 +8444,7 @@ src/Zernio.Test/Model/SupportRunDiagnosisTests.cs
 src/Zernio.Test/Model/SupportRunSupportTicketTests.cs
 src/Zernio.Test/Model/SupportRunTests.cs
 src/Zernio.Test/Model/SupportRunUsageTests.cs
+src/Zernio.Test/Model/SupportedTests.cs
 src/Zernio.Test/Model/SyncExternalPosts200ResponseSyncedTests.cs
 src/Zernio.Test/Model/SyncExternalPosts200ResponseTests.cs
 src/Zernio.Test/Model/SyncExternalPostsRequestTests.cs
@@ -8487,7 +8613,11 @@ src/Zernio.Test/Model/UpdateAdTrackingTags200ResponseTests.cs
 src/Zernio.Test/Model/UpdateAdTrackingTagsRequestCreativeTests.cs
 src/Zernio.Test/Model/UpdateAdTrackingTagsRequestTests.cs
 src/Zernio.Test/Model/UpdateAdTrackingTagsRequestUrlTagsInnerTests.cs
+src/Zernio.Test/Model/UpdateAiProviderFallback200ResponseTests.cs
+src/Zernio.Test/Model/UpdateAiProviderFallbackRequestTests.cs
 src/Zernio.Test/Model/UpdateAutoRechargeRequestTests.cs
+src/Zernio.Test/Model/UpdateAutoUpgrade200ResponseTests.cs
+src/Zernio.Test/Model/UpdateAutoUpgradeRequestTests.cs
 src/Zernio.Test/Model/UpdateAutomationAdAccountControlsRequestTests.cs
 src/Zernio.Test/Model/UpdateAutomationControlsRequestTests.cs
 src/Zernio.Test/Model/UpdateAutomationRequestStepsInnerTests.cs
@@ -9513,6 +9643,17 @@ src/Zernio/Model/AnalyticsOff.cs
 src/Zernio/Model/AnalyticsOffAccount.cs
 src/Zernio/Model/AnalyticsOverview.cs
 src/Zernio/Model/AnalyticsOverviewDataStaleness.cs
+src/Zernio/Model/AnalyticsShareCard.cs
+src/Zernio/Model/AnalyticsShareCardExposure.cs
+src/Zernio/Model/AnalyticsShareCardFollowers.cs
+src/Zernio/Model/AnalyticsShareCardInteractions.cs
+src/Zernio/Model/AnalyticsShareCardPeriod.cs
+src/Zernio/Model/AnalyticsShareCardSubject.cs
+src/Zernio/Model/AnalyticsShareCardSubjectOneOf.cs
+src/Zernio/Model/AnalyticsShareCardSubjectOneOf1.cs
+src/Zernio/Model/AnalyticsShareCardSubjectOneOf1PlatformsInner.cs
+src/Zernio/Model/AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.cs
+src/Zernio/Model/AnalyticsShareCardTopPost.cs
 src/Zernio/Model/AnalyticsSinglePostResponse.cs
 src/Zernio/Model/AnalyticsSinglePostResponseMediaItemsInner.cs
 src/Zernio/Model/AnyWebsite.cs
@@ -9771,6 +9912,11 @@ src/Zernio/Model/BudgetLevel.cs
 src/Zernio/Model/BulkCreateContacts200Response.cs
 src/Zernio/Model/BulkCreateContactsRequest.cs
 src/Zernio/Model/BulkCreateContactsRequestContactsInner.cs
+src/Zernio/Model/BulkDeletePosts200Response.cs
+src/Zernio/Model/BulkDeletePosts400Response.cs
+src/Zernio/Model/BulkDeletePosts400ResponseOneOf.cs
+src/Zernio/Model/BulkDeletePostsRequest.cs
+src/Zernio/Model/BulkDeletePostsRequestFilters.cs
 src/Zernio/Model/BulkUpdateAdCampaignStatus200Response.cs
 src/Zernio/Model/BulkUpdateAdCampaignStatus200ResponseResultsInner.cs
 src/Zernio/Model/BulkUpdateAdCampaignStatus200ResponseTotals.cs
@@ -10625,6 +10771,7 @@ src/Zernio/Model/DeleteAdCreative200Response.cs
 src/Zernio/Model/DeleteAdNegativeKeywordList200Response.cs
 src/Zernio/Model/DeleteAdSet200Response.cs
 src/Zernio/Model/DeleteAdVideo200Response.cs
+src/Zernio/Model/DeleteAiProviderKey200Response.cs
 src/Zernio/Model/DeleteAutomationTemplate200Response.cs
 src/Zernio/Model/DeleteBrandedCallingEnterprise200Response.cs
 src/Zernio/Model/DeleteCommerceCatalogSync200Response.cs
@@ -10891,6 +11038,7 @@ src/Zernio/Model/GetAdAudience200Response.cs
 src/Zernio/Model/GetAdBudget200Response.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudget.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudgetAccountsInner.cs
+src/Zernio/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudgetEnrollment.cs
 src/Zernio/Model/GetAdBudget200ResponseAdBudgetNegativeBreakdown.cs
@@ -10939,6 +11087,7 @@ src/Zernio/Model/GetAdVideoStatus200Response.cs
 src/Zernio/Model/GetAdVideoStatus200ResponseVideo.cs
 src/Zernio/Model/GetAdsActivityLog200Response.cs
 src/Zernio/Model/GetAdsActivityLog200ResponsePaging.cs
+src/Zernio/Model/GetAdsAddonAccess200Response.cs
 src/Zernio/Model/GetAdsSearchTerms200Response.cs
 src/Zernio/Model/GetAdsSearchTerms200ResponseDataInner.cs
 src/Zernio/Model/GetAdsSearchTerms200ResponsePaging.cs
@@ -10953,6 +11102,10 @@ src/Zernio/Model/GetAmazonAdsConnectUrl200Response.cs
 src/Zernio/Model/GetAnalytics200Response.cs
 src/Zernio/Model/GetAnalytics400Response.cs
 src/Zernio/Model/GetAnalytics402Response.cs
+src/Zernio/Model/GetAnalyticsAddonAccess200Response.cs
+src/Zernio/Model/GetAnalyticsAddonAccess200ResponseAnalytics.cs
+src/Zernio/Model/GetAnalyticsAddonAccess200ResponseAppSumoTier.cs
+src/Zernio/Model/GetAnalyticsAddonAccess200ResponsePlan.cs
 src/Zernio/Model/GetAnalyticsDashboard200Response.cs
 src/Zernio/Model/GetAnalyticsDashboard200ResponseDailyInner.cs
 src/Zernio/Model/GetAnalyticsDashboard200ResponseDateRange.cs
@@ -11016,6 +11169,7 @@ src/Zernio/Model/GetCampaignTargeting200ResponseLanguagesInner.cs
 src/Zernio/Model/GetCampaignTargeting200ResponseLocationsInner.cs
 src/Zernio/Model/GetCommentAutomation200Response.cs
 src/Zernio/Model/GetCommentAutomation200ResponseAutomation.cs
+src/Zernio/Model/GetCommentLinkTracking200Response.cs
 src/Zernio/Model/GetCommerceCustomer200Response.cs
 src/Zernio/Model/GetCommerceOrder200Response.cs
 src/Zernio/Model/GetCommerceStore200Response.cs
@@ -11027,6 +11181,9 @@ src/Zernio/Model/GetContactChannels200Response.cs
 src/Zernio/Model/GetContactChannels200ResponseChannelsInner.cs
 src/Zernio/Model/GetContentDecay200Response.cs
 src/Zernio/Model/GetContentDecay200ResponseBucketsInner.cs
+src/Zernio/Model/GetContentFormatBreakdown200Response.cs
+src/Zernio/Model/GetContentFormatBreakdown200ResponseFormatsInner.cs
+src/Zernio/Model/GetContentFormatBreakdown200ResponseOverall.cs
 src/Zernio/Model/GetConversionPaths200Response.cs
 src/Zernio/Model/GetConversionPaths200ResponsePathsInner.cs
 src/Zernio/Model/GetConversionsQuality200Response.cs
@@ -11155,6 +11312,8 @@ src/Zernio/Model/GetImessageGroup200Response.cs
 src/Zernio/Model/GetImessageGroup200ResponseGroup.cs
 src/Zernio/Model/GetImessageSender200Response.cs
 src/Zernio/Model/GetImessageSender200ResponseHealth.cs
+src/Zernio/Model/GetInboxAddonAccess200Response.cs
+src/Zernio/Model/GetInboxAddonAccess200ResponseSubscription.cs
 src/Zernio/Model/GetInboxConversation200Response.cs
 src/Zernio/Model/GetInboxConversation200ResponseData.cs
 src/Zernio/Model/GetInboxConversationAnalytics200Response.cs
@@ -11237,6 +11396,8 @@ src/Zernio/Model/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInne
 src/Zernio/Model/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInnerAdForecastRange.cs
 src/Zernio/Model/GetLinkedInSupplyForecastRequest.cs
 src/Zernio/Model/GetLinkedInSupplyForecastRequestCompetingBid.cs
+src/Zernio/Model/GetLogFacets200Response.cs
+src/Zernio/Model/GetLogFacets200ResponseFacets.cs
 src/Zernio/Model/GetLtvCohorts200Response.cs
 src/Zernio/Model/GetLtvCohorts200ResponseCohortsInner.cs
 src/Zernio/Model/GetLtvCohorts200ResponseCohortsInnerRevenue.cs
@@ -11353,6 +11514,7 @@ src/Zernio/Model/GetTikTokSmartPlusMaterialReport200ResponseRowsInner.cs
 src/Zernio/Model/GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics.cs
 src/Zernio/Model/GetTopupInvoice200Response.cs
 src/Zernio/Model/GetTopupReceipt200Response.cs
+src/Zernio/Model/GetTrackingSiteDnsSetup200Response.cs
 src/Zernio/Model/GetTrackingTag200Response.cs
 src/Zernio/Model/GetTrackingTagDiagnostics200Response.cs
 src/Zernio/Model/GetTrackingTagStats200Response.cs
@@ -11374,6 +11536,11 @@ src/Zernio/Model/GetVoiceCallEstimate200ResponseBreakdown.cs
 src/Zernio/Model/GetVoiceCallEstimate200ResponseRates.cs
 src/Zernio/Model/GetVoiceCallEstimate200ResponseTrunk.cs
 src/Zernio/Model/GetWebflowConnectUrl200Response.cs
+src/Zernio/Model/GetWebhookDeliveryStats200Response.cs
+src/Zernio/Model/GetWebhookDeliveryStats200ResponseStatsValue.cs
+src/Zernio/Model/GetWebhookLogFacets200Response.cs
+src/Zernio/Model/GetWebhookLogFacets200ResponseFacets.cs
+src/Zernio/Model/GetWebhookLogHistogram200Response.cs
 src/Zernio/Model/GetWebhookLogs200Response.cs
 src/Zernio/Model/GetWebhookLogs200ResponsePagination.cs
 src/Zernio/Model/GetWebhookSettings200Response.cs
@@ -11555,6 +11722,7 @@ src/Zernio/Model/HideAdComment200Response.cs
 src/Zernio/Model/HideAdCommentRequest.cs
 src/Zernio/Model/HideInboxComment200Response.cs
 src/Zernio/Model/HideInboxCommentRequest.cs
+src/Zernio/Model/HidePost200Response.cs
 src/Zernio/Model/HubSpotContactProperty.cs
 src/Zernio/Model/HubSpotContactPropertyOptionsInner.cs
 src/Zernio/Model/HubSpotQualifiedLeads.cs
@@ -11658,6 +11826,7 @@ src/Zernio/Model/InstagramVideoFallback.cs
 src/Zernio/Model/InstagramVideoFallbackPlatformError.cs
 src/Zernio/Model/InstallAutomationTemplate207Response.cs
 src/Zernio/Model/InstallAutomationTemplate400Response.cs
+src/Zernio/Model/InstallTrackingSiteWithTagManagerRequest.cs
 src/Zernio/Model/InstallTrackingTagOnStore200Response.cs
 src/Zernio/Model/InstallTrackingTagOnStore200ResponseInstall.cs
 src/Zernio/Model/InstallTrackingTagOnStore422Response.cs
@@ -11678,6 +11847,8 @@ src/Zernio/Model/LikeInboxComment200Response.cs
 src/Zernio/Model/LikeInboxCommentRequest.cs
 src/Zernio/Model/LikePost200Response.cs
 src/Zernio/Model/LikePostRequest.cs
+src/Zernio/Model/LinkTrackingSiteAdAccount201Response.cs
+src/Zernio/Model/LinkTrackingSiteAdAccountRequest.cs
 src/Zernio/Model/LinkWhatsAppCatalogRequest.cs
 src/Zernio/Model/LinkedInAdsPlatformData.cs
 src/Zernio/Model/LinkedInAdsPlatformDataCarousel.cs
@@ -11799,6 +11970,8 @@ src/Zernio/Model/ListAdsTikTokIdentities200Response.cs
 src/Zernio/Model/ListAdsTikTokIdentities200ResponseIdentitiesInner.cs
 src/Zernio/Model/ListAdvertisableApplications200Response.cs
 src/Zernio/Model/ListAdvertisableApplications200ResponseApplicationsInner.cs
+src/Zernio/Model/ListAiProviderKeys200Response.cs
+src/Zernio/Model/ListAiProviderKeys200ResponseProviders.cs
 src/Zernio/Model/ListApiKeys200Response.cs
 src/Zernio/Model/ListAutomationActions200Response.cs
 src/Zernio/Model/ListAutomationApprovals200Response.cs
@@ -12089,6 +12262,8 @@ src/Zernio/Model/ListSmsSenderIds200ResponseSenderIdsInner.cs
 src/Zernio/Model/ListSnapchatProfiles200Response.cs
 src/Zernio/Model/ListSnapchatProfiles200ResponsePublicProfilesInner.cs
 src/Zernio/Model/ListSupportAnswers200Response.cs
+src/Zernio/Model/ListTagManagerContainers200Response.cs
+src/Zernio/Model/ListTagManagerContainers200ResponseContainersInner.cs
 src/Zernio/Model/ListTikTokAdPixels200Response.cs
 src/Zernio/Model/ListTikTokAdPixels200ResponsePixelsInner.cs
 src/Zernio/Model/ListTikTokAdPixels200ResponsePixelsInnerEventDetailsInner.cs
@@ -12105,6 +12280,16 @@ src/Zernio/Model/ListTikTokSmartPlusReviews200ResponseListingError.cs
 src/Zernio/Model/ListTikTokSmartPlusReviews200ResponseReviewError.cs
 src/Zernio/Model/ListTopups200Response.cs
 src/Zernio/Model/ListTrackingLinks200Response.cs
+src/Zernio/Model/ListTrackingSiteAdAccounts200Response.cs
+src/Zernio/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInner.cs
+src/Zernio/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner.cs
+src/Zernio/Model/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerRulesInner.cs
+src/Zernio/Model/ListTrackingSiteAdClicks200Response.cs
+src/Zernio/Model/ListTrackingSiteAdClicks200ResponseAdClicksInner.cs
+src/Zernio/Model/ListTrackingSiteRecentHits200Response.cs
+src/Zernio/Model/ListTrackingSiteRecentHits200ResponseHitsInner.cs
+src/Zernio/Model/ListTrackingSiteSeenEvents200Response.cs
+src/Zernio/Model/ListTrackingSiteSeenEvents200ResponseEventsInner.cs
 src/Zernio/Model/ListTrackingSites200Response.cs
 src/Zernio/Model/ListTrackingSites200ResponsePagination.cs
 src/Zernio/Model/ListTrackingTagEvents200Response.cs
@@ -12157,6 +12342,7 @@ src/Zernio/Model/ListWorkflows200ResponseWorkflowsInner.cs
 src/Zernio/Model/ListWorkspaces200Response.cs
 src/Zernio/Model/ListWorkspaces200ResponsePagination.cs
 src/Zernio/Model/ListedAccount.cs
+src/Zernio/Model/LogHistogramBucket.cs
 src/Zernio/Model/LookupSmsNumber200Response.cs
 src/Zernio/Model/ManagedAdAccount.cs
 src/Zernio/Model/ManagedAdAccountState.cs
@@ -12249,6 +12435,7 @@ src/Zernio/Model/MoveCampaignParticipantRequest.cs
 src/Zernio/Model/MoveWhatsAppNumberToProfile200Response.cs
 src/Zernio/Model/MoveWhatsAppNumberToProfileRequest.cs
 src/Zernio/Model/NameOrGoal.cs
+src/Zernio/Model/NotSupported.cs
 src/Zernio/Model/OAuthApp.cs
 src/Zernio/Model/OAuthAppSetup.cs
 src/Zernio/Model/OAuthAppSetupScopeAreasInner.cs
@@ -12775,6 +12962,8 @@ src/Zernio/Model/SendRcsMessage200Response.cs
 src/Zernio/Model/SendRcsMessageRequest.cs
 src/Zernio/Model/SendSms200Response.cs
 src/Zernio/Model/SendSmsRequest.cs
+src/Zernio/Model/SendTrackingSiteInstallEmail200Response.cs
+src/Zernio/Model/SendTrackingSiteInstallEmailRequest.cs
 src/Zernio/Model/SendTypingIndicatorRequest.cs
 src/Zernio/Model/SendWhatsAppConversion200Response.cs
 src/Zernio/Model/SendWhatsAppConversion200ResponseFailuresInner.cs
@@ -12786,6 +12975,8 @@ src/Zernio/Model/SendWhatsAppFlowMessageRequestHeader.cs
 src/Zernio/Model/SequenceAutomationDefinition.cs
 src/Zernio/Model/SequenceAutomationDefinitionLimits.cs
 src/Zernio/Model/SequenceAutomationDefinitionTrigger.cs
+src/Zernio/Model/SetAiProviderKey200Response.cs
+src/Zernio/Model/SetAiProviderKeyRequest.cs
 src/Zernio/Model/SetBusinessAgentConnectorCredentialsRequest.cs
 src/Zernio/Model/SetBusinessAgentConnectorCredentialsRequestOneOf.cs
 src/Zernio/Model/SetBusinessAgentConnectorCredentialsRequestOneOf1.cs
@@ -12825,7 +13016,6 @@ src/Zernio/Model/SetPartnershipBoostAccessRequest.cs
 src/Zernio/Model/SetPostCommentsEnabledRequest.cs
 src/Zernio/Model/SetPostCommentsEnabledResponse.cs
 src/Zernio/Model/SetRedditPostFlairRequest.cs
-src/Zernio/Model/SetTagNewAds200Response.cs
 src/Zernio/Model/SetTagNewAdsRequest.cs
 src/Zernio/Model/SetTelegramCommandsRequest.cs
 src/Zernio/Model/SetTelegramCommandsRequestCommandsInner.cs
@@ -12915,6 +13105,7 @@ src/Zernio/Model/SupportRun.cs
 src/Zernio/Model/SupportRunDiagnosis.cs
 src/Zernio/Model/SupportRunSupportTicket.cs
 src/Zernio/Model/SupportRunUsage.cs
+src/Zernio/Model/Supported.cs
 src/Zernio/Model/SyncExternalPosts200Response.cs
 src/Zernio/Model/SyncExternalPosts200ResponseSynced.cs
 src/Zernio/Model/SyncExternalPostsRequest.cs
@@ -13083,7 +13274,11 @@ src/Zernio/Model/UpdateAdTrackingTags200Response.cs
 src/Zernio/Model/UpdateAdTrackingTagsRequest.cs
 src/Zernio/Model/UpdateAdTrackingTagsRequestCreative.cs
 src/Zernio/Model/UpdateAdTrackingTagsRequestUrlTagsInner.cs
+src/Zernio/Model/UpdateAiProviderFallback200Response.cs
+src/Zernio/Model/UpdateAiProviderFallbackRequest.cs
 src/Zernio/Model/UpdateAutoRechargeRequest.cs
+src/Zernio/Model/UpdateAutoUpgrade200Response.cs
+src/Zernio/Model/UpdateAutoUpgradeRequest.cs
 src/Zernio/Model/UpdateAutomationAdAccountControlsRequest.cs
 src/Zernio/Model/UpdateAutomationControlsRequest.cs
 src/Zernio/Model/UpdateAutomationRequest.cs

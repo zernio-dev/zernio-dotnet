@@ -1218,7 +1218,7 @@ catch (ApiException e)
 
 <a id="settagnewads"></a>
 # **SetTagNewAds**
-> SetTagNewAds200Response SetTagNewAds (SetTagNewAdsRequest setTagNewAdsRequest)
+> GetCommentLinkTracking200Response SetTagNewAds (SetTagNewAdsRequest setTagNewAdsRequest)
 
 Turn Tag new ads on or off
 
@@ -1253,7 +1253,7 @@ namespace Example
             try
             {
                 // Turn Tag new ads on or off
-                SetTagNewAds200Response result = apiInstance.SetTagNewAds(setTagNewAdsRequest);
+                GetCommentLinkTracking200Response result = apiInstance.SetTagNewAds(setTagNewAdsRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1274,7 +1274,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Turn Tag new ads on or off
-    ApiResponse<SetTagNewAds200Response> response = apiInstance.SetTagNewAdsWithHttpInfo(setTagNewAdsRequest);
+    ApiResponse<GetCommentLinkTracking200Response> response = apiInstance.SetTagNewAdsWithHttpInfo(setTagNewAdsRequest);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1295,7 +1295,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**SetTagNewAds200Response**](SetTagNewAds200Response.md)
+[**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md)
 
 ### Authorization
 

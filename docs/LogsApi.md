@@ -4,7 +4,369 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**ExportLogs**](LogsApi.md#exportlogs) | **GET** /v1/logs/export | Export activity logs |
+| [**GetLogFacets**](LogsApi.md#getlogfacets) | **GET** /v1/logs/facets | Count activity logs by field value |
+| [**GetLogHistogram**](LogsApi.md#getloghistogram) | **GET** /v1/logs/histogram | Count activity logs over time |
 | [**ListLogs**](LogsApi.md#listlogs) | **GET** /v1/logs | List activity logs |
+
+<a id="exportlogs"></a>
+# **ExportLogs**
+> string ExportLogs (string? format = null, string? type = null, string? status = null, string? platform = null, string? search = null, int? days = null, DateTime? from = null, DateTime? to = null, string? route = null, string? error = null, string? accountId = null, string? statusCode = null, string? apiKeyId = null, bool? includeReadReceipts = null)
+
+Export activity logs
+
+Downloads the logs matching the filters as one file, up to 5,000 rows, newest first. `format` picks NDJSON (one JSON log per line, the default), CSV or a JSON array. The response carries `Content-Disposition: attachment` with a `logs-<timestamp>.<ext>` filename.  Rows have the fields of `GET /v1/logs` items. CSV columns are the fields that hold a value in at least one row; object values are written as JSON.  Filters take the values of `GET /v1/logs`. `type`, `status` and `platform` also take a comma-separated list, and a value prefixed with `!` excludes it (`!messaging`). A restricted API key only exports the log types its resource groups allow.  Unknown query parameters are rejected with 400. Legacy aliases remain accepted: `account_id`, `status_code`, `api_key_id` and `include_read_receipts`. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class ExportLogsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new LogsApi(httpClient, config, httpClientHandler);
+            var format = "ndjson";  // string? | File format (optional)  (default to ndjson)
+            var type = "\"all\"";  // string? | Log category, as on `GET /v1/logs`. `all` exports every category. (optional)  (default to "all")
+            var status = "status_example";  // string? | Filter by status (optional) 
+            var platform = "platform_example";  // string? | Filter by platform (optional) 
+            var search = "search_example";  // string? | Free-text search across log fields (optional) 
+            var days = 7;  // int? | Number of days to look back (max 90) (optional)  (default to 7)
+            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Precise start instant (ISO 8601); narrows within the day range (optional) 
+            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Precise end instant (ISO 8601) (optional) 
+            var route = "route_example";  // string? | Filter API request logs by route pattern (e.g. /v1/posts/{postId}) (optional) 
+            var error = "error_example";  // string? | Filter failed logs by error message (optional) 
+            var accountId = "accountId_example";  // string? | Filter by connected account ID (optional) 
+            var statusCode = "statusCode_example";  // string? | Filter by exact HTTP status code (api_request logs) (optional) 
+            var apiKeyId = "apiKeyId_example";  // string? | Filter by the API key that made the request (api_request logs) (optional) 
+            var includeReadReceipts = false;  // bool? | Include message.read / message.delivered events (hidden by default for messaging logs) (optional)  (default to false)
+
+            try
+            {
+                // Export activity logs
+                string result = apiInstance.ExportLogs(format, type, status, platform, search, days, from, to, route, error, accountId, statusCode, apiKeyId, includeReadReceipts);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling LogsApi.ExportLogs: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ExportLogsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Export activity logs
+    ApiResponse<string> response = apiInstance.ExportLogsWithHttpInfo(format, type, status, platform, search, days, from, to, route, error, accountId, statusCode, apiKeyId, includeReadReceipts);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling LogsApi.ExportLogsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **format** | **string?** | File format | [optional] [default to ndjson] |
+| **type** | **string?** | Log category, as on &#x60;GET /v1/logs&#x60;. &#x60;all&#x60; exports every category. | [optional] [default to &quot;all&quot;] |
+| **status** | **string?** | Filter by status | [optional]  |
+| **platform** | **string?** | Filter by platform | [optional]  |
+| **search** | **string?** | Free-text search across log fields | [optional]  |
+| **days** | **int?** | Number of days to look back (max 90) | [optional] [default to 7] |
+| **from** | **DateTime?** | Precise start instant (ISO 8601); narrows within the day range | [optional]  |
+| **to** | **DateTime?** | Precise end instant (ISO 8601) | [optional]  |
+| **route** | **string?** | Filter API request logs by route pattern (e.g. /v1/posts/{postId}) | [optional]  |
+| **error** | **string?** | Filter failed logs by error message | [optional]  |
+| **accountId** | **string?** | Filter by connected account ID | [optional]  |
+| **statusCode** | **string?** | Filter by exact HTTP status code (api_request logs) | [optional]  |
+| **apiKeyId** | **string?** | Filter by the API key that made the request (api_request logs) | [optional]  |
+| **includeReadReceipts** | **bool?** | Include message.read / message.delivered events (hidden by default for messaging logs) | [optional] [default to false] |
+
+### Return type
+
+**string**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/x-ndjson, text/csv, application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The log file, with &#x60;Content-Disposition&#x60; set to an attachment. |  * Content-Disposition - attachment; filename&#x3D;\&quot;logs-&lt;timestamp&gt;.&lt;ndjson|csv|json&gt;\&quot; <br>  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getlogfacets"></a>
+# **GetLogFacets**
+> GetLogFacets200Response GetLogFacets (int? days = null, DateTime? from = null, string? search = null, bool? includeReadReceipts = null)
+
+Count activity logs by field value
+
+Counts the logs of the last `days` days per value of each filter of `GET /v1/logs` (status, type, platform, route, account, error, status code, API key), across every log type, with readable names for the accounts and API keys counted. Use the values to build `GET /v1/logs` filters.  Route, account, error and API key list the most frequent values only; their `*Total` field says how many distinct values the window holds. A restricted API key only counts the log types its resource groups allow.  Unknown query parameters are rejected with 400. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetLogFacetsExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new LogsApi(httpClient, config, httpClientHandler);
+            var days = 7;  // int? | Number of days to look back (max 90) (optional)  (default to 7)
+            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Precise start instant (ISO 8601); narrows within the day range (optional) 
+            var search = "search_example";  // string? | Free-text search across log fields (optional) 
+            var includeReadReceipts = false;  // bool? | Include message.read / message.delivered events (hidden by default for messaging logs) (optional)  (default to false)
+
+            try
+            {
+                // Count activity logs by field value
+                GetLogFacets200Response result = apiInstance.GetLogFacets(days, from, search, includeReadReceipts);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling LogsApi.GetLogFacets: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetLogFacetsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Count activity logs by field value
+    ApiResponse<GetLogFacets200Response> response = apiInstance.GetLogFacetsWithHttpInfo(days, from, search, includeReadReceipts);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling LogsApi.GetLogFacetsWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **days** | **int?** | Number of days to look back (max 90) | [optional] [default to 7] |
+| **from** | **DateTime?** | Precise start instant (ISO 8601); narrows within the day range | [optional]  |
+| **search** | **string?** | Free-text search across log fields | [optional]  |
+| **includeReadReceipts** | **bool?** | Include message.read / message.delivered events (hidden by default for messaging logs) | [optional] [default to false] |
+
+### Return type
+
+[**GetLogFacets200Response**](GetLogFacets200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Log counts per field value |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="getloghistogram"></a>
+# **GetLogHistogram**
+> GetWebhookLogHistogram200Response GetLogHistogram (string? type = null, string? status = null, string? platform = null, int? days = null, int? bucketSeconds = null, DateTime? from = null, DateTime? to = null, string? route = null, string? error = null, string? accountId = null, string? statusCode = null, string? apiKeyId = null, bool? includeReadReceipts = null)
+
+Count activity logs over time
+
+The logs matching the filters in time buckets of `bucketSeconds`, oldest first, with how many failed.  Filters take the values of `GET /v1/logs`; `type`, `status` and `platform` also take a comma-separated list, and a value prefixed with `!` excludes it. A restricted API key only counts the log types its resource groups allow.  Unknown query parameters are rejected with 400. Legacy aliases remain accepted: `account_id`, `status_code`, `api_key_id`, `include_read_receipts` and `bucket_seconds`. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class GetLogHistogramExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new LogsApi(httpClient, config, httpClientHandler);
+            var type = "\"all\"";  // string? | Log category, as on `GET /v1/logs`. `all` counts every category. (optional)  (default to "all")
+            var status = "status_example";  // string? | Filter by status (optional) 
+            var platform = "platform_example";  // string? | Filter by platform (optional) 
+            var days = 7;  // int? | Number of days to look back (max 90) (optional)  (default to 7)
+            var bucketSeconds = 3600;  // int? | Bucket width in seconds (minimum 60; 3600 is hourly) (optional)  (default to 3600)
+            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Precise start instant (ISO 8601); narrows within the day range (optional) 
+            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Precise end instant (ISO 8601) (optional) 
+            var route = "route_example";  // string? | Filter API request logs by route pattern (e.g. /v1/posts/{postId}) (optional) 
+            var error = "error_example";  // string? | Filter failed logs by error message (optional) 
+            var accountId = "accountId_example";  // string? | Filter by connected account ID (optional) 
+            var statusCode = "statusCode_example";  // string? | Filter by exact HTTP status code (api_request logs) (optional) 
+            var apiKeyId = "apiKeyId_example";  // string? | Filter by the API key that made the request (api_request logs) (optional) 
+            var includeReadReceipts = false;  // bool? | Include message.read / message.delivered events (hidden by default for messaging logs) (optional)  (default to false)
+
+            try
+            {
+                // Count activity logs over time
+                GetWebhookLogHistogram200Response result = apiInstance.GetLogHistogram(type, status, platform, days, bucketSeconds, from, to, route, error, accountId, statusCode, apiKeyId, includeReadReceipts);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling LogsApi.GetLogHistogram: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetLogHistogramWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Count activity logs over time
+    ApiResponse<GetWebhookLogHistogram200Response> response = apiInstance.GetLogHistogramWithHttpInfo(type, status, platform, days, bucketSeconds, from, to, route, error, accountId, statusCode, apiKeyId, includeReadReceipts);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling LogsApi.GetLogHistogramWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **type** | **string?** | Log category, as on &#x60;GET /v1/logs&#x60;. &#x60;all&#x60; counts every category. | [optional] [default to &quot;all&quot;] |
+| **status** | **string?** | Filter by status | [optional]  |
+| **platform** | **string?** | Filter by platform | [optional]  |
+| **days** | **int?** | Number of days to look back (max 90) | [optional] [default to 7] |
+| **bucketSeconds** | **int?** | Bucket width in seconds (minimum 60; 3600 is hourly) | [optional] [default to 3600] |
+| **from** | **DateTime?** | Precise start instant (ISO 8601); narrows within the day range | [optional]  |
+| **to** | **DateTime?** | Precise end instant (ISO 8601) | [optional]  |
+| **route** | **string?** | Filter API request logs by route pattern (e.g. /v1/posts/{postId}) | [optional]  |
+| **error** | **string?** | Filter failed logs by error message | [optional]  |
+| **accountId** | **string?** | Filter by connected account ID | [optional]  |
+| **statusCode** | **string?** | Filter by exact HTTP status code (api_request logs) | [optional]  |
+| **apiKeyId** | **string?** | Filter by the API key that made the request (api_request logs) | [optional]  |
+| **includeReadReceipts** | **bool?** | Include message.read / message.delivered events (hidden by default for messaging logs) | [optional] [default to false] |
+
+### Return type
+
+[**GetWebhookLogHistogram200Response**](GetWebhookLogHistogram200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Log counts per bucket |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="listlogs"></a>
 # **ListLogs**

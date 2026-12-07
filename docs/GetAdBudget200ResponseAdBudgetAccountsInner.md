@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **MonthlyCapCents** | **int?** | Your own monthly cap on the account, in cents. Null when none. | 
 **SpendMonthCents** | **int** | The account&#39;s media spend charged this calendar month (UTC), in cents. | 
 **ResumedAt** | **DateTime?** | When Zernio last switched the account&#39;s campaigns back on after a pause. | 
+**DailyBudgetLimit** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md) |  | [optional] 
 **CreatedAt** | **DateTime** | When the account was asked for. | 
 **Conversions** | [**ManagedConversions**](ManagedConversions.md) |  | 
 **Transition** | **string** | Zernio is switching the account back on (&#x60;switching_on&#x60;: paused for the balance, now above &#x60;resumesAboveCents&#x60;) or off (&#x60;switching_off&#x60;: the balance is at or under &#x60;runsAboveCents&#x60;). Set until the network confirms, a minute at most; read the budget again until it is null. | 
