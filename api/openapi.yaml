@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.75411
+  version: 1.20261207.81202
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -249519,8 +249519,8 @@ components:
         \ your own for the balance, the daily totals in cents. Null while they run\
         \ at your amounts."
       example:
-        requestedCents: 4
-        appliedCents: 1
+        requestedCents: 5
+        appliedCents: 4
       properties:
         appliedCents:
           description: "Daily budgets running on Google now, summed."
@@ -249613,11 +249613,11 @@ components:
         reason: reason
         conversions: ""
         dailyBudgetLimit:
-          requestedCents: 4
-          appliedCents: 1
-        spendMonthCents: 7
+          requestedCents: 5
+          appliedCents: 4
+        spendMonthCents: 1
         platform: metaads
-        monthlyCapCents: 6
+        monthlyCapCents: 7
         createdAt: 2000-01-23T04:56:07.000+00:00
         waitingFor: enrollment
         id: id
@@ -249648,6 +249648,7 @@ components:
         feeTodayCents: 3
         creditCents: 5
         runwayDays: 7
+        firstAdRunsAboveCents: 6
         spendMonthCents: 2
         spendTodayCents: 9
         enrollment:
@@ -249668,11 +249669,11 @@ components:
           reason: reason
           conversions: ""
           dailyBudgetLimit:
-            requestedCents: 4
-            appliedCents: 1
-          spendMonthCents: 7
+            requestedCents: 5
+            appliedCents: 4
+          spendMonthCents: 1
           platform: metaads
-          monthlyCapCents: 6
+          monthlyCapCents: 7
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           id: id
@@ -249698,11 +249699,11 @@ components:
           reason: reason
           conversions: ""
           dailyBudgetLimit:
-            requestedCents: 4
-            appliedCents: 1
-          spendMonthCents: 7
+            requestedCents: 5
+            appliedCents: 4
+          spendMonthCents: 1
           platform: metaads
-          monthlyCapCents: 6
+          monthlyCapCents: 7
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           id: id
@@ -249823,6 +249824,11 @@ components:
             \ does not size budgets."
           nullable: true
           type: integer
+        firstAdRunsAboveCents:
+          description: "Google, before any campaign has a budget: the balance, in\
+            \ cents, above which a first $1/day ad runs. Null otherwise."
+          nullable: true
+          type: integer
         enrollment:
           $ref: "#/components/schemas/getAdBudget_200_response_adBudget_enrollment"
         accounts:
@@ -249856,6 +249862,7 @@ components:
           feeTodayCents: 3
           creditCents: 5
           runwayDays: 7
+          firstAdRunsAboveCents: 6
           spendMonthCents: 2
           spendTodayCents: 9
           enrollment:
@@ -249876,11 +249883,11 @@ components:
             reason: reason
             conversions: ""
             dailyBudgetLimit:
-              requestedCents: 4
-              appliedCents: 1
-            spendMonthCents: 7
+              requestedCents: 5
+              appliedCents: 4
+            spendMonthCents: 1
             platform: metaads
-            monthlyCapCents: 6
+            monthlyCapCents: 7
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             id: id
@@ -249906,11 +249913,11 @@ components:
             reason: reason
             conversions: ""
             dailyBudgetLimit:
-              requestedCents: 4
-              appliedCents: 1
-            spendMonthCents: 7
+              requestedCents: 5
+              appliedCents: 4
+            spendMonthCents: 1
             platform: metaads
-            monthlyCapCents: 6
+            monthlyCapCents: 7
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             id: id
