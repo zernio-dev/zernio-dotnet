@@ -9,30 +9,25 @@ namespace Zernio.V2.Tests
 {
     public sealed class RecordingHandler : HttpMessageHandler
     {
-        private readonly HttpStatusCode _status;
-        private readonly string _body;
-        private readonly string _requestId;
+        public HttpStatusCode Status { get; init; } = HttpStatusCode.OK;
 
-        public RecordingHandler(HttpStatusCode status, string body, string requestId = null)
-        {
-            _status = status;
-            _body = body;
-            _requestId = requestId;
-        }
+        public string Body { get; init; } = "{}";
+
+        public string RequestId { get; init; }
 
         public List<HttpRequestMessage> Requests { get; } = new List<HttpRequestMessage>();
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Requests.Add(request);
-            var response = new HttpResponseMessage(_status)
+            var response = new HttpResponseMessage(Status)
             {
                 RequestMessage = request,
-                Content = new StringContent(_body, Encoding.UTF8, "application/json"),
+                Content = new StringContent(Body, Encoding.UTF8, "application/json"),
             };
-            if (_requestId != null)
+            if (RequestId != null)
             {
-                response.Headers.Add("x-request-id", _requestId);
+                response.Headers.Add("x-request-id", RequestId);
             }
             return Task.FromResult(response);
         }

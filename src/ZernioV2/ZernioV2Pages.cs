@@ -8,18 +8,17 @@ namespace Zernio.V2
 {
     public sealed class ZernioV2CursorPage<T>
     {
-        public ZernioV2CursorPage(IEnumerable<T> items, string nextCursor, bool hasMore)
+        private readonly IEnumerable<T> _items = Array.Empty<T>();
+
+        public IEnumerable<T> Items
         {
-            Items = items ?? Array.Empty<T>();
-            NextCursor = nextCursor;
-            HasMore = hasMore;
+            get => _items;
+            init => _items = value ?? Array.Empty<T>();
         }
 
-        public IEnumerable<T> Items { get; }
+        public string NextCursor { get; init; }
 
-        public string NextCursor { get; }
-
-        public bool HasMore { get; }
+        public bool HasMore { get; init; }
     }
 
     public static class ZernioV2Pages

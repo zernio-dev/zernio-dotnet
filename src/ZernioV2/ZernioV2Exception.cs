@@ -12,24 +12,17 @@ namespace Zernio.V2
 {
     public sealed class ZernioV2ErrorIssue
     {
-        public ZernioV2ErrorIssue(string path, string code, string message)
-        {
-            Path = path;
-            Code = code;
-            Message = message;
-        }
+        public string Path { get; init; }
 
-        public string Path { get; }
+        public string Code { get; init; }
 
-        public string Code { get; }
-
-        public string Message { get; }
+        public string Message { get; init; }
     }
 
     public sealed class ZernioV2Exception : ApiException
     {
-        private ZernioV2Exception(ZernioV2ErrorFields fields, string responseBody, Multimap<string, string> headers)
-            : base(fields.Status, fields.Message, responseBody, headers)
+        private ZernioV2Exception(ZernioV2ErrorFields fields, ZernioV2ErrorResponse response)
+            : base(fields.Status, fields.Message, response.Body, response.Headers ?? new Multimap<string, string>())
         {
             Code = fields.Code;
             Type = fields.Type;
@@ -71,8 +64,7 @@ namespace Zernio.V2
         public static ZernioV2Exception FromResponse(ZernioV2ErrorResponse response)
         {
             if (response == null) throw new ArgumentNullException(nameof(response));
-            var fields = ZernioV2ErrorFields.Parse(response);
-            return new ZernioV2Exception(fields, response.Body, response.Headers ?? new Multimap<string, string>());
+            return new ZernioV2Exception(ZernioV2ErrorFields.Parse(response), response);
         }
 
         public static ZernioV2Exception FromApiException(ApiException exception)
@@ -233,7 +225,12 @@ namespace Zernio.V2
         {
             if (!(token is JArray array)) return Array.Empty<ZernioV2ErrorIssue>();
             return array.OfType<JObject>()
-                .Select(issue => new ZernioV2ErrorIssue(StringOf(issue["path"]), StringOf(issue["code"]), StringOf(issue["message"])))
+                .Select(issue => new ZernioV2ErrorIssue
+                {
+                    Path = StringOf(issue["path"]),
+                    Code = StringOf(issue["code"]),
+                    Message = StringOf(issue["message"]),
+                })
                 .ToList();
         }
     }

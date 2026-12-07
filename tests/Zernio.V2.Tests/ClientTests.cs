@@ -17,7 +17,7 @@ namespace Zernio.V2.Tests
         [Fact]
         public void DefaultsToTheProductionV2BaseUrlAndSixtySeconds()
         {
-            using var client = ClientOver(new RecordingHandler(HttpStatusCode.OK, "{}"));
+            using var client = ClientOver(new RecordingHandler { Status = HttpStatusCode.OK });
 
             Assert.Equal("https://api.zernio.com/v2", client.Configuration.BasePath);
             Assert.Equal(TimeSpan.FromSeconds(60), client.Configuration.Timeout);
@@ -26,7 +26,7 @@ namespace Zernio.V2.Tests
         [Fact]
         public async Task ListCallsSendTheBearerKeyAndUserAgentToTheV2BaseUrl()
         {
-            var recorder = new RecordingHandler(HttpStatusCode.OK, "{\"data\":[],\"pagination\":{\"nextCursor\":null,\"hasMore\":false}}");
+            var recorder = new RecordingHandler { Body = "{\"data\":[],\"pagination\":{\"nextCursor\":null,\"hasMore\":false}}" };
             using var client = ClientOver(recorder);
 
             var page = await client.Accounts.ListAccountsAsync(limit: 2);
@@ -42,8 +42,11 @@ namespace Zernio.V2.Tests
         [Fact]
         public async Task GeneratedWriteCallsGetAnIdempotencyKeyAndTypedErrors()
         {
-            var recorder = new RecordingHandler(HttpStatusCode.Conflict,
-                "{\"error\":{\"code\":\"duplicate_content\",\"type\":\"conflict_error\",\"message\":\"Same content\",\"requestId\":\"req_body\"}}");
+            var recorder = new RecordingHandler
+            {
+                Status = HttpStatusCode.Conflict,
+                Body = "{\"error\":{\"code\":\"duplicate_content\",\"type\":\"conflict_error\",\"message\":\"Same content\",\"requestId\":\"req_body\"}}",
+            };
             using var client = ClientOver(recorder);
 
             var failure = await Assert.ThrowsAsync<ZernioV2Exception>(() =>

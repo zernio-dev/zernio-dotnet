@@ -13,8 +13,8 @@ namespace Zernio.V2.Tests
             var sentCursors = new List<string>();
             var pages = new Dictionary<string, ZernioV2CursorPage<int>>
             {
-                [""] = new ZernioV2CursorPage<int>(new[] { 1, 2 }, "c1", true),
-                ["c1"] = new ZernioV2CursorPage<int>(new[] { 3 }, "c2", false),
+                [""] = new ZernioV2CursorPage<int> { Items = new[] { 1, 2 }, NextCursor = "c1", HasMore = true },
+                ["c1"] = new ZernioV2CursorPage<int> { Items = new[] { 3 }, NextCursor = "c2", HasMore = false },
             };
 
             var items = new List<int>();
@@ -35,7 +35,7 @@ namespace Zernio.V2.Tests
         public async Task StopsWhenTheApiRepeatsACursor()
         {
             var walk = ZernioV2Pages.EachAsync<int>((cursor, _) =>
-                Task.FromResult(new ZernioV2CursorPage<int>(new[] { 1 }, "same", true)));
+                Task.FromResult(new ZernioV2CursorPage<int> { Items = new[] { 1 }, NextCursor = "same", HasMore = true }));
 
             await Assert.ThrowsAsync<InvalidOperationException>(async () =>
             {

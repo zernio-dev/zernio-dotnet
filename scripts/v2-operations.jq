@@ -15,5 +15,5 @@ def cursor_location:
     }
 ]
 | sort_by(.path, .method)
-| map("            new ZernioV2Operation(\(.method | tojson), \(.path | tojson), \(.idempotencyRequired), ZernioV2CursorLocation.\(.cursor)),")
+| map("            new ZernioV2Operation { Method = \(.method | tojson), PathTemplate = \(.path | tojson), IdempotencyRequired = \(.idempotencyRequired), Cursor = ZernioV2CursorLocation.\(.cursor) },")
 | "namespace Zernio.V2\n{\n    public static partial class ZernioV2Operations\n    {\n        internal static readonly ZernioV2Operation[] All =\n        {\n" + join("\n") + "\n        };\n    }\n}\n"

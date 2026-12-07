@@ -11,24 +11,17 @@ namespace Zernio.V2
 
     public sealed class ZernioV2Operation
     {
-        public ZernioV2Operation(string method, string pathTemplate, bool idempotencyRequired, ZernioV2CursorLocation cursor)
-        {
-            Method = method;
-            PathTemplate = pathTemplate;
-            IdempotencyRequired = idempotencyRequired;
-            Cursor = cursor;
-            Segments = Split(pathTemplate);
-        }
+        private string[] _segments;
 
-        public string Method { get; }
+        public string Method { get; init; }
 
-        public string PathTemplate { get; }
+        public string PathTemplate { get; init; }
 
-        public bool IdempotencyRequired { get; }
+        public bool IdempotencyRequired { get; init; }
 
-        public ZernioV2CursorLocation Cursor { get; }
+        public ZernioV2CursorLocation Cursor { get; init; }
 
-        internal string[] Segments { get; }
+        internal string[] Segments => _segments ??= Split(PathTemplate);
 
         internal static string[] Split(string path)
         {

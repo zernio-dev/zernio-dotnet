@@ -28,7 +28,7 @@ if (page.Pagination.HasMore)
 await foreach (var account in ZernioV2Pages.EachAsync<Account>(async (cursor, token) =>
 {
     var next = await zernio.Accounts.ListAccountsAsync(limit: 50, cursor: cursor, cancellationToken: token);
-    return new ZernioV2CursorPage<Account>(next.Data, next.Pagination.NextCursor, next.Pagination.HasMore);
+    return new ZernioV2CursorPage<Account> { Items = next.Data, NextCursor = next.Pagination.NextCursor, HasMore = next.Pagination.HasMore };
 }))
 {
     Console.WriteLine(account.Id);
@@ -55,6 +55,8 @@ catch (ZernioV2Exception error)
     Console.WriteLine($"requestId={error.RequestId} retryable={error.Retryable} docs={error.DocUrl}");
 }
 ```
+
+Do not set `Zernio.V2.Client.RetryConfiguration` with the v2 client: the generated retry policy resends the same request message, which `HttpClient` refuses, and retries with backoff will come from the SDK in a later release.
 
 If you build a generated `Zernio.V2.Api.*Api` class yourself instead of using `ZernioV2Client`, catch `ApiException` and call `ZernioV2Exception.FromApiException(exception)` to read the same fields.
 

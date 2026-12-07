@@ -60,12 +60,16 @@ jobs:
           curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi.yaml https://zernio.com/openapi.json
           echo "Fetched OpenAPI spec"
 
-      # Two spec shapes the csharp generator renders as code that does not compile:
+      # Spec shapes the csharp generator renders as code that does not compile
+      # (scripts/generate-v2.sh applies the same file to the v2 spec):
       # - an anyOf member that $refs a map-only schema (PostMetricRow.breakdowns ->
       #   PostMetricBreakdown) becomes Dictionary<decimal>; inlining the ref restores
       #   Dictionary<string, decimal>.
       # - a pattern on a format: date/date-time string is applied as a Regex to the
       #   DateOnly/DateTime property; the typed property already enforces the format.
+      # - a union of strings with a date/date-time member becomes GetDateTime?();
+      #   it is collapsed to a plain string.
+      # - a boolean const becomes enum { True = true }; the const is dropped.
       - name: Normalize spec for the csharp generator
         run: |
           jq -f scripts/normalize-spec.jq openapi.yaml > openapi.normalized.json
@@ -157,9 +161,6 @@ jobs:
 
       - name: Run tests
         run: dotnet test -c Release
-
-      - name: Run v2 tests
-        run: dotnet test tests/Zernio.V2.Tests -c Release
 
       - name: Check for changes
         id: changes
