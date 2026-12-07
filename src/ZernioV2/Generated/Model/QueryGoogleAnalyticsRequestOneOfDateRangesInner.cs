@@ -43,10 +43,10 @@ namespace Zernio.V2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="QueryGoogleAnalyticsRequestOneOfDateRangesInner" /> class.
         /// </summary>
-        /// <param name="startDate">startDate (required).</param>
-        /// <param name="endDate">endDate (required).</param>
+        /// <param name="startDate">First day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo. (required).</param>
+        /// <param name="endDate">Last day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo. (required).</param>
         /// <param name="name">name.</param>
-        public QueryGoogleAnalyticsRequestOneOfDateRangesInner(QueryGoogleAnalyticsRequestOneOfDateRangesInnerStartDate startDate = default, QueryGoogleAnalyticsRequestOneOfDateRangesInnerStartDate endDate = default, string name = default)
+        public QueryGoogleAnalyticsRequestOneOfDateRangesInner(string startDate = default, string endDate = default, string name = default)
         {
             // to ensure "startDate" is required (not null)
             if (startDate == null)
@@ -65,16 +65,18 @@ namespace Zernio.V2.Model
         }
 
         /// <summary>
-        /// Gets or Sets StartDate
+        /// First day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo.
         /// </summary>
+        /// <value>First day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo.</value>
         [DataMember(Name = "startDate", IsRequired = true, EmitDefaultValue = true)]
-        public QueryGoogleAnalyticsRequestOneOfDateRangesInnerStartDate StartDate { get; set; }
+        public string StartDate { get; set; }
 
         /// <summary>
-        /// Gets or Sets EndDate
+        /// Last day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo.
         /// </summary>
+        /// <value>Last day, inclusive: YYYY-MM-DD, today, yesterday or NdaysAgo.</value>
         [DataMember(Name = "endDate", IsRequired = true, EmitDefaultValue = true)]
-        public QueryGoogleAnalyticsRequestOneOfDateRangesInnerStartDate EndDate { get; set; }
+        public string EndDate { get; set; }
 
         /// <summary>
         /// Gets or Sets Name

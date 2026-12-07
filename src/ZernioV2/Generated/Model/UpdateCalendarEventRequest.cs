@@ -147,7 +147,7 @@ namespace Zernio.V2.Model
         /// <param name="notifyParticipants">notifyParticipants.</param>
         /// <param name="accountId">accountId (required).</param>
         /// <param name="calendarId">calendarId.</param>
-        public UpdateCalendarEventRequest(string title = default, string description = default, string location = default, CreateCalendarEventRequestEnd start = default, CreateCalendarEventRequestEnd end = default, bool allDay = default, string timezone = default, List<UpdateCalendarEventRequestParticipantsInner> participants = default, List<string> recurrence = default, UpdateCalendarEventRequestReminders reminders = default, ConferencingEnum? conferencing = default, bool busy = default, VisibilityEnum? visibility = default, Dictionary<string, string> metadata = default, NotifyParticipantsEnum? notifyParticipants = default, string accountId = default, string calendarId = default)
+        public UpdateCalendarEventRequest(string title = default, string description = default, string location = default, string start = default, string end = default, bool allDay = default, string timezone = default, List<UpdateCalendarEventRequestParticipantsInner> participants = default, List<string> recurrence = default, UpdateCalendarEventRequestReminders reminders = default, ConferencingEnum? conferencing = default, bool busy = default, VisibilityEnum? visibility = default, Dictionary<string, string> metadata = default, NotifyParticipantsEnum? notifyParticipants = default, string accountId = default, string calendarId = default)
         {
             // to ensure "accountId" is required (not null)
             if (accountId == null)
@@ -196,13 +196,13 @@ namespace Zernio.V2.Model
         /// Gets or Sets Start
         /// </summary>
         [DataMember(Name = "start", EmitDefaultValue = false)]
-        public CreateCalendarEventRequestEnd Start { get; set; }
+        public string Start { get; set; }
 
         /// <summary>
         /// Gets or Sets End
         /// </summary>
         [DataMember(Name = "end", EmitDefaultValue = false)]
-        public CreateCalendarEventRequestEnd End { get; set; }
+        public string End { get; set; }
 
         /// <summary>
         /// Gets or Sets AllDay

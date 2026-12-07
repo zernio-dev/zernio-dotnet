@@ -8,3 +8,8 @@
       else . end
   )
 | (.. | objects | select((.format? == "date" or .format? == "date-time") and has("pattern"))) |= del(.pattern)
+| (.. | objects | select(
+    ((.anyOf // .oneOf) | type == "array")
+    and ((.anyOf // .oneOf) | all(.[]; .type == "string"))
+    and ((.anyOf // .oneOf) | any(.[]; .format == "date" or .format == "date-time"))
+  )) |= (del(.anyOf, .oneOf) + {type: "string"})
