@@ -3170,6 +3170,7 @@ docs/OwnedPhoneNumber.md
 docs/OwnedPhoneNumberFeatures.md
 docs/OwnedPhoneNumberProfileId.md
 docs/OwnedPhoneNumberProfileIdOneOf.md
+docs/OwnedPhoneNumberSmsInboundWhileOff.md
 docs/Pagination.md
 docs/PauseWorkflow200Response.md
 docs/PayoutBatch.md
@@ -7867,6 +7868,7 @@ src/Zernio.Test/Model/OriginalTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberFeaturesTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberProfileIdOneOfTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberProfileIdTests.cs
+src/Zernio.Test/Model/OwnedPhoneNumberSmsInboundWhileOffTests.cs
 src/Zernio.Test/Model/OwnedPhoneNumberTests.cs
 src/Zernio.Test/Model/PaginationTests.cs
 src/Zernio.Test/Model/PauseWorkflow200ResponseTests.cs
@@ -12551,6 +12553,7 @@ src/Zernio/Model/OwnedPhoneNumber.cs
 src/Zernio/Model/OwnedPhoneNumberFeatures.cs
 src/Zernio/Model/OwnedPhoneNumberProfileId.cs
 src/Zernio/Model/OwnedPhoneNumberProfileIdOneOf.cs
+src/Zernio/Model/OwnedPhoneNumberSmsInboundWhileOff.cs
 src/Zernio/Model/Pagination.cs
 src/Zernio/Model/PauseWorkflow200Response.cs
 src/Zernio/Model/PayoutBatch.cs

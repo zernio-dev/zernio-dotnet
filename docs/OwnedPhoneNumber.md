@@ -52,6 +52,7 @@ Name | Type | Description | Notes
 **SmsRegistrationPending** | **bool** | True while a 10DLC registration covering this number is in review. | [optional] 
 **SmsSendApproved** | **bool** | True when outbound SMS is unlocked: an approved 10DLC covers the number, or the number is outside the US. | [optional] 
 **SmsBrandName** | **string** | Brand of the 10DLC registration covering the number. | [optional] 
+**SmsInboundWhileOff** | [**OwnedPhoneNumberSmsInboundWhileOff**](OwnedPhoneNumberSmsInboundWhileOff.md) |  | [optional] 
 **Features** | [**OwnedPhoneNumberFeatures**](OwnedPhoneNumberFeatures.md) |  | [optional] 
 **CallingEnabled** | **bool** | Whether WhatsApp Business Calling is enabled on this number (manage via /v1/whatsapp/phone-numbers/{id}/calling). | [optional] 
 **ForwardTo** | **string** | WhatsApp calling forward destination. | [optional] 
