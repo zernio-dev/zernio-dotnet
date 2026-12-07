@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.13440",
+    "version": "1.20261207.14805",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -226187,7 +226187,7 @@
           "google"
         ],
         "summary": "Look up the business in a public registry",
-        "description": "The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).\n\n- 429 `rate_limited`: 10 lookups a minute per workspace.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.\n",
+        "description": "The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).\n\nSend `website` to check the site your ads will link to, as an ad reviewer meets it. Google and Meta disapprove ads to a site that fails it; it never blocks applying.\n\n- `website.verdict`: `platform_admin` for a site builder's admin (admin.shopify.com), `password_protected`, `coming_soon`, `unreachable`, else `ok`.\n- `website.suggestedWebsite`: the public address an admin URL names (admin.shopify.com/store/acme gives acme.myshopify.com).\n- `website.industry`: `ecommerce` when the site is an online store for sure, else null.\n- `website` is null when the site could not be checked, and absent when none was sent.\n\n- 429 `rate_limited`: 10 lookups a minute per workspace.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -226215,6 +226215,12 @@
                     "minLength": 6,
                     "maxLength": 12,
                     "description": "UK only: the Companies House company number."
+                  },
+                  "website": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 2048,
+                    "description": "The website your ads link to, to check it."
                   }
                 }
               }
@@ -226262,6 +226268,55 @@
                             "companies_house",
                             null
                           ]
+                        },
+                        "website": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "description": "Only when `website` was sent; null when it could not be checked.",
+                          "required": [
+                            "verdict",
+                            "platform",
+                            "suggestedWebsite",
+                            "industry"
+                          ],
+                          "properties": {
+                            "verdict": {
+                              "type": "string",
+                              "enum": [
+                                "ok",
+                                "platform_admin",
+                                "password_protected",
+                                "coming_soon",
+                                "unreachable"
+                              ]
+                            },
+                            "platform": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "The site builder, e.g. Shopify."
+                            },
+                            "suggestedWebsite": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "The public address an admin URL names."
+                            },
+                            "industry": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "ecommerce",
+                                null
+                              ]
+                            }
+                          }
                         }
                       }
                     }
@@ -227297,7 +227352,8 @@
                                   "spendMonthCents",
                                   "resumedAt",
                                   "createdAt",
-                                  "conversions"
+                                  "conversions",
+                                  "transition"
                                 ],
                                 "properties": {
                                   "id": {
@@ -227396,6 +227452,18 @@
                                         "type": "null"
                                       }
                                     ]
+                                  },
+                                  "transition": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "enum": [
+                                      "switching_on",
+                                      "switching_off",
+                                      null
+                                    ],
+                                    "description": "Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: the balance is at or under `runsAboveCents`). Set until the network confirms, a minute at most; read the budget again until it is null."
                                   }
                                 }
                               },

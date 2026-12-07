@@ -3165,6 +3165,7 @@ docs/PostsListResponse.md
 docs/PostsListResponsePagination.md
 docs/PrefillManagedAdsEnrollment200Response.md
 docs/PrefillManagedAdsEnrollment200ResponsePrefill.md
+docs/PrefillManagedAdsEnrollment200ResponsePrefillWebsite.md
 docs/PrefillManagedAdsEnrollmentRequest.md
 docs/PreflightBrandedCallingIdentity200Response.md
 docs/PreflightBrandedCallingIdentity200ResponseFindingsInner.md
@@ -7772,6 +7773,7 @@ src/Zernio.Test/Model/PostUserIdTests.cs
 src/Zernio.Test/Model/PostsListResponsePaginationTests.cs
 src/Zernio.Test/Model/PostsListResponseTests.cs
 src/Zernio.Test/Model/PrefillManagedAdsEnrollment200ResponsePrefillTests.cs
+src/Zernio.Test/Model/PrefillManagedAdsEnrollment200ResponsePrefillWebsiteTests.cs
 src/Zernio.Test/Model/PrefillManagedAdsEnrollment200ResponseTests.cs
 src/Zernio.Test/Model/PrefillManagedAdsEnrollmentRequestTests.cs
 src/Zernio.Test/Model/PreflightBrandedCallingIdentity200ResponseFindingsInnerTests.cs
@@ -12368,6 +12370,7 @@ src/Zernio/Model/PostsListResponse.cs
 src/Zernio/Model/PostsListResponsePagination.cs
 src/Zernio/Model/PrefillManagedAdsEnrollment200Response.cs
 src/Zernio/Model/PrefillManagedAdsEnrollment200ResponsePrefill.cs
+src/Zernio/Model/PrefillManagedAdsEnrollment200ResponsePrefillWebsite.cs
 src/Zernio/Model/PrefillManagedAdsEnrollmentRequest.cs
 src/Zernio/Model/PreflightBrandedCallingIdentity200Response.cs
 src/Zernio/Model/PreflightBrandedCallingIdentity200ResponseFindingsInner.cs

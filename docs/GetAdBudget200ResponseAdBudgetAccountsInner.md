@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **ResumedAt** | **DateTime?** | When Zernio last switched the account&#39;s campaigns back on after a pause. | 
 **CreatedAt** | **DateTime** | When the account was asked for. | 
 **Conversions** | [**ManagedConversions**](ManagedConversions.md) |  | 
+**Transition** | **string** | Zernio is switching the account back on (&#x60;switching_on&#x60;: paused for the balance, now above &#x60;resumesAboveCents&#x60;) or off (&#x60;switching_off&#x60;: the balance is at or under &#x60;runsAboveCents&#x60;). Set until the network confirms, a minute at most; read the budget again until it is null. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

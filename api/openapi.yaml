@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.13440
+  version: 1.20261207.14805
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -82778,6 +82778,13 @@ paths:
     post:
       description: |
         The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).
+
+        Send `website` to check the site your ads will link to, as an ad reviewer meets it. Google and Meta disapprove ads to a site that fails it; it never blocks applying.
+
+        - `website.verdict`: `platform_admin` for a site builder's admin (admin.shopify.com), `password_protected`, `coming_soon`, `unreachable`, else `ok`.
+        - `website.suggestedWebsite`: the public address an admin URL names (admin.shopify.com/store/acme gives acme.myshopify.com).
+        - `website.industry`: `ecommerce` when the site is an online store for sure, else null.
+        - `website` is null when the site could not be checked, and absent when none was sent.
 
         - 429 `rate_limited`: 10 lookups a minute per workspace.
 
@@ -245660,12 +245667,57 @@ components:
           maxLength: 12
           minLength: 6
           type: string
+        website:
+          description: "The website your ads link to, to check it."
+          maxLength: 2048
+          minLength: 3
+          type: string
       required:
       - country
+    prefillManagedAdsEnrollment_200_response_prefill_website:
+      description: Only when `website` was sent; null when it could not be checked.
+      example:
+        verdict: ok
+        industry: ecommerce
+        suggestedWebsite: suggestedWebsite
+        platform: platform
+      properties:
+        verdict:
+          enum:
+          - ok
+          - platform_admin
+          - password_protected
+          - coming_soon
+          - unreachable
+          type: string
+        platform:
+          description: "The site builder, e.g. Shopify."
+          nullable: true
+          type: string
+        suggestedWebsite:
+          description: The public address an admin URL names.
+          nullable: true
+          type: string
+        industry:
+          enum:
+          - ecommerce
+          - null
+          nullable: true
+          type: string
+      required:
+      - industry
+      - platform
+      - suggestedWebsite
+      - verdict
     prefillManagedAdsEnrollment_200_response_prefill:
       example:
         legalName: legalName
         registeredAddress: registeredAddress
+        website:
+          verdict: ok
+          industry: ecommerce
+          suggestedWebsite: suggestedWebsite
+          platform: platform
         source: vies
       properties:
         legalName:
@@ -245681,6 +245733,8 @@ components:
           - null
           nullable: true
           type: string
+        website:
+          $ref: "#/components/schemas/prefillManagedAdsEnrollment_200_response_prefill_website"
       required:
       - legalName
       - registeredAddress
@@ -245690,6 +245744,11 @@ components:
         prefill:
           legalName: legalName
           registeredAddress: registeredAddress
+          website:
+            verdict: ok
+            industry: ecommerce
+            suggestedWebsite: suggestedWebsite
+            platform: platform
           source: vies
       properties:
         prefill:
@@ -246197,6 +246256,17 @@ components:
             allOf:
             - $ref: "#/components/schemas/ManagedConversions"
             nullable: true
+          transition:
+            description: "Zernio is switching the account back on (`switching_on`:\
+              \ paused for the balance, now above `resumesAboveCents`) or off (`switching_off`:\
+              \ the balance is at or under `runsAboveCents`). Set until the network\
+              \ confirms, a minute at most; read the budget again until it is null."
+            enum:
+            - switching_on
+            - switching_off
+            - null
+            nullable: true
+            type: string
         required:
         - accountId
         - conversions
@@ -246211,32 +246281,34 @@ components:
         - resumedAt
         - spendMonthCents
         - status
+        - transition
       - $ref: "#/components/schemas/ManagedAdAccountState"
       example:
         takingLonger: true
-        settlesAt: 2000-01-23T04:56:07.000+00:00
         reason: reason
         conversions: ""
-        closesUnusedAt: 2000-01-23T04:56:07.000+00:00
-        platformStatus: platformStatus
-        message: message
         spendMonthCents: 1
         platform: metaads
-        pause:
-          reason: budget
-          message: message
         monthlyCapCents: 1
-        accountId: accountId
         createdAt: 2000-01-23T04:56:07.000+00:00
-        canResume: true
-        canKeep: true
-        profileId: profileId
         waitingFor: enrollment
-        name: name
-        resumedAt: 2000-01-23T04:56:07.000+00:00
         id: id
         state: requested
         canPause: true
+        settlesAt: 2000-01-23T04:56:07.000+00:00
+        closesUnusedAt: 2000-01-23T04:56:07.000+00:00
+        platformStatus: platformStatus
+        message: message
+        pause:
+          reason: budget
+          message: message
+        transition: switching_on
+        accountId: accountId
+        canResume: true
+        canKeep: true
+        profileId: profileId
+        name: name
+        resumedAt: 2000-01-23T04:56:07.000+00:00
         platformAdAccountId: platformAdAccountId
         status: requested
     getAdBudget_200_response_adBudget:
@@ -246261,55 +246333,57 @@ components:
         state: not_enrolled
         accounts:
         - takingLonger: true
-          settlesAt: 2000-01-23T04:56:07.000+00:00
           reason: reason
           conversions: ""
-          closesUnusedAt: 2000-01-23T04:56:07.000+00:00
-          platformStatus: platformStatus
-          message: message
           spendMonthCents: 1
           platform: metaads
-          pause:
-            reason: budget
-            message: message
           monthlyCapCents: 1
-          accountId: accountId
           createdAt: 2000-01-23T04:56:07.000+00:00
-          canResume: true
-          canKeep: true
-          profileId: profileId
           waitingFor: enrollment
-          name: name
-          resumedAt: 2000-01-23T04:56:07.000+00:00
           id: id
           state: requested
           canPause: true
+          settlesAt: 2000-01-23T04:56:07.000+00:00
+          closesUnusedAt: 2000-01-23T04:56:07.000+00:00
+          platformStatus: platformStatus
+          message: message
+          pause:
+            reason: budget
+            message: message
+          transition: switching_on
+          accountId: accountId
+          canResume: true
+          canKeep: true
+          profileId: profileId
+          name: name
+          resumedAt: 2000-01-23T04:56:07.000+00:00
           platformAdAccountId: platformAdAccountId
           status: requested
         - takingLonger: true
-          settlesAt: 2000-01-23T04:56:07.000+00:00
           reason: reason
           conversions: ""
-          closesUnusedAt: 2000-01-23T04:56:07.000+00:00
-          platformStatus: platformStatus
-          message: message
           spendMonthCents: 1
           platform: metaads
-          pause:
-            reason: budget
-            message: message
           monthlyCapCents: 1
-          accountId: accountId
           createdAt: 2000-01-23T04:56:07.000+00:00
-          canResume: true
-          canKeep: true
-          profileId: profileId
           waitingFor: enrollment
-          name: name
-          resumedAt: 2000-01-23T04:56:07.000+00:00
           id: id
           state: requested
           canPause: true
+          settlesAt: 2000-01-23T04:56:07.000+00:00
+          closesUnusedAt: 2000-01-23T04:56:07.000+00:00
+          platformStatus: platformStatus
+          message: message
+          pause:
+            reason: budget
+            message: message
+          transition: switching_on
+          accountId: accountId
+          canResume: true
+          canKeep: true
+          profileId: profileId
+          name: name
+          resumedAt: 2000-01-23T04:56:07.000+00:00
           platformAdAccountId: platformAdAccountId
           status: requested
         lowBalance: low
@@ -246431,55 +246505,57 @@ components:
           state: not_enrolled
           accounts:
           - takingLonger: true
-            settlesAt: 2000-01-23T04:56:07.000+00:00
             reason: reason
             conversions: ""
-            closesUnusedAt: 2000-01-23T04:56:07.000+00:00
-            platformStatus: platformStatus
-            message: message
             spendMonthCents: 1
             platform: metaads
-            pause:
-              reason: budget
-              message: message
             monthlyCapCents: 1
-            accountId: accountId
             createdAt: 2000-01-23T04:56:07.000+00:00
-            canResume: true
-            canKeep: true
-            profileId: profileId
             waitingFor: enrollment
-            name: name
-            resumedAt: 2000-01-23T04:56:07.000+00:00
             id: id
             state: requested
             canPause: true
+            settlesAt: 2000-01-23T04:56:07.000+00:00
+            closesUnusedAt: 2000-01-23T04:56:07.000+00:00
+            platformStatus: platformStatus
+            message: message
+            pause:
+              reason: budget
+              message: message
+            transition: switching_on
+            accountId: accountId
+            canResume: true
+            canKeep: true
+            profileId: profileId
+            name: name
+            resumedAt: 2000-01-23T04:56:07.000+00:00
             platformAdAccountId: platformAdAccountId
             status: requested
           - takingLonger: true
-            settlesAt: 2000-01-23T04:56:07.000+00:00
             reason: reason
             conversions: ""
-            closesUnusedAt: 2000-01-23T04:56:07.000+00:00
-            platformStatus: platformStatus
-            message: message
             spendMonthCents: 1
             platform: metaads
-            pause:
-              reason: budget
-              message: message
             monthlyCapCents: 1
-            accountId: accountId
             createdAt: 2000-01-23T04:56:07.000+00:00
-            canResume: true
-            canKeep: true
-            profileId: profileId
             waitingFor: enrollment
-            name: name
-            resumedAt: 2000-01-23T04:56:07.000+00:00
             id: id
             state: requested
             canPause: true
+            settlesAt: 2000-01-23T04:56:07.000+00:00
+            closesUnusedAt: 2000-01-23T04:56:07.000+00:00
+            platformStatus: platformStatus
+            message: message
+            pause:
+              reason: budget
+              message: message
+            transition: switching_on
+            accountId: accountId
+            canResume: true
+            canKeep: true
+            profileId: profileId
+            name: name
+            resumedAt: 2000-01-23T04:56:07.000+00:00
             platformAdAccountId: platformAdAccountId
             status: requested
           lowBalance: low
