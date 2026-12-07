@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.212647
+  version: 1.20261207.215048
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -92626,6 +92626,8 @@ paths:
           - gohighlevel
           - postback
           - form_leads
+          - agentic_order
+          - agent_conversation
           type: string
         style: form
       - description: "Only events sent to this ad platform, such as `metaads` or `googleads`."
@@ -171310,6 +171312,8 @@ components:
             - gohighlevel
             - postback
             - form_leads
+            - agentic_order
+            - agent_conversation
             type: string
           nullable: true
           type: array
@@ -263252,6 +263256,8 @@ components:
             - gohighlevel
             - postback
             - form_leads
+            - agentic_order
+            - agent_conversation
             type: string
           minItems: 1
           type: array
@@ -264378,6 +264384,8 @@ components:
             - gohighlevel
             - postback
             - form_leads
+            - agentic_order
+            - agent_conversation
             type: string
           minItems: 1
           nullable: true
