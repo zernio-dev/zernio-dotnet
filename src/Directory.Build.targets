@@ -1,0 +1,16 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Zernio'">
+    <Compile Include="$(MSBuildThisFileDirectory)ZernioV2/**/*.cs" Link="V2/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="WriteZernioV2SdkVersion" BeforeTargets="CoreCompile" Condition="'$(MSBuildProjectName)' == 'Zernio'">
+    <PropertyGroup>
+      <ZernioV2SdkVersionFile>$(IntermediateOutputPath)ZernioV2SdkVersion.g.cs</ZernioV2SdkVersionFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ZernioV2SdkVersionFile)" Lines="namespace Zernio.V2 { internal static class ZernioV2SdkVersion { internal const string Value = &quot;$(Version)&quot;%3B } }" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(ZernioV2SdkVersionFile)" />
+      <FileWrites Include="$(ZernioV2SdkVersionFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

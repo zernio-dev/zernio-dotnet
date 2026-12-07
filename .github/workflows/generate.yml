@@ -60,12 +60,16 @@ jobs:
           curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi.yaml https://zernio.com/openapi.json
           echo "Fetched OpenAPI spec"
 
-      # Two spec shapes the csharp generator renders as code that does not compile:
+      # Spec shapes the csharp generator renders as code that does not compile
+      # (scripts/generate-v2.sh applies the same file to the v2 spec):
       # - an anyOf member that $refs a map-only schema (PostMetricRow.breakdowns ->
       #   PostMetricBreakdown) becomes Dictionary<decimal>; inlining the ref restores
       #   Dictionary<string, decimal>.
       # - a pattern on a format: date/date-time string is applied as a Regex to the
       #   DateOnly/DateTime property; the typed property already enforces the format.
+      # - a union of strings with a date/date-time member becomes GetDateTime?();
+      #   it is collapsed to a plain string.
+      # - a boolean const becomes enum { True = true }; the const is dropped.
       - name: Normalize spec for the csharp generator
         run: |
           jq -f scripts/normalize-spec.jq openapi.yaml > openapi.normalized.json
@@ -113,10 +117,44 @@ jobs:
           \`\`\`
 
           The legacy \`Late\` package is still published at the same version and ships the same SDK under the \`Late.*\` namespace for pre-rebrand users.''')
-          content = re.sub(r'<a id=\"frameworks-supported\">.*?(?=<a id=\"packaging\">)', '<a id=\"installation\">\n' + install_section + '\n\n', content, flags=re.DOTALL)
+          with open('scripts/README-v2.md', 'r') as f:
+              v2_section = f.read().strip()
+          content = re.sub(r'<a id=\"frameworks-supported\">.*?(?=<a id=\"packaging\">)', lambda match: '<a id=\"installation\">\n' + install_section + '\n\n' + v2_section + '\n\n', content, flags=re.DOTALL)
           with open('README.md', 'w') as f:
               f.write(content)
           "
+
+      - name: Fetch v2 SDK spec
+        id: v2spec
+        env:
+          SDK_V2_URL: ${{ github.event.client_payload.sdkV2Url || 'https://zernio.com/openapi-v2.sdk.json' }}
+        run: |
+          if curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi-v2.sdk.json" "$SDK_V2_URL"; then
+            echo "fetched=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not fetch $SDK_V2_URL, keeping the committed Zernio.V2 code"
+            echo "fetched=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download openapi-generator 7.23.0 for v2
+        if: steps.v2spec.outputs.fetched == 'true'
+        run: |
+          curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
+            -o "$RUNNER_TEMP/openapi-generator-cli-7.23.0.jar" \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar"
+
+      - name: Generate v2 SDK
+        if: steps.v2spec.outputs.fetched == 'true'
+        env:
+          OPENAPI_GENERATOR_JAR: ${{ runner.temp }}/openapi-generator-cli-7.23.0.jar
+        run: |
+          if ! (scripts/generate-v2.sh "$RUNNER_TEMP/openapi-v2.sdk.json" \
+            && dotnet build src/Zernio/Zernio.csproj -c Release \
+            && dotnet test tests/Zernio.V2.Tests -c Release); then
+            echo "::warning::v2 generation, build or tests failed, keeping the committed Zernio.V2 code"
+            git checkout -- src/ZernioV2
+            git clean -fdq src/ZernioV2
+          fi
 
       - name: Build
         run: dotnet build -c Release
@@ -139,8 +177,10 @@ jobs:
         id: version
         run: |
           LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
-          NEW_VERSION=$(echo $LATEST_TAG | awk -F. '{printf "v%d.%d.%d", $1, $2, $3+1}' | sed 's/vv/v/')
-          NUGET_VERSION=$(echo $NEW_VERSION | sed 's/v//')
+          COMPUTED=$(echo $LATEST_TAG | awk -F. '{printf "v%d.%d.%d", $1, $2, $3+1}' | sed 's/vv/v/' | sed 's/v//')
+          COMMITTED=$(git show HEAD:src/Zernio/Zernio.csproj | sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' | head -n 1)
+          NUGET_VERSION=$(printf '%s\n%s\n' "$COMPUTED" "${COMMITTED:-0.0.0}" | sort -V | tail -n 1)
+          NEW_VERSION="v$NUGET_VERSION"
           echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
           echo "nuget_version=$NUGET_VERSION" >> $GITHUB_OUTPUT
 
