@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.182641",
+    "version": "1.20261207.184142",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -199453,6 +199453,17 @@
               }
             }
           },
+          "422": {
+            "x-summary": "The X Ads connection of the change has lost its credentials.",
+            "description": "Code `ads_connection_required`. The live read of an X change needs its OAuth 1.0a credentials. Nothing is stored. Reconnect X Ads and send the request again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"
           }
@@ -199621,6 +199632,17 @@
               }
             }
           },
+          "422": {
+            "x-summary": "The X Ads connection of the change has lost its credentials.",
+            "description": "Code `ads_connection_required`. The live read of an X change needs its OAuth 1.0a credentials. Nothing is stored. Reconnect X Ads and send the request again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"
           }
@@ -199701,6 +199723,17 @@
           "409": {
             "x-summary": "The object changed on the ad network since staging, or the change is no longer staged.",
             "description": "The change was not applied. The code says why:\n\n- `change_target_changed`: the object changed on the ad network after the change was staged. `details.current` carries its current values.\n- `change_not_staged`: the change has already failed.\n- `change_outcome_unknown`: another confirm of this change is running, or one started and never recorded how it ended. Read the change, and check the object on the ad network before staging a new one.\n- `change_partly_applied`: a write on a list was sent and some items failed. The change ends as `failed`, and `details` holds the result of each item.\n- `invalid_resource_state`: the change was edited while this confirm started. Nothing was sent and it is still staged. Read it and confirm again.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "x-summary": "The X Ads connection has lost its credentials, or the ad network refused the write.",
+            "description": "Code `ads_connection_required`: the X Ads connection of the change has no OAuth 1.0a credentials. On a staged campaign, ad set or ad edit nothing is written and the change stays `staged`: reconnect X Ads, then confirm again. A write staged as its request (type `operation`) ends as `failed`.\n\nAny other `422` is a refusal of the write itself (for example `invalid_field_value`), and the change ends as `failed`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -202818,8 +202851,8 @@
             "$ref": "#/components/responses/IdempotencyKeyInFlight"
           },
           "422": {
-            "x-summary": "The ad account's status does not allow edits: resolve it on the platform, then retry.",
-            "description": "`ad_account_unusable`: the ad account's status does not allow edits. Resolve it in the platform, then retry.",
+            "x-summary": "The ad account's status does not allow edits, or the X Ads connection has lost its credentials.",
+            "description": "One of:\n\n- `ad_account_unusable`: the ad account's status does not allow edits. Resolve it in the platform, then retry.\n- `ads_connection_required` (`stage: true` on X only): the X Ads connection has no OAuth 1.0a credentials, so the live read cannot run. Nothing is staged. Reconnect X Ads, then retry.",
             "content": {
               "application/json": {
                 "schema": {
@@ -203836,6 +203869,17 @@
           "409": {
             "x-summary": "The campaign budget setup blocks this update, or the connection is inactive: fix the request, or reconnect and reread the account ID.",
             "description": "The campaign budget setup blocks this update, or the connection is inactive:\n\n- Meta campaign is ABO.\n- A Pinterest campaign's ad groups hold the budgets: change them with PUT /v1/ads/ad-sets/{adSetId}.\n- The Google budget is shared without allowSharedBudgetUpdate=true, or its sharing state cannot be verified.\n- The account is inactive or needs reconnection (code ads_connection_required): reconnect it and read GET /v1/accounts for its current ID before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "x-summary": "The X Ads connection has lost its credentials: reconnect X Ads, then retry.",
+            "description": "`ads_connection_required` (`stage: true` on X only): the X Ads connection has no OAuth 1.0a credentials, so the live read cannot run. Nothing is staged. Reconnect X Ads, then retry.",
             "content": {
               "application/json": {
                 "schema": {
@@ -207702,8 +207746,8 @@
             }
           },
           "422": {
-            "x-summary": "The bid strategy, Reddit budget or income tier is not supported here: change that field to a supported value.",
-            "description": "bidStrategy is LOWEST_COST_WITH_MIN_ROAS on OpenAI or Reddit (unsupported: no ROAS-based bidding), a Reddit budget that the ad group cannot take (campaign budget, or a daily/lifetime switch), or a `targeting.incomeTier` Meta has no income segment for",
+            "x-summary": "The bid strategy, Reddit budget or income tier is not supported here, or the X Ads connection has lost its credentials.",
+            "description": "One of:\n\n- bidStrategy is LOWEST_COST_WITH_MIN_ROAS on OpenAI or Reddit (unsupported: no ROAS-based bidding).\n- A Reddit budget that the ad group cannot take (campaign budget, or a daily/lifetime switch).\n- A `targeting.incomeTier` Meta has no income segment for.\n- `ads_connection_required` (`stage: true` on X only): the X Ads connection has no OAuth 1.0a credentials, so the live read cannot run. Nothing is staged. Reconnect X Ads, then retry.",
             "content": {
               "application/json": {
                 "schema": {
@@ -208271,6 +208315,17 @@
           "409": {
             "x-summary": "The ad set has no ads yet and this platform switches status through its ads: add an ad first.",
             "description": "Code `invalid_resource_state`: the ad set has no ads yet, and on this platform its switch is written through its ads. Add an ad first. A Reddit ad group with no ads is switched directly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "x-summary": "The X Ads connection has lost its credentials: reconnect X Ads, then retry.",
+            "description": "`ads_connection_required` (`stage: true` on X only): the X Ads connection has no OAuth 1.0a credentials, so the live read cannot run. Nothing is staged. Reconnect X Ads, then retry.",
             "content": {
               "application/json": {
                 "schema": {
@@ -209405,7 +209460,7 @@
                   },
                   "stage": {
                     "type": "boolean",
-                    "description": "Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`."
+                    "description": "Send true to stage this change instead of applying it. Nothing is written to the ad network; the response is `202` with the staged change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google, TikTok (not ad `targeting`), X, Snapchat and Reddit; cannot be combined with `validateOnly` or `dryRun`."
                   },
                   "headlines": {
                     "type": "array",
@@ -210004,7 +210059,7 @@
           },
           "422": {
             "x-summary": "The ad cannot take this edit as sent: fix the field named in `param`, or finish the ad's setup on the platform.",
-            "description": "The edit cannot be applied. One of:\n\n- A Meta creative edit that cannot be applied in place: a partial edit of a SHARE / page-post / dark post creative, an image, video or call-to-action change that an asset_feed creative holds in its feed, or a text count that does not match the asset feed (`param` names the field).\n- The ad has no campaign or ad group on the platform yet.\n- The Google targeting edit asks for something that is create-only (`locations.customLocations`).\n- A creative field the ad's channel cannot carry: assetGroup on a non-Performance-Max ad, a Google Display field on a Search ad, a pinnedField on a Display headline, or any Google-only field on another platform.\n- A Google creative edit cannot reach Google at all (the ad has no `platformAdId`, or its ad account cannot be loaded). This returns 422 rather than a 200 that changed nothing.",
+            "description": "The edit cannot be applied. One of:\n\n- A Meta creative edit that cannot be applied in place: a partial edit of a SHARE / page-post / dark post creative, an image, video or call-to-action change that an asset_feed creative holds in its feed, or a text count that does not match the asset feed (`param` names the field).\n- The ad has no campaign or ad group on the platform yet.\n- The Google targeting edit asks for something that is create-only (`locations.customLocations`).\n- A creative field the ad's channel cannot carry: assetGroup on a non-Performance-Max ad, a Google Display field on a Search ad, a pinnedField on a Display headline, or any Google-only field on another platform.\n- A Google creative edit cannot reach Google at all (the ad has no `platformAdId`, or its ad account cannot be loaded). This returns 422 rather than a 200 that changed nothing.\n- `ads_connection_required` (`stage: true` on X only): the X Ads connection has no OAuth 1.0a credentials, so the live read cannot run. Nothing is staged. Reconnect X Ads, then retry.",
             "content": {
               "application/json": {
                 "schema": {
@@ -210321,7 +210376,15 @@
             "$ref": "#/components/responses/IdempotencyKeyInFlight"
           },
           "422": {
-            "$ref": "#/components/responses/IdempotencyKeyReused"
+            "x-summary": "The Idempotency-Key was reused with a different request, or the X Ads connection has lost its credentials.",
+            "description": "One of:\n\n- The Idempotency-Key was reused with a different request.\n- `ads_connection_required` (`stage: true` on X only): the X Ads connection has no OAuth 1.0a credentials, so the live read cannot run. Nothing is staged. Reconnect X Ads, then retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"
