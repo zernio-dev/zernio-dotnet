@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.64015
+  version: 1.20261207.70204
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -249195,6 +249195,16 @@ components:
             format: date-time
             nullable: true
             type: string
+          requestedStatus:
+            description: "What the create asked for: `active` switches the ad on when\
+              \ the Zernio check passes; `paused` (\"Create as paused\") leaves it\
+              \ off. Null on older reviews."
+            enum:
+            - active
+            - paused
+            - null
+            nullable: true
+            type: string
           pendingChange:
             $ref: "#/components/schemas/listManagedAdReviews_200_response_reviews_inner_allOf_pendingChange"
         required:
@@ -249206,12 +249216,7 @@ components:
         - platform
       example:
         reason: reason
-        createdAt: 2000-01-23T04:56:07.000+00:00
-        adId: adId
-        stage: checking
         expectedBy: 2000-01-23T04:56:07.000+00:00
-        decidedAt: 2000-01-23T04:56:07.000+00:00
-        name: name
         pendingChange:
           reason: reason
           submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -249219,17 +249224,18 @@ components:
         message: message
         managedAdAccountId: managedAdAccountId
         platform: metaads
+        requestedStatus: active
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        adId: adId
+        stage: checking
+        decidedAt: 2000-01-23T04:56:07.000+00:00
+        name: name
         status: pending
     listManagedAdReviews_200_response:
       example:
         reviews:
         - reason: reason
-          createdAt: 2000-01-23T04:56:07.000+00:00
-          adId: adId
-          stage: checking
           expectedBy: 2000-01-23T04:56:07.000+00:00
-          decidedAt: 2000-01-23T04:56:07.000+00:00
-          name: name
           pendingChange:
             reason: reason
             submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -249237,14 +249243,15 @@ components:
           message: message
           managedAdAccountId: managedAdAccountId
           platform: metaads
+          requestedStatus: active
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          adId: adId
+          stage: checking
+          decidedAt: 2000-01-23T04:56:07.000+00:00
+          name: name
           status: pending
         - reason: reason
-          createdAt: 2000-01-23T04:56:07.000+00:00
-          adId: adId
-          stage: checking
           expectedBy: 2000-01-23T04:56:07.000+00:00
-          decidedAt: 2000-01-23T04:56:07.000+00:00
-          name: name
           pendingChange:
             reason: reason
             submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -249252,6 +249259,12 @@ components:
           message: message
           managedAdAccountId: managedAdAccountId
           platform: metaads
+          requestedStatus: active
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          adId: adId
+          stage: checking
+          decidedAt: 2000-01-23T04:56:07.000+00:00
+          name: name
           status: pending
       properties:
         reviews:
@@ -249467,8 +249480,8 @@ components:
           transition:
             description: "Zernio is switching the account back on (`switching_on`:\
               \ paused for the balance, now above `resumesAboveCents`) or off (`switching_off`:\
-              \ the balance is at or under `runsAboveCents`). Set until the network\
-              \ confirms, a minute at most; read the budget again until it is null."
+              \ while its pause call runs). Set until the network confirms, a minute\
+              \ at most; read the budget again until it is null."
             enum:
             - switching_on
             - switching_off
