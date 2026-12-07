@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.34841
+  version: 1.20261207.64015
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -52633,7 +52633,7 @@ paths:
       description: |
         Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.
 
-        Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link.
+        Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
 
         A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.
 
@@ -52676,10 +52676,10 @@ paths:
       - messaging:write
       - messaging:read
     post:
-      description: "Connects a Meta Commerce catalog (owned by the same business portfolio\
-        \ as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's\
-        \ own token cannot do this, so pass `catalogAccountId` naming a facebook,\
-        \ instagram or metaads account whose Meta login carries catalog_management."
+      description: |-
+        Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.
+
+        catalog_management is pending Meta App Review, so your connections do not hold it yet.
       operationId: linkWhatsAppCatalog
       requestBody:
         content:
@@ -58661,7 +58661,7 @@ paths:
 
         Scope to a single flow with `flowId`. It matches responses whose flow_token carries the `<flowId>:` prefix that Zernio stamps on auto-generated tokens at send time.
 
-        Responses sent with a custom integrator-supplied flow_token are not attributed to a flow.
+        A custom integrator-supplied flow_token is attributed only when it starts with the same `<flowId>:` prefix.
       operationId: listWhatsAppFlowResponses
       parameters:
       - description: WhatsApp account ID
@@ -89502,9 +89502,9 @@ paths:
 
         ### Permission
 
-        Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review and is not requested on connect yet.
+        Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app.
 
-        So most logins get the 403 below (Meta's code 100 "This application has not been approved to use this api"). Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.
+        So your connections get the 403 below (Meta's code 100 "This application has not been approved to use this api"), and neither reconnecting nor passing catalogAccountId changes that.
 
         Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create).
       operationId: listAdCatalogs
@@ -89517,9 +89517,11 @@ paths:
         schema:
           type: string
         style: form
-      - description: "A facebook, instagram or metaads account whose Meta login carries\
-          \ catalog_management; its token is used instead of the account's own (needed\
-          \ for WhatsApp connections, whose token cannot manage catalogs)."
+      - description: "A facebook, instagram or metaads account whose token is used\
+          \ instead of the account's own (needed for WhatsApp connections, whose token\
+          \ cannot manage catalogs). It works only when its Meta login carries catalog_management,\
+          \ and catalog_management is pending Meta App Review, so your connections\
+          \ do not hold it yet."
         explode: true
         in: query
         name: catalogAccountId
@@ -102954,7 +102956,7 @@ paths:
   /v1/commerce/store:
     get:
       description: |
-        Returns the connected store with its currency, country and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.
+        Returns the connected store with its currency, country, time zone and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.
 
         ### Shopify permissions
 
@@ -108183,7 +108185,7 @@ paths:
 
         ### Catalog account
 
-        `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). Find catalogs with `GET /v1/ads/catalogs`.
+        `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). catalog_management is pending Meta App Review, so your connections do not hold it yet. Find catalogs with `GET /v1/ads/catalogs`.
       operationId: createCommerceCatalogSync
       requestBody:
         content:
@@ -112833,7 +112835,8 @@ components:
     CatalogTokenAccountId:
       description: "A facebook, instagram or metaads account whose Meta login carries\
         \ catalog_management; its token performs the call instead of the account's\
-        \ own"
+        \ own. catalog_management is pending Meta App Review, so your connections\
+        \ do not hold it yet"
       explode: true
       in: query
       name: catalogAccountId
@@ -113175,12 +113178,12 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
       description: "The Meta login behind the account lacks catalog_management (code\
-        \ insufficient_permissions). The permission is pending Meta App Review and\
-        \ is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId\
-        \ naming a facebook, instagram or metaads connection whose Meta login already\
-        \ holds it."
-      x-summary: "The Meta login lacks catalog permission and reconnecting does not\
-        \ add it: pass `catalogAccountId` for a connection that holds it."
+        \ insufficient_permissions). The permission is pending Meta App Review: until\
+        \ it is approved, Meta grants it only to people with a role on Zernio's Meta\
+        \ app, so neither reconnecting nor passing catalogAccountId adds it for your\
+        \ connections."
+      x-summary: "The Meta login lacks catalog permission, which Meta grants only\
+        \ to people with a role on Zernio's Meta app until App Review approves it."
     AccountUnavailable:
       content:
         application/json:
@@ -173153,6 +173156,7 @@ components:
         missingCapabilities:
         - null
         - null
+        timezone: timezone
         domain: domain
         name: name
         currency: currency
@@ -173183,6 +173187,12 @@ components:
           description: ISO 3166-1 alpha-2 country of the store.
           nullable: true
           type: string
+        timezone:
+          description: "IANA time zone of the store, e.g. America/New_York. WooCommerce:\
+            \ null when the site is set to a UTC offset instead of a city, or the\
+            \ connected user cannot read WordPress settings."
+          nullable: true
+          type: string
         capabilities:
           items:
             $ref: "#/components/schemas/CommerceCapability"
@@ -173211,6 +173221,7 @@ components:
       - missingCapabilities
       - name
       - platform
+      - timezone
       - url
     CommerceProductStatus:
       description: "Zernio product status. The platform value is returned as platformStatus.\
@@ -249315,8 +249326,8 @@ components:
         \ back to when the balance was last at or above $0. The two parts add up to\
         \ owedCents."
       example:
-        otherUsageCents: 5
-        adSpendCents: 1
+        otherUsageCents: 2
+        adSpendCents: 5
       properties:
         adSpendCents:
           description: "Spend of ad accounts by Zernio and its fee, including spend\
@@ -249391,8 +249402,8 @@ components:
         \ your own for the balance, the daily totals in cents. Null while they run\
         \ at your amounts."
       example:
-        requestedCents: 7
-        appliedCents: 6
+        requestedCents: 4
+        appliedCents: 1
       properties:
         appliedCents:
           description: "Daily budgets running on Google now, summed."
@@ -249485,11 +249496,11 @@ components:
         reason: reason
         conversions: ""
         dailyBudgetLimit:
-          requestedCents: 7
-          appliedCents: 6
-        spendMonthCents: 1
+          requestedCents: 4
+          appliedCents: 1
+        spendMonthCents: 7
         platform: metaads
-        monthlyCapCents: 1
+        monthlyCapCents: 6
         createdAt: 2000-01-23T04:56:07.000+00:00
         waitingFor: enrollment
         id: id
@@ -249514,34 +249525,37 @@ components:
     getAdBudget_200_response_adBudget:
       example:
         owedExplanation: owedExplanation
-        feeMonthCents: 3
-        feeTodayCents: 7
-        runwayDays: 2
-        spendMonthCents: 9
-        spendTodayCents: 2
+        adsEverSpent: true
+        feeMonthCents: 4
+        totalBalanceCents: 1
+        feeTodayCents: 3
+        creditCents: 5
+        runwayDays: 7
+        spendMonthCents: 2
+        spendTodayCents: 9
         enrollment:
           legalName: legalName
           reason: reason
           review: automatic
           feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
           status: awaiting_email_verification
-        feeBps: 5
+        feeBps: 7
         owedCents: 6
         balanceCents: 0
         fullSpeedAboveCents: 1
         currency: currency
-        resumesAboveCents: 7
+        resumesAboveCents: 1
         state: not_enrolled
         accounts:
         - takingLonger: true
           reason: reason
           conversions: ""
           dailyBudgetLimit:
-            requestedCents: 7
-            appliedCents: 6
-          spendMonthCents: 1
+            requestedCents: 4
+            appliedCents: 1
+          spendMonthCents: 7
           platform: metaads
-          monthlyCapCents: 1
+          monthlyCapCents: 6
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           id: id
@@ -249567,11 +249581,11 @@ components:
           reason: reason
           conversions: ""
           dailyBudgetLimit:
-            requestedCents: 7
-            appliedCents: 6
-          spendMonthCents: 1
+            requestedCents: 4
+            appliedCents: 1
+          spendMonthCents: 7
           platform: metaads
-          monthlyCapCents: 1
+          monthlyCapCents: 6
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           id: id
@@ -249594,10 +249608,11 @@ components:
           platformAdAccountId: platformAdAccountId
           status: requested
         lowBalance: low
-        runsAboveCents: 4
+        runsAboveCents: 1
+        internalBilling: true
         negativeBreakdown:
-          otherUsageCents: 5
-          adSpendCents: 1
+          otherUsageCents: 2
+          adSpendCents: 5
       properties:
         state:
           description: "`not_enrolled` before applying, `in_review` while the application\
@@ -249627,6 +249642,23 @@ components:
           description: The sentence to show while something is owed.
           nullable: true
           type: string
+        totalBalanceCents:
+          description: "The whole balance, as Billing shows it: balanceCents plus\
+            \ promo and bonus credit, less usage not posted yet. Absent before billing\
+            \ is set up."
+          type: integer
+        creditCents:
+          description: Promo and bonus credit in totalBalanceCents. Ad spend never
+            uses it; only balanceCents pays ads. 0 when there is none.
+          type: integer
+        internalBilling:
+          description: "True for a Zernio internal-testing workspace, whose ads are\
+            \ not paid from the balance."
+          type: boolean
+        adsEverSpent:
+          description: Whether these ad accounts by Zernio have spent anything yet.
+            False for new accounts with no spend.
+          type: boolean
         negativeBreakdown:
           $ref: "#/components/schemas/getAdBudget_200_response_adBudget_negativeBreakdown"
         feeBps:
@@ -249701,34 +249733,37 @@ components:
       example:
         adBudget:
           owedExplanation: owedExplanation
-          feeMonthCents: 3
-          feeTodayCents: 7
-          runwayDays: 2
-          spendMonthCents: 9
-          spendTodayCents: 2
+          adsEverSpent: true
+          feeMonthCents: 4
+          totalBalanceCents: 1
+          feeTodayCents: 3
+          creditCents: 5
+          runwayDays: 7
+          spendMonthCents: 2
+          spendTodayCents: 9
           enrollment:
             legalName: legalName
             reason: reason
             review: automatic
             feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
             status: awaiting_email_verification
-          feeBps: 5
+          feeBps: 7
           owedCents: 6
           balanceCents: 0
           fullSpeedAboveCents: 1
           currency: currency
-          resumesAboveCents: 7
+          resumesAboveCents: 1
           state: not_enrolled
           accounts:
           - takingLonger: true
             reason: reason
             conversions: ""
             dailyBudgetLimit:
-              requestedCents: 7
-              appliedCents: 6
-            spendMonthCents: 1
+              requestedCents: 4
+              appliedCents: 1
+            spendMonthCents: 7
             platform: metaads
-            monthlyCapCents: 1
+            monthlyCapCents: 6
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             id: id
@@ -249754,11 +249789,11 @@ components:
             reason: reason
             conversions: ""
             dailyBudgetLimit:
-              requestedCents: 7
-              appliedCents: 6
-            spendMonthCents: 1
+              requestedCents: 4
+              appliedCents: 1
+            spendMonthCents: 7
             platform: metaads
-            monthlyCapCents: 1
+            monthlyCapCents: 6
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             id: id
@@ -249781,10 +249816,11 @@ components:
             platformAdAccountId: platformAdAccountId
             status: requested
           lowBalance: low
-          runsAboveCents: 4
+          runsAboveCents: 1
+          internalBilling: true
           negativeBreakdown:
-            otherUsageCents: 5
-            adSpendCents: 1
+            otherUsageCents: 2
+            adSpendCents: 5
       properties:
         adBudget:
           $ref: "#/components/schemas/getAdBudget_200_response_adBudget"
@@ -265782,6 +265818,7 @@ components:
           missingCapabilities:
           - null
           - null
+          timezone: timezone
           domain: domain
           name: name
           currency: currency

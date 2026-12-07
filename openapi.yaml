@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.34841",
+    "version": "1.20261207.64015",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -707,7 +707,7 @@
         "schema": {
           "type": "string"
         },
-        "description": "A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own"
+        "description": "A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet"
       },
       "BusinessAgentAccountId": {
         "name": "accountId",
@@ -1104,8 +1104,8 @@
         }
       },
       "CatalogPermissionDenied": {
-        "x-summary": "The Meta login lacks catalog permission and reconnecting does not add it: pass `catalogAccountId` for a connection that holds it.",
-        "description": "The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.",
+        "x-summary": "The Meta login lacks catalog permission, which Meta grants only to people with a role on Zernio's Meta app until App Review approves it.",
+        "description": "The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections.",
         "content": {
           "application/json": {
             "schema": {
@@ -64869,6 +64869,7 @@
           "url",
           "currency",
           "country",
+          "timezone",
           "capabilities",
           "missingCapabilities",
           "grantPermissionsUrl"
@@ -64909,6 +64910,13 @@
               "null"
             ],
             "description": "ISO 3166-1 alpha-2 country of the store."
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "IANA time zone of the store, e.g. America/New_York. WooCommerce: null when the site is set to a UTC offset instead of a city, or the connected user cannot read WordPress settings."
           },
           "capabilities": {
             "type": "array",
@@ -168512,7 +168520,7 @@
           "WhatsApp"
         ],
         "summary": "List the catalogs linked to a WhatsApp number",
-        "description": "Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.\n\nPass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link.\n\nA linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.\n\nCreate and fill catalogs with the /v1/ads/catalogs endpoints.\n",
+        "description": "Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.\n\nPass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link, and catalog_management is pending Meta App Review, so your connections do not hold it yet.\n\nA linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.\n\nCreate and fill catalogs with the /v1/ads/catalogs endpoints.\n",
         "security": [
           {
             "bearerAuth": []
@@ -168589,7 +168597,7 @@
           "WhatsApp"
         ],
         "summary": "Link a catalog to a WhatsApp number",
-        "description": "Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so pass `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.",
+        "description": "Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.\n\ncatalog_management is pending Meta App Review, so your connections do not hold it yet.",
         "security": [
           {
             "bearerAuth": []
@@ -181911,7 +181919,7 @@
           "WhatsApp Flows"
         ],
         "summary": "List flow responses",
-        "description": "List the responses customers submitted when completing a flow (parsed from the nfm_reply messages received via webhook), newest first.\n\nScope to a single flow with `flowId`. It matches responses whose flow_token carries the `<flowId>:` prefix that Zernio stamps on auto-generated tokens at send time.\n\nResponses sent with a custom integrator-supplied flow_token are not attributed to a flow.\n",
+        "description": "List the responses customers submitted when completing a flow (parsed from the nfm_reply messages received via webhook), newest first.\n\nScope to a single flow with `flowId`. It matches responses whose flow_token carries the `<flowId>:` prefix that Zernio stamps on auto-generated tokens at send time.\n\nA custom integrator-supplied flow_token is attributed only when it starts with the same `<flowId>:` prefix.\n",
         "security": [
           {
             "bearerAuth": []
@@ -230203,6 +230211,22 @@
                           ],
                           "description": "The sentence to show while something is owed."
                         },
+                        "totalBalanceCents": {
+                          "type": "integer",
+                          "description": "The whole balance, as Billing shows it: balanceCents plus promo and bonus credit, less usage not posted yet. Absent before billing is set up."
+                        },
+                        "creditCents": {
+                          "type": "integer",
+                          "description": "Promo and bonus credit in totalBalanceCents. Ad spend never uses it; only balanceCents pays ads. 0 when there is none."
+                        },
+                        "internalBilling": {
+                          "type": "boolean",
+                          "description": "True for a Zernio internal-testing workspace, whose ads are not paid from the balance."
+                        },
+                        "adsEverSpent": {
+                          "type": "boolean",
+                          "description": "Whether these ad accounts by Zernio have spent anything yet. False for new accounts with no spend."
+                        },
                         "negativeBreakdown": {
                           "type": "object",
                           "description": "Only while owedCents is above 0 (absent otherwise): how much of what is owed is ad spend and how much other usage. Counts the latest charges back to when the balance was last at or above $0. The two parts add up to owedCents.",
@@ -240613,7 +240637,7 @@
           "meta"
         ],
         "summary": "List Meta product catalogs",
-        "description": "Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.\n\n### Which business\n\nThe business comes from the first that applies:\n\n1. `businessId`\n2. the ad account's owner (`adAccountId`)\n3. the WhatsApp Business Account's owner, when `accountId` is a WhatsApp connection\n4. the only business the Meta login can see\n\n### Permission\n\nListing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review and is not requested on connect yet.\n\nSo most logins get the 403 below (Meta's code 100 \"This application has not been approved to use this api\"). Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.\n\nCreating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create).\n",
+        "description": "Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.\n\n### Which business\n\nThe business comes from the first that applies:\n\n1. `businessId`\n2. the ad account's owner (`adAccountId`)\n3. the WhatsApp Business Account's owner, when `accountId` is a WhatsApp connection\n4. the only business the Meta login can see\n\n### Permission\n\nListing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app.\n\nSo your connections get the 403 below (Meta's code 100 \"This application has not been approved to use this api\"), and neither reconnecting nor passing catalogAccountId changes that.\n\nCreating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create).\n",
         "security": [
           {
             "bearerAuth": []
@@ -240636,7 +240660,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs)."
+            "description": "A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet."
           },
           {
             "name": "adAccountId",
@@ -264159,7 +264183,7 @@
           "woocommerce"
         ],
         "summary": "Get a store",
-        "description": "Returns the connected store with its currency, country and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.\n\n### Shopify permissions\n\nOn Shopify, these need permissions the store owner approves separately: stock, sales channels, discounts, navigation, metaobjects, markets, marketing and image removal.\n\n- `missingCapabilities` lists what is not granted yet.\n- `grantPermissionsUrl` is the page where the owner approves it.\n",
+        "description": "Returns the connected store with its currency, country, time zone and the `capabilities` it supports, so an integration can tell up front which Commerce operations the store serves.\n\n### Shopify permissions\n\nOn Shopify, these need permissions the store owner approves separately: stock, sales channels, discounts, navigation, metaobjects, markets, marketing and image removal.\n\n- `missingCapabilities` lists what is not granted yet.\n- `grantPermissionsUrl` is the page where the owner approves it.\n",
         "security": [
           {
             "bearerAuth": []
@@ -273072,7 +273096,7 @@
           "woocommerce"
         ],
         "summary": "Sync a store into a Meta catalog",
-        "description": "Keeps a Meta product catalog in sync with the store, for catalog ads (`goal: catalog_sales`) and Shops.\n\n### How the sync runs\n\n1. The first full run starts right away in the background; `runStatus` and the item counts report its outcome.\n2. After that, product changes on the store update the catalog within minutes.\n3. A daily full run removes items for products or variants the store no longer has.\n\nEvery active product variant that is published to the online store and has an image becomes a catalog item, grouped by product (`item_group_id`).\n\nItems are namespaced to the store, so a catalog can take several stores and a run never touches items it did not create.\n\n### Catalog account\n\n`catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). Find catalogs with `GET /v1/ads/catalogs`.\n",
+        "description": "Keeps a Meta product catalog in sync with the store, for catalog ads (`goal: catalog_sales`) and Shops.\n\n### How the sync runs\n\n1. The first full run starts right away in the background; `runStatus` and the item counts report its outcome.\n2. After that, product changes on the store update the catalog within minutes.\n3. A daily full run removes items for products or variants the store no longer has.\n\nEvery active product variant that is published to the online store and has an image becomes a catalog item, grouped by product (`item_group_id`).\n\nItems are namespaced to the store, so a catalog can take several stores and a run never touches items it did not create.\n\n### Catalog account\n\n`catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). catalog_management is pending Meta App Review, so your connections do not hold it yet. Find catalogs with `GET /v1/ads/catalogs`.\n",
         "security": [
           {
             "bearerAuth": []

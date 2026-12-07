@@ -9,6 +9,10 @@ Name | Type | Description | Notes
 **BalanceCents** | **int** | The balance available, in cents. Negative while something is owed. | 
 **OwedCents** | **int** | What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed. | 
 **OwedExplanation** | **string** | The sentence to show while something is owed. | 
+**TotalBalanceCents** | **int** | The whole balance, as Billing shows it: balanceCents plus promo and bonus credit, less usage not posted yet. Absent before billing is set up. | [optional] 
+**CreditCents** | **int** | Promo and bonus credit in totalBalanceCents. Ad spend never uses it; only balanceCents pays ads. 0 when there is none. | [optional] 
+**InternalBilling** | **bool** | True for a Zernio internal-testing workspace, whose ads are not paid from the balance. | [optional] 
+**AdsEverSpent** | **bool** | Whether these ad accounts by Zernio have spent anything yet. False for new accounts with no spend. | [optional] 
 **NegativeBreakdown** | [**GetAdBudget200ResponseAdBudgetNegativeBreakdown**](GetAdBudget200ResponseAdBudgetNegativeBreakdown.md) |  | [optional] 
 **FeeBps** | **int** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). | 
 **SpendTodayCents** | **int** |  | 
