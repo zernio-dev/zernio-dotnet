@@ -1625,6 +1625,7 @@ docs/FoodMenuLabel.md
 docs/FoodMenuSection.md
 docs/ForwardEmailRequest.md
 docs/ForwardingRule.md
+docs/ForwardingRuleAgentPolicy.md
 docs/ForwardingRuleEventValue.md
 docs/ForwardingRuleValueCondition.md
 docs/ForwardingRuleValueOverride.md
@@ -6348,6 +6349,7 @@ src/Zernio.Test/Model/FoodMenuLabelTests.cs
 src/Zernio.Test/Model/FoodMenuSectionTests.cs
 src/Zernio.Test/Model/FoodMenuTests.cs
 src/Zernio.Test/Model/ForwardEmailRequestTests.cs
+src/Zernio.Test/Model/ForwardingRuleAgentPolicyTests.cs
 src/Zernio.Test/Model/ForwardingRuleEventValueTests.cs
 src/Zernio.Test/Model/ForwardingRuleTests.cs
 src/Zernio.Test/Model/ForwardingRuleValueConditionTests.cs
@@ -11036,6 +11038,7 @@ src/Zernio/Model/FoodMenuLabel.cs
 src/Zernio/Model/FoodMenuSection.cs
 src/Zernio/Model/ForwardEmailRequest.cs
 src/Zernio/Model/ForwardingRule.cs
+src/Zernio/Model/ForwardingRuleAgentPolicy.cs
 src/Zernio/Model/ForwardingRuleEventValue.cs
 src/Zernio/Model/ForwardingRuleValueCondition.cs
 src/Zernio/Model/ForwardingRuleValueOverride.cs

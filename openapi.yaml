@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.215048",
+    "version": "1.20261207.220412",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -61979,11 +61979,31 @@
             ],
             "description": "The value each listed event is sent with; null sends every event with the value `valueOverride` gives it."
           },
+          "agentPolicy": {
+            "$ref": "#/components/schemas/ForwardingRuleAgentPolicy"
+          },
+          "agentEventName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name a `rename` policy sends agent conversions under, `{event}` standing for the event name; null means `{event}_agent`."
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
           }
         }
+      },
+      "ForwardingRuleAgentPolicy": {
+        "type": "string",
+        "enum": [
+          "send",
+          "rename",
+          "only",
+          "exclude"
+        ],
+        "description": "What the rule does with conversions an AI agent made itself (`agent.involvement` executed, such as an agentic checkout). Conversions an assistant only referred always go as normal.\n\n- `send` (the default): as any other conversion.\n- `rename`: under `agentEventName`. Refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event: add a second rule with `only` that points at a secondary conversion action instead.\n- `only`: only agent conversions, for a destination that counts them apart.\n- `exclude`: never, so they stay out of the platform's bidding. Left out events are not failures."
       },
       "ForwardingRuleEventValues": {
         "type": "object",
@@ -250762,7 +250782,7 @@
           "Conversions"
         ],
         "summary": "Add a forwarding rule",
-        "description": "Saves where a profile's events go: every event sent to `POST /v1/events` for that profile is then forwarded to this destination.\n\nPick `destinationId` from `GET /v1/ads/conversions/destinations`. Set `eventNames` to forward only those events, such as only `Purchase`; leave it out to forward every event.\n\n- `eventNameMap` renames events for this destination (send your `Lead` as its `Purchase`).\n- `valueOverride` changes the value it gets (a fixed amount or a percent of the event's value).\n- `valueCondition` forwards only events above, below or equal to a value.\n- `eventValues` sets the value of each event name (a `Lead` worth 20 EUR, a `QualifiedLead` worth 150 EUR) and wins over `valueOverride` for the names it lists.\n\nEach applies to this rule only: the event is stored, and sent to other rules, as received.\n",
+        "description": "Saves where a profile's events go: every event sent to `POST /v1/events` for that profile is then forwarded to this destination.\n\nPick `destinationId` from `GET /v1/ads/conversions/destinations`. Set `eventNames` to forward only those events, such as only `Purchase`; leave it out to forward every event.\n\n- `eventNameMap` renames events for this destination (send your `Lead` as its `Purchase`).\n- `valueOverride` changes the value it gets (a fixed amount or a percent of the event's value).\n- `valueCondition` forwards only events above, below or equal to a value.\n- `eventValues` sets the value of each event name (a `Lead` worth 20 EUR, a `QualifiedLead` worth 150 EUR) and wins over `valueOverride` for the names it lists.\n- `agentPolicy` decides what happens to conversions an AI agent made itself: sent as usual, renamed, sent alone, or left out.\n\nEach applies to this rule only: the event is stored, and sent to other rules, as received.\n",
         "security": [
           {
             "bearerAuth": []
@@ -250841,6 +250861,15 @@
                   },
                   "eventValues": {
                     "$ref": "#/components/schemas/ForwardingRuleEventValues"
+                  },
+                  "agentPolicy": {
+                    "$ref": "#/components/schemas/ForwardingRuleAgentPolicy"
+                  },
+                  "agentEventName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "The name a `rename` policy sends agent conversions under, `{event}` standing for the event name. Defaults to `{event}_agent`."
                   },
                   "apiSecret": {
                     "type": "string",
@@ -250971,6 +251000,25 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "agentPolicy": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/ForwardingRuleAgentPolicy"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "null sets it back to `send`."
+                  },
+                  "agentEventName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 100
                   }
                 }
               },
