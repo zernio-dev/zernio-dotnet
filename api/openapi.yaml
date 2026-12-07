@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.81202
+  version: 1.20261207.82200
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -249519,8 +249519,8 @@ components:
         \ your own for the balance, the daily totals in cents. Null while they run\
         \ at your amounts."
       example:
-        requestedCents: 5
-        appliedCents: 4
+        requestedCents: 9
+        appliedCents: 5
       properties:
         appliedCents:
           description: "Daily budgets running on Google now, summed."
@@ -249613,11 +249613,11 @@ components:
         reason: reason
         conversions: ""
         dailyBudgetLimit:
-          requestedCents: 5
-          appliedCents: 4
-        spendMonthCents: 1
+          requestedCents: 9
+          appliedCents: 5
+        spendMonthCents: 4
         platform: metaads
-        monthlyCapCents: 7
+        monthlyCapCents: 1
         createdAt: 2000-01-23T04:56:07.000+00:00
         waitingFor: enrollment
         id: id
@@ -249669,11 +249669,11 @@ components:
           reason: reason
           conversions: ""
           dailyBudgetLimit:
-            requestedCents: 5
-            appliedCents: 4
-          spendMonthCents: 1
+            requestedCents: 9
+            appliedCents: 5
+          spendMonthCents: 4
           platform: metaads
-          monthlyCapCents: 7
+          monthlyCapCents: 1
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           id: id
@@ -249699,11 +249699,11 @@ components:
           reason: reason
           conversions: ""
           dailyBudgetLimit:
-            requestedCents: 5
-            appliedCents: 4
-          spendMonthCents: 1
+            requestedCents: 9
+            appliedCents: 5
+          spendMonthCents: 4
           platform: metaads
-          monthlyCapCents: 7
+          monthlyCapCents: 1
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           id: id
@@ -249727,6 +249727,7 @@ components:
           status: requested
         lowBalance: low
         runsAboveCents: 1
+        liveDailyBudgetCents: 7
         internalBilling: true
         negativeBreakdown:
           otherUsageCents: 2
@@ -249829,6 +249830,12 @@ components:
             \ cents, above which a first $1/day ad runs. Null otherwise."
           nullable: true
           type: integer
+        liveDailyBudgetCents:
+          description: "Google: the sum of the daily budgets that can deliver now\
+            \ on your accounts by Zernio, in cents before the fee, as they run on\
+            \ Google. The runway counts at least this plus the fee a day. 0 when none\
+            \ are known (Meta, or not synced yet)."
+          type: integer
         enrollment:
           $ref: "#/components/schemas/getAdBudget_200_response_adBudget_enrollment"
         accounts:
@@ -249883,11 +249890,11 @@ components:
             reason: reason
             conversions: ""
             dailyBudgetLimit:
-              requestedCents: 5
-              appliedCents: 4
-            spendMonthCents: 1
+              requestedCents: 9
+              appliedCents: 5
+            spendMonthCents: 4
             platform: metaads
-            monthlyCapCents: 7
+            monthlyCapCents: 1
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             id: id
@@ -249913,11 +249920,11 @@ components:
             reason: reason
             conversions: ""
             dailyBudgetLimit:
-              requestedCents: 5
-              appliedCents: 4
-            spendMonthCents: 1
+              requestedCents: 9
+              appliedCents: 5
+            spendMonthCents: 4
             platform: metaads
-            monthlyCapCents: 7
+            monthlyCapCents: 1
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             id: id
@@ -249941,6 +249948,7 @@ components:
             status: requested
           lowBalance: low
           runsAboveCents: 1
+          liveDailyBudgetCents: 7
           internalBilling: true
           negativeBreakdown:
             otherUsageCents: 2
