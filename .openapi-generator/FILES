@@ -458,6 +458,9 @@ docs/BatchGetGoogleBusinessReviews200Response.md
 docs/BatchGetGoogleBusinessReviews200ResponseLocationReviewsInner.md
 docs/BatchGetGoogleBusinessReviewsRequest.md
 docs/BidStrategy.md
+docs/BillingDetails.md
+docs/BillingDetailsAddress.md
+docs/BillingDetailsTaxIdsInner.md
 docs/BillingSnapshot.md
 docs/BillingSnapshotBalance.md
 docs/BillingSnapshotCaps.md
@@ -3900,6 +3903,9 @@ docs/UpdateAutomationTemplateRequest.md
 docs/UpdateBidStrategy200Response.md
 docs/UpdateBidStrategy200ResponseStrategy.md
 docs/UpdateBidStrategyRequest.md
+docs/UpdateBillingDetailsRequest.md
+docs/UpdateBillingDetailsRequestAddress.md
+docs/UpdateBillingDetailsRequestTaxId.md
 docs/UpdateBlogArticleRequest.md
 docs/UpdateBlogArticleRequestImage.md
 docs/UpdateBlogRequest.md
@@ -5108,6 +5114,9 @@ src/Zernio.Test/Model/BatchGetGoogleBusinessReviews200ResponseLocationReviewsInn
 src/Zernio.Test/Model/BatchGetGoogleBusinessReviews200ResponseTests.cs
 src/Zernio.Test/Model/BatchGetGoogleBusinessReviewsRequestTests.cs
 src/Zernio.Test/Model/BidStrategyTests.cs
+src/Zernio.Test/Model/BillingDetailsAddressTests.cs
+src/Zernio.Test/Model/BillingDetailsTaxIdsInnerTests.cs
+src/Zernio.Test/Model/BillingDetailsTests.cs
 src/Zernio.Test/Model/BillingSnapshotBalanceTests.cs
 src/Zernio.Test/Model/BillingSnapshotCapsTests.cs
 src/Zernio.Test/Model/BillingSnapshotLegacyLimitsTests.cs
@@ -8486,6 +8495,9 @@ src/Zernio.Test/Model/UpdateAutomationTemplateRequestTests.cs
 src/Zernio.Test/Model/UpdateBidStrategy200ResponseStrategyTests.cs
 src/Zernio.Test/Model/UpdateBidStrategy200ResponseTests.cs
 src/Zernio.Test/Model/UpdateBidStrategyRequestTests.cs
+src/Zernio.Test/Model/UpdateBillingDetailsRequestAddressTests.cs
+src/Zernio.Test/Model/UpdateBillingDetailsRequestTaxIdTests.cs
+src/Zernio.Test/Model/UpdateBillingDetailsRequestTests.cs
 src/Zernio.Test/Model/UpdateBlogArticleRequestImageTests.cs
 src/Zernio.Test/Model/UpdateBlogArticleRequestTests.cs
 src/Zernio.Test/Model/UpdateBlogRequestTests.cs
@@ -9697,6 +9709,9 @@ src/Zernio/Model/BatchGetGoogleBusinessReviews200Response.cs
 src/Zernio/Model/BatchGetGoogleBusinessReviews200ResponseLocationReviewsInner.cs
 src/Zernio/Model/BatchGetGoogleBusinessReviewsRequest.cs
 src/Zernio/Model/BidStrategy.cs
+src/Zernio/Model/BillingDetails.cs
+src/Zernio/Model/BillingDetailsAddress.cs
+src/Zernio/Model/BillingDetailsTaxIdsInner.cs
 src/Zernio/Model/BillingSnapshot.cs
 src/Zernio/Model/BillingSnapshotBalance.cs
 src/Zernio/Model/BillingSnapshotCaps.cs
@@ -13075,6 +13090,9 @@ src/Zernio/Model/UpdateAutomationTemplateRequest.cs
 src/Zernio/Model/UpdateBidStrategy200Response.cs
 src/Zernio/Model/UpdateBidStrategy200ResponseStrategy.cs
 src/Zernio/Model/UpdateBidStrategyRequest.cs
+src/Zernio/Model/UpdateBillingDetailsRequest.cs
+src/Zernio/Model/UpdateBillingDetailsRequestAddress.cs
+src/Zernio/Model/UpdateBillingDetailsRequestTaxId.cs
 src/Zernio/Model/UpdateBlogArticleRequest.cs
 src/Zernio/Model/UpdateBlogArticleRequestImage.cs
 src/Zernio/Model/UpdateBlogRequest.cs
