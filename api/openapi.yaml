@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.90822
+  version: 1.20261207.94014
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -84057,6 +84057,7 @@ paths:
         ### Errors
 
         - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN.
+        - 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client.
         - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead.
         - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB).
         - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.
@@ -84309,6 +84310,61 @@ paths:
 
             Also sent when the request is over this API key's own request limit (see `ApiKeyRateLimited`): the body is then `ApiKeyRateLimitError`, with `Retry-After` and `X-RateLimit-*` headers.
       summary: Change the application's contact email
+      tags:
+      - Ad Accounts
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - meta
+      - google
+  /v1/ads/managed/enrollment/info-answer:
+    post:
+      description: |
+        Answers the detail Zernio's review asked for on a pending application (`enrollment.infoRequest`). The answer goes to the person deciding the application; answering again replaces it.
+
+        ### Errors
+
+        - 409 `invalid_resource_state`: the application is not waiting for a detail from you, or `requestId` is not the question asked now.
+
+        Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
+      operationId: answerManagedAdsInfoRequest
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/answerManagedAdsInfoRequest_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/updateManagedAdsEnrollment_200_response"
+          description: The application with your answer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Code `insufficient_permissions` for a profile-scoped key or\
+            \ a caller without access to every profile, `workspace_billing_forbidden`\
+            \ for a role that does not manage the workspace's billing (only an owner\
+            \ or billing admin does)."
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Code `invalid_resource_state`: the application is not waiting\
+            \ for a detail from you."
+      summary: Answer the review's request for a detail
       tags:
       - Ad Accounts
       x-resource-group: ads
@@ -175943,9 +175999,16 @@ components:
       description: "The workspace's application for ad accounts by Zernio (Zernio-managed\
         \ ad accounts), as the applicant sees it."
       example:
+        applyingFor: own
         country: country
         vatId: vatId
         industry: industry
+        infoRequest:
+          request: request
+          answer: answer
+          requestedAt: 2000-01-23T04:56:07.000+00:00
+          answeredAt: 2000-01-23T04:56:07.000+00:00
+          id: id
         legalName: legalName
         createdAt: 2000-01-23T04:56:07.000+00:00
         registeredAddress: registeredAddress
@@ -175958,10 +176021,12 @@ components:
         decisionReason: decisionReason
         verifiesWithGoogle: true
         website: website
+        brandName: brandName
         contactEmail: contactEmail
         entityType: business
         contactName: contactName
         contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
+        clientNote: clientNote
         feeBps: 0
         registrationDocumentUploaded: true
         decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -176053,6 +176118,28 @@ components:
           description: Whether the photo ID of the business's authorized representative
             is on file.
           type: boolean
+        brandName:
+          description: "The brand or trading name the ads show, when it differs from\
+            \ the legal name. Null when not given."
+          nullable: true
+          type: string
+        applyingFor:
+          description: "`own`: the applicant's own business; `client`: an agency or\
+            \ freelancer applying for a client's business. Null on applications made\
+            \ before it was asked."
+          enum:
+          - own
+          - client
+          - null
+          nullable: true
+          type: string
+        clientNote:
+          description: "With `applyingFor: client`: how the applicant works with that\
+            \ client."
+          nullable: true
+          type: string
+        infoRequest:
+          $ref: "#/components/schemas/ManagedAdsEnrollment_infoRequest"
         feeBps:
           description: "The Zernio fee on media spend the applicant accepted, in basis\
             \ points (500 = 5%)."
@@ -249173,8 +249260,28 @@ components:
           type: string
         registrationDocumentKey:
           description: "A business only: the `documentKey` of its company registration\
-            \ document, uploaded with `POST /v1/ads/managed/enrollment/document`."
+            \ document, uploaded with `POST /v1/ads/managed/enrollment/document`.\
+            \ A document of another kind, or issued in another country than `country`,\
+            \ is refused (400) unless it could not be read clearly."
           maxLength: 200
+          type: string
+        brandName:
+          description: "The brand or trading name the ads and the website show, when\
+            \ it differs from the legal name."
+          maxLength: 120
+          type: string
+        applyingFor:
+          description: "`own` for your own business, `client` when you apply for a\
+            \ client's business (an agency or freelancer)."
+          enum:
+          - own
+          - client
+          type: string
+        clientNote:
+          description: "Required with `applyingFor: client`: how you work with that\
+            \ client, in a sentence."
+          maxLength: 500
+          minLength: 10
           type: string
         acceptFee:
           description: "Must be true: accepts the Zernio fee on media spend."
@@ -249231,9 +249338,16 @@ components:
             key: ""
           status: active
         enrollment:
+          applyingFor: own
           country: country
           vatId: vatId
           industry: industry
+          infoRequest:
+            request: request
+            answer: answer
+            requestedAt: 2000-01-23T04:56:07.000+00:00
+            answeredAt: 2000-01-23T04:56:07.000+00:00
+            id: id
           legalName: legalName
           createdAt: 2000-01-23T04:56:07.000+00:00
           registeredAddress: registeredAddress
@@ -249246,10 +249360,12 @@ components:
           decisionReason: decisionReason
           verifiesWithGoogle: true
           website: website
+          brandName: brandName
           contactEmail: contactEmail
           entityType: business
           contactName: contactName
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
+          clientNote: clientNote
           feeBps: 0
           registrationDocumentUploaded: true
           decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -249329,9 +249445,16 @@ components:
     updateManagedAdsEnrollment_200_response:
       example:
         enrollment:
+          applyingFor: own
           country: country
           vatId: vatId
           industry: industry
+          infoRequest:
+            request: request
+            answer: answer
+            requestedAt: 2000-01-23T04:56:07.000+00:00
+            answeredAt: 2000-01-23T04:56:07.000+00:00
+            id: id
           legalName: legalName
           createdAt: 2000-01-23T04:56:07.000+00:00
           registeredAddress: registeredAddress
@@ -249344,10 +249467,12 @@ components:
           decisionReason: decisionReason
           verifiesWithGoogle: true
           website: website
+          brandName: brandName
           contactEmail: contactEmail
           entityType: business
           contactName: contactName
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
+          clientNote: clientNote
           feeBps: 0
           registrationDocumentUploaded: true
           decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -249375,6 +249500,23 @@ components:
           type: string
       required:
       - contactEmail
+    answerManagedAdsInfoRequest_request:
+      properties:
+        enrollmentId:
+          description: The application's `id`.
+          type: string
+        requestId:
+          description: "The `infoRequest.id` you answer. If the question was replaced\
+            \ meanwhile, the answer is refused (409) instead of filed under the new\
+            \ one."
+          type: string
+        answer:
+          maxLength: 2000
+          minLength: 2
+          type: string
+      required:
+      - answer
+      - enrollmentId
     prefillManagedAdsEnrollment_request:
       properties:
         country:
@@ -282067,6 +282209,7 @@ components:
           items:
             enum:
             - confirm_contact_email
+            - answer_review_question
             type: string
           nullable: true
           type: array
@@ -299979,6 +300122,42 @@ components:
           description: "WordPress only: false when the widget sits outside an active\
             \ widget area."
           type: boolean
+    ManagedAdsEnrollment_infoRequest:
+      description: "While pending: a detail Zernio's review needs from you (also emailed,\
+        \ and reminded after a day). Answer it with `POST /v1/ads/managed/enrollment/info-answer`.\
+        \ Null when there is none."
+      example:
+        request: request
+        answer: answer
+        requestedAt: 2000-01-23T04:56:07.000+00:00
+        answeredAt: 2000-01-23T04:56:07.000+00:00
+        id: id
+      properties:
+        id:
+          description: Send it as `requestId` with your answer.
+          nullable: true
+          type: string
+        request:
+          description: What the review needs.
+          type: string
+        requestedAt:
+          format: date-time
+          nullable: true
+          type: string
+        answer:
+          description: "Your answer, once sent."
+          nullable: true
+          type: string
+        answeredAt:
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - answer
+      - answeredAt
+      - id
+      - request
+      - requestedAt
     ManagedConversions_destinations_inner:
       example:
         eventNames:

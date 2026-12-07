@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.90822",
+    "version": "1.20261207.94014",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -24532,7 +24532,8 @@
                 "items": {
                   "type": "string",
                   "enum": [
-                    "confirm_contact_email"
+                    "confirm_contact_email",
+                    "answer_review_question"
                   ]
                 }
               },
@@ -24856,7 +24857,8 @@
                 "items": {
                   "type": "string",
                   "enum": [
-                    "confirm_contact_email"
+                    "confirm_contact_email",
+                    "answer_review_question"
                   ]
                 }
               },
@@ -68315,6 +68317,80 @@
             "type": "boolean",
             "description": "Whether the photo ID of the business's authorized representative is on file."
           },
+          "brandName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The brand or trading name the ads show, when it differs from the legal name. Null when not given."
+          },
+          "applyingFor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "own",
+              "client",
+              null
+            ],
+            "description": "`own`: the applicant's own business; `client`: an agency or freelancer applying for a client's business. Null on applications made before it was asked."
+          },
+          "clientNote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "With `applyingFor: client`: how the applicant works with that client."
+          },
+          "infoRequest": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "While pending: a detail Zernio's review needs from you (also emailed, and reminded after a day). Answer it with `POST /v1/ads/managed/enrollment/info-answer`. Null when there is none.",
+            "required": [
+              "id",
+              "request",
+              "requestedAt",
+              "answer",
+              "answeredAt"
+            ],
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Send it as `requestId` with your answer."
+              },
+              "request": {
+                "type": "string",
+                "description": "What the review needs."
+              },
+              "requestedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "answer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Your answer, once sent."
+              },
+              "answeredAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            }
+          },
           "feeBps": {
             "type": "integer",
             "description": "The Zernio fee on media spend the applicant accepted, in basis points (500 = 5%)."
@@ -73205,7 +73281,7 @@
       "post": {
         "operationId": "onManagedAdsApplicationNeedsInfo",
         "summary": "Application needs info event",
-        "description": "An application waits on the business: `application.needs` lists what (today `confirm_contact_email`, the 6-digit code Zernio emailed to the contact address).\n\n### When it fires\n\nWhen the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.\n\n### Deduplication\n\nThe event `id` follows the application and the code it waits on. Deduplicate on it.\n",
+        "description": "An application waits on the business: `application.needs` lists what. `confirm_contact_email`: type the 6-digit code Zernio emailed to the contact address. `answer_review_question`: the review asks one more detail (`reason` is the question); answer it with `POST /v1/ads/managed/enrollment/info-answer`.\n\n### When it fires\n\nWhen the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.\n\n### Deduplication\n\nThe event `id` follows the application and the code it waits on. Deduplicate on it.\n",
         "tags": [
           "Webhook Events"
         ],
@@ -229903,7 +229979,7 @@
           "google"
         ],
         "summary": "Apply for ad accounts by Zernio",
-        "description": "Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.\n\nUnless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.\n\nThe contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).\n\nAd accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.\n\n- A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification.\n- A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).\n\n### Errors\n\n- 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN.\n- 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead.\n- 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB).\n- 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.\n- 409 `invalid_resource_state`: the workspace already applied or is approved.\n- 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.\n",
+        "description": "Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.\n\nUnless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.\n\nThe contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).\n\nAd accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.\n\n- A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification.\n- A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).\n\n### Errors\n\n- 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN.\n- 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client.\n- 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead.\n- 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB).\n- 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.\n- 409 `invalid_resource_state`: the workspace already applied or is approved.\n- 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -230011,7 +230087,26 @@
                   "registrationDocumentKey": {
                     "type": "string",
                     "maxLength": 200,
-                    "description": "A business only: the `documentKey` of its company registration document, uploaded with `POST /v1/ads/managed/enrollment/document`."
+                    "description": "A business only: the `documentKey` of its company registration document, uploaded with `POST /v1/ads/managed/enrollment/document`. A document of another kind, or issued in another country than `country`, is refused (400) unless it could not be read clearly."
+                  },
+                  "brandName": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "description": "The brand or trading name the ads and the website show, when it differs from the legal name."
+                  },
+                  "applyingFor": {
+                    "type": "string",
+                    "enum": [
+                      "own",
+                      "client"
+                    ],
+                    "description": "`own` for your own business, `client` when you apply for a client's business (an agency or freelancer)."
+                  },
+                  "clientNote": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 500,
+                    "description": "Required with `applyingFor: client`: how you work with that client, in a sentence."
                   },
                   "acceptFee": {
                     "type": "boolean",
@@ -230561,6 +230656,102 @@
                       "$ref": "#/components/schemas/ApiKeyRateLimitError"
                     }
                   ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ads/managed/enrollment/info-answer": {
+      "post": {
+        "x-resource-group": "ads",
+        "x-oauth-scopes": [
+          "ads:write"
+        ],
+        "operationId": "answerManagedAdsInfoRequest",
+        "tags": [
+          "Ad Accounts"
+        ],
+        "x-platforms": [
+          "meta",
+          "google"
+        ],
+        "summary": "Answer the review's request for a detail",
+        "description": "Answers the detail Zernio's review asked for on a pending application (`enrollment.infoRequest`). The answer goes to the person deciding the application; answering again replaces it.\n\n### Errors\n\n- 409 `invalid_resource_state`: the application is not waiting for a detail from you, or `requestId` is not the question asked now.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.\n",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "enrollmentId",
+                  "answer"
+                ],
+                "properties": {
+                  "enrollmentId": {
+                    "type": "string",
+                    "description": "The application's `id`."
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "description": "The `infoRequest.id` you answer. If the question was replaced meanwhile, the answer is refused (409) instead of filed under the new one."
+                  },
+                  "answer": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The application with your answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "enrollment"
+                  ],
+                  "properties": {
+                    "enrollment": {
+                      "$ref": "#/components/schemas/ManagedAdsEnrollment"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Code `insufficient_permissions` for a profile-scoped key or a caller without access to every profile, `workspace_billing_forbidden` for a role that does not manage the workspace's billing (only an owner or billing admin does).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "Code `invalid_resource_state`: the application is not waiting for a detail from you.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }

@@ -25,6 +25,10 @@ Name | Type | Description | Notes
 **RegisteredAddress** | **string** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. | 
 **RegistrationDocumentUploaded** | **bool** | Whether the company registration document is on file. | 
 **RepresentativeIdUploaded** | **bool** | Whether the photo ID of the business&#39;s authorized representative is on file. | 
+**BrandName** | **string** | The brand or trading name the ads show, when it differs from the legal name. Null when not given. | [optional] 
+**ApplyingFor** | **string** | &#x60;own&#x60;: the applicant&#39;s own business; &#x60;client&#x60;: an agency or freelancer applying for a client&#39;s business. Null on applications made before it was asked. | [optional] 
+**ClientNote** | **string** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. | [optional] 
+**InfoRequest** | [**ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  | [optional] 
 **FeeBps** | **int** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). | 
 **FeeAcceptedAt** | **DateTime** |  | 
 **DecisionReason** | **string** | Why the application was rejected. Null otherwise. | 

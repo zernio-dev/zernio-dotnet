@@ -272,6 +272,7 @@ docs/AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.md
 docs/AnalyticsShareCardTopPost.md
 docs/AnalyticsSinglePostResponse.md
 docs/AnalyticsSinglePostResponseMediaItemsInner.md
+docs/AnswerManagedAdsInfoRequestRequest.md
 docs/AnyWebsite.md
 docs/ApiChangelogEntry.md
 docs/ApiChangelogEntryChanges.md
@@ -3009,6 +3010,7 @@ docs/ManagedAdAccountStatus.md
 docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
+docs/ManagedAdsEnrollmentInfoRequest.md
 docs/ManagedConversions.md
 docs/ManagedConversionsDestinationsInner.md
 docs/ManagedConversionsMissedEventsInner.md
@@ -5005,6 +5007,7 @@ src/Zernio.Test/Model/AnalyticsShareCardTests.cs
 src/Zernio.Test/Model/AnalyticsShareCardTopPostTests.cs
 src/Zernio.Test/Model/AnalyticsSinglePostResponseMediaItemsInnerTests.cs
 src/Zernio.Test/Model/AnalyticsSinglePostResponseTests.cs
+src/Zernio.Test/Model/AnswerManagedAdsInfoRequestRequestTests.cs
 src/Zernio.Test/Model/AnyWebsiteTests.cs
 src/Zernio.Test/Model/ApiChangelogEntryChangesEndpointsTests.cs
 src/Zernio.Test/Model/ApiChangelogEntryChangesSchemasTests.cs
@@ -7700,6 +7703,7 @@ src/Zernio.Test/Model/ManagedAdAccountStatusTests.cs
 src/Zernio.Test/Model/ManagedAdAccountTests.cs
 src/Zernio.Test/Model/ManagedAdReviewStateTests.cs
 src/Zernio.Test/Model/ManagedAdReviewTests.cs
+src/Zernio.Test/Model/ManagedAdsEnrollmentInfoRequestTests.cs
 src/Zernio.Test/Model/ManagedAdsEnrollmentTests.cs
 src/Zernio.Test/Model/ManagedConversionsDestinationsInnerTests.cs
 src/Zernio.Test/Model/ManagedConversionsMissedEventsInnerTests.cs
@@ -9676,6 +9680,7 @@ src/Zernio/Model/AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.cs
 src/Zernio/Model/AnalyticsShareCardTopPost.cs
 src/Zernio/Model/AnalyticsSinglePostResponse.cs
 src/Zernio/Model/AnalyticsSinglePostResponseMediaItemsInner.cs
+src/Zernio/Model/AnswerManagedAdsInfoRequestRequest.cs
 src/Zernio/Model/AnyWebsite.cs
 src/Zernio/Model/ApiChangelogEntry.cs
 src/Zernio/Model/ApiChangelogEntryChanges.cs
@@ -12372,6 +12377,7 @@ src/Zernio/Model/ManagedAdAccountStatus.cs
 src/Zernio/Model/ManagedAdReview.cs
 src/Zernio/Model/ManagedAdReviewState.cs
 src/Zernio/Model/ManagedAdsEnrollment.cs
+src/Zernio/Model/ManagedAdsEnrollmentInfoRequest.cs
 src/Zernio/Model/ManagedConversions.cs
 src/Zernio/Model/ManagedConversionsDestinationsInner.cs
 src/Zernio/Model/ManagedConversionsMissedEventsInner.cs
