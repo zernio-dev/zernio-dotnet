@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.220412",
+    "version": "1.20261207.222546",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -3190,7 +3190,7 @@
           },
           "networks": {
             "type": "array",
-            "description": "Each ad network with its final setup and leak, computed exactly as the public report page shows them, best setup first. Empty when `report.scannerBlocked` is set: the scan could not see any network.",
+            "description": "Each ad network with its final setup, computed exactly as the public report page shows them, best setup first. Empty when `report.scannerBlocked` is set: the scan could not see any network.",
             "items": {
               "type": "object",
               "required": [
@@ -3229,7 +3229,8 @@
                   ],
                   "minimum": 0,
                   "maximum": 100,
-                  "description": "Share of this network's conversions at risk, 0-100 (0 once a server path is verified). Null when the network has no working browser pixel to measure."
+                  "deprecated": true,
+                  "description": "Deprecated: shown on no report, kept so existing integrations keep working. This network's share, 0-100, null without a working browser pixel, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead."
                 },
                 "loadedBy": {
                   "type": [
@@ -3343,7 +3344,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 100,
-            "description": "Conversion tracking score, 0-100. Higher means a more complete setup and less signal at risk."
+            "description": "Conversion tracking score, 0-100. Higher means a more complete setup: server paths, consent handling, firing tags and matching."
           },
           "grade": {
             "type": "string",
@@ -3377,11 +3378,12 @@
             "type": "number",
             "minimum": 0,
             "maximum": 100,
-            "description": "Share of the conversions across every network that fires which is at risk if the networks without a verified server path run browser-only, 0-100. A verified network counts as 0. Consent checks and tags that never fire are not counted here; `gradeReason` says how they affect the grade."
+            "deprecated": true,
+            "description": "Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead."
           },
           "gradeReason": {
             "type": "string",
-            "description": "One plain line tying the grade to `estimatedSignalLossPct`: whether the grade comes mostly from the conversions at risk or from what that share leaves out (consent, tags not firing, matching), named. Absent when the score lost no points."
+            "description": "One plain line naming what cost the grade points (networks with no verified server path, consent, tags not firing, matching). Absent when the score lost no points."
           },
           "platforms": {
             "type": "array",
@@ -3449,7 +3451,8 @@
                 },
                 "estimatedLossBrowserOnly": {
                   "type": "number",
-                  "description": "Share of conversions typically lost when this platform runs browser-only, 0-1."
+                  "deprecated": true,
+                  "description": "Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead."
                 },
                 "note": {
                   "type": "string",
@@ -277347,7 +277350,7 @@
             "bearerAuth": []
           }
         ],
-        "description": "Scan any public URL for ad-platform conversion tracking, score how much conversion signal it leaks before the ad platforms see it, and get a fix prompt to hand to a coding agent.\n\nThe API key is optional. Without one, a caller's IP address gets 20 scans a minute. The Zernio MCP server always needs a key, because its sign-in covers the whole connection.\n\nThe scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel, checks for visible server-side (Conversions API) tracking, and estimates the signal lost to ad blockers, browser limits and short cookie windows.\n\nVisitors who decline consent are never counted as lost.\n\nThe scan reads the page only and changes nothing on the site. Like the free page, it publishes the result as the host's public report.\n\nReading the result:\n\n- `report.visibility: \"limited\"` means some pixels load through a tag manager or a store platform, so only part of the setup is visible from outside. It does not mean the tracking failed or is missing.\n- `status: \"warn\"` (browser-only) is the leak: the platform is tracked in the browser but not server-side.\n- `status: \"good\"` (server-side) means conversions reach the platform server-side, which recovers most of that signal.\n- `networks` and `topFixes` are the per-network setup, leak and ordered fixes exactly as the public report page\ncomputes them; read them instead of deriving your own from `report`.\n\n- `fixPrompt` is the same fix prompt the Conversion Leak Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them.\n- To fix the leak with Zernio, follow https://docs.zernio.com/products/server-side-tracking/fix-with-agent: a tracking site, its tag, a forwarding rule per network to the pixel the page runs, then a rescan. A network turns `good` once the site's events reached that pixel in the last 7 days.\n- `publicReport` links the host's public page on is-bleeding.com. A homepage scan that could read the site's pixels becomes that page's snapshot, the same as a scan on is-bleeding.com. Any other scan links the stored snapshot, taken at `scannedAt`, or returns null when the host has none.\n\nWithout a key, each IP address also shares one hourly ceiling with every other keyless caller. With a key, a user gets 60 scans a minute.\n",
+        "description": "Scan any public URL for ad-platform conversion tracking, score its conversion tracking setup, and get a fix prompt to hand to a coding agent.\n\nThe API key is optional. Without one, a caller's IP address gets 20 scans a minute. The Zernio MCP server always needs a key, because its sign-in covers the whole connection.\n\nThe scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel and checks for visible server-side (Conversions API) tracking.\n\nIt names the networks that depend on the browser alone, where ad blockers and browser privacy limits can stop conversions. It estimates no share of lost conversions.\n\nVisitors who decline consent are never treated as a leak.\n\nThe scan reads the page only and changes nothing on the site. Like the free page, it publishes the result as the host's public report.\n\nReading the result:\n\n- `report.visibility: \"limited\"` means some pixels load through a tag manager or a store platform, so only part of the setup is visible from outside. It does not mean the tracking failed or is missing.\n- `status: \"warn\"` (browser-only) is the leak: the platform is tracked in the browser but not server-side.\n- `status: \"good\"` (server-side) means conversions reach the platform server-side, which recovers most of that signal.\n- `networks` and `topFixes` are the per-network setup and ordered fixes exactly as the public report page\ncomputes them; read them instead of deriving your own from `report`.\n\n- `fixPrompt` is the same fix prompt the Conversion Leak Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them.\n- To fix the leak with Zernio, follow https://docs.zernio.com/products/server-side-tracking/fix-with-agent: a tracking site, its tag, a forwarding rule per network to the pixel the page runs, then a rescan. A network turns `good` once the site's events reached that pixel in the last 7 days.\n- `publicReport` links the host's public page on is-bleeding.com. A homepage scan that could read the site's pixels becomes that page's snapshot, the same as a scan on is-bleeding.com. Any other scan links the stored snapshot, taken at `scannedAt`, or returns null when the host has none.\n\nWithout a key, each IP address also shares one hourly ceiling with every other keyless caller. With a key, a user gets 60 scans a minute.\n",
         "parameters": [
           {
             "name": "url",
