@@ -1,4 +1,4 @@
-# Zernio.Model.AmazonSponsoredDisplayAdDataAllOfValueOneOfInner
+# Zernio.Model.AmazonSponsoredDisplayAdDataAllOfValueAnyOfInner
 
 ## Properties
 

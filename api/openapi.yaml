@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.124250
+  version: 1.20261207.130533
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -289132,7 +289132,7 @@ components:
       required:
       - type
       - value
-    AmazonSponsoredDisplayAdData_allOf_value_oneOf_inner:
+    AmazonSponsoredDisplayAdData_allOf_value_anyOf_inner:
       properties:
         type:
           type: string
@@ -289141,11 +289141,13 @@ components:
       required:
       - type
     AmazonSponsoredDisplayAdData_allOf_value:
-      oneOf:
+      anyOf:
       - type: string
       - items:
-          $ref: "#/components/schemas/AmazonSponsoredDisplayAdData_allOf_value_oneOf_inner"
+          $ref: "#/components/schemas/AmazonSponsoredDisplayAdData_allOf_value_anyOf_inner"
         type: array
+      description: "A string for a single-value clause, or the nested `{ type, value\
+        \ }` clauses of an audience clause (`views`, `purchases`, `audience`)."
     AmazonSponsoredDisplayAdData_allOf_expression:
       properties:
         type:

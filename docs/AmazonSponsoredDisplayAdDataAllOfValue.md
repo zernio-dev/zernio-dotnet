@@ -1,4 +1,5 @@
 # Zernio.Model.AmazonSponsoredDisplayAdDataAllOfValue
+A string for a single-value clause, or the nested `{ type, value }` clauses of an audience clause (`views`, `purchases`, `audience`).
 
 ## Properties
 

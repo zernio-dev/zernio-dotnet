@@ -240,7 +240,7 @@ docs/AmazonSponsoredDisplayAdData.md
 docs/AmazonSponsoredDisplayAdDataAllOfExpression.md
 docs/AmazonSponsoredDisplayAdDataAllOfTargets.md
 docs/AmazonSponsoredDisplayAdDataAllOfValue.md
-docs/AmazonSponsoredDisplayAdDataAllOfValueOneOfInner.md
+docs/AmazonSponsoredDisplayAdDataAllOfValueAnyOfInner.md
 docs/AmazonSponsoredDisplayCampaignData.md
 docs/AmazonSponsoredProductsAdData.md
 docs/AmazonSponsoredProductsAdDataAllOfAutoTargeting.md
@@ -4982,7 +4982,7 @@ src/Zernio.Test/Model/AmazonSponsoredBrandsCampaignDataPlacementAdjustmentsInner
 src/Zernio.Test/Model/AmazonSponsoredBrandsCampaignDataTests.cs
 src/Zernio.Test/Model/AmazonSponsoredDisplayAdDataAllOfExpressionTests.cs
 src/Zernio.Test/Model/AmazonSponsoredDisplayAdDataAllOfTargetsTests.cs
-src/Zernio.Test/Model/AmazonSponsoredDisplayAdDataAllOfValueOneOfInnerTests.cs
+src/Zernio.Test/Model/AmazonSponsoredDisplayAdDataAllOfValueAnyOfInnerTests.cs
 src/Zernio.Test/Model/AmazonSponsoredDisplayAdDataAllOfValueTests.cs
 src/Zernio.Test/Model/AmazonSponsoredDisplayAdDataTests.cs
 src/Zernio.Test/Model/AmazonSponsoredDisplayCampaignDataTests.cs
@@ -9665,7 +9665,7 @@ src/Zernio/Model/AmazonSponsoredDisplayAdData.cs
 src/Zernio/Model/AmazonSponsoredDisplayAdDataAllOfExpression.cs
 src/Zernio/Model/AmazonSponsoredDisplayAdDataAllOfTargets.cs
 src/Zernio/Model/AmazonSponsoredDisplayAdDataAllOfValue.cs
-src/Zernio/Model/AmazonSponsoredDisplayAdDataAllOfValueOneOfInner.cs
+src/Zernio/Model/AmazonSponsoredDisplayAdDataAllOfValueAnyOfInner.cs
 src/Zernio/Model/AmazonSponsoredDisplayCampaignData.cs
 src/Zernio/Model/AmazonSponsoredProductsAdData.cs
 src/Zernio/Model/AmazonSponsoredProductsAdDataAllOfAutoTargeting.cs
