@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **CanPause** | **bool** | Whether &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60; works now. | 
 **CanResume** | **bool** | Whether &#x60;POST /v1/ads/accounts/{accountId}/resume&#x60; works now. | 
 **Id** | **string** | The ad account by Zernio&#39;s id (&#x60;managedAdAccountId&#x60;). | 
+**EnrollmentId** | **string** | The business (application) the account was opened for. | [optional] 
 **AccountId** | **string** | The ads account id to use with the other ads endpoints. Null until the account is open, and once it is closed. | 
 **ProfileId** | **string** |  | 
 **Platform** | **string** |  | 

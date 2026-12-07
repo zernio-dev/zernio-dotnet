@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enrollment** | [**ManagedAdsEnrollment**](ManagedAdsEnrollment.md) |  | 
+**Enrollments** | [**List&lt;ManagedAdsEnrollment&gt;**](ManagedAdsEnrollment.md) |  | 
 **GoogleVerifications** | [**List&lt;GetManagedAdsEnrollment200ResponseGoogleVerificationsInner&gt;**](GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md) |  | 
 **Prefill** | [**GetManagedAdsEnrollment200ResponsePrefill**](GetManagedAdsEnrollment200ResponsePrefill.md) |  | 
 

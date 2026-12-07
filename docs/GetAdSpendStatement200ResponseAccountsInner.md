@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ManagedAdAccountId** | **string** |  | 
+**EnrollmentId** | **string** | The business the account was opened for. | 
 **SpendCents** | **int** |  | 
 **FeeCents** | **int** |  | 
 **Days** | [**List&lt;GetAdSpendStatement200ResponseAccountsInnerDaysInner&gt;**](GetAdSpendStatement200ResponseAccountsInnerDaysInner.md) |  | 

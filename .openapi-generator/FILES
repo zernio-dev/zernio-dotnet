@@ -1738,6 +1738,7 @@ docs/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md
 docs/GetAdSpendStatement200Response.md
 docs/GetAdSpendStatement200ResponseAccountsInner.md
 docs/GetAdSpendStatement200ResponseAccountsInnerDaysInner.md
+docs/GetAdSpendStatement200ResponseBusinessesInner.md
 docs/GetAdTrackingTags200Response.md
 docs/GetAdTree202Response.md
 docs/GetAdVideoStatus200Response.md
@@ -3424,6 +3425,7 @@ docs/RequestSmsSenderIdLimitIncreaseRequest.md
 docs/RequestWhatsAppVerificationCode200Response.md
 docs/RequestWhatsAppVerificationCodeRequest.md
 docs/ResendBrandedCallingAuthorizerCode200Response.md
+docs/ResendManagedAdsVerificationRequest.md
 docs/ResendSmsRegistrationOtp200Response.md
 docs/ReserveImessageAvailableNumber200Response.md
 docs/ReserveRfPrediction201Response.md
@@ -6447,6 +6449,7 @@ src/Zernio.Test/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeTests.
 src/Zernio.Test/Model/GetAdSetTargeting200ResponseUnmappedTargetingTests.cs
 src/Zernio.Test/Model/GetAdSpendStatement200ResponseAccountsInnerDaysInnerTests.cs
 src/Zernio.Test/Model/GetAdSpendStatement200ResponseAccountsInnerTests.cs
+src/Zernio.Test/Model/GetAdSpendStatement200ResponseBusinessesInnerTests.cs
 src/Zernio.Test/Model/GetAdSpendStatement200ResponseTests.cs
 src/Zernio.Test/Model/GetAdTrackingTags200ResponseTests.cs
 src/Zernio.Test/Model/GetAdTree202ResponseTests.cs
@@ -8111,6 +8114,7 @@ src/Zernio.Test/Model/RequestSmsSenderIdLimitIncreaseRequestTests.cs
 src/Zernio.Test/Model/RequestWhatsAppVerificationCode200ResponseTests.cs
 src/Zernio.Test/Model/RequestWhatsAppVerificationCodeRequestTests.cs
 src/Zernio.Test/Model/ResendBrandedCallingAuthorizerCode200ResponseTests.cs
+src/Zernio.Test/Model/ResendManagedAdsVerificationRequestTests.cs
 src/Zernio.Test/Model/ResendSmsRegistrationOtp200ResponseTests.cs
 src/Zernio.Test/Model/ReserveImessageAvailableNumber200ResponseTests.cs
 src/Zernio.Test/Model/ReserveRfPrediction201ResponseTests.cs
@@ -11129,6 +11133,7 @@ src/Zernio/Model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.cs
 src/Zernio/Model/GetAdSpendStatement200Response.cs
 src/Zernio/Model/GetAdSpendStatement200ResponseAccountsInner.cs
 src/Zernio/Model/GetAdSpendStatement200ResponseAccountsInnerDaysInner.cs
+src/Zernio/Model/GetAdSpendStatement200ResponseBusinessesInner.cs
 src/Zernio/Model/GetAdTrackingTags200Response.cs
 src/Zernio/Model/GetAdTree202Response.cs
 src/Zernio/Model/GetAdVideoStatus200Response.cs
@@ -12792,6 +12797,7 @@ src/Zernio/Model/RequestSmsSenderIdLimitIncreaseRequest.cs
 src/Zernio/Model/RequestWhatsAppVerificationCode200Response.cs
 src/Zernio/Model/RequestWhatsAppVerificationCodeRequest.cs
 src/Zernio/Model/ResendBrandedCallingAuthorizerCode200Response.cs
+src/Zernio/Model/ResendManagedAdsVerificationRequest.cs
 src/Zernio/Model/ResendSmsRegistrationOtp200Response.cs
 src/Zernio/Model/ReserveImessageAvailableNumber200Response.cs
 src/Zernio/Model/ReserveRfPrediction201Response.cs

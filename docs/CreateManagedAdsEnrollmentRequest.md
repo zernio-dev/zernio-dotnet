@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EntityType** | **string** | Who applies: a &#x60;business&#x60;, or an &#x60;individual&#x60; (a sole trader, for example). | [optional] [default to EntityTypeEnum.Business]
+**ProfileId** | **string** | A profile of the workspace to link the business to (404 when it is not one). | [optional] 
 **LegalName** | **string** | The business&#39;s registered name, or the person&#39;s full legal name with &#x60;entityType: individual&#x60;. | 
 **Website** | **string** | The business&#39;s website (http or https). | 
 **Industry** | **string** | The business&#39;s industry. &#x60;crypto&#x60;, &#x60;gambling&#x60;, &#x60;finance&#x60;, &#x60;health&#x60;, &#x60;weight_loss&#x60;, &#x60;political&#x60;, &#x60;dating&#x60;, &#x60;adult&#x60;, &#x60;weapons&#x60; and &#x60;tobacco&#x60; are refused (400): Meta and Google restrict them. | 

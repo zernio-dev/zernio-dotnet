@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **SpendCents** | **int** | Media spend charged in the period. | 
 **FeeCents** | **int** | Zernio fee charged in the period. | 
 **Accounts** | [**List&lt;GetAdSpendStatement200ResponseAccountsInner&gt;**](GetAdSpendStatement200ResponseAccountsInner.md) |  | 
+**Businesses** | [**List&lt;GetAdSpendStatement200ResponseBusinessesInner&gt;**](GetAdSpendStatement200ResponseBusinessesInner.md) | The same charges added up per business (application): one balance pays for every business of the workspace. | 
 **OwedCurrency** | **string** | Only with &#x60;currency: usd&#x60;. | [optional] 
 **OwedCents** | **int** | Only with &#x60;currency: usd&#x60;: what the balance is below zero now. | [optional] 
 **OwedExplanation** | **string** | Only with &#x60;currency: usd&#x60;: the sentence to show while something is owed. | [optional] 
