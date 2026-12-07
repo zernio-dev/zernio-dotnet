@@ -50,6 +50,7 @@ Name | Type | Description | Notes
 **PendingParticipantCount** | **int** | Creators who asked to join through the open link and wait for a decision. Not counted in &#x60;participantCount&#x60;. | 
 **DraftCounts** | [**CampaignDraftCounts**](CampaignDraftCounts.md) |  | 
 **SampleCounts** | [**CampaignSampleCounts**](CampaignSampleCounts.md) |  | 
+**PayTerms** | [**CreatorCampaignPayTerms**](CreatorCampaignPayTerms.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

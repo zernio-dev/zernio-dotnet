@@ -1339,6 +1339,7 @@ docs/CreatorCampaignEconomicsCpm.md
 docs/CreatorCampaignEconomicsPerPost.md
 docs/CreatorCampaignEconomicsPool.md
 docs/CreatorCampaignEconomicsRetainer.md
+docs/CreatorCampaignPayTerms.md
 docs/CreatorCampaignSampleProduct.md
 docs/CreatorCampaignSampleProductVariantsInner.md
 docs/CreatorCampaignViewBonuses.md
@@ -6044,6 +6045,7 @@ src/Zernio.Test/Model/CreatorCampaignEconomicsPerPostTests.cs
 src/Zernio.Test/Model/CreatorCampaignEconomicsPoolTests.cs
 src/Zernio.Test/Model/CreatorCampaignEconomicsRetainerTests.cs
 src/Zernio.Test/Model/CreatorCampaignEconomicsTests.cs
+src/Zernio.Test/Model/CreatorCampaignPayTermsTests.cs
 src/Zernio.Test/Model/CreatorCampaignSampleProductTests.cs
 src/Zernio.Test/Model/CreatorCampaignSampleProductVariantsInnerTests.cs
 src/Zernio.Test/Model/CreatorCampaignTests.cs
@@ -10707,6 +10709,7 @@ src/Zernio/Model/CreatorCampaignEconomicsCpm.cs
 src/Zernio/Model/CreatorCampaignEconomicsPerPost.cs
 src/Zernio/Model/CreatorCampaignEconomicsPool.cs
 src/Zernio/Model/CreatorCampaignEconomicsRetainer.cs
+src/Zernio/Model/CreatorCampaignPayTerms.cs
 src/Zernio/Model/CreatorCampaignSampleProduct.cs
 src/Zernio/Model/CreatorCampaignSampleProductVariantsInner.cs
 src/Zernio/Model/CreatorCampaignViewBonuses.cs

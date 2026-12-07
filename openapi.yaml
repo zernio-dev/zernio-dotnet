@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.74058",
+    "version": "1.20261207.75411",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -21397,6 +21397,39 @@
           },
           "sampleCounts": {
             "$ref": "#/components/schemas/CampaignSampleCounts"
+          },
+          "payTerms": {
+            "type": "object",
+            "required": [
+              "state",
+              "reason"
+            ],
+            "description": "Which changes to `economics` a `PATCH` takes now. Returned when a single campaign is read or written, not in lists.\n",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "increase_only",
+                  "locked"
+                ],
+                "description": "`open`: any change. `increase_only`: a creator joined, so only changes that pay creators more. `locked`: none."
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "closed",
+                  "started",
+                  "earned",
+                  "joined",
+                  null
+                ],
+                "description": "`joined` with `increase_only`. `started`, `earned` or `closed` with `locked`. Null while `open`."
+              }
+            }
           }
         }
       },
@@ -276167,7 +276200,7 @@
           "Creator Campaigns"
         ],
         "summary": "Update creator campaign",
-        "description": "Updates any subset of the campaign's settings. An empty body answers 400.\n\n- The pay terms in `economics` (and with them the campaign type) lock once the campaign is launched; changing them after that answers 409.\n- A live campaign's budget is raised with `POST /v1/creator-campaigns/{campaignId}/budget`, and `settlement` and most other settings still change here.\n- To change pay, create a new campaign and invite or move creators to it.\n",
+        "description": "Updates any subset of the campaign's settings. An empty body answers 400.\n\nPay terms in `economics` follow three states, shown in the campaign's `payTerms`:\n\n- **Open**: before the start date, before any earnings, with no creator joined or waiting for approval. Any change, up or down, and another pay model.\n- **Increase only**: once a creator joined. A change that could pay any creator less answers 409 `invalid_resource_state` with \"Pay can only increase once a creator has joined. To lower it, relaunch the campaign.\" and `param` naming the field.\n- **Locked**: once a live campaign's start date passed (its first activation when no `startsAt` is set), anyone earned, or the campaign closed. Any change answers 409. A draft never locks by date.\n\nA raise of anything but the budget emails every creator who joined or waits for approval. Sending the current `economics` unchanged is not a change.\n\nUp means higher rates, amounts, percents, caps and budget; a removed cap; lower view or post thresholds; more engagement types; `organicViewsOnly` off; `attribution` widened from `code` to `code_or_link`; view bonuses paying at least as much at every view count.\n\nA campaign post cap made weekly at the same number or more is up too. A decrease: another pay model, `metric`, retainer `mode` or `period`; `link` to `code_or_link`; any change to a pool's `minViewsToQualify` or `organicViewsOnly`, since a pool splits a fixed sum; a raise combined with a cut.\n\nRaise a locked campaign's budget with `POST /v1/creator-campaigns/{campaignId}/budget`. To change locked pay, create a new campaign and invite or move creators to it.\n",
         "security": [
           {
             "bearerAuth": []
@@ -276245,7 +276278,7 @@
           "Creator Campaigns"
         ],
         "summary": "Raise creator campaign budget",
-        "description": "Raises the budget of a campaign that is `draft`, `active` or `paused`.\n\nOnly the budget changes. The pay terms stay as creators joined them, which `PATCH` refuses to change once the campaign is live.\n\n- The new `budgetCents` must be above the current budget, otherwise 400 `invalid_field_value`.\n- When it is also above what the campaign has spent, `budgetExhaustedAt` is cleared and earnings that stopped at the old budget resume.\n- A closed campaign answers 409 `invalid_resource_state`.\n",
+        "description": "Raises the budget of a campaign that is `draft`, `active` or `paused`.\n\nOnly the budget changes. The pay terms stay as creators joined them; `PATCH` changes them only as `payTerms` allows.\n\n- The new `budgetCents` must be above the current budget, otherwise 400 `invalid_field_value`.\n- When it is also above what the campaign has spent, `budgetExhaustedAt` is cleared and earnings that stopped at the old budget resume.\n- A closed campaign answers 409 `invalid_resource_state`.\n",
         "security": [
           {
             "bearerAuth": []
