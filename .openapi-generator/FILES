@@ -4213,6 +4213,7 @@ docs/UploadedFile.md
 docs/UploadedOrDerivedAudience.md
 docs/UploadedOrDerivedAudienceCompaniesInner.md
 docs/UploadedOrDerivedAudienceMatchRulesInner.md
+docs/UploadedOrDerivedAudienceRetentionDays.md
 docs/UpsertCommerceMarketingActivity200Response.md
 docs/UpsertCommerceMarketingActivity200ResponseMarketingActivity.md
 docs/UpsertCommerceMarketingActivityRequest.md
@@ -8889,6 +8890,7 @@ src/Zernio.Test/Model/UploadWhatsAppProfilePhotoRequest1Tests.cs
 src/Zernio.Test/Model/UploadedFileTests.cs
 src/Zernio.Test/Model/UploadedOrDerivedAudienceCompaniesInnerTests.cs
 src/Zernio.Test/Model/UploadedOrDerivedAudienceMatchRulesInnerTests.cs
+src/Zernio.Test/Model/UploadedOrDerivedAudienceRetentionDaysTests.cs
 src/Zernio.Test/Model/UploadedOrDerivedAudienceTests.cs
 src/Zernio.Test/Model/UpsertCommerceMarketingActivity200ResponseMarketingActivityTests.cs
 src/Zernio.Test/Model/UpsertCommerceMarketingActivity200ResponseTests.cs
@@ -13570,6 +13572,7 @@ src/Zernio/Model/UploadedFile.cs
 src/Zernio/Model/UploadedOrDerivedAudience.cs
 src/Zernio/Model/UploadedOrDerivedAudienceCompaniesInner.cs
 src/Zernio/Model/UploadedOrDerivedAudienceMatchRulesInner.cs
+src/Zernio/Model/UploadedOrDerivedAudienceRetentionDays.cs
 src/Zernio/Model/UpsertCommerceMarketingActivity200Response.cs
 src/Zernio/Model/UpsertCommerceMarketingActivity200ResponseMarketingActivity.cs
 src/Zernio/Model/UpsertCommerceMarketingActivityRequest.cs
