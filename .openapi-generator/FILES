@@ -1155,6 +1155,8 @@ docs/CreateOAuthAppRequest.md
 docs/CreatePartnershipAdCode201Response.md
 docs/CreatePartnershipAdCodeRequest.md
 docs/CreatePayeeOnboardingLink200Response.md
+docs/CreatePaymentMethodSetupLink201Response.md
+docs/CreatePaymentMethodSetupLinkRequest.md
 docs/CreatePhoneNumberKycLink200Response.md
 docs/CreatePhoneNumberKycLinkRequest.md
 docs/CreatePhoneNumberKycLinkRequestBranding.md
@@ -2040,6 +2042,8 @@ docs/GetMetaSavedAudience200Response.md
 docs/GetOAuthUserInfo200Response.md
 docs/GetPaddleSettings200Response.md
 docs/GetPageWebhookSubscription200Response.md
+docs/GetPaymentMethodSetupLink200Response.md
+docs/GetPaymentMethodSetupLink200ResponseVerification.md
 docs/GetPayoutBatch200Response.md
 docs/GetPendingOAuthData200Response.md
 docs/GetPendingOAuthData200ResponseOrganizationsInner.md
@@ -2822,6 +2826,8 @@ docs/ListPartnershipBoostAccess200Response.md
 docs/ListPartnershipCreatorPosts200Response.md
 docs/ListPartnershipCreatorPosts200ResponsePostsInner.md
 docs/ListPayees200Response.md
+docs/ListPaymentMethods200Response.md
+docs/ListPaymentMethods200ResponsePaymentMethodsInner.md
 docs/ListPhoneNumberCountries200Response.md
 docs/ListPhoneNumberCountries200ResponseCountriesInner.md
 docs/ListPhoneNumberCountries200ResponseCountriesInnerTypesInner.md
@@ -5782,6 +5788,8 @@ src/Zernio.Test/Model/CreateOAuthAppRequestTests.cs
 src/Zernio.Test/Model/CreatePartnershipAdCode201ResponseTests.cs
 src/Zernio.Test/Model/CreatePartnershipAdCodeRequestTests.cs
 src/Zernio.Test/Model/CreatePayeeOnboardingLink200ResponseTests.cs
+src/Zernio.Test/Model/CreatePaymentMethodSetupLink201ResponseTests.cs
+src/Zernio.Test/Model/CreatePaymentMethodSetupLinkRequestTests.cs
 src/Zernio.Test/Model/CreatePhoneNumberKycLink200ResponseTests.cs
 src/Zernio.Test/Model/CreatePhoneNumberKycLinkRequestBrandingTests.cs
 src/Zernio.Test/Model/CreatePhoneNumberKycLinkRequestTests.cs
@@ -6652,6 +6660,8 @@ src/Zernio.Test/Model/GetMetaSavedAudience200ResponseTests.cs
 src/Zernio.Test/Model/GetOAuthUserInfo200ResponseTests.cs
 src/Zernio.Test/Model/GetPaddleSettings200ResponseTests.cs
 src/Zernio.Test/Model/GetPageWebhookSubscription200ResponseTests.cs
+src/Zernio.Test/Model/GetPaymentMethodSetupLink200ResponseTests.cs
+src/Zernio.Test/Model/GetPaymentMethodSetupLink200ResponseVerificationTests.cs
 src/Zernio.Test/Model/GetPayoutBatch200ResponseTests.cs
 src/Zernio.Test/Model/GetPendingOAuthData200ResponseOrganizationsInnerTests.cs
 src/Zernio.Test/Model/GetPendingOAuthData200ResponseTests.cs
@@ -7427,6 +7437,8 @@ src/Zernio.Test/Model/ListPartnershipBoostAccess200ResponseTests.cs
 src/Zernio.Test/Model/ListPartnershipCreatorPosts200ResponsePostsInnerTests.cs
 src/Zernio.Test/Model/ListPartnershipCreatorPosts200ResponseTests.cs
 src/Zernio.Test/Model/ListPayees200ResponseTests.cs
+src/Zernio.Test/Model/ListPaymentMethods200ResponsePaymentMethodsInnerTests.cs
+src/Zernio.Test/Model/ListPaymentMethods200ResponseTests.cs
 src/Zernio.Test/Model/ListPhoneNumberCountries200ResponseCountriesInnerTests.cs
 src/Zernio.Test/Model/ListPhoneNumberCountries200ResponseCountriesInnerTypesInnerTests.cs
 src/Zernio.Test/Model/ListPhoneNumberCountries200ResponseTests.cs
@@ -10365,6 +10377,8 @@ src/Zernio/Model/CreateOAuthAppRequest.cs
 src/Zernio/Model/CreatePartnershipAdCode201Response.cs
 src/Zernio/Model/CreatePartnershipAdCodeRequest.cs
 src/Zernio/Model/CreatePayeeOnboardingLink200Response.cs
+src/Zernio/Model/CreatePaymentMethodSetupLink201Response.cs
+src/Zernio/Model/CreatePaymentMethodSetupLinkRequest.cs
 src/Zernio/Model/CreatePhoneNumberKycLink200Response.cs
 src/Zernio/Model/CreatePhoneNumberKycLinkRequest.cs
 src/Zernio/Model/CreatePhoneNumberKycLinkRequestBranding.cs
@@ -11235,6 +11249,8 @@ src/Zernio/Model/GetMetaSavedAudience200Response.cs
 src/Zernio/Model/GetOAuthUserInfo200Response.cs
 src/Zernio/Model/GetPaddleSettings200Response.cs
 src/Zernio/Model/GetPageWebhookSubscription200Response.cs
+src/Zernio/Model/GetPaymentMethodSetupLink200Response.cs
+src/Zernio/Model/GetPaymentMethodSetupLink200ResponseVerification.cs
 src/Zernio/Model/GetPayoutBatch200Response.cs
 src/Zernio/Model/GetPendingOAuthData200Response.cs
 src/Zernio/Model/GetPendingOAuthData200ResponseOrganizationsInner.cs
@@ -12010,6 +12026,8 @@ src/Zernio/Model/ListPartnershipBoostAccess200Response.cs
 src/Zernio/Model/ListPartnershipCreatorPosts200Response.cs
 src/Zernio/Model/ListPartnershipCreatorPosts200ResponsePostsInner.cs
 src/Zernio/Model/ListPayees200Response.cs
+src/Zernio/Model/ListPaymentMethods200Response.cs
+src/Zernio/Model/ListPaymentMethods200ResponsePaymentMethodsInner.cs
 src/Zernio/Model/ListPhoneNumberCountries200Response.cs
 src/Zernio/Model/ListPhoneNumberCountries200ResponseCountriesInner.cs
 src/Zernio/Model/ListPhoneNumberCountries200ResponseCountriesInnerTypesInner.cs
