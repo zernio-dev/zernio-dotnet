@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **EndedAt** | **DateTime?** |  | [optional] 
 **TransferredAt** | **DateTime?** | When the call was blind-transferred (POST /v1/voice/calls/{id}/transfer). | [optional] 
 **DurationSeconds** | **int** |  | [optional] 
-**EndReason** | **string** |  | [optional] 
+**EndReason** | **string** | Why the call ended. &#x60;rejected&#x60;: the other party declined or was busy. &#x60;meta_rejected&#x60;: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls. | [optional] 
 **HangupCause** | **string** | Raw carrier hangup cause behind endReason (e.g. normal_clearing, not_found, time_limit). The actual motive when endReason is a coarse bucket. | [optional] 
 **SipHangupCause** | **string** | SIP response code that ended the call, when SIP-signalled (e.g. &#39;403&#39;, &#39;488&#39;). The real failure reason for SIP legs. | [optional] 
 **CallErrors** | [**List&lt;CallRecordCallErrorsInner&gt;**](CallRecordCallErrorsInner.md) | Per-call failure log (dial failed, bridge failed, recording error). | [optional] 
