@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.70204",
+    "version": "1.20261207.74058",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -124218,6 +124218,99 @@
                 }
               }
             }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/v1/connect/wechat": {
+      "get": {
+        "x-resource-group": "accounts",
+        "x-oauth-scopes": [
+          "accounts:read",
+          "accounts:write"
+        ],
+        "operationId": "getWechatConnectUrl",
+        "tags": [
+          "Connect"
+        ],
+        "x-platforms": [
+          "wechat"
+        ],
+        "summary": "Get WeChat QR authorization URL",
+        "description": "Connects a WeChat Official Account by QR code authorization through Zernio's WeChat Open Platform third-party platform. The account admin scans a QR code with WeChat and confirms; no AppSecret, IP whitelist or server configuration is needed, and messages reach Zernio as soon as the account is connected.\n\n### Flow\n\n1. Redirect the user to `authUrl`. It is a Zernio page that sends the browser on to WeChat's authorization page (a QR code on desktop, a confirmation screen inside WeChat). Open it as a top-level navigation, not in an iframe. It stays valid for 30 minutes.\n2. The admin scans the QR code with WeChat, picks the Official Account and confirms the permissions.\n3. WeChat returns the browser to Zernio, which redirects to `redirect_url` (or the dashboard when omitted).\n\nOn success the redirect carries `connected=wechat`, `profileId`, `accountId` and `username`. On failure it carries `error` (`wechat_access_denied`, `wechat_invalid_state` or `wechat_connection_failed`), `platform=wechat` and `error_message`.\n\nReconnecting the same Official Account on the same profile updates the stored connection in place. An account connected with POST /v1/connect/wechat/credentials switches to the authorization when reconnected this way.\n\nWhile this flow is rolling out it answers 403 `platform_not_available_yet` for most callers; use POST /v1/connect/wechat/credentials then.\n",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "connectToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "profileId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Your Zernio profile ID (get from /v1/profiles)."
+          },
+          {
+            "name": "redirect_url",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Custom redirect after connection. Must be an absolute http(s) URL or custom app scheme such as `myapp://callback`; relative and unsafe URLs return 400."
+          },
+          {
+            "name": "reconnectAccountId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The WeChat account being reconnected. In a workspace with no billing set up, the connect is allowed only when it returns to that same Official Account."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorization URL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "authUrl"
+                  ],
+                  "properties": {
+                    "authUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "Zernio URL to open in the user agent; it hands the browser to WeChat's authorization page."
+                    }
+                  }
+                },
+                "example": {
+                  "authUrl": "https://zernio.com/api/v1/connect/wechat/authorize?state=..."
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "API key does not have access to this profile, the key is read-only, or the QR authorization is not available to this caller yet (`platform_not_available_yet`)."
+          },
+          "404": {
+            "description": "Profile not found or access denied."
           },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"

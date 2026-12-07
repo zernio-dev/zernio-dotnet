@@ -2193,6 +2193,7 @@ docs/GetWebhookLogHistogram200Response.md
 docs/GetWebhookLogs200Response.md
 docs/GetWebhookLogs200ResponsePagination.md
 docs/GetWebhookSettings200Response.md
+docs/GetWechatConnectUrl200Response.md
 docs/GetWechatIpWhitelist200Response.md
 docs/GetWechatServerConfig200Response.md
 docs/GetWechatServerConfig200ResponseServer.md
@@ -6883,6 +6884,7 @@ src/Zernio.Test/Model/GetWebhookLogHistogram200ResponseTests.cs
 src/Zernio.Test/Model/GetWebhookLogs200ResponsePaginationTests.cs
 src/Zernio.Test/Model/GetWebhookLogs200ResponseTests.cs
 src/Zernio.Test/Model/GetWebhookSettings200ResponseTests.cs
+src/Zernio.Test/Model/GetWechatConnectUrl200ResponseTests.cs
 src/Zernio.Test/Model/GetWechatIpWhitelist200ResponseTests.cs
 src/Zernio.Test/Model/GetWechatServerConfig200ResponseServerTests.cs
 src/Zernio.Test/Model/GetWechatServerConfig200ResponseTests.cs
@@ -11544,6 +11546,7 @@ src/Zernio/Model/GetWebhookLogHistogram200Response.cs
 src/Zernio/Model/GetWebhookLogs200Response.cs
 src/Zernio/Model/GetWebhookLogs200ResponsePagination.cs
 src/Zernio/Model/GetWebhookSettings200Response.cs
+src/Zernio/Model/GetWechatConnectUrl200Response.cs
 src/Zernio/Model/GetWechatIpWhitelist200Response.cs
 src/Zernio/Model/GetWechatServerConfig200Response.cs
 src/Zernio/Model/GetWechatServerConfig200ResponseServer.cs
