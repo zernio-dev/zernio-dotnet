@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.82200
+  version: 1.20261207.85513
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -539,6 +539,7 @@ tags:
     - Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`
     - Engagement and leads: `comment.received`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`
     - Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`
+    - Ad accounts by Zernio: `managed_ads.application.submitted`, `managed_ads.application.needs_info`, `managed_ads.application.approved`, `managed_ads.application.rejected`, `managed_ads.account.opened`, `managed_ads.account.ready`, `managed_ads.account.paused`, `managed_ads.account.resumed`, `managed_ads.verification.action_needed`, `managed_ads.verification.verified`, `managed_ads.balance.low`, `managed_ads.ad.review`
     - WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`
     - WhatsApp numbers: `whatsapp.number.activated`, `whatsapp.number.declined`, `whatsapp.number.action_required`, `whatsapp.number.verification_required`, `whatsapp.number.suspended`, `whatsapp.number.reactivated`, `whatsapp.number.released`, `whatsapp.number.kyc_submitted`
     - Telephony: `phone_number.stock_available`, `verification.approved`, `verification.failed`, `sms.registration.action_required`, `sms.registration.status_updated`, `branded_calling.identity.status_updated`, `branded_calling.identity.action_required`, `branded_calling.number.status_updated`, `rcs.agent.status_updated`
@@ -127376,6 +127377,18 @@ components:
             - campaign.status_changed
             - ad.video.processed
             - ad_rule.triggered
+            - managed_ads.application.submitted
+            - managed_ads.application.needs_info
+            - managed_ads.application.approved
+            - managed_ads.application.rejected
+            - managed_ads.account.opened
+            - managed_ads.account.ready
+            - managed_ads.account.paused
+            - managed_ads.account.resumed
+            - managed_ads.verification.action_needed
+            - managed_ads.verification.verified
+            - managed_ads.balance.low
+            - managed_ads.ad.review
             - automation.check.completed
             - automation.action.applied
             - automation.action.failed
@@ -132614,6 +132627,384 @@ components:
       - profileId
       - timestamp
       - trackingSite
+    WebhookPayloadManagedAds:
+      description: "Webhook payload for managed_ads.* events: ad accounts Zernio opens\
+        \ and owns for a business (ad accounts by Zernio). Every event carries the\
+        \ workspace, the enrollment (the business's application), the ad account when\
+        \ there is one, and a human-readable `reason`; the event's own object follows."
+      example:
+        enrollmentId: enrollmentId
+        reason: reason
+        ad:
+          name: name
+          id: id
+          platformAdId: platformAdId
+        test: true
+        profiles:
+        - externalId: tenant_42
+          id: id
+        - externalId: tenant_42
+          id: id
+        managedAdAccountId: managedAdAccountId
+        platform: googleads
+        accountId: accountId
+        pauseReasons:
+        - balance
+        - balance
+        application:
+          legalName: legalName
+          needs:
+          - confirm_contact_email
+          - confirm_contact_email
+          decidedAt: 2000-01-23T04:56:07.000+00:00
+          status: pending
+        balance:
+          level: low
+          remainingUsdCents: 0
+          runLineUsdCents: 1
+          autoTopUp: true
+          runwayDays: 6.027456183070403
+          autoTopUpBelowUsdCents: 5
+        pauseReason: balance
+        profileId: profileId
+        review:
+          reason: reason
+          status: held
+          revision: 5
+        fundingUrl: fundingUrl
+        id: id
+        event: managed_ads.application.submitted
+        resumedFrom: balance
+        platformAdAccountId: platformAdAccountId
+        account:
+          name: name
+          currency: currency
+          status: status
+        verification:
+          documents:
+          - registration_document
+          - registration_document
+          actionUrl: actionUrl
+          action: verify_with_google
+          state: action_needed
+          deadline: 2000-01-23T04:56:07.000+00:00
+        workspaceId: workspaceId
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Stable webhook event ID: the dedupe key, also sent as the\
+            \ X-Zernio-Event-Id header. It follows the entity and the state the event\
+            \ reports, so the same state is never sent under two ids."
+          type: string
+        profiles:
+          description: |
+            The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
+
+            Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.
+          items:
+            $ref: "#/components/schemas/WebhookProfiles_inner"
+          type: array
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        event:
+          enum:
+          - managed_ads.application.submitted
+          - managed_ads.application.needs_info
+          - managed_ads.application.approved
+          - managed_ads.application.rejected
+          - managed_ads.account.opened
+          - managed_ads.account.ready
+          - managed_ads.account.paused
+          - managed_ads.account.resumed
+          - managed_ads.verification.action_needed
+          - managed_ads.verification.verified
+          - managed_ads.balance.low
+          - managed_ads.ad.review
+          type: string
+        workspaceId:
+          type: string
+        enrollmentId:
+          description: The business's application (enrollment) for ad accounts by
+            Zernio. A workspace can hold several businesses.
+          nullable: true
+          type: string
+        managedAdAccountId:
+          description: The ad account by Zernio. Null for application and balance
+            events.
+          nullable: true
+          type: string
+        platform:
+          enum:
+          - googleads
+          - metaads
+          - null
+          nullable: true
+          type: string
+        platformAdAccountId:
+          description: The ad account's id at Google (customer id) or Meta (`act_`
+            id).
+          nullable: true
+          type: string
+        accountId:
+          description: "The connected Zernio ads account, once the ad account is connected."
+          nullable: true
+          type: string
+        profileId:
+          nullable: true
+          type: string
+        reason:
+          description: "What happened and what to do, in a sentence for people."
+          type: string
+        application:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_application"
+        account:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_account"
+        pauseReason:
+          description: managed_ads.account.paused only.
+          enum:
+          - balance
+          - cap
+          - guard
+          - policy
+          - customer
+          - suspended
+          type: string
+        pauseReasons:
+          description: "managed_ads.account.paused only: every reason that applied."
+          items:
+            enum:
+            - balance
+            - cap
+            - guard
+            - policy
+            - customer
+            - suspended
+            type: string
+          type: array
+        resumedFrom:
+          description: managed_ads.account.resumed only.
+          enum:
+          - balance
+          - cap
+          - guard
+          - policy
+          - customer
+          - suspended
+          type: string
+        verification:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_verification"
+        balance:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_balance"
+        fundingUrl:
+          description: "managed_ads.balance.low only: where to add funds."
+          type: string
+        ad:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_ad"
+        review:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_review"
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - accountId
+      - enrollmentId
+      - event
+      - id
+      - managedAdAccountId
+      - platform
+      - platformAdAccountId
+      - profileId
+      - reason
+      - timestamp
+      - workspaceId
+    WebhookPayloadManagedAdsWorkspace:
+      description: "Webhook payload for the managed_ads.application.* and managed_ads.balance.low\
+        \ events. They belong to the workspace rather than a profile, so they carry\
+        \ no `profiles`. Otherwise the same as WebhookPayloadManagedAds."
+      example:
+        enrollmentId: enrollmentId
+        reason: reason
+        ad:
+          name: name
+          id: id
+          platformAdId: platformAdId
+        test: true
+        managedAdAccountId: managedAdAccountId
+        platform: googleads
+        accountId: accountId
+        pauseReasons:
+        - balance
+        - balance
+        application:
+          legalName: legalName
+          needs:
+          - confirm_contact_email
+          - confirm_contact_email
+          decidedAt: 2000-01-23T04:56:07.000+00:00
+          status: pending
+        balance:
+          level: low
+          remainingUsdCents: 0
+          runLineUsdCents: 1
+          autoTopUp: true
+          runwayDays: 6.027456183070403
+          autoTopUpBelowUsdCents: 5
+        pauseReason: balance
+        profileId: profileId
+        review:
+          reason: reason
+          status: held
+          revision: 5
+        fundingUrl: fundingUrl
+        id: id
+        event: managed_ads.application.submitted
+        resumedFrom: balance
+        platformAdAccountId: platformAdAccountId
+        account:
+          name: name
+          currency: currency
+          status: status
+        verification:
+          documents:
+          - registration_document
+          - registration_document
+          actionUrl: actionUrl
+          action: verify_with_google
+          state: action_needed
+          deadline: 2000-01-23T04:56:07.000+00:00
+        workspaceId: workspaceId
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Stable webhook event ID: the dedupe key, also sent as the\
+            \ X-Zernio-Event-Id header. It follows the entity and the state the event\
+            \ reports, so the same state is never sent under two ids."
+          type: string
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        event:
+          enum:
+          - managed_ads.application.submitted
+          - managed_ads.application.needs_info
+          - managed_ads.application.approved
+          - managed_ads.application.rejected
+          - managed_ads.account.opened
+          - managed_ads.account.ready
+          - managed_ads.account.paused
+          - managed_ads.account.resumed
+          - managed_ads.verification.action_needed
+          - managed_ads.verification.verified
+          - managed_ads.balance.low
+          - managed_ads.ad.review
+          type: string
+        workspaceId:
+          type: string
+        enrollmentId:
+          description: The business's application (enrollment) for ad accounts by
+            Zernio. A workspace can hold several businesses.
+          nullable: true
+          type: string
+        managedAdAccountId:
+          description: The ad account by Zernio. Null for application and balance
+            events.
+          nullable: true
+          type: string
+        platform:
+          enum:
+          - googleads
+          - metaads
+          - null
+          nullable: true
+          type: string
+        platformAdAccountId:
+          description: The ad account's id at Google (customer id) or Meta (`act_`
+            id).
+          nullable: true
+          type: string
+        accountId:
+          description: "The connected Zernio ads account, once the ad account is connected."
+          nullable: true
+          type: string
+        profileId:
+          nullable: true
+          type: string
+        reason:
+          description: "What happened and what to do, in a sentence for people."
+          type: string
+        application:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_application"
+        account:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_account"
+        pauseReason:
+          description: managed_ads.account.paused only.
+          enum:
+          - balance
+          - cap
+          - guard
+          - policy
+          - customer
+          - suspended
+          type: string
+        pauseReasons:
+          description: "managed_ads.account.paused only: every reason that applied."
+          items:
+            enum:
+            - balance
+            - cap
+            - guard
+            - policy
+            - customer
+            - suspended
+            type: string
+          type: array
+        resumedFrom:
+          description: managed_ads.account.resumed only.
+          enum:
+          - balance
+          - cap
+          - guard
+          - policy
+          - customer
+          - suspended
+          type: string
+        verification:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_verification"
+        balance:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_balance"
+        fundingUrl:
+          description: "managed_ads.balance.low only: where to add funds."
+          type: string
+        ad:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_ad"
+        review:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_review"
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - accountId
+      - enrollmentId
+      - event
+      - id
+      - managedAdAccountId
+      - platform
+      - platformAdAccountId
+      - profileId
+      - reason
+      - timestamp
+      - workspaceId
     WebhookPayloadConversion:
       description: Webhook payload for conversion.received events.
       example:
@@ -197882,6 +198273,18 @@ components:
             - campaign.status_changed
             - ad.video.processed
             - ad_rule.triggered
+            - managed_ads.application.submitted
+            - managed_ads.application.needs_info
+            - managed_ads.application.approved
+            - managed_ads.application.rejected
+            - managed_ads.account.opened
+            - managed_ads.account.ready
+            - managed_ads.account.paused
+            - managed_ads.account.resumed
+            - managed_ads.verification.action_needed
+            - managed_ads.verification.verified
+            - managed_ads.balance.low
+            - managed_ads.ad.review
             - automation.check.completed
             - automation.action.applied
             - automation.action.failed
@@ -198139,6 +198542,18 @@ components:
             - campaign.status_changed
             - ad.video.processed
             - ad_rule.triggered
+            - managed_ads.application.submitted
+            - managed_ads.application.needs_info
+            - managed_ads.application.approved
+            - managed_ads.application.rejected
+            - managed_ads.account.opened
+            - managed_ads.account.ready
+            - managed_ads.account.paused
+            - managed_ads.account.resumed
+            - managed_ads.verification.action_needed
+            - managed_ads.verification.verified
+            - managed_ads.balance.low
+            - managed_ads.ad.review
             - automation.check.completed
             - automation.action.applied
             - automation.action.failed
@@ -198502,6 +198917,18 @@ components:
           - lead.received
           - conversion.received
           - tracking_site.ready
+          - managed_ads.application.submitted
+          - managed_ads.application.needs_info
+          - managed_ads.application.approved
+          - managed_ads.application.rejected
+          - managed_ads.account.opened
+          - managed_ads.account.ready
+          - managed_ads.account.paused
+          - managed_ads.account.resumed
+          - managed_ads.verification.action_needed
+          - managed_ads.verification.verified
+          - managed_ads.balance.low
+          - managed_ads.ad.review
           - whatsapp.template.status_updated
           - whatsapp.template.category_updated
           - whatsapp.account.name_status_updated
@@ -281615,6 +282042,151 @@ components:
       - id
       - platform
       - username
+    WebhookPayloadManagedAds_application:
+      description: managed_ads.application.* only.
+      example:
+        legalName: legalName
+        needs:
+        - confirm_contact_email
+        - confirm_contact_email
+        decidedAt: 2000-01-23T04:56:07.000+00:00
+        status: pending
+      properties:
+        status:
+          enum:
+          - pending
+          - awaiting_email_verification
+          - approved
+          - rejected
+          type: string
+        legalName:
+          type: string
+        needs:
+          items:
+            enum:
+            - confirm_contact_email
+            type: string
+          nullable: true
+          type: array
+        decidedAt:
+          format: date-time
+          nullable: true
+          type: string
+    WebhookPayloadManagedAds_account:
+      description: managed_ads.account.* only.
+      example:
+        name: name
+        currency: currency
+        status: status
+      properties:
+        name:
+          type: string
+        status:
+          description: "The ad account's status after the change: `active`, `paused_budget`,\
+            \ `paused_policy`, `paused_customer`, `suspended`."
+          type: string
+        currency:
+          type: string
+    WebhookPayloadManagedAds_verification:
+      description: managed_ads.verification.* only.
+      example:
+        documents:
+        - registration_document
+        - registration_document
+        actionUrl: actionUrl
+        action: verify_with_google
+        state: action_needed
+        deadline: 2000-01-23T04:56:07.000+00:00
+      properties:
+        state:
+          enum:
+          - action_needed
+          - verified
+          type: string
+        action:
+          enum:
+          - verify_with_google
+          - upload_documents
+          - null
+          nullable: true
+          type: string
+        actionUrl:
+          description: "Where the end business acts: Google's verification link, or\
+            \ the Zernio dashboard page to upload documents."
+          nullable: true
+          type: string
+        documents:
+          items:
+            enum:
+            - registration_document
+            - representative_id
+            type: string
+          type: array
+        deadline:
+          format: date-time
+          nullable: true
+          type: string
+    WebhookPayloadManagedAds_balance:
+      description: managed_ads.balance.low only. Amounts in US cents.
+      example:
+        level: low
+        remainingUsdCents: 0
+        runLineUsdCents: 1
+        autoTopUp: true
+        runwayDays: 6.027456183070403
+        autoTopUpBelowUsdCents: 5
+      properties:
+        level:
+          enum:
+          - low
+          - critical
+          type: string
+        remainingUsdCents:
+          type: integer
+        runwayDays:
+          nullable: true
+          type: number
+        runLineUsdCents:
+          description: Ads pause when the balance reaches it.
+          type: integer
+        autoTopUp:
+          type: boolean
+        autoTopUpBelowUsdCents:
+          nullable: true
+          type: integer
+    WebhookPayloadManagedAds_ad:
+      description: managed_ads.ad.review only.
+      example:
+        name: name
+        id: id
+        platformAdId: platformAdId
+      properties:
+        id:
+          type: string
+        platformAdId:
+          nullable: true
+          type: string
+        name:
+          nullable: true
+          type: string
+    WebhookPayloadManagedAds_review:
+      description: managed_ads.ad.review only.
+      example:
+        reason: reason
+        status: held
+        revision: 5
+      properties:
+        status:
+          enum:
+          - held
+          - approved
+          - rejected
+          type: string
+        reason:
+          nullable: true
+          type: string
+        revision:
+          type: integer
     WebhookPayloadConversion_conversion_campaign:
       description: The campaign the event counts for in campaign results and ad rules.
       example:
@@ -300245,6 +300817,18 @@ x-documentation:
     - `review.restored` - A review reported by `review.deleted` is returned by Google again. Same payload as `review.new`.
     - `conversion.received` - Zernio stored an event sent to `POST /v1/events`, by the relay or by a connected source (lead forms, stores, HubSpot), new or a newer version. `conversion.campaign` is the campaign it counts for.
     - `tracking_site.ready` - A tracked website's tag is confirmed on it: by its store or Tag Manager install, or by its first real visit for a pasted line. `trackingSite` is the site as `GET /v1/tracking-sites/{siteId}` returns it.
+    - `managed_ads.application.submitted` - A business applied for ad accounts by Zernio.
+    - `managed_ads.application.needs_info` - An application waits on the business (`application.needs`), today the code emailed to its contact address.
+    - `managed_ads.application.approved` - An application for ad accounts by Zernio is approved.
+    - `managed_ads.application.rejected` - An application for ad accounts by Zernio is rejected, with the reason.
+    - `managed_ads.account.opened` - Google or Meta created an ad account Zernio owns for the business.
+    - `managed_ads.account.ready` - An ad account by Zernio can run ads: connected, billing set up, nothing waiting on verification.
+    - `managed_ads.account.paused` - An ad account by Zernio stopped delivering; `pauseReason` is `balance`, `cap`, `guard`, `policy`, `customer` or `suspended`.
+    - `managed_ads.account.resumed` - A paused ad account by Zernio delivers again.
+    - `managed_ads.verification.action_needed` - Google needs the end business to verify (`verification.actionUrl`) or upload documents.
+    - `managed_ads.verification.verified` - Google verified the advertiser of an ad account by Zernio.
+    - `managed_ads.balance.low` - The ads balance for ad accounts by Zernio is low or critical, with the run line and auto top-up.
+    - `managed_ads.ad.review` - Zernio's review of an ad moved to `held`, `approved` or `rejected`, with the policy reason.
     - `lead.received` - New lead from a Meta, TikTok, Google Ads or LinkedIn lead form, a tracked website form or `POST /v1/leads` (`lead.platform` names the source). `lead.fields` is the question-key → answer map; `lead.formId`/`lead.adId` give provenance.
     - `ad.status_changed` - Ad, ad set, or campaign changed status on the ad platform (Meta: `in_process_ad_objects` entry/exit and `with_issues_ad_objects` violations)
     - `ad.created` - An ad was created through Zernio (`source` is `zernio`) or detected by the sync (`source` is `platform`). Never for history loaded when an account connects, nor for ads older than 7 days
