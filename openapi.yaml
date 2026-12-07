@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261207.130533",
+    "version": "1.20261207.132915",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -27442,7 +27442,7 @@
       },
       "WebhookPayloadMessageSent": {
         "type": "object",
-        "description": "Webhook payload for message sent events (fired when a message is sent via the API, or from the WhatsApp Business app on Coexistence numbers)",
+        "description": "Webhook payload for message sent events (fired when a message is sent via the API, or from the WhatsApp Business app on Coexistence numbers)\n\nOn a WhatsApp send confirmed by Meta's status, `conversation.businessScopedUserId` (and `conversation.parentBusinessScopedUserId`) carry the recipient's BSUID, as on `message.delivered`.\n",
         "required": [
           "id",
           "event",
@@ -28009,7 +28009,7 @@
       },
       "WebhookPayloadMessageDeliveryStatus": {
         "type": "object",
-        "description": "Shared payload for message.delivered, message.read, message.played, message.held and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.\n\n**Platform support:**\n\n- message.delivered: WhatsApp, Facebook Messenger, SMS, RCS, iMessage.\n- message.read: WhatsApp, Facebook Messenger, Instagram, RCS. Not SMS (carriers report delivery, never read).\n- message.played: WhatsApp only, voice messages.\n- message.held: WhatsApp only. Meta is holding the message for quality assessment (pacing); message.delivered or message.failed (code 135000 when Meta drops it) follows.\n- message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason.\n- On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final.\n",
+        "description": "Shared payload for message.delivered, message.read, message.played, message.held and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.\n\n**Platform support:**\n\n- message.delivered: WhatsApp, Facebook Messenger, SMS, RCS, iMessage.\n- message.read: WhatsApp, Facebook Messenger, Instagram, RCS. Not SMS (carriers report delivery, never read).\n- message.played: WhatsApp only, voice messages.\n- message.held: WhatsApp only. Meta is holding the message for quality assessment (pacing); message.delivered or message.failed (code 135000 when Meta drops it) follows.\n- message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason.\n- On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final.\n\n**WhatsApp recipient BSUID:** `conversation.businessScopedUserId` is the recipient's business-scoped user ID, from Meta's `recipient_user_id` on the status or else the conversation's stored BSUID. It matches `message.sender.businessScopedUserId` on `message.received`.\n\n`conversation.parentBusinessScopedUserId` is set when parent BSUIDs are enabled. Both are absent on group messages and when no BSUID is known. `message.sent` carries them the same way.\n",
         "required": [
           "id",
           "event",
