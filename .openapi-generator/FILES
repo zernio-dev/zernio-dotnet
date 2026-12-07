@@ -1566,6 +1566,7 @@ docs/ErrorResponseDetailsUnconfirmedWrite.md
 docs/ErrorResponseProviderError.md
 docs/EstimateAdReach200Response.md
 docs/EstimateAdReachRequest.md
+docs/EventAgent.md
 docs/EventAutomationCheck.md
 docs/EventAutomationCheckSubject.md
 docs/EventAutomationDefinition.md
@@ -1890,6 +1891,8 @@ docs/GetEventsOverview200ResponseWebsite.md
 docs/GetEventsOverview200ResponseWebsiteStepsInner.md
 docs/GetEventsOverviewDaily200Response.md
 docs/GetEventsOverviewDaily200ResponseBreakdown.md
+docs/GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.md
+docs/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValue.md
 docs/GetEventsOverviewDaily200ResponseBreakdownCampaignsInner.md
 docs/GetEventsOverviewDaily200ResponseBreakdownEventsInner.md
 docs/GetEventsOverviewDaily200ResponseBreakdownSourcesInner.md
@@ -6289,6 +6292,7 @@ src/Zernio.Test/Model/ErrorResponseProviderErrorTests.cs
 src/Zernio.Test/Model/ErrorResponseTests.cs
 src/Zernio.Test/Model/EstimateAdReach200ResponseTests.cs
 src/Zernio.Test/Model/EstimateAdReachRequestTests.cs
+src/Zernio.Test/Model/EventAgentTests.cs
 src/Zernio.Test/Model/EventAutomationCheckSubjectTests.cs
 src/Zernio.Test/Model/EventAutomationCheckTests.cs
 src/Zernio.Test/Model/EventAutomationDefinitionStepsInnerTests.cs
@@ -6601,6 +6605,8 @@ src/Zernio.Test/Model/GetEventsOverview200ResponseTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponseTodayTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponseWebsiteStepsInnerTests.cs
 src/Zernio.Test/Model/GetEventsOverview200ResponseWebsiteTests.cs
+src/Zernio.Test/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValueTests.cs
+src/Zernio.Test/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerTests.cs
 src/Zernio.Test/Model/GetEventsOverviewDaily200ResponseBreakdownCampaignsInnerTests.cs
 src/Zernio.Test/Model/GetEventsOverviewDaily200ResponseBreakdownEventsInnerTests.cs
 src/Zernio.Test/Model/GetEventsOverviewDaily200ResponseBreakdownSourcesInnerTests.cs
@@ -10973,6 +10979,7 @@ src/Zernio/Model/ErrorResponseDetailsUnconfirmedWrite.cs
 src/Zernio/Model/ErrorResponseProviderError.cs
 src/Zernio/Model/EstimateAdReach200Response.cs
 src/Zernio/Model/EstimateAdReachRequest.cs
+src/Zernio/Model/EventAgent.cs
 src/Zernio/Model/EventAutomationCheck.cs
 src/Zernio/Model/EventAutomationCheckSubject.cs
 src/Zernio/Model/EventAutomationDefinition.cs
@@ -11287,6 +11294,8 @@ src/Zernio/Model/GetEventsOverview200ResponseWebsite.cs
 src/Zernio/Model/GetEventsOverview200ResponseWebsiteStepsInner.cs
 src/Zernio/Model/GetEventsOverviewDaily200Response.cs
 src/Zernio/Model/GetEventsOverviewDaily200ResponseBreakdown.cs
+src/Zernio/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.cs
+src/Zernio/Model/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValue.cs
 src/Zernio/Model/GetEventsOverviewDaily200ResponseBreakdownCampaignsInner.cs
 src/Zernio/Model/GetEventsOverviewDaily200ResponseBreakdownEventsInner.cs
 src/Zernio/Model/GetEventsOverviewDaily200ResponseBreakdownSourcesInner.cs

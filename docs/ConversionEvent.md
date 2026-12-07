@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **ActionSource** | **string** | Where the conversion happened. Used by Meta. Google also requires an event source internally; omitting this field sends OTHER to Google. Send an explicit value for accurate origin reporting. &#x60;business_messaging&#x60; (Meta) marks an event from a WhatsApp, Messenger or Instagram Direct conversation and needs &#x60;messaging&#x60;. | [optional] 
 **Messaging** | [**ConversionEventMessaging**](ConversionEventMessaging.md) |  | [optional] 
 **PlatformData** | **Dictionary&lt;string, Object&gt;** | Escape hatch for platform-specific fields we haven&#39;t normalized. On Meta, keys are shallow-merged into &#x60;custom_data&#x60; only: fields Zernio already builds (&#x60;value&#x60;, &#x60;currency&#x60;, &#x60;contents&#x60;, &#x60;num_items&#x60;) always win on collision, and &#x60;user_data&#x60; (hashed match keys) is never touched. Use first-class fields (e.g. &#x60;user.leadId&#x60;) for anything that must reach &#x60;user_data&#x60;.  | [optional] 
+**Agent** | [**EventAgent**](EventAgent.md) | The AI agent behind the event. Stored with the event; see EventAgent for what each destination receives. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
