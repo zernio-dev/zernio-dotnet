@@ -25,3 +25,8 @@ jobs:
 
       - name: Run tests
         run: dotnet test -c Release
+
+      - name: Run v2 tests
+        run: dotnet test tests/Zernio.V2.Tests -c Release --logger "console;verbosity=detailed"
+        env:
+          ZERNIO_V2_API_KEY: ${{ secrets.ZERNIO_V2_API_KEY }}
