@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261208.11616",
+    "version": "1.20261208.30431",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -251311,7 +251311,7 @@
             }
           },
           "400": {
-            "description": "Invalid body, an unsupported store (code `store_not_supported`) or a store with no known address (code `store_url_unknown`).",
+            "description": "Invalid body, an unsupported store (code `store_not_supported`), a store with no known address (code `store_url_unknown`), or a `url` no tag can run on (code `invalid_field_value`): a shared platform page (google.com, claude.ai), an example domain, an IP or nip.io host, or a domain with no DNS record.",
             "content": {
               "application/json": {
                 "schema": {
@@ -251330,7 +251330,7 @@
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "The store already has a site (code `store_already_tracked`, with `details.siteId`) or is disconnected (code `reconnect_required`).",
+            "description": "The store already has a site (code `store_already_tracked`, with `details.siteId`), the workspace already tracks the `url` with another site, profile or install method (code `site_already_tracked`, with `details.siteId` when the caller can see it), or the store is disconnected (code `reconnect_required`).",
             "content": {
               "application/json": {
                 "schema": {
