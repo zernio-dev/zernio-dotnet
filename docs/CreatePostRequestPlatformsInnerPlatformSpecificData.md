@@ -59,7 +59,7 @@ Name | Type | Description | Notes
 **DefaultLanguage** | **string** | Language of the title and description (BCP-47, e.g. ko). | [optional] 
 **DefaultAudioLanguage** | **string** | Spoken language of the video (BCP-47, e.g. ko). When a video has no audio language, YouTube may set en-US once its metadata is updated. | [optional] 
 **LanguageCode** | **string** | BCP 47 language code (e.g. \&quot;en\&quot;, \&quot;de\&quot;, \&quot;es\&quot;). Auto-detected if omitted. Set explicitly for short or mixed-language posts. | [optional] 
-**TopicType** | **string** | Post type. STANDARD is a regular update. EVENT requires the event object. OFFER requires the offer object. Defaults to STANDARD if omitted. | [optional] [default to TopicTypeEnum.STANDARD]
+**TopicType** | **string** | Post type. STANDARD is a regular update. EVENT and OFFER both require the event object. OFFER also takes the optional offer object. Defaults to STANDARD if omitted. | [optional] [default to TopicTypeEnum.STANDARD]
 **CallToAction** | [**GoogleBusinessPlatformDataCallToAction**](GoogleBusinessPlatformDataCallToAction.md) |  | [optional] 
 **Event** | [**GoogleBusinessPlatformDataEvent**](GoogleBusinessPlatformDataEvent.md) |  | [optional] 
 **Offer** | [**GoogleBusinessPlatformDataOffer**](GoogleBusinessPlatformDataOffer.md) |  | [optional] 

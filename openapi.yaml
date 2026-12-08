@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261208.50113",
+    "version": "1.20261208.102506",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -37791,7 +37791,7 @@
               "OFFER"
             ],
             "default": "STANDARD",
-            "description": "Post type. STANDARD is a regular update. EVENT requires the event object. OFFER requires the offer object. Defaults to STANDARD if omitted."
+            "description": "Post type. STANDARD is a regular update. EVENT and OFFER both require the event object. OFFER also takes the optional offer object. Defaults to STANDARD if omitted."
           },
           "callToAction": {
             "type": "object",
@@ -37807,12 +37807,12 @@
                   "SIGN_UP",
                   "CALL"
                 ],
-                "description": "Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL"
+                "description": "Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL. CALL dials the phone number of the listing and ignores url."
               },
               "url": {
                 "type": "string",
                 "format": "uri",
-                "description": "Destination URL for the CTA button (required when callToAction is provided)"
+                "description": "Destination URL for the CTA button. Ignored for CALL, which dials the phone number of the listing."
               }
             },
             "required": [
@@ -37822,7 +37822,7 @@
           },
           "event": {
             "type": "object",
-            "description": "Event details. Required when topicType is EVENT. Google returns 400 if omitted for EVENT posts.",
+            "description": "Name and dates of the event or offer. Required when topicType is EVENT or OFFER: Google rejects those posts without it, so the post fails to publish.",
             "properties": {
               "title": {
                 "type": "string",
@@ -37937,7 +37937,7 @@
           },
           "offer": {
             "type": "object",
-            "description": "Offer details. Required when topicType is OFFER. All fields are optional per Google's API, but at least one is recommended.",
+            "description": "Offer details for OFFER posts. Optional, and so is each of its fields: only the fields you set are sent to Google. Ignored on other post types.",
             "properties": {
               "redeemOnlineUrl": {
                 "type": "string",
