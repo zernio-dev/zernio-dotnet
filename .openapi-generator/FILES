@@ -3923,6 +3923,8 @@ docs/UpdateAdAccount200ResponseUrlTracking.md
 docs/UpdateAdAccountManagerLinkRequest.md
 docs/UpdateAdAccountRequest.md
 docs/UpdateAdAudienceRequest.md
+docs/UpdateAdAudienceRequestCombinedListRulesInner.md
+docs/UpdateAdAudienceRequestUrlContains.md
 docs/UpdateAdCampaign200Response.md
 docs/UpdateAdCampaignRequest.md
 docs/UpdateAdCampaignRequestBudget.md
@@ -8607,7 +8609,9 @@ src/Zernio.Test/Model/UpdateAdAccount200ResponseTests.cs
 src/Zernio.Test/Model/UpdateAdAccount200ResponseUrlTrackingTests.cs
 src/Zernio.Test/Model/UpdateAdAccountManagerLinkRequestTests.cs
 src/Zernio.Test/Model/UpdateAdAccountRequestTests.cs
+src/Zernio.Test/Model/UpdateAdAudienceRequestCombinedListRulesInnerTests.cs
 src/Zernio.Test/Model/UpdateAdAudienceRequestTests.cs
+src/Zernio.Test/Model/UpdateAdAudienceRequestUrlContainsTests.cs
 src/Zernio.Test/Model/UpdateAdCampaign200ResponseTests.cs
 src/Zernio.Test/Model/UpdateAdCampaignRequestBudgetTests.cs
 src/Zernio.Test/Model/UpdateAdCampaignRequestPlatformSpecificDataTests.cs
@@ -13296,6 +13300,8 @@ src/Zernio/Model/UpdateAdAccount200ResponseUrlTracking.cs
 src/Zernio/Model/UpdateAdAccountManagerLinkRequest.cs
 src/Zernio/Model/UpdateAdAccountRequest.cs
 src/Zernio/Model/UpdateAdAudienceRequest.cs
+src/Zernio/Model/UpdateAdAudienceRequestCombinedListRulesInner.cs
+src/Zernio/Model/UpdateAdAudienceRequestUrlContains.cs
 src/Zernio/Model/UpdateAdCampaign200Response.cs
 src/Zernio/Model/UpdateAdCampaignRequest.cs
 src/Zernio/Model/UpdateAdCampaignRequestBudget.cs
