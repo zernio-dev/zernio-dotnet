@@ -1,4 +1,16 @@
 <Project>
+  <!--
+    The csharp generator writes placeholder package metadata into Zernio/Zernio.csproj
+    (Authors/Company "OpenAPI", AssemblyTitle "OpenAPI Library"), which NuGet shows as the
+    owner and title. This file is imported after the project body and is not regenerated,
+    so these values win on every regeneration without touching the workflow.
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Zernio'">
+    <Authors>Zernio</Authors>
+    <Company>Zernio</Company>
+    <AssemblyTitle>Zernio .NET SDK</AssemblyTitle>
+  </PropertyGroup>
+
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'Zernio'">
     <Compile Include="$(MSBuildThisFileDirectory)ZernioV2/**/*.cs" Link="V2/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
