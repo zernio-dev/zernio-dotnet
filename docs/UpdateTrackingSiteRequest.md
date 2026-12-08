@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **CustomEvents** | [**List&lt;UpdateTrackingSiteRequestCustomEventsInner&gt;**](UpdateTrackingSiteRequestCustomEventsInner.md) | Up to 50, names unique ignoring case. &#x60;null&#x60; or &#x60;[]&#x60; removes them. | [optional] 
 **CaptureLeads** | **bool** | Turn a submitted form with an email or phone into a lead, besides its Lead conversion. | [optional] 
 **CaptureWidgets** | **bool** | Turn a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a &#x60;Schedule&#x60; or &#x60;Lead&#x60;. | [optional] 
+**LinksOnly** | **bool** | The site only uses Zernio tracking links and needs no tag: stops the install check and setup reminders. &#x60;false&#x60; waits for the tag again. | [optional] 
 **CustomHostname** | **string** | A subdomain of one of the site&#39;s domains, never the domain itself. &#x60;null&#x60; removes it. | [optional] 
 **ProxyPath** | **string** | The path your server forwards to the collector, such as &#x60;/zt&#x60;. &#x60;null&#x60; removes it. | [optional] 
 **GoogleTagIds** | **List&lt;string&gt;** | Google tag ids such as &#x60;GTM-XXXXXXX&#x60;, &#x60;G-XXXXXXXXXX&#x60; or &#x60;AW-XXXXXXXXXX&#x60;, up to 10. &#x60;null&#x60; or &#x60;[]&#x60; removes them. | [optional] 
