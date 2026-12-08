@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
 VisualStudioVersion = 12.0.0.0
 MinimumVisualStudioVersion = 10.0.0.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zernio", "src\Zernio\Zernio.csproj", "{F7AEF352-6B6A-4AAC-ADC7-C6A9A9575A51}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zernio", "src\Zernio\Zernio.csproj", "{3EA8E517-ED6F-4C68-9A12-497D8062183D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Zernio.Test", "src\Zernio.Test\Zernio.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{F7AEF352-6B6A-4AAC-ADC7-C6A9A9575A51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F7AEF352-6B6A-4AAC-ADC7-C6A9A9575A51}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F7AEF352-6B6A-4AAC-ADC7-C6A9A9575A51}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F7AEF352-6B6A-4AAC-ADC7-C6A9A9575A51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3EA8E517-ED6F-4C68-9A12-497D8062183D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EA8E517-ED6F-4C68-9A12-497D8062183D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EA8E517-ED6F-4C68-9A12-497D8062183D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EA8E517-ED6F-4C68-9A12-497D8062183D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU
