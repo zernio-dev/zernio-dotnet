@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **Score** | **decimal** | Conversion tracking score, 0-100. Higher means a more complete setup: server paths, consent handling, firing tags and matching. | 
 **Grade** | **string** | Letter grade for the score. | 
 **ScoreRange** | [**ConversionAuditReportScoreRange**](ConversionAuditReportScoreRange.md) |  | [optional] 
-**EstimatedSignalLossPct** | **decimal** | Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use &#x60;networks[].setup&#x60; instead. | 
 **GradeReason** | **string** | One plain line naming what cost the grade points (networks with no verified server path, consent, tags not firing, matching). Absent when the score lost no points. | [optional] 
 **Platforms** | [**List&lt;ConversionAuditReportPlatformsInner&gt;**](ConversionAuditReportPlatformsInner.md) | One finding per ad platform the scan looked for. | 
 **BrowserOnly** | **bool** | True when every active platform is tracked browser-only. | 

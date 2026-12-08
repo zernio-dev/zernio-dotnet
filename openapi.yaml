@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261208.1308",
+    "version": "1.20261208.11616",
     "description": "API reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -3227,10 +3227,8 @@
                     "integer",
                     "null"
                   ],
-                  "minimum": 0,
-                  "maximum": 100,
                   "deprecated": true,
-                  "description": "Deprecated: shown on no report, kept so existing integrations keep working. This network's share, 0-100, null without a working browser pixel, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead."
+                  "description": "Deprecated, always null. It held a figure from fixed per-network constants with no cited source, the same for every site. Use `setup` instead."
                 },
                 "loadedBy": {
                   "type": [
@@ -3322,7 +3320,6 @@
           "domain",
           "score",
           "grade",
-          "estimatedSignalLossPct",
           "platforms",
           "browserOnly",
           "consentManager",
@@ -3374,13 +3371,6 @@
               }
             }
           },
-          "estimatedSignalLossPct": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100,
-            "deprecated": true,
-            "description": "Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead."
-          },
           "gradeReason": {
             "type": "string",
             "description": "One plain line naming what cost the grade points (networks with no verified server path, consent, tags not firing, matching). Absent when the score lost no points."
@@ -3396,7 +3386,6 @@
                 "browserPixel",
                 "serverSide",
                 "status",
-                "estimatedLossBrowserOnly",
                 "note"
               ],
               "properties": {
@@ -3448,11 +3437,6 @@
                     "configured"
                   ],
                   "description": "`good`: server-side. `warn`: browser-only (the gap). `missing`: not tracked. `not-firing`: installed but sent nothing during a full visit. `configured`: only in a Google Tag Manager container and not seen firing on a visit where silence proves nothing, so not counted as tracked."
-                },
-                "estimatedLossBrowserOnly": {
-                  "type": "number",
-                  "deprecated": true,
-                  "description": "Deprecated: shown on no report, kept so existing integrations keep working. A per-network share, 0-1, from fixed per-network constants with no cited source, the same for every site. Use `networks[].setup` instead."
                 },
                 "note": {
                   "type": "string",
