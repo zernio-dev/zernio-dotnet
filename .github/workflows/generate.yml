@@ -94,6 +94,12 @@ jobs:
             --git-user-id=zernio-dev \
             --git-repo-id=zernio-dotnet
 
+      # The generator defaults v1 to User-Agent: OpenAPI-Generator/1.0.0/csharp.
+      # Point it at the package version src/Directory.Build.targets writes at
+      # build time (the same source as v2), so v1 sends zernio-dotnet/<version>.
+      - name: Patch v1 User-Agent
+        run: scripts/patch-v1-user-agent.sh src/Zernio/Client/Configuration.cs global::Zernio.V2.ZernioV2SdkVersion.Value
+
       - name: Patch README install instructions
         run: |
           python3 -c "
@@ -236,6 +242,7 @@ jobs:
             --additional-properties=packageName=Late,targetFramework=net8.0,library=httpclient \
             --git-user-id=zernio-dev \
             --git-repo-id=zernio-dotnet
+          scripts/patch-v1-user-agent.sh "$LATE_BUILD_DIR/src/Late/Client/Configuration.cs" '"${{ steps.version.outputs.nuget_version }}"'
           find "$LATE_BUILD_DIR" -name "*.csproj" -exec sed -i "s/<Version>.*<\/Version>/<Version>${{ steps.version.outputs.nuget_version }}<\/Version>/" {} \;
           dotnet build "$LATE_BUILD_DIR" -c Release
           dotnet pack "$LATE_BUILD_DIR" -c Release --no-build -o "$LATE_BUILD_DIR/nupkg-late"

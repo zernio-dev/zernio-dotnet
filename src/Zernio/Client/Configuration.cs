@@ -118,7 +118,7 @@ namespace Zernio.Client
         public Configuration()
         {
             Proxy = null;
-            UserAgent = WebUtility.UrlEncode("OpenAPI-Generator/1.0.0/csharp");
+            UserAgent = "zernio-dotnet/" + global::Zernio.V2.ZernioV2SdkVersion.Value;
             BasePath = "https://zernio.com/api";
             DefaultHeaders = new ConcurrentDictionary<string, string>();
             ApiKey = new ConcurrentDictionary<string, string>();
