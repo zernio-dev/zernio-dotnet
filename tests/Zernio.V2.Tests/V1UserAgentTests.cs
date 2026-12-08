@@ -11,10 +11,11 @@ namespace Zernio.V2.Tests
     {
         private static async Task<string> SentUserAgent(Configuration configuration)
         {
-            var recorder = new RecordingHandler { Body = "{\"accounts\":[]}" };
+            var recorder = new RecordingHandler();
             var api = new AccountsApi(new HttpClient(recorder), configuration);
 
-            await api.ListAccountsAsync();
+            // Only the outgoing request matters; the stub body need not match the generated model.
+            await Record.ExceptionAsync(() => api.ListAccountsAsync());
 
             return string.Join(" ", recorder.Requests.Single().Headers.GetValues("User-Agent"));
         }
