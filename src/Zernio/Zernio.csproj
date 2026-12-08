@@ -6,9 +6,9 @@
     <AssemblyName>Zernio</AssemblyName>
     <PackageId>Zernio</PackageId>
     <OutputType>Library</OutputType>
-    <Authors>Zernio</Authors>
-    <Company>Zernio</Company>
-    <AssemblyTitle>Zernio .NET SDK</AssemblyTitle>
+    <Authors>OpenAPI</Authors>
+    <Company>OpenAPI</Company>
+    <AssemblyTitle>OpenAPI Library</AssemblyTitle>
     <Description>Official .NET SDK for Zernio, marketing infrastructure for agents: posting, DMs and comments inbox, ads, analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.</Description>
     <Copyright>No Copyright</Copyright>
     <RootNamespace>Zernio</RootNamespace>

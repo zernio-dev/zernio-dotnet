@@ -27,7 +27,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.201012
+  version: 1.20261208.212628
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -61780,7 +61780,9 @@ paths:
 
         Restrict the automation to followers or non-followers, and/or to accounts above a follower count.
 
-        Instagram only reveals the follow relationship for people who have messaged the account, so `audience.whenUnknown` decides what happens for everyone else. That includes `verify`, which sends a one-tap confirmation DM (`followGate`) and then delivers the real DM automatically. People we already know follow you skip the tap entirely.
+        Instagram only reveals the follow relationship for people who have messaged the account, so `audience.whenUnknown` decides what happens for everyone else. That includes `verify`, which sends a one-tap confirmation DM (`followGate`) and then delivers the real DM automatically.
+
+        People we already know follow you skip the tap entirely, unless `audience.gateEveryone` is set.
 
         Set `audience.tapToUnlock: true` instead to send that button DM to every commenter and deliver the real DM on the tap with no follow check.
 
@@ -125518,6 +125520,7 @@ components:
       example:
         followerStatus: any
         whenUnknown: send
+        gateEveryone: false
         tapToUnlock: false
         minFollowerCount: 0
       properties:
@@ -125555,11 +125558,21 @@ components:
 
             Cannot be combined with a `followerStatus` other than `any` or with `minFollowerCount` (400); `whenUnknown` is ignored. A PATCH that sends `audience` without this field clears it.
           type: boolean
+        gateEveryone:
+          default: false
+          description: |
+            Instagram only. Send the follow gate DM (`followGate.message` with its confirm button) to commenters already known to follow too, instead of the real DM.
+
+            The tap re-checks the follow relationship live, as it does for unknown commenters, and delivers the real DM to a follower. A known non-follower still gets `followGate.notFollowingMessage` when set, and nothing otherwise.
+
+            Needs `followerStatus: follower` and `whenUnknown: verify`, and cannot be combined with `tapToUnlock` (400). A PATCH that sends `audience` without this field clears it.
+          type: boolean
     CommentAutomationFollowGate:
       description: Copy for the follow gate. Sensible defaults are used for any field
         left empty.
       example:
         profileButtonLabel: profileButtonLabel
+        notFollowingButtonLabel: notFollowingButtonLabel
         message: message
         buttonLabel: buttonLabel
         notFollowingMessage: notFollowingMessage
@@ -125590,6 +125603,15 @@ components:
             - When following would unlock it, the message carries the confirm button so they can re-check once they follow. Above 640 characters it goes out as plain text without the button.
             - Omit to stay silent on a keyword comment. A confirm tap always gets an answer (a default message is used).
           maxLength: 1000
+          type: string
+        notFollowingButtonLabel:
+          description: "Optional. Labels the confirm button on the not-following messages\
+            \ (the one sent to a known non-follower and every one after a tap that\
+            \ does not unlock the DM), so it can read differently from the first gate\
+            \ DM's `buttonLabel`, e.g. \"I followed\". Omit to use `buttonLabel` on\
+            \ every message."
+          maxLength: 20
+          minLength: 1
           type: string
     CommentAutomationRepeatPolicy:
       description: |
@@ -223241,6 +223263,7 @@ components:
         audience:
           followerStatus: any
           whenUnknown: send
+          gateEveryone: false
           tapToUnlock: false
           minFollowerCount: 0
         buttons:
@@ -223265,6 +223288,7 @@ components:
         name: name
         followGate:
           profileButtonLabel: profileButtonLabel
+          notFollowingButtonLabel: notFollowingButtonLabel
           message: message
           buttonLabel: buttonLabel
           notFollowingMessage: notFollowingMessage
@@ -223541,6 +223565,7 @@ components:
           audience:
             followerStatus: any
             whenUnknown: send
+            gateEveryone: false
             tapToUnlock: false
             minFollowerCount: 0
           buttons:
@@ -223565,6 +223590,7 @@ components:
           name: name
           followGate:
             profileButtonLabel: profileButtonLabel
+            notFollowingButtonLabel: notFollowingButtonLabel
             message: message
             buttonLabel: buttonLabel
             notFollowingMessage: notFollowingMessage
@@ -223709,6 +223735,7 @@ components:
           audience:
             followerStatus: any
             whenUnknown: send
+            gateEveryone: false
             tapToUnlock: false
             minFollowerCount: 0
           buttons:
@@ -223733,6 +223760,7 @@ components:
           name: name
           followGate:
             profileButtonLabel: profileButtonLabel
+            notFollowingButtonLabel: notFollowingButtonLabel
             message: message
             buttonLabel: buttonLabel
             notFollowingMessage: notFollowingMessage
@@ -224001,6 +224029,7 @@ components:
         audience:
           followerStatus: any
           whenUnknown: send
+          gateEveryone: false
           tapToUnlock: false
           minFollowerCount: 0
         buttons:
@@ -224023,6 +224052,7 @@ components:
         name: name
         followGate:
           profileButtonLabel: profileButtonLabel
+          notFollowingButtonLabel: notFollowingButtonLabel
           message: message
           buttonLabel: buttonLabel
           notFollowingMessage: notFollowingMessage
@@ -224205,6 +224235,7 @@ components:
           audience:
             followerStatus: any
             whenUnknown: send
+            gateEveryone: false
             tapToUnlock: false
             minFollowerCount: 0
           buttons:
@@ -224227,6 +224258,7 @@ components:
           name: name
           followGate:
             profileButtonLabel: profileButtonLabel
+            notFollowingButtonLabel: notFollowingButtonLabel
             message: message
             buttonLabel: buttonLabel
             notFollowingMessage: notFollowingMessage
@@ -224336,6 +224368,7 @@ components:
         audience:
           followerStatus: any
           whenUnknown: send
+          gateEveryone: false
           tapToUnlock: false
           minFollowerCount: 0
         buttons:
@@ -224360,6 +224393,7 @@ components:
         name: name
         followGate:
           profileButtonLabel: profileButtonLabel
+          notFollowingButtonLabel: notFollowingButtonLabel
           message: message
           buttonLabel: buttonLabel
           notFollowingMessage: notFollowingMessage
@@ -224553,6 +224587,7 @@ components:
           audience:
             followerStatus: any
             whenUnknown: send
+            gateEveryone: false
             tapToUnlock: false
             minFollowerCount: 0
           buttons:
@@ -224577,6 +224612,7 @@ components:
           name: name
           followGate:
             profileButtonLabel: profileButtonLabel
+            notFollowingButtonLabel: notFollowingButtonLabel
             message: message
             buttonLabel: buttonLabel
             notFollowingMessage: notFollowingMessage
@@ -224877,6 +224913,7 @@ components:
         audience:
           followerStatus: any
           whenUnknown: send
+          gateEveryone: false
           tapToUnlock: false
           minFollowerCount: 0
         buttons:
@@ -224898,6 +224935,7 @@ components:
         name: name
         followGate:
           profileButtonLabel: profileButtonLabel
+          notFollowingButtonLabel: notFollowingButtonLabel
           message: message
           buttonLabel: buttonLabel
           notFollowingMessage: notFollowingMessage
@@ -225075,6 +225113,7 @@ components:
           audience:
             followerStatus: any
             whenUnknown: send
+            gateEveryone: false
             tapToUnlock: false
             minFollowerCount: 0
           buttons:
@@ -225096,6 +225135,7 @@ components:
           name: name
           followGate:
             profileButtonLabel: profileButtonLabel
+            notFollowingButtonLabel: notFollowingButtonLabel
             message: message
             buttonLabel: buttonLabel
             notFollowingMessage: notFollowingMessage
