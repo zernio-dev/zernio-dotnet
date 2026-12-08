@@ -94,6 +94,22 @@ jobs:
             --git-user-id=zernio-dev \
             --git-repo-id=zernio-dotnet
 
+      # The generator writes a placeholder description ("A library generated from a OpenAPI doc"),
+      # which NuGet shows as the package summary. Replace it after every regeneration.
+      - name: Set NuGet package description
+        run: |
+          python3 - <<'PY'
+          import re
+          path = 'src/Zernio/Zernio.csproj'
+          description = "Official .NET SDK for Zernio, marketing infrastructure for agents: posting, DMs and comments inbox, ads, analytics, SMS/WhatsApp/calls and conversions, through one API and MCP."
+          with open(path) as f:
+              content = f.read()
+          content, n = re.subn(r'<Description>.*?</Description>', '<Description>' + description + '</Description>', content, count=1)
+          assert n == 1, 'no <Description> in ' + path
+          with open(path, 'w') as f:
+              f.write(content)
+          PY
+
       - name: Patch README install instructions
         run: |
           python3 -c "
