@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.102506
+  version: 1.20261208.133430
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -260392,6 +260392,7 @@ components:
           $ref: "#/components/schemas/GoogleCustomConversionGoal"
     listEvents_200_response_events_inner_allOf_deliveries_inner:
       example:
+        eventNameSent: eventNameSent
         platform: platform
         status: sent
       properties:
@@ -260406,6 +260407,12 @@ components:
           - retrying
           - failed
           - dropped
+          type: string
+        eventNameSent:
+          description: "The event name this destination got when its forwarding rule's\
+            \ `eventNameMap` renamed the event. Null when it got the name the event\
+            \ arrived with, and on sends logged before Zernio recorded it."
+          nullable: true
           type: string
     listEvents_200_response_events_inner:
       allOf:
@@ -260436,9 +260443,11 @@ components:
           medium: medium
           content: content
         deliveries:
-        - platform: platform
+        - eventNameSent: eventNameSent
+          platform: platform
           status: sent
-        - platform: platform
+        - eventNameSent: eventNameSent
+          platform: platform
           status: sent
         sourceUrl: sourceUrl
         hasEmail: true
@@ -260483,9 +260492,11 @@ components:
             medium: medium
             content: content
           deliveries:
-          - platform: platform
+          - eventNameSent: eventNameSent
+            platform: platform
             status: sent
-          - platform: platform
+          - eventNameSent: eventNameSent
+            platform: platform
             status: sent
           sourceUrl: sourceUrl
           hasEmail: true
@@ -260526,9 +260537,11 @@ components:
             medium: medium
             content: content
           deliveries:
-          - platform: platform
+          - eventNameSent: eventNameSent
+            platform: platform
             status: sent
-          - platform: platform
+          - eventNameSent: eventNameSent
+            platform: platform
             status: sent
           sourceUrl: sourceUrl
           hasEmail: true
@@ -262694,6 +262707,7 @@ components:
         accountId: accountId
         valueSent: 5.962133916683182
         currencySent: currencySent
+        eventNameSent: eventNameSent
         errorCode: errorCode
         sentAt: 2000-01-23T04:56:07.000+00:00
         destinationId: destinationId
@@ -262770,6 +262784,12 @@ components:
           type: number
         currencySent:
           description: The currency sent with `valueSent`.
+          nullable: true
+          type: string
+        eventNameSent:
+          description: "The event name this destination got when its forwarding rule's\
+            \ `eventNameMap` renamed the event. Null when it got the name the event\
+            \ arrived with, and on sends logged before Zernio recorded it."
           nullable: true
           type: string
     getEvent_200_response_touches_inner_detail:
@@ -262989,6 +263009,7 @@ components:
         - accountId: accountId
           valueSent: 5.962133916683182
           currencySent: currencySent
+          eventNameSent: eventNameSent
           errorCode: errorCode
           sentAt: 2000-01-23T04:56:07.000+00:00
           destinationId: destinationId
@@ -262999,6 +263020,7 @@ components:
         - accountId: accountId
           valueSent: 5.962133916683182
           currencySent: currencySent
+          eventNameSent: eventNameSent
           errorCode: errorCode
           sentAt: 2000-01-23T04:56:07.000+00:00
           destinationId: destinationId
@@ -264159,9 +264181,12 @@ components:
       - name
     listTrackingSiteAdAccounts_200_response_adAccounts_inner_rules_inner:
       example:
+        eventNameMap:
+          key: eventNameMap
         sources:
         - sources
         - sources
+        valueCondition: ""
         eventNames:
         - eventNames
         - eventNames
@@ -264171,6 +264196,9 @@ components:
         id: id
         destinationId: destinationId
         eventValues: ""
+        valueOverride:
+          mode: percent
+          amount: 30
       properties:
         id:
           description: The forwarding rule id.
@@ -264199,6 +264227,17 @@ components:
           allOf:
           - $ref: "#/components/schemas/ForwardingRuleEventValues"
           nullable: true
+        eventNameMap:
+          additionalProperties:
+            type: string
+          description: "Renames: the event name as received, mapped to the name the\
+            \ destination gets. Null renames nothing."
+        valueCondition:
+          allOf:
+          - $ref: "#/components/schemas/ForwardingRuleValueCondition"
+          nullable: true
+        valueOverride:
+          $ref: "#/components/schemas/ForwardingRuleValueOverride"
       required:
       - destinationId
       - eventNames
@@ -264222,9 +264261,12 @@ components:
           status: active
         name: name
         rules:
-        - sources:
+        - eventNameMap:
+            key: eventNameMap
+          sources:
           - sources
           - sources
+          valueCondition: ""
           eventNames:
           - eventNames
           - eventNames
@@ -264234,9 +264276,15 @@ components:
           id: id
           destinationId: destinationId
           eventValues: ""
-        - sources:
+          valueOverride:
+            mode: percent
+            amount: 30
+        - eventNameMap:
+            key: eventNameMap
+          sources:
           - sources
           - sources
+          valueCondition: ""
           eventNames:
           - eventNames
           - eventNames
@@ -264246,6 +264294,9 @@ components:
           id: id
           destinationId: destinationId
           eventValues: ""
+          valueOverride:
+            mode: percent
+            amount: 30
         canCreate: true
         error: error
         platform: platform
@@ -264312,9 +264363,12 @@ components:
             status: active
           name: name
           rules:
-          - sources:
+          - eventNameMap:
+              key: eventNameMap
+            sources:
             - sources
             - sources
+            valueCondition: ""
             eventNames:
             - eventNames
             - eventNames
@@ -264324,9 +264378,15 @@ components:
             id: id
             destinationId: destinationId
             eventValues: ""
-          - sources:
+            valueOverride:
+              mode: percent
+              amount: 30
+          - eventNameMap:
+              key: eventNameMap
+            sources:
             - sources
             - sources
+            valueCondition: ""
             eventNames:
             - eventNames
             - eventNames
@@ -264336,6 +264396,9 @@ components:
             id: id
             destinationId: destinationId
             eventValues: ""
+            valueOverride:
+              mode: percent
+              amount: 30
           canCreate: true
           error: error
           platform: platform
@@ -264353,9 +264416,12 @@ components:
             status: active
           name: name
           rules:
-          - sources:
+          - eventNameMap:
+              key: eventNameMap
+            sources:
             - sources
             - sources
+            valueCondition: ""
             eventNames:
             - eventNames
             - eventNames
@@ -264365,9 +264431,15 @@ components:
             id: id
             destinationId: destinationId
             eventValues: ""
-          - sources:
+            valueOverride:
+              mode: percent
+              amount: 30
+          - eventNameMap:
+              key: eventNameMap
+            sources:
             - sources
             - sources
+            valueCondition: ""
             eventNames:
             - eventNames
             - eventNames
@@ -264377,6 +264449,9 @@ components:
             id: id
             destinationId: destinationId
             eventValues: ""
+            valueOverride:
+              mode: percent
+              amount: 30
           canCreate: true
           error: error
           platform: platform
