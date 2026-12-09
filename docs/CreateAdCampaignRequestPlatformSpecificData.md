@@ -1,5 +1,5 @@
 # Zernio.Model.CreateAdCampaignRequestPlatformSpecificData
-Amazon Ads (required there: the ad product and its campaign settings) and AppLovin (the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here) only, 400 elsewhere.
+Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.  - Amazon Ads (required): the ad product and its campaign settings. - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here. - Apple Ads (required): `appId`, the App Store id of the app (`AppleAdsCampaignPlatformData`); the ad group fields do not apply here.
 
 ## Properties
 
@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **Assets** | [**List&lt;AppLovinAdsPlatformDataAssetsInner&gt;**](AppLovinAdsPlatformDataAssetsInner.md) | The creative set media: URLs Zernio uploads to AppLovin, or ids of assets already there. Needs a HOSTED_HTML asset, or an IMG_INTER_P image plus a VID_LONG_P or VID_SHORT_P video. | [optional] 
 **Languages** | **List&lt;string&gt;** | Creative set languages as AppLovin names them. All languages by default. | [optional] 
 **BrandInfo** | [**AppLovinAdsPlatformDataBrandInfo**](AppLovinAdsPlatformDataBrandInfo.md) |  | [optional] 
+**AppId** | **string** | The App Store id of the app: the digits after &#x60;id&#x60; in its App Store URL. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

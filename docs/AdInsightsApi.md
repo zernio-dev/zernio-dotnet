@@ -9,7 +9,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**GenerateKeywordIdeas**](AdInsightsApi.md#generatekeywordideas) | **POST** /v1/ads/keywords/ideas | Generate keyword ideas |
 | [**GetAdAnalytics**](AdInsightsApi.md#getadanalytics) | **GET** /v1/ads/{adId}/analytics | Get ad analytics |
 | [**GetAdInsightsReport**](AdInsightsApi.md#getadinsightsreport) | **GET** /v1/ads/insights/reports/{reportRunId} | Poll an async insights report run |
-| [**GetAdsSearchTerms**](AdInsightsApi.md#getadssearchterms) | **GET** /v1/ads/search-terms | Google Ads search terms report |
+| [**GetAdsSearchTerms**](AdInsightsApi.md#getadssearchterms) | **GET** /v1/ads/search-terms | Search terms report |
 | [**GetCampaignAnalytics**](AdInsightsApi.md#getcampaignanalytics) | **GET** /v1/ads/campaigns/{campaignId}/analytics | Get campaign analytics |
 | [**GetTikTokSmartPlusMaterialReport**](AdInsightsApi.md#gettiktoksmartplusmaterialreport) | **GET** /v1/ads/tiktok-smart-plus-materials | Per-creative performance inside TikTok Smart+ ads |
 | [**ListLocalServicesLeadConversations**](AdInsightsApi.md#listlocalservicesleadconversations) | **GET** /v1/ads/local-services/leads/{leadId}/conversations | List lead conversations |
@@ -557,9 +557,9 @@ catch (ApiException e)
 # **GetAdsSearchTerms**
 > GetAdsSearchTerms200Response GetAdsSearchTerms (string accountId, string? adAccountId = null, string? customerId = null, DateOnly? fromDate = null, DateOnly? toDate = null, string? campaignId = null, string? adSetId = null, string? adGroupId = null, string? pageToken = null)
 
-Google Ads search terms report
+Search terms report
 
-Shows the actual Google searches that triggered your ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  - Reads Google's `search_term_view`, cached for the quota window. - Defaults to the last 30 days. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read. 
+Shows the actual searches that triggered your Google Ads or Apple Ads ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  Both networks default to the last 30 days.  ### Google Ads  - Reads Google's `search_term_view`, cached for the quota window. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read.  ### Apple Ads  On an Apple Ads connection the rows are App Store searches from Apple's search term report, read live per campaign and returned in one page: `cachedAt` is null, `stale` false and `paging.nextPageToken` null. `adAccountId` is required.  - `status` is `ADDED` when the keyword that matched the search is the term itself, otherwise `NONE`. - `matchSource` is `TARGETED` (a keyword) or `AUTO` (Search Match). - `clicks` are taps and `conversions` installs. - Apple groups searches too rare to show into a row with no `searchTerm`. 
 
 ### Example
 ```csharp
@@ -585,19 +585,19 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdInsightsApi(httpClient, config, httpClientHandler);
-            var accountId = "accountId_example";  // string | Google ads SocialAccount id.
-            var adAccountId = "adAccountId_example";  // string? | Platform ad account ID (Google customer ID, digits only). Defaults to the account's connected customer. (optional) 
+            var accountId = "accountId_example";  // string | Google Ads or Apple Ads SocialAccount id.
+            var adAccountId = "adAccountId_example";  // string? | Platform ad account ID: the Google customer ID (digits only), which defaults to the account's connected customer, or the Apple Ads ad account ID, required on Apple Ads. (optional) 
             var customerId = "customerId_example";  // string? | Alias of adAccountId, kept for existing callers (optional) 
             var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Defaults to 30 days ago. (optional) 
             var toDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Defaults to today. (optional) 
-            var campaignId = "campaignId_example";  // string? | Numeric Google campaign id filter. (optional) 
-            var adSetId = "adSetId_example";  // string? | Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. (optional) 
+            var campaignId = "campaignId_example";  // string? | Numeric campaign id filter. (optional) 
+            var adSetId = "adSetId_example";  // string? | Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. (optional) 
             var adGroupId = "adGroupId_example";  // string? | Alias of adSetId, kept for existing callers. (optional) 
             var pageToken = "pageToken_example";  // string? | Cursor from paging.nextPageToken of the previous page. (optional) 
 
             try
             {
-                // Google Ads search terms report
+                // Search terms report
                 GetAdsSearchTerms200Response result = apiInstance.GetAdsSearchTerms(accountId, adAccountId, customerId, fromDate, toDate, campaignId, adSetId, adGroupId, pageToken);
                 Debug.WriteLine(result);
             }
@@ -618,7 +618,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Google Ads search terms report
+    // Search terms report
     ApiResponse<GetAdsSearchTerms200Response> response = apiInstance.GetAdsSearchTermsWithHttpInfo(accountId, adAccountId, customerId, fromDate, toDate, campaignId, adSetId, adGroupId, pageToken);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
@@ -636,13 +636,13 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **accountId** | **string** | Google ads SocialAccount id. |  |
-| **adAccountId** | **string?** | Platform ad account ID (Google customer ID, digits only). Defaults to the account&#39;s connected customer. | [optional]  |
+| **accountId** | **string** | Google Ads or Apple Ads SocialAccount id. |  |
+| **adAccountId** | **string?** | Platform ad account ID: the Google customer ID (digits only), which defaults to the account&#39;s connected customer, or the Apple Ads ad account ID, required on Apple Ads. | [optional]  |
 | **customerId** | **string?** | Alias of adAccountId, kept for existing callers | [optional]  |
 | **fromDate** | **DateOnly?** | Defaults to 30 days ago. | [optional]  |
 | **toDate** | **DateOnly?** | Defaults to today. | [optional]  |
-| **campaignId** | **string?** | Numeric Google campaign id filter. | [optional]  |
-| **adSetId** | **string?** | Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional]  |
+| **campaignId** | **string?** | Numeric campaign id filter. | [optional]  |
+| **adSetId** | **string?** | Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional]  |
 | **adGroupId** | **string?** | Alias of adSetId, kept for existing callers. | [optional]  |
 | **pageToken** | **string?** | Cursor from paging.nextPageToken of the previous page. | [optional]  |
 
