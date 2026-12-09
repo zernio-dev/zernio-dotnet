@@ -903,7 +903,7 @@ namespace Example
             var apiInstance = new AnalyticsApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | Zernio account ID of the Campaign Manager 360 connection.
             var floodlightConfigurationId = "floodlightConfigurationId_example";  // string | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
-            var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly? | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. (optional) 
+            var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly? | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. (optional) 
             var toDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. (optional) 
 
             try
@@ -949,7 +949,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **accountId** | **string** | Zernio account ID of the Campaign Manager 360 connection. |  |
 | **floodlightConfigurationId** | **string** | Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. |  |
-| **fromDate** | **DateOnly?** | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional]  |
+| **fromDate** | **DateOnly?** | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional]  |
 | **toDate** | **DateOnly?** | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional]  |
 
 ### Return type
@@ -1016,7 +1016,7 @@ namespace Example
             var apiInstance = new AnalyticsApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | Zernio account ID of the Campaign Manager 360 connection.
             var advertiserId = "advertiserId_example";  // string | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
-            var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly? | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. (optional) 
+            var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly? | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. (optional) 
             var toDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. (optional) 
 
             try
@@ -1062,7 +1062,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **accountId** | **string** | Zernio account ID of the Campaign Manager 360 connection. |  |
 | **advertiserId** | **string** | CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. |  |
-| **fromDate** | **DateOnly?** | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional]  |
+| **fromDate** | **DateOnly?** | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional]  |
 | **toDate** | **DateOnly?** | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional]  |
 
 ### Return type
