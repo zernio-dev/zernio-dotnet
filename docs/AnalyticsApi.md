@@ -902,7 +902,7 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AnalyticsApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | Zernio account ID of the Campaign Manager 360 connection.
-            var floodlightConfigurationId = "floodlightConfigurationId_example";  // string | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+            var floodlightConfigurationId = "floodlightConfigurationId_example";  // string | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its `floodlightConfigurationId` in `meta.advertisers` of GET /v2/tracking/destinations.
             var fromDate = DateOnly.Parse("2013-10-20");  // DateOnly? | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. (optional) 
             var toDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. (optional) 
 
@@ -948,7 +948,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **accountId** | **string** | Zernio account ID of the Campaign Manager 360 connection. |  |
-| **floodlightConfigurationId** | **string** | Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. |  |
+| **floodlightConfigurationId** | **string** | Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its &#x60;floodlightConfigurationId&#x60; in &#x60;meta.advertisers&#x60; of GET /v2/tracking/destinations. |  |
 | **fromDate** | **DateOnly?** | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional]  |
 | **toDate** | **DateOnly?** | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional]  |
 

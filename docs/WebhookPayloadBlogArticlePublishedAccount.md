@@ -1,0 +1,12 @@
+# Zernio.Model.WebhookPayloadBlogArticlePublishedAccount
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Id** | **string** | The connected blog account. | 
+**Platform** | **string** |  | 
+**Username** | **string** |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+

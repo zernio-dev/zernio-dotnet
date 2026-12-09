@@ -2741,6 +2741,8 @@ docs/ListContacts200ResponseContactsInner.md
 docs/ListContacts200ResponseFilters.md
 docs/ListConversionActions200Response.md
 docs/ListConversionAuditMonitors200Response.md
+docs/ListConversionDestinations200Response.md
+docs/ListConversionDestinations200ResponseDestinationsInner.md
 docs/ListCreatorCampaigns200Response.md
 docs/ListCrmDeals200Response.md
 docs/ListCrmOwners200Response.md
@@ -4307,6 +4309,7 @@ docs/WebhookAdsAccount.md
 docs/WebhookAdsSyncAccount.md
 docs/WebhookAdsSyncAdAccount.md
 docs/WebhookAutomationRef.md
+docs/WebhookBlogArticle.md
 docs/WebhookEmailTrackedMessage.md
 docs/WebhookEventsApi.md
 docs/WebhookLog.md
@@ -4388,6 +4391,10 @@ docs/WebhookPayloadBillingPublishingBlocked.md
 docs/WebhookPayloadBillingPublishingBlockedBilling.md
 docs/WebhookPayloadBillingPublishingUnblocked.md
 docs/WebhookPayloadBillingPublishingUnblockedBilling.md
+docs/WebhookPayloadBlogArticleFailed.md
+docs/WebhookPayloadBlogArticleFailedFailure.md
+docs/WebhookPayloadBlogArticlePublished.md
+docs/WebhookPayloadBlogArticlePublishedAccount.md
 docs/WebhookPayloadCalendarEvent.md
 docs/WebhookPayloadCalendarEventAccount.md
 docs/WebhookPayloadCalendarEventCalendarEvent.md
@@ -7458,6 +7465,8 @@ src/Zernio.Test/Model/ListContacts200ResponseFiltersTests.cs
 src/Zernio.Test/Model/ListContacts200ResponseTests.cs
 src/Zernio.Test/Model/ListConversionActions200ResponseTests.cs
 src/Zernio.Test/Model/ListConversionAuditMonitors200ResponseTests.cs
+src/Zernio.Test/Model/ListConversionDestinations200ResponseDestinationsInnerTests.cs
+src/Zernio.Test/Model/ListConversionDestinations200ResponseTests.cs
 src/Zernio.Test/Model/ListCreatorCampaigns200ResponseTests.cs
 src/Zernio.Test/Model/ListCrmDeals200ResponseTests.cs
 src/Zernio.Test/Model/ListCrmOwners200ResponseTests.cs
@@ -8993,6 +9002,7 @@ src/Zernio.Test/Model/WebhookAdsAccountTests.cs
 src/Zernio.Test/Model/WebhookAdsSyncAccountTests.cs
 src/Zernio.Test/Model/WebhookAdsSyncAdAccountTests.cs
 src/Zernio.Test/Model/WebhookAutomationRefTests.cs
+src/Zernio.Test/Model/WebhookBlogArticleTests.cs
 src/Zernio.Test/Model/WebhookEmailTrackedMessageTests.cs
 src/Zernio.Test/Model/WebhookLogTests.cs
 src/Zernio.Test/Model/WebhookPayloadAccountAdsInitialSyncCompletedAccountTests.cs
@@ -9073,6 +9083,10 @@ src/Zernio.Test/Model/WebhookPayloadBillingPublishingBlockedBillingTests.cs
 src/Zernio.Test/Model/WebhookPayloadBillingPublishingBlockedTests.cs
 src/Zernio.Test/Model/WebhookPayloadBillingPublishingUnblockedBillingTests.cs
 src/Zernio.Test/Model/WebhookPayloadBillingPublishingUnblockedTests.cs
+src/Zernio.Test/Model/WebhookPayloadBlogArticleFailedFailureTests.cs
+src/Zernio.Test/Model/WebhookPayloadBlogArticleFailedTests.cs
+src/Zernio.Test/Model/WebhookPayloadBlogArticlePublishedAccountTests.cs
+src/Zernio.Test/Model/WebhookPayloadBlogArticlePublishedTests.cs
 src/Zernio.Test/Model/WebhookPayloadCalendarEventAccountTests.cs
 src/Zernio.Test/Model/WebhookPayloadCalendarEventCalendarEventTests.cs
 src/Zernio.Test/Model/WebhookPayloadCalendarEventTests.cs
@@ -12153,6 +12167,8 @@ src/Zernio/Model/ListContacts200ResponseContactsInner.cs
 src/Zernio/Model/ListContacts200ResponseFilters.cs
 src/Zernio/Model/ListConversionActions200Response.cs
 src/Zernio/Model/ListConversionAuditMonitors200Response.cs
+src/Zernio/Model/ListConversionDestinations200Response.cs
+src/Zernio/Model/ListConversionDestinations200ResponseDestinationsInner.cs
 src/Zernio/Model/ListCreatorCampaigns200Response.cs
 src/Zernio/Model/ListCrmDeals200Response.cs
 src/Zernio/Model/ListCrmOwners200Response.cs
@@ -13689,6 +13705,7 @@ src/Zernio/Model/WebhookAdsAccount.cs
 src/Zernio/Model/WebhookAdsSyncAccount.cs
 src/Zernio/Model/WebhookAdsSyncAdAccount.cs
 src/Zernio/Model/WebhookAutomationRef.cs
+src/Zernio/Model/WebhookBlogArticle.cs
 src/Zernio/Model/WebhookEmailTrackedMessage.cs
 src/Zernio/Model/WebhookLog.cs
 src/Zernio/Model/WebhookPayloadAccountAdsInitialSyncCompleted.cs
@@ -13769,6 +13786,10 @@ src/Zernio/Model/WebhookPayloadBillingPublishingBlocked.cs
 src/Zernio/Model/WebhookPayloadBillingPublishingBlockedBilling.cs
 src/Zernio/Model/WebhookPayloadBillingPublishingUnblocked.cs
 src/Zernio/Model/WebhookPayloadBillingPublishingUnblockedBilling.cs
+src/Zernio/Model/WebhookPayloadBlogArticleFailed.cs
+src/Zernio/Model/WebhookPayloadBlogArticleFailedFailure.cs
+src/Zernio/Model/WebhookPayloadBlogArticlePublished.cs
+src/Zernio/Model/WebhookPayloadBlogArticlePublishedAccount.cs
 src/Zernio/Model/WebhookPayloadCalendarEvent.cs
 src/Zernio/Model/WebhookPayloadCalendarEventAccount.cs
 src/Zernio/Model/WebhookPayloadCalendarEventCalendarEvent.cs

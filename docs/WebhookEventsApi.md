@@ -39,6 +39,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnBalanceLow**](WebhookEventsApi.md#onbalancelow) | **POST** /balance.low | Balance low event |
 | [**OnBillingPublishingBlocked**](WebhookEventsApi.md#onbillingpublishingblocked) | **POST** /billing.publishing_blocked | Publishing paused for a failed payment |
 | [**OnBillingPublishingUnblocked**](WebhookEventsApi.md#onbillingpublishingunblocked) | **POST** /billing.publishing_unblocked | Publishing resumed after payment |
+| [**OnBlogArticleFailed**](WebhookEventsApi.md#onblogarticlefailed) | **POST** /blog.article.failed | Blog article failed event |
+| [**OnBlogArticlePublished**](WebhookEventsApi.md#onblogarticlepublished) | **POST** /blog.article.published | Blog article published event |
 | [**OnBrandedCallingIdentityActionRequired**](WebhookEventsApi.md#onbrandedcallingidentityactionrequired) | **POST** /branded_calling.identity.action_required | Caller identity action required event |
 | [**OnBrandedCallingIdentityStatusUpdated**](WebhookEventsApi.md#onbrandedcallingidentitystatusupdated) | **POST** /branded_calling.identity.status_updated | Caller identity status updated event |
 | [**OnBrandedCallingNumberStatusUpdated**](WebhookEventsApi.md#onbrandedcallingnumberstatusupdated) | **POST** /branded_calling.number.status_updated | Branded number status updated event |
@@ -3453,6 +3455,194 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **webhookPayloadBillingPublishingUnblocked** | [**WebhookPayloadBillingPublishingUnblocked**](WebhookPayloadBillingPublishingUnblocked.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onblogarticlefailed"></a>
+# **OnBlogArticleFailed**
+> void OnBlogArticleFailed (WebhookPayloadBlogArticleFailed webhookPayloadBlogArticleFailed)
+
+Blog article failed event
+
+A blog article scheduled through the API did not go live. `failure.reason` says why: still not published an hour after its publish time (`not_published`), gone from the platform (`not_found`), the platform answering errors for that hour (`platform_error`), or the account disconnected (`account_unavailable`).  ### When it fires  `not_found` fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits. Fires once per publish time: if the platform publishes the article later, no `blog.article.published` follows.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnBlogArticleFailedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadBlogArticleFailed = new WebhookPayloadBlogArticleFailed(); // WebhookPayloadBlogArticleFailed | 
+
+            try
+            {
+                // Blog article failed event
+                apiInstance.OnBlogArticleFailed(webhookPayloadBlogArticleFailed);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnBlogArticleFailed: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnBlogArticleFailedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Blog article failed event
+    apiInstance.OnBlogArticleFailedWithHttpInfo(webhookPayloadBlogArticleFailed);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnBlogArticleFailedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadBlogArticleFailed** | [**WebhookPayloadBlogArticleFailed**](WebhookPayloadBlogArticleFailed.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onblogarticlepublished"></a>
+# **OnBlogArticlePublished**
+> void OnBlogArticlePublished (WebhookPayloadBlogArticlePublished webhookPayloadBlogArticlePublished)
+
+Blog article published event
+
+A blog article scheduled through the API (a future `publishDate`, or Shopify's future `publishedAt`) went live on the platform. `article.url` is its live address.  ### When it fires  From its publish time, Zernio reads the article on the platform every few minutes until it is live, then fires this event once.  - Only articles written through Zernio are followed. - An article published at once (`isPublished: true`, or a past `publishDate`) fires nothing: the create or update answer already confirms it. - An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnBlogArticlePublishedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadBlogArticlePublished = new WebhookPayloadBlogArticlePublished(); // WebhookPayloadBlogArticlePublished | 
+
+            try
+            {
+                // Blog article published event
+                apiInstance.OnBlogArticlePublished(webhookPayloadBlogArticlePublished);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnBlogArticlePublished: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnBlogArticlePublishedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Blog article published event
+    apiInstance.OnBlogArticlePublishedWithHttpInfo(webhookPayloadBlogArticlePublished);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnBlogArticlePublishedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadBlogArticlePublished** | [**WebhookPayloadBlogArticlePublished**](WebhookPayloadBlogArticlePublished.md) |  |  |
 
 ### Return type
 
