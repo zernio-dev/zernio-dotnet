@@ -5765,7 +5765,7 @@ catch (ApiException e)
 
 <a id="listtrackingsites"></a>
 # **ListTrackingSites**
-> ListTrackingSites200Response ListTrackingSites (string? profileId = null, int? limit = null, string? cursor = null)
+> ListTrackingSites200Response ListTrackingSites (string? profileId = null, string? trackingStatus = null, int? limit = null, string? cursor = null)
 
 List tracking sites
 
@@ -5796,13 +5796,14 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ConversionsApi(httpClient, config, httpClientHandler);
             var profileId = "profileId_example";  // string? |  (optional) 
+            var trackingStatus = "tag_not_installed";  // string? | Only the sites with this `trackingStatus`, for example `no_ad_account_linked` or `choose_ad_account` to find the sites that need action. A site Zernio has not evaluated yet matches none but `tag_not_installed`. (optional) 
             var limit = 50;  // int? |  (optional)  (default to 50)
             var cursor = "cursor_example";  // string? | `pagination.nextCursor` from the previous page. (optional) 
 
             try
             {
                 // List tracking sites
-                ListTrackingSites200Response result = apiInstance.ListTrackingSites(profileId, limit, cursor);
+                ListTrackingSites200Response result = apiInstance.ListTrackingSites(profileId, trackingStatus, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -5823,7 +5824,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List tracking sites
-    ApiResponse<ListTrackingSites200Response> response = apiInstance.ListTrackingSitesWithHttpInfo(profileId, limit, cursor);
+    ApiResponse<ListTrackingSites200Response> response = apiInstance.ListTrackingSitesWithHttpInfo(profileId, trackingStatus, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -5841,6 +5842,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **profileId** | **string?** |  | [optional]  |
+| **trackingStatus** | **string?** | Only the sites with this &#x60;trackingStatus&#x60;, for example &#x60;no_ad_account_linked&#x60; or &#x60;choose_ad_account&#x60; to find the sites that need action. A site Zernio has not evaluated yet matches none but &#x60;tag_not_installed&#x60;. | [optional]  |
 | **limit** | **int?** |  | [optional] [default to 50] |
 | **cursor** | **string?** | &#x60;pagination.nextCursor&#x60; from the previous page. | [optional]  |
 

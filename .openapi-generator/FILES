@@ -4570,6 +4570,7 @@ docs/WebhookPayloadSequenceEnrollment.md
 docs/WebhookPayloadSupportRun.md
 docs/WebhookPayloadTest.md
 docs/WebhookPayloadTrackingSite.md
+docs/WebhookPayloadTrackingSiteStatusChanged.md
 docs/WebhookPayloadWhatsAppAccountAlertReceived.md
 docs/WebhookPayloadWhatsAppAccountAlertReceivedAlert.md
 docs/WebhookPayloadWhatsAppAccountNameStatusUpdated.md
@@ -9253,6 +9254,7 @@ src/Zernio.Test/Model/WebhookPayloadReviewUpdatedTests.cs
 src/Zernio.Test/Model/WebhookPayloadSequenceEnrollmentTests.cs
 src/Zernio.Test/Model/WebhookPayloadSupportRunTests.cs
 src/Zernio.Test/Model/WebhookPayloadTestTests.cs
+src/Zernio.Test/Model/WebhookPayloadTrackingSiteStatusChangedTests.cs
 src/Zernio.Test/Model/WebhookPayloadTrackingSiteTests.cs
 src/Zernio.Test/Model/WebhookPayloadWhatsAppAccountAlertReceivedAlertTests.cs
 src/Zernio.Test/Model/WebhookPayloadWhatsAppAccountAlertReceivedTests.cs
@@ -13949,6 +13951,7 @@ src/Zernio/Model/WebhookPayloadSequenceEnrollment.cs
 src/Zernio/Model/WebhookPayloadSupportRun.cs
 src/Zernio/Model/WebhookPayloadTest.cs
 src/Zernio/Model/WebhookPayloadTrackingSite.cs
+src/Zernio/Model/WebhookPayloadTrackingSiteStatusChanged.cs
 src/Zernio/Model/WebhookPayloadWhatsAppAccountAlertReceived.cs
 src/Zernio/Model/WebhookPayloadWhatsAppAccountAlertReceivedAlert.cs
 src/Zernio/Model/WebhookPayloadWhatsAppAccountNameStatusUpdated.cs

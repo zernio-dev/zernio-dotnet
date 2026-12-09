@@ -161,6 +161,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnSupportRunCompleted**](WebhookEventsApi.md#onsupportruncompleted) | **POST** /support.run.completed | Support Assistant finished event |
 | [**OnSupportRunFailed**](WebhookEventsApi.md#onsupportrunfailed) | **POST** /support.run.failed | Support Assistant failed event |
 | [**OnTrackingSiteReady**](WebhookEventsApi.md#ontrackingsiteready) | **POST** /tracking_site.ready | Tracking site ready event |
+| [**OnTrackingSiteStatusChanged**](WebhookEventsApi.md#ontrackingsitestatuschanged) | **POST** /tracking_site.status_changed | Tracking site status changed event |
 | [**OnVerificationApproved**](WebhookEventsApi.md#onverificationapproved) | **POST** /verification.approved | Verification approved event |
 | [**OnVerificationFailed**](WebhookEventsApi.md#onverificationfailed) | **POST** /verification.failed | Verification failed event |
 | [**OnWebhookTest**](WebhookEventsApi.md#onwebhooktest) | **POST** /webhook.test | Webhook test event |
@@ -14920,6 +14921,100 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **webhookPayloadTrackingSite** | [**WebhookPayloadTrackingSite**](WebhookPayloadTrackingSite.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="ontrackingsitestatuschanged"></a>
+# **OnTrackingSiteStatusChanged**
+> void OnTrackingSiteStatusChanged (WebhookPayloadTrackingSiteStatusChanged webhookPayloadTrackingSiteStatusChanged)
+
+Tracking site status changed event
+
+A tracked website's `trackingStatus` changed. `trackingSite` carries the new one, `previousTrackingStatus` the one before.  ### When it fires  Zernio evaluates a site's status:  - when its tag is seen or checked, - when a forwarding rule of its profile is created or deleted (an ad account linked or unlinked), - when an ad account is connected or picked on its profile, - and every hour, for every site.  Only a change fires. A site evaluated for the first time (a new site, or one created before the status existed) fires nothing: read `trackingStatus` from the site itself.  `trackingSite` is the site as `GET /v1/tracking-sites/{siteId}` returns it, without `proxy.secret`.  ### Deduplication  Each change is delivered once, by the evaluation that stored it. Deduplicate on the event `id`. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnTrackingSiteStatusChangedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadTrackingSiteStatusChanged = new WebhookPayloadTrackingSiteStatusChanged(); // WebhookPayloadTrackingSiteStatusChanged | 
+
+            try
+            {
+                // Tracking site status changed event
+                apiInstance.OnTrackingSiteStatusChanged(webhookPayloadTrackingSiteStatusChanged);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnTrackingSiteStatusChanged: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnTrackingSiteStatusChangedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Tracking site status changed event
+    apiInstance.OnTrackingSiteStatusChangedWithHttpInfo(webhookPayloadTrackingSiteStatusChanged);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnTrackingSiteStatusChangedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadTrackingSiteStatusChanged** | [**WebhookPayloadTrackingSiteStatusChanged**](WebhookPayloadTrackingSiteStatusChanged.md) |  |  |
 
 ### Return type
 
