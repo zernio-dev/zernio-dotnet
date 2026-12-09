@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261209.82910",
+    "version": "1.20261209.85501",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -215172,19 +215172,17 @@
             "name": "since",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days."
+            "description": "TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it."
           },
           {
             "name": "until",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "TikTok-only end date. Defaults to today in UTC."
+            "description": "TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it."
           },
           {
             "name": "cursor",
@@ -215467,19 +215465,17 @@
             "name": "since",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "Start date of the comment lookup window. Defaults to 30 days before until."
+            "description": "Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until."
           },
           {
             "name": "until",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "End date of the comment lookup window. Defaults to today in UTC."
+            "description": "End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC."
           }
         ],
         "requestBody": {
@@ -215646,19 +215642,17 @@
             "name": "since",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "Start date of the comment lookup window. Defaults to 30 days before until."
+            "description": "Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until."
           },
           {
             "name": "until",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "End date of the comment lookup window. Defaults to today in UTC."
+            "description": "End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC."
           }
         ],
         "requestBody": {
@@ -215827,19 +215821,17 @@
             "name": "since",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "Start date of the comment lookup window. Defaults to 30 days before until."
+            "description": "Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until."
           },
           {
             "name": "until",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date"
+              "type": "string"
             },
-            "description": "End date of the comment lookup window. Defaults to today in UTC."
+            "description": "End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC."
           }
         ],
         "responses": {

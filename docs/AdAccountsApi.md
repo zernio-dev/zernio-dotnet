@@ -2765,7 +2765,7 @@ catch (ApiException e)
 
 <a id="deleteadcomment"></a>
 # **DeleteAdComment**
-> ReplyToAdComment200Response DeleteAdComment (string adId, string commentId, DateOnly? since = null, DateOnly? until = null)
+> ReplyToAdComment200Response DeleteAdComment (string adId, string commentId, string? since = null, string? until = null)
 
 Delete an ad comment
 
@@ -2797,8 +2797,8 @@ namespace Example
             var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
             var adId = "adId_example";  // string | Internal Zernio ad ID or indexed platform ad ID.
             var commentId = "commentId_example";  // string | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
-            var since = DateOnly.Parse("2013-10-20");  // DateOnly? | Start date of the comment lookup window. Defaults to 30 days before until. (optional) 
-            var until = DateOnly.Parse("2013-10-20");  // DateOnly? | End date of the comment lookup window. Defaults to today in UTC. (optional) 
+            var since = "since_example";  // string? | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. (optional) 
+            var until = "until_example";  // string? | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. (optional) 
 
             try
             {
@@ -2843,8 +2843,8 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **adId** | **string** | Internal Zernio ad ID or indexed platform ad ID. |  |
 | **commentId** | **string** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. |  |
-| **since** | **DateOnly?** | Start date of the comment lookup window. Defaults to 30 days before until. | [optional]  |
-| **until** | **DateOnly?** | End date of the comment lookup window. Defaults to today in UTC. | [optional]  |
+| **since** | **string?** | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional]  |
+| **until** | **string?** | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional]  |
 
 ### Return type
 
@@ -4088,7 +4088,7 @@ This endpoint does not need any parameter.
 
 <a id="getadcomments"></a>
 # **GetAdComments**
-> GetAdComments200Response GetAdComments (string adId, string? placement = null, int? limit = null, DateOnly? since = null, DateOnly? until = null, string? cursor = null)
+> GetAdComments200Response GetAdComments (string adId, string? placement = null, int? limit = null, string? since = null, string? until = null, string? cursor = null)
 
 List comments on an ad
 
@@ -4121,8 +4121,8 @@ namespace Example
             var adId = "adId_example";  // string | Internal Zernio ad ID or indexed platform ad/post ID.
             var placement = "facebook";  // string? | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement. (optional) 
             var limit = 25;  // int? |  (optional)  (default to 25)
-            var since = DateOnly.Parse("2013-10-20");  // DateOnly? | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days. (optional) 
-            var until = DateOnly.Parse("2013-10-20");  // DateOnly? | TikTok-only end date. Defaults to today in UTC. (optional) 
+            var since = "since_example";  // string? | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it. (optional) 
+            var until = "until_example";  // string? | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it. (optional) 
             var cursor = "cursor_example";  // string? | Pagination cursor from a previous response. (optional) 
 
             try
@@ -4169,8 +4169,8 @@ catch (ApiException e)
 | **adId** | **string** | Internal Zernio ad ID or indexed platform ad/post ID. |  |
 | **placement** | **string?** | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement. | [optional]  |
 | **limit** | **int?** |  | [optional] [default to 25] |
-| **since** | **DateOnly?** | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days. | [optional]  |
-| **until** | **DateOnly?** | TikTok-only end date. Defaults to today in UTC. | [optional]  |
+| **since** | **string?** | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it. | [optional]  |
+| **until** | **string?** | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it. | [optional]  |
 | **cursor** | **string?** | Pagination cursor from a previous response. | [optional]  |
 
 ### Return type
@@ -5478,7 +5478,7 @@ catch (ApiException e)
 
 <a id="hideadcomment"></a>
 # **HideAdComment**
-> HideAdComment200Response HideAdComment (string adId, string commentId, HideAdCommentRequest hideAdCommentRequest, DateOnly? since = null, DateOnly? until = null)
+> HideAdComment200Response HideAdComment (string adId, string commentId, HideAdCommentRequest hideAdCommentRequest, string? since = null, string? until = null)
 
 Hide or unhide an ad comment
 
@@ -5511,8 +5511,8 @@ namespace Example
             var adId = "adId_example";  // string | Internal Zernio ad ID or indexed platform ad ID.
             var commentId = "commentId_example";  // string | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
             var hideAdCommentRequest = new HideAdCommentRequest(); // HideAdCommentRequest | 
-            var since = DateOnly.Parse("2013-10-20");  // DateOnly? | Start date of the comment lookup window. Defaults to 30 days before until. (optional) 
-            var until = DateOnly.Parse("2013-10-20");  // DateOnly? | End date of the comment lookup window. Defaults to today in UTC. (optional) 
+            var since = "since_example";  // string? | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. (optional) 
+            var until = "until_example";  // string? | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. (optional) 
 
             try
             {
@@ -5558,8 +5558,8 @@ catch (ApiException e)
 | **adId** | **string** | Internal Zernio ad ID or indexed platform ad ID. |  |
 | **commentId** | **string** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. |  |
 | **hideAdCommentRequest** | [**HideAdCommentRequest**](HideAdCommentRequest.md) |  |  |
-| **since** | **DateOnly?** | Start date of the comment lookup window. Defaults to 30 days before until. | [optional]  |
-| **until** | **DateOnly?** | End date of the comment lookup window. Defaults to today in UTC. | [optional]  |
+| **since** | **string?** | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional]  |
+| **until** | **string?** | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional]  |
 
 ### Return type
 
@@ -9638,7 +9638,7 @@ catch (ApiException e)
 
 <a id="replytoadcomment"></a>
 # **ReplyToAdComment**
-> ReplyToAdComment200Response ReplyToAdComment (string adId, string commentId, ReplyToAdCommentRequest replyToAdCommentRequest, DateOnly? since = null, DateOnly? until = null)
+> ReplyToAdComment200Response ReplyToAdComment (string adId, string commentId, ReplyToAdCommentRequest replyToAdCommentRequest, string? since = null, string? until = null)
 
 Reply to an ad comment
 
@@ -9671,8 +9671,8 @@ namespace Example
             var adId = "adId_example";  // string | Internal Zernio ad ID or indexed platform ad ID.
             var commentId = "commentId_example";  // string | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
             var replyToAdCommentRequest = new ReplyToAdCommentRequest(); // ReplyToAdCommentRequest | 
-            var since = DateOnly.Parse("2013-10-20");  // DateOnly? | Start date of the comment lookup window. Defaults to 30 days before until. (optional) 
-            var until = DateOnly.Parse("2013-10-20");  // DateOnly? | End date of the comment lookup window. Defaults to today in UTC. (optional) 
+            var since = "since_example";  // string? | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. (optional) 
+            var until = "until_example";  // string? | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. (optional) 
 
             try
             {
@@ -9718,8 +9718,8 @@ catch (ApiException e)
 | **adId** | **string** | Internal Zernio ad ID or indexed platform ad ID. |  |
 | **commentId** | **string** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. |  |
 | **replyToAdCommentRequest** | [**ReplyToAdCommentRequest**](ReplyToAdCommentRequest.md) |  |  |
-| **since** | **DateOnly?** | Start date of the comment lookup window. Defaults to 30 days before until. | [optional]  |
-| **until** | **DateOnly?** | End date of the comment lookup window. Defaults to today in UTC. | [optional]  |
+| **since** | **string?** | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional]  |
+| **until** | **string?** | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional]  |
 
 ### Return type
 
