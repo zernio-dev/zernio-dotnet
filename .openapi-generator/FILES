@@ -2438,7 +2438,6 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject10.md
-docs/InlineObject10Details.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -2447,6 +2446,7 @@ docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
 docs/InlineObject8.md
+docs/InlineObject8Details.md
 docs/InlineObject9.md
 docs/InlineObject9Details.md
 docs/InlineObjectOneOf.md
@@ -7154,7 +7154,6 @@ src/Zernio.Test/Model/InitiateTelegramConnect200ResponseTests.cs
 src/Zernio.Test/Model/InitiateTelegramConnectRequestTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCall200ResponseTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCallRequestTests.cs
-src/Zernio.Test/Model/InlineObject10DetailsTests.cs
 src/Zernio.Test/Model/InlineObject10Tests.cs
 src/Zernio.Test/Model/InlineObject1Tests.cs
 src/Zernio.Test/Model/InlineObject2Tests.cs
@@ -7164,6 +7163,7 @@ src/Zernio.Test/Model/InlineObject4Tests.cs
 src/Zernio.Test/Model/InlineObject5Tests.cs
 src/Zernio.Test/Model/InlineObject6Tests.cs
 src/Zernio.Test/Model/InlineObject7Tests.cs
+src/Zernio.Test/Model/InlineObject8DetailsTests.cs
 src/Zernio.Test/Model/InlineObject8Tests.cs
 src/Zernio.Test/Model/InlineObject9DetailsTests.cs
 src/Zernio.Test/Model/InlineObject9Tests.cs
@@ -11849,7 +11849,6 @@ src/Zernio/Model/InitiateWhatsAppCallRequest.cs
 src/Zernio/Model/InlineObject.cs
 src/Zernio/Model/InlineObject1.cs
 src/Zernio/Model/InlineObject10.cs
-src/Zernio/Model/InlineObject10Details.cs
 src/Zernio/Model/InlineObject2.cs
 src/Zernio/Model/InlineObject3.cs
 src/Zernio/Model/InlineObject3Data.cs
@@ -11858,6 +11857,7 @@ src/Zernio/Model/InlineObject5.cs
 src/Zernio/Model/InlineObject6.cs
 src/Zernio/Model/InlineObject7.cs
 src/Zernio/Model/InlineObject8.cs
+src/Zernio/Model/InlineObject8Details.cs
 src/Zernio/Model/InlineObject9.cs
 src/Zernio/Model/InlineObject9Details.cs
 src/Zernio/Model/InlineObjectOneOf.cs
