@@ -1,5 +1,5 @@
 # Zernio.Model.WebhookPayloadReviewRestored
-Webhook payload for the review.restored event. Same shape as review.new.  A review reported by review.deleted is returned by Google again. 
+Webhook payload for the review.restored event. Same shape as review.new.  A review reported by review.deleted is returned by Google or Facebook again. 
 
 ## Properties
 
