@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.102107
+  version: 1.20261209.103440
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -139148,6 +139148,9 @@ components:
         reply:
           createdAt: 2000-01-23T04:56:07.000+00:00
           text: text
+        photos:
+        - url: https://openapi-generator.tech
+        - url: https://openapi-generator.tech
         platform: googlebusiness
       properties:
         id:
@@ -139203,6 +139206,13 @@ components:
             \ Google gives no link to one review. Absent when Google Business Profile\
             \ has no location name."
           type: string
+        photos:
+          description: "Google Business Profile only, absent on Facebook. Photos the\
+            \ reviewer attached (videos are left out), the same list as photos in\
+            \ GET /v1/inbox/reviews. Empty when there are none."
+          items:
+            $ref: "#/components/schemas/ReviewWebhookReview_photos_inner"
+          type: array
       required:
       - createdAt
       - hasReply
@@ -139248,6 +139258,9 @@ components:
           reply:
             createdAt: 2000-01-23T04:56:07.000+00:00
             text: text
+          photos:
+          - url: https://openapi-generator.tech
+          - url: https://openapi-generator.tech
           platform: googlebusiness
         profiles:
         - externalId: tenant_42
@@ -139366,6 +139379,9 @@ components:
           reply:
             createdAt: 2000-01-23T04:56:07.000+00:00
             text: text
+          photos:
+          - url: https://openapi-generator.tech
+          - url: https://openapi-generator.tech
           platform: googlebusiness
         profiles:
         - externalId: tenant_42
@@ -139543,6 +139559,9 @@ components:
           reply:
             createdAt: 2000-01-23T04:56:07.000+00:00
             text: text
+          photos:
+          - url: https://openapi-generator.tech
+          - url: https://openapi-generator.tech
           platform: googlebusiness
         profiles:
         - externalId: tenant_42
@@ -290232,6 +290251,16 @@ components:
       - id
       - parentId
       - text
+    ReviewWebhookReview_photos_inner:
+      example:
+        url: https://openapi-generator.tech
+      properties:
+        url:
+          description: Google's thumbnail URL for the photo.
+          format: uri
+          type: string
+      required:
+      - url
     WebhookPayloadReviewNew_account:
       example:
         accountId: accountId
