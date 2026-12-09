@@ -3842,6 +3842,7 @@ docs/TrackingLinkStatsDestinationsInner.md
 docs/TrackingLinkStatsRevenueInner.md
 docs/TrackingLinksApi.md
 docs/TrackingSite.md
+docs/TrackingSiteAdAccountsInner.md
 docs/TrackingSiteChecksInner.md
 docs/TrackingSiteConsentMode.md
 docs/TrackingSiteCustomEventsInner.md
@@ -8534,6 +8535,7 @@ src/Zernio.Test/Model/TrackingLinkStatsDestinationsInnerTests.cs
 src/Zernio.Test/Model/TrackingLinkStatsRevenueInnerTests.cs
 src/Zernio.Test/Model/TrackingLinkStatsTests.cs
 src/Zernio.Test/Model/TrackingLinkTests.cs
+src/Zernio.Test/Model/TrackingSiteAdAccountsInnerTests.cs
 src/Zernio.Test/Model/TrackingSiteChecksInnerTests.cs
 src/Zernio.Test/Model/TrackingSiteConsentModeTests.cs
 src/Zernio.Test/Model/TrackingSiteCustomEventsInnerTests.cs
@@ -13228,6 +13230,7 @@ src/Zernio/Model/TrackingLinkStats.cs
 src/Zernio/Model/TrackingLinkStatsDestinationsInner.cs
 src/Zernio/Model/TrackingLinkStatsRevenueInner.cs
 src/Zernio/Model/TrackingSite.cs
+src/Zernio/Model/TrackingSiteAdAccountsInner.cs
 src/Zernio/Model/TrackingSiteChecksInner.cs
 src/Zernio/Model/TrackingSiteConsentMode.cs
 src/Zernio/Model/TrackingSiteCustomEventsInner.cs
