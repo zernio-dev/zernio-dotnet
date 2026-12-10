@@ -168,6 +168,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnVerificationFailed**](WebhookEventsApi.md#onverificationfailed) | **POST** /verification.failed | Verification failed event |
 | [**OnWebhookTest**](WebhookEventsApi.md#onwebhooktest) | **POST** /webhook.test | Webhook test event |
 | [**OnWhatsAppAccountAlertReceived**](WebhookEventsApi.md#onwhatsappaccountalertreceived) | **POST** /whatsapp.account.alert_received | WhatsApp account alert received |
+| [**OnWhatsAppAccountHealthUpdated**](WebhookEventsApi.md#onwhatsappaccounthealthupdated) | **POST** /whatsapp.account.health_updated | WhatsApp number health changed |
 | [**OnWhatsAppAccountNameStatusUpdated**](WebhookEventsApi.md#onwhatsappaccountnamestatusupdated) | **POST** /whatsapp.account.name_status_updated | WhatsApp display-name review outcome event |
 | [**OnWhatsAppAccountQualityUpdated**](WebhookEventsApi.md#onwhatsappaccountqualityupdated) | **POST** /whatsapp.account.quality_updated | WhatsApp quality rating or messaging limit changed |
 | [**OnWhatsAppAccountStatusUpdated**](WebhookEventsApi.md#onwhatsappaccountstatusupdated) | **POST** /whatsapp.account.status_updated | WhatsApp Business Account restricted or reinstated |
@@ -15581,6 +15582,100 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **webhookPayloadWhatsAppAccountAlertReceived** | [**WebhookPayloadWhatsAppAccountAlertReceived**](WebhookPayloadWhatsAppAccountAlertReceived.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onwhatsappaccounthealthupdated"></a>
+# **OnWhatsAppAccountHealthUpdated**
+> void OnWhatsAppAccountHealthUpdated (WebhookPayloadWhatsAppAccountHealthUpdated webhookPayloadWhatsAppAccountHealthUpdated)
+
+WhatsApp number health changed
+
+A connected number's health changed: Meta started or stopped blocking new conversations from it, the reasons for the block changed, its phone status on Meta changed, or incoming messages stopped or started reaching Zernio.  ### When it fires  Meta sends no webhook for these changes, so Zernio reads them from the number. Every number is read about every 16 hours, and a live read of the number's info through the API reads it at once.  The event fires only after the new value is stored, and only when it differs from the value Zernio held. A failed read never fires it.  ### Payload notes  `health.changed` lists which parts changed. Each part carries its current and previous value. `health.sendBlockReasons` and `health.sendBlockSolution` are Meta's words.  ### Delivery  Delivery is at-least-once; dedupe on the event `id`. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnWhatsAppAccountHealthUpdatedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadWhatsAppAccountHealthUpdated = new WebhookPayloadWhatsAppAccountHealthUpdated(); // WebhookPayloadWhatsAppAccountHealthUpdated | 
+
+            try
+            {
+                // WhatsApp number health changed
+                apiInstance.OnWhatsAppAccountHealthUpdated(webhookPayloadWhatsAppAccountHealthUpdated);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnWhatsAppAccountHealthUpdated: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnWhatsAppAccountHealthUpdatedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // WhatsApp number health changed
+    apiInstance.OnWhatsAppAccountHealthUpdatedWithHttpInfo(webhookPayloadWhatsAppAccountHealthUpdated);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnWhatsAppAccountHealthUpdatedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadWhatsAppAccountHealthUpdated** | [**WebhookPayloadWhatsAppAccountHealthUpdated**](WebhookPayloadWhatsAppAccountHealthUpdated.md) |  |  |
 
 ### Return type
 
