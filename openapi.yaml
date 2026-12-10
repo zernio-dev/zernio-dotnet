@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261210.21025",
+    "version": "1.20261210.32132",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -1740,7 +1740,7 @@
       },
       "ResourceGroupForbidden": {
         "x-summary": "A restricted key cannot do this: enable the resource group on a new key, or use a full-access key for admin operations.",
-        "description": "The API key, OAuth grant or team member may not perform this operation. Seven cases:\n\n1. The operation's resource group (see the operation's x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one.\n2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \"Restricted API keys cannot manage API keys, invites, or member identity.\" Fix: a full-access key or the dashboard, never a new restricted key.\n3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events).\n4. The key, or a connected app's grant, can only read the operation's resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \"... can only read the '<group>' resource group\". Fix: a read-write key with the group enabled, or reconnect the app and grant it write access.\n5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \"A handed-over API key can only read and publish.\" Fix: a current key from the dashboard.\n6. The key has read-only permission and the operation writes (POST, PATCH, PUT or DELETE, or one of the few GETs that bill per call). The error reads \"This API key has read-only permission. Use a read-write key to perform this action.\" Fix: a read-write key.\n7. The member behind the key has read-only access (viewer or approver) and the operation writes: the error reads \"Your access is read-only.\" An approver can only approve or reject the posts of their profiles. Fix: a key of a member with write access.\n\nCases 1 to 5 are restricted keys (zrk_ prefix). An OAuth grant is refused the same way when its scopes do not cover the resource group. `required_group` is set when a resource group is the reason.\n",
+        "description": "The API key, OAuth grant or team member may not perform this operation. Seven cases:\n\n1. The operation's resource group (see the operation's x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one.\n2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \"Restricted API keys cannot manage API keys, invites, or member identity.\" Fix: a full-access key or the dashboard, never a new restricted key.\n3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events).\n4. The key, or a connected app's grant, can only read the operation's resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \"... can only read the '<group>' resource group\". Fix: a read-write key with the group enabled, or reconnect the app and grant it write access.\n5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \"A handed-over API key can only read and publish.\" Fix: a current key from the dashboard.\n6. The key has read-only permission and the operation writes (POST, PATCH, PUT or DELETE, or one of the few GETs that bill per call). The error reads \"This API key has read-only permission. Use a read-write key to perform this action.\" Fix: a read-write key.\n7. The member behind the key has read-only access (viewer or approver) and the operation writes: the error reads \"Your access is read-only.\" An approver can only approve or reject the posts of their profiles. Fix: a key of a member with write access.\n\nCases 1 to 5 are restricted keys (zrk_ prefix). An OAuth grant is refused the same way when its scopes do not cover the resource group. `required_group` is set when a resource group is the reason.\n\nAn AI app's connection (OAuth) is refused in one line that names the area it lacks and where to get it: reconnecting Zernio in the app when that grants the area, otherwise the Zernio dashboard or an API key with the area enabled.\n",
         "content": {
           "application/json": {
             "schema": {
@@ -255080,13 +255080,35 @@
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "$ref": "#/components/responses/IdempotencyKeyInFlightOrParked"
+            "description": "- `idempotency_conflict`: a request with this Idempotency-Key is still in progress. Retry with the same key after `Retry-After` seconds; the retry answers the first request's result.\n- `account_parked`: the account is parked. Unpark it in the dashboard or with `POST /v2/accounts/unpark`, then retry (https://docs.zernio.com/guides/connecting-accounts#parking).",
+            "headers": {
+              "Retry-After": {
+                "description": "On `idempotency_conflict`: seconds to wait before retrying with the same key.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "413": {
             "$ref": "#/components/responses/EventsBodyTooLarge"
           },
           "422": {
-            "$ref": "#/components/responses/IdempotencyKeyReused"
+            "description": "`idempotency_key_reused`: this Idempotency-Key was already used with a different body. Use a new key for a new request.\n\nAn event is identified by its `eventId`, not by the key: to change the value of an event the first request already sent, call `PATCH /v1/events/{eventId}` instead of sending it again. `details.eventIds` lists the event ids of this request (up to 10) and `details.patchPath` the call, such as `PATCH /v1/events/order_1042`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/EventQuotaExceeded"
@@ -257350,7 +257372,7 @@
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "The profile already sends events to this destination (code `invalid_resource_state`).\n\n`account_parked`: the account is parked. Unpark it in the dashboard or with `POST /v2/accounts/unpark`, then retry (https://docs.zernio.com/guides/connecting-accounts#parking).",
+            "description": "The profile already sends events to this destination (code `invalid_resource_state`). `details.ruleId` (also `details.existingId`) is\nthat rule and `details.patchPath` the call that changes it, `PATCH /v1/events/forwarding-rules/{ruleId}`.\n\n`account_parked`: the account is parked. Unpark it in the dashboard or with `POST /v2/accounts/unpark`, then retry (https://docs.zernio.com/guides/connecting-accounts#parking).",
             "content": {
               "application/json": {
                 "schema": {
@@ -257672,7 +257694,7 @@
             "$ref": "#/components/responses/NotFound"
           },
           "409": {
-            "description": "The profile already forwards events to this destination (code `invalid_resource_state`).\n\n`account_parked`: the account is parked. Unpark it in the dashboard or with `POST /v2/accounts/unpark`, then retry (https://docs.zernio.com/guides/connecting-accounts#parking).",
+            "description": "The profile already forwards events to this destination (code `invalid_resource_state`). `details.ruleId` (also `details.existingId`) is\nthat rule and `details.patchPath` the call that changes it, such as `PATCH /v1/events/forwarding-rules/{ruleId}`; the message ends with\n`Already exists: PATCH /v1/events/forwarding-rules/{ruleId}.`\n\n`account_parked`: the account is parked. Unpark it in the dashboard or with `POST /v2/accounts/unpark`, then retry (https://docs.zernio.com/guides/connecting-accounts#parking).",
             "content": {
               "application/json": {
                 "schema": {
@@ -258162,7 +258184,7 @@
             }
           },
           "409": {
-            "description": "- The store already has a site (code `store_already_tracked`, with `details.siteId`).\n- The workspace already tracks the `url` with another site, profile or install method (code `site_already_tracked`, with `details.siteId` when the caller can see it).\n- The store or an ad account in `adAccounts` must be reconnected (code `reconnect_required`).\n- An ad account in `adAccounts` has no destination Zernio can use or create (code `invalid_resource_state`).\n\nA link that fails after the site was created carries `details.siteId`.\n",
+            "description": "- The store already has a site (code `store_already_tracked`, with `details.siteId`).\n- The workspace already tracks the `url` with another site, profile or install method (code `site_already_tracked`, with `details.siteId` when the caller can see it).\n- The Tag Manager container already publishes another site (code `invalid_resource_state`, `param: tagManagerContainer`, with `details.siteId` when it is yours).\n- The store or an ad account in `adAccounts` must be reconnected (code `reconnect_required`).\n- An ad account in `adAccounts` has no destination Zernio can use or create (code `invalid_resource_state`).\n\nA link that fails after the site was created carries `details.siteId`.\n\nOn `store_already_tracked` and `site_already_tracked`, when the caller can see the existing site, `details.existingId` names it and `details.patchPath` is the call that changes it (`PATCH /v1/tracking-sites/{siteId}`), also at the end of the message (`Already exists: PATCH /v1/tracking-sites/{siteId}.`).\n",
             "content": {
               "application/json": {
                 "schema": {
