@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261210.140803
+  version: 1.20261210.175642
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -3044,6 +3044,7 @@ paths:
       x-resource-group: ads
       x-oauth-scopes:
       - ads:write
+      - ads:read
   /v1/metrics/platform-queries/google-ads:
     post:
       description: |-
@@ -3123,6 +3124,7 @@ paths:
       x-resource-group: ads
       x-oauth-scopes:
       - ads:write
+      - ads:read
   /v1/metrics/platform-queries/tiktok-ads:
     post:
       description: |-
@@ -3208,6 +3210,7 @@ paths:
       x-resource-group: ads
       x-oauth-scopes:
       - ads:write
+      - ads:read
   /v1/metrics/platform-queries/google-analytics:
     post:
       description: |-
