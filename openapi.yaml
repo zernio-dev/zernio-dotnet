@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261210.202317",
+    "version": "1.20261210.231133",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -24618,7 +24618,8 @@
               "shopify",
               "wordpress",
               "wix",
-              "webflow"
+              "webflow",
+              "webhook"
             ]
           },
           "title": {
@@ -24703,7 +24704,8 @@
                   "shopify",
                   "wordpress",
                   "wix",
-                  "webflow"
+                  "webflow",
+                  "webhook"
                 ]
               },
               "username": {
@@ -24783,7 +24785,8 @@
                   "shopify",
                   "wordpress",
                   "wix",
-                  "webflow"
+                  "webflow",
+                  "webhook"
                 ]
               },
               "username": {
@@ -74278,7 +74281,7 @@
       "post": {
         "operationId": "onBlogArticlePublished",
         "summary": "Blog article published event",
-        "description": "A blog article scheduled through the API (a future `publishDate`, or Shopify's future `publishedAt`) went live on the platform. `article.url` is its live address.\n\n### When it fires\n\nFrom its publish time, Zernio reads the article on the platform every few minutes until it is live, then fires this event once.\n\n- Only articles written through Zernio are followed.\n- An article published at once (`isPublished: true`, or a past `publishDate`) fires nothing: the create or update answer already confirms it.\n- An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.\n\n### Deduplication\n\nDelivered once per article and publish time. Deduplicate on the event `id`.\n",
+        "description": "A blog article scheduled through the API (a future `publishDate`, or Shopify's future `publishedAt`) went live on the platform. `article.url` is its live address.\n\n### When it fires\n\nOn Shopify, WordPress, Wix and Webflow, Zernio reads the article on the platform every few minutes from its publish time until it is live, then fires this event once.\n\n- Only articles written through Zernio are followed.\n- An article published at once (`isPublished: true`, or a past `publishDate`) fires nothing: the create or update answer already confirms it.\n- An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.\n\nOn a webhook blog (`platform: webhook`) Zernio sends the article to your URL itself, and this event fires once the URL answered with a 2xx, for every article sent, one with no `publishDate` included. `article.url` is the `url` your endpoint answered, if any.\n\n### Deduplication\n\nDelivered once per article and publish time. Deduplicate on the event `id`.\n",
         "tags": [
           "Webhook Events"
         ],
@@ -74330,7 +74333,7 @@
       "post": {
         "operationId": "onBlogArticleFailed",
         "summary": "Blog article failed event",
-        "description": "A blog article scheduled through the API did not go live. `failure.reason` says why: still not published an hour after its publish time (`not_published`), gone from the platform (`not_found`), the platform answering errors for that hour (`platform_error`), or the account disconnected (`account_unavailable`).\n\n### When it fires\n\n`not_found` fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits. Fires once per publish time: if the platform publishes the article later, no `blog.article.published` follows.\n\n### Deduplication\n\nDelivered once per article and publish time. Deduplicate on the event `id`.\n",
+        "description": "A blog article scheduled through the API did not go live. `failure.reason` says why: still not published an hour after its publish time (`not_published`), gone from the platform (`not_found`), the platform answering errors (`platform_error`), or the account disconnected (`account_unavailable`).\n\n### When it fires\n\nOn Shopify, WordPress, Wix and Webflow, `not_found` fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits.\n\nOn a webhook blog (`platform: webhook`), `platform_error` fires when your URL failed every POST for 24 hours, refused the article with a 4xx other than 408 or 429, or now resolves to a private address; the reason is in `failure.message`. `account_unavailable` fires 24 hours after the publish time.\n\nFires once per publish time: if the article goes live later, no `blog.article.published` follows.\n\n### Deduplication\n\nDelivered once per article and publish time. Deduplicate on the event `id`.\n",
         "tags": [
           "Webhook Events"
         ],
