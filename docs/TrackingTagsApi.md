@@ -940,7 +940,7 @@ namespace Example
             var accountId = "accountId_example";  // string | 
             var tagId = "tagId_example";  // string | Tag id (`TrackingTag.id`).
             var adAccountId = "adAccountId_example";  // string? | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere. (optional) 
-            var aggregation = "event";  // string? | Meta only (400 on other platforms): aggregation dimension. Defaults to `event`. (optional)  (default to event)
+            var aggregation = "event";  // string? | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses `event`. (optional) 
             var startTime = 56;  // int? | Unix seconds lower bound. (optional) 
             var endTime = 56;  // int? | Unix seconds upper bound. (optional) 
 
@@ -988,7 +988,7 @@ catch (ApiException e)
 | **accountId** | **string** |  |  |
 | **tagId** | **string** | Tag id (&#x60;TrackingTag.id&#x60;). |  |
 | **adAccountId** | **string?** | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere. | [optional]  |
-| **aggregation** | **string?** | Meta only (400 on other platforms): aggregation dimension. Defaults to &#x60;event&#x60;. | [optional] [default to event] |
+| **aggregation** | **string?** | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses &#x60;event&#x60;. | [optional]  |
 | **startTime** | **int?** | Unix seconds lower bound. | [optional]  |
 | **endTime** | **int?** | Unix seconds upper bound. | [optional]  |
 
