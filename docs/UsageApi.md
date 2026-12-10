@@ -4,7 +4,7 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**GetAdsAddonAccess**](UsageApi.md#getadsaddonaccess) | **GET** /v1/user/ads-access | Check Ads add-on access |
+| [**GetAdsAddonAccess**](UsageApi.md#getadsaddonaccess) | **GET** /v1/user/ads-access | Check ads access |
 | [**GetAnalyticsAddonAccess**](UsageApi.md#getanalyticsaddonaccess) | **GET** /v1/user/analytics-access | Check Analytics add-on access |
 | [**GetBilling**](UsageApi.md#getbilling) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status) |
 | [**GetBillingDetails**](UsageApi.md#getbillingdetails) | **GET** /v1/billing/details | Get billing details |
@@ -21,9 +21,9 @@ All URIs are relative to *https://zernio.com/api*
 # **GetAdsAddonAccess**
 > GetAdsAddonAccess200Response GetAdsAddonAccess ()
 
-Check Ads add-on access
+Check ads access
 
-Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and what the ads add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`). 
+Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and, on a legacy plan without ads, what ads would cost on that plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`). 
 
 ### Example
 ```csharp
@@ -52,7 +52,7 @@ namespace Example
 
             try
             {
-                // Check Ads add-on access
+                // Check ads access
                 GetAdsAddonAccess200Response result = apiInstance.GetAdsAddonAccess();
                 Debug.WriteLine(result);
             }
@@ -73,7 +73,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Check Ads add-on access
+    // Check ads access
     ApiResponse<GetAdsAddonAccess200Response> response = apiInstance.GetAdsAddonAccessWithHttpInfo();
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
