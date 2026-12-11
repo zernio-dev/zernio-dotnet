@@ -2807,7 +2807,7 @@ namespace Example
             var accountId = "accountId_example";  // string | The ID of the LinkedIn personal account
             var aggregation = "TOTAL";  // string? | TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY. (optional)  (default to TOTAL)
             var fromDate = 2024-01-01;  // DateOnly? | Start date (YYYY-MM-DD). If omitted, returns lifetime analytics. (optional) 
-            var toDate = 2024-01-31;  // DateOnly? | End date (YYYY-MM-DD, exclusive). Defaults to today if omitted. (optional) 
+            var toDate = 2024-01-31;  // DateOnly? | End date (YYYY-MM-DD, inclusive). Defaults to today if omitted. (optional) 
             var startDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Alias of fromDate, kept for existing callers (optional) 
             var endDate = DateOnly.Parse("2013-10-20");  // DateOnly? | Alias of toDate, kept for existing callers (optional) 
             var metrics = IMPRESSION,REACTION,COMMENT,POST_SAVE,POST_SEND;  // string? | Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all. (optional) 
@@ -2856,7 +2856,7 @@ catch (ApiException e)
 | **accountId** | **string** | The ID of the LinkedIn personal account |  |
 | **aggregation** | **string?** | TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY. | [optional] [default to TOTAL] |
 | **fromDate** | **DateOnly?** | Start date (YYYY-MM-DD). If omitted, returns lifetime analytics. | [optional]  |
-| **toDate** | **DateOnly?** | End date (YYYY-MM-DD, exclusive). Defaults to today if omitted. | [optional]  |
+| **toDate** | **DateOnly?** | End date (YYYY-MM-DD, inclusive). Defaults to today if omitted. | [optional]  |
 | **startDate** | **DateOnly?** | Alias of fromDate, kept for existing callers | [optional]  |
 | **endDate** | **DateOnly?** | Alias of toDate, kept for existing callers | [optional]  |
 | **metrics** | **string?** | Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all. | [optional]  |
