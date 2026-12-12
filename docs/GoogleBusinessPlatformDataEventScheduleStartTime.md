@@ -1,5 +1,5 @@
 # Zernio.Model.GoogleBusinessPlatformDataEventScheduleStartTime
-Optional start time as { hours, minutes } in 24h format
+Start time as { hours, minutes } in 24h format. Optional, except on an EVENT post that starts and ends on the same day.
 
 ## Properties
 
