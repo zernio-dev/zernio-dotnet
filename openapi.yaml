@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261212.63233",
+    "version": "1.20261212.120858",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -12764,7 +12764,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Sent when the request sent no countries and the ad gets the long-standing United States default. Not sent on attach, Google Performance Max or Demand Gen, or a Google ad group joining `existingCampaignId`, which keep their own geo."
+            "description": "Sent when the request sent no countries and the ad gets the long-standing United States default. Not sent on attach, Google Performance Max or Demand Gen, or a Google, Microsoft or Apple Ads ad group joining `existingCampaignId`, which keep their own geo."
           }
         }
       },
@@ -213278,7 +213278,8 @@
                       "twitter",
                       "openai",
                       "reddit",
-                      "snapchat"
+                      "snapchat",
+                      "apple"
                     ]
                   },
                   "budget": {
@@ -213316,7 +213317,7 @@
                         "$ref": "#/components/schemas/BidStrategy"
                       }
                     ],
-                    "description": "Ad-set-level bid strategy. Overrides the campaign-level default.\n\n- **Meta** (facebook, instagram): supported.\n- **TikTok:** the Meta-style enum is mapped to bid_type / bid_price / deep_bid_type automatically.\n- **OpenAI:** LOWEST_COST_WITH_BID_CAP and COST_CAP both map to the ad group's `bidding_config.max_bid_micros` (one knob covers both). LOWEST_COST_WITH_MIN_ROAS is rejected with 422 (no ROAS-based bidding).\n- **X:** writes the line item's `bid_strategy`: LOWEST_COST_WITHOUT_CAP = AUTO, LOWEST_COST_WITH_BID_CAP = MAX, COST_CAP = TARGET, with `bidAmount` as `bid_amount_local_micro`. LOWEST_COST_WITH_MIN_ROAS is rejected with 422.\n- **X objectives:** X decides which strategy the objective allows (TARGET only on REACH, FOLLOWERS and WEBSITE_CLICKS; MAX not on REACH or FOLLOWERS).\n- **Reddit:** see the mapping in the description above (LOWEST_COST_WITH_MIN_ROAS returns 422).\n- **Others** (linkedin, pinterest, google): 501 Not Implemented when bidStrategy is set.\n"
+                    "description": "Ad-set-level bid strategy. Overrides the campaign-level default.\n\n- **Meta** (facebook, instagram): supported.\n- **TikTok:** the Meta-style enum is mapped to bid_type / bid_price / deep_bid_type automatically.\n- **OpenAI:** LOWEST_COST_WITH_BID_CAP and COST_CAP both map to the ad group's `bidding_config.max_bid_micros` (one knob covers both). LOWEST_COST_WITH_MIN_ROAS is rejected with 422 (no ROAS-based bidding).\n- **X:** writes the line item's `bid_strategy`: LOWEST_COST_WITHOUT_CAP = AUTO, LOWEST_COST_WITH_BID_CAP = MAX, COST_CAP = TARGET, with `bidAmount` as `bid_amount_local_micro`. LOWEST_COST_WITH_MIN_ROAS is rejected with 422.\n- **X objectives:** X decides which strategy the objective allows (TARGET only on REACH, FOLLOWERS and WEBSITE_CLICKS; MAX not on REACH or FOLLOWERS).\n- **Reddit:** see the mapping in the description above (LOWEST_COST_WITH_MIN_ROAS returns 422).\n- **Apple Ads:** `LOWEST_COST_WITH_BID_CAP` with `bidAmount`, the ad group's max cost per tap in the ad account's currency. Any other strategy returns 422.\n- **Others** (linkedin, pinterest, google): 501 Not Implemented when bidStrategy is set.\n"
                   },
                   "dsaBeneficiary": {
                     "type": "string",
@@ -213470,14 +213471,14 @@
                   },
                   "startDate": {
                     "type": "string",
-                    "description": "Reddit only: the ad group's new start_time, ISO 8601. A value without an offset (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.\n\nIt cannot be earlier than the start of a campaign that starts in the future, nor at or after the ad group's end (400, `param: startDate`).\n\nEvery other platform ignores it (nothing is written and no error is returned, so a body that also sends `status` still applies it). Meta takes it in `platformSpecificData.startDate`.\n"
+                    "description": "Reddit and Apple Ads: the ad group's new start_time, ISO 8601. A value without an offset (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.\n\nOn Reddit it cannot be earlier than the start of a campaign that starts in the future, nor at or after the ad group's end (400, `param: startDate`). On Apple Ads a start Apple refuses, such as one already past, returns 400 with Apple's reason.\n\nEvery other platform ignores it (nothing is written and no error is returned, so a body that also sends `status` still applies it). Meta takes it in `platformSpecificData.startDate`.\n"
                   },
                   "endDate": {
                     "type": [
                       "string",
                       "null"
                     ],
-                    "description": "Reddit only. The ad group's new end_time, ISO 8601, read in the ad account timezone when it has no offset; a date alone means the end of that day. `null` removes the end date so the ad group runs continuously.\n\nEvery other platform ignores it: nothing is written and no error is returned, so a body that also sends `status` still applies it. Meta takes it in `platformSpecificData.endDate`.\n\nReturns 400 with `param: endDate` when:\n\n- it is not after the start\n- it falls after the campaign's end\n- the campaign uses campaign budget optimization with no end date (Reddit then takes no end date on its ad groups)\n- `null` would outlive a campaign budget campaign that ends\n- `null` is sent for an ad group with a lifetime budget\n"
+                    "description": "Reddit and Apple Ads. The ad group's new end_time, ISO 8601, read in the ad account timezone when it has no offset; a date alone means the end of that day. `null` removes the end date so the ad group runs continuously.\n\nEvery other platform ignores it: nothing is written and no error is returned, so a body that also sends `status` still applies it. Meta takes it in `platformSpecificData.endDate`.\n\nReturns 400 with `param: endDate` when:\n\n- it is not after the start\n- it falls after the campaign's end\n- the campaign uses campaign budget optimization with no end date (Reddit then takes no end date on its ad groups)\n- `null` would outlive a campaign budget campaign that ends\n- `null` is sent for an ad group with a lifetime budget\n"
                   },
                   "rawTargeting": {
                     "type": "object",
@@ -213511,8 +213512,24 @@
                   },
                   "platformSpecificData": {
                     "type": "object",
-                    "description": "Platform-specific post-launch delivery settings. The platform is implied by the\n`platform` body param. Meta and TikTok (`placements` only); other platforms return 400. Unknown keys are rejected.\n",
+                    "description": "Platform-specific post-launch delivery settings. The platform is implied by the\n`platform` body param. Meta, TikTok (`placements` only) and Apple Ads (`searchMatch` and `devices` only); other platforms return 400. Unknown keys are rejected.\n",
                     "properties": {
+                      "searchMatch": {
+                        "type": "boolean",
+                        "description": "Apple Ads only. Turns Search Match on or off: Apple then also matches the ad group to searches from the app's metadata."
+                      },
+                      "devices": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "IPHONE",
+                            "IPAD"
+                          ]
+                        },
+                        "description": "Apple Ads only. The devices the ad group shows on."
+                      },
                       "placements": {
                         "type": [
                           "array",
@@ -213860,7 +213877,7 @@
             "$ref": "#/components/responses/ApiKeyRateLimited"
           },
           "501": {
-            "description": "bidStrategy not supported on the platform (Meta, TikTok, OpenAI and Reddit only)",
+            "description": "bidStrategy not supported on the platform (Meta, TikTok, OpenAI, Reddit and Apple Ads only)",
             "content": {
               "application/json": {
                 "schema": {
@@ -214010,7 +214027,7 @@
           "apple"
         ],
         "summary": "Read an ad group's targeting and schedule",
-        "description": "Shows a Reddit ad group's live targeting and schedule in the same shape PUT /v1/ads/ad-sets/{adSetId} takes, so you can prefill an editor.\n\nIt is read live from the platform on every call. Reddit, Amazon, Snapchat and LinkedIn; every other platform returns 501.\n\n### How fields come back\n\n- Location and interest names are resolved with Reddit's targeting taxonomy. When Reddit cannot resolve them the ids stand in as names, and a location that is not a two-letter country is listed under `regions`.\n- Excluded DMAs are listed under `excludedLocations.regions`, since excluded locations have no metro list.\n- Languages come back as lowercase ISO 639-1 codes.\n- Targeting Zernio cannot edit (devices, platforms, carriers, automated expansion) is left out and kept on every edit.\n\n### Amazon\n\nOn Amazon it reads the ad group's live targets and negative targets in Amazon's own expression shape: `targeting` is `{ product, targets, negativeTargets }`, each target with `targetId`, `state`, `expressionType`, `expression` and `bid`. Keywords are read through `GET /v1/ads/keywords`. Editing Amazon targets is not available yet.\n\n### LinkedIn\n\nOn LinkedIn the ad set is the LinkedIn campaign. `targeting` comes back in the shape `PUT /v1/ads/{adId}` takes as `targeting` for any ad in the ad set, and sending it back leaves the campaign's targeting unchanged.\n\n- Countries `countries` accepts come back as ISO codes. Every other location, including a country without a built-in code, comes back under `regions` as `{ key }` with the LinkedIn geo URN. Excluded locations map to `excludedLocations.countries` only when every one is such a country, otherwise they stay in `unmappedTargeting`.\n- Industries, company sizes, seniorities, job functions, job titles, skills, interests and behaviors come back as LinkedIn URNs, which an update takes as they are.\n- `ageMin` / `ageMax` cover LinkedIn's age buckets (no `ageMax` when the oldest bucket is included). `languages` are ISO 639-1 codes. `audienceInclude` / `audienceExclude` are ad segment ids, retargeting and list audiences alike.\n- Targeting the fields cannot rebuild exactly (other facets, OR groups that mix facets, an age span with a gap, profile locations) comes back verbatim under `unmappedTargeting` and is never in `targeting`. An update keeps it.\n\n`creatives` lists the ad set's ads, each with `platformAdId` (usable as `{adId}`), its LinkedIn `status`, and `creative` in the shape `PUT /v1/ads/{adId}` takes.\n\n`creative` is null for formats the creative update cannot rebuild (carousel, document, event, text, lead-gen and other ads). `imageUrl` and `videoUrl` are LinkedIn's signed download links, which expire: download the media before sending it back.\n",
+        "description": "Shows a Reddit ad group's live targeting and schedule in the same shape PUT /v1/ads/ad-sets/{adSetId} takes, so you can prefill an editor.\n\nIt is read live from the platform on every call. Reddit, Amazon, Snapchat, LinkedIn and Apple Ads; every other platform returns 501.\n\n### How fields come back\n\n- Location and interest names are resolved with Reddit's targeting taxonomy. When Reddit cannot resolve them the ids stand in as names, and a location that is not a two-letter country is listed under `regions`.\n- Excluded DMAs are listed under `excludedLocations.regions`, since excluded locations have no metro list.\n- Languages come back as lowercase ISO 639-1 codes.\n- On Reddit, targeting Zernio cannot edit (devices, platforms, carriers, automated expansion) is left out and kept on every edit.\n\n### Amazon\n\nOn Amazon it reads the ad group's live targets and negative targets in Amazon's own expression shape: `targeting` is `{ product, targets, negativeTargets }`, each target with `targetId`, `state`, `expressionType`, `expression` and `bid`. Keywords are read through `GET /v1/ads/keywords`. Editing Amazon targets is not available yet.\n\n### LinkedIn\n\nOn LinkedIn the ad set is the LinkedIn campaign. `targeting` comes back in the shape `PUT /v1/ads/{adId}` takes as `targeting` for any ad in the ad set, and sending it back leaves the campaign's targeting unchanged.\n\n- Countries `countries` accepts come back as ISO codes. Every other location, including a country without a built-in code, comes back under `regions` as `{ key }` with the LinkedIn geo URN. Excluded locations map to `excludedLocations.countries` only when every one is such a country, otherwise they stay in `unmappedTargeting`.\n- Industries, company sizes, seniorities, job functions, job titles, skills, interests and behaviors come back as LinkedIn URNs, which an update takes as they are.\n- `ageMin` / `ageMax` cover LinkedIn's age buckets (no `ageMax` when the oldest bucket is included). `languages` are ISO 639-1 codes. `audienceInclude` / `audienceExclude` are ad segment ids, retargeting and list audiences alike.\n- Targeting the fields cannot rebuild exactly (other facets, OR groups that mix facets, an age span with a gap, profile locations) comes back verbatim under `unmappedTargeting` and is never in `targeting`. An update keeps it.\n\n`creatives` lists the ad set's ads, each with `platformAdId` (usable as `{adId}`), its LinkedIn `status`, and `creative` in the shape `PUT /v1/ads/{adId}` takes.\n\n`creative` is null for formats the creative update cannot rebuild (carousel, document, event, text, lead-gen and other ads). `imageUrl` and `videoUrl` are LinkedIn's signed download links, which expire: download the media before sending it back.\n\n### Apple Ads\n\nOn Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `devices` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax` and `gender` in `targeting`, `devices` and `searchMatch` in `platformSpecificData`). An ad group with no age bound reads 18 and 65. Its countries are the campaign's.\n",
         "security": [
           {
             "bearerAuth": []
@@ -214024,7 +214041,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Reddit ad group ID, or the LinkedIn campaign ID"
+            "description": "Reddit ad group ID, the LinkedIn campaign ID, or the Apple Ads ad group ID"
           },
           {
             "name": "platform",
@@ -214035,7 +214052,8 @@
                 "reddit",
                 "amazon",
                 "snapchat",
-                "linkedin"
+                "linkedin",
+                "apple"
               ]
             },
             "description": "Disambiguates when the same adSetId string exists on more than one connected platform."
@@ -214202,7 +214220,7 @@
             "$ref": "#/components/responses/ApiKeyRateLimited"
           },
           "501": {
-            "description": "The platform has no ad set targeting read (every platform but Reddit, Amazon, Snapchat and LinkedIn)",
+            "description": "The platform has no ad set targeting read (every platform but Reddit, Amazon, Snapchat, LinkedIn and Apple Ads)",
             "content": {
               "application/json": {
                 "schema": {
