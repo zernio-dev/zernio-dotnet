@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261212.10919",
+    "version": "1.20261212.63233",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -183339,7 +183339,7 @@
           "Voice"
         ],
         "summary": "Enable phone calling on a number",
-        "description": "Turns on regular phone (PSTN) calling for one of your numbers and configures how inbound calls are handled.\n\nInbound calls route to `forwardTo`: your own AI voice agent (Vapi/Retell), a phone, or a SIP endpoint. A number can also be voice-enabled with no forward (outbound-only).\n\nOptional extras: voicemail, business-hours windows, an IVR menu, a caller blocklist, recording, and transcription.\n\n### Updating settings\n\nIdempotent, and doubles as the settings update: only fields present in the body are written.\n\n- Omitting `forwardTo` preserves the current destination.\n- Sending an empty string clears it.\n",
+        "description": "Turns on regular phone (PSTN) calling for one of your numbers and configures how inbound calls are handled.\n\nInbound calls route to `forwardTo`: your own AI voice agent (Vapi/Retell), a phone, or a SIP endpoint. A number can also be voice-enabled with no forward (outbound-only).\n\nOptional extras: voicemail, business-hours windows, an IVR menu, a caller blocklist, recording, and transcription.\n\n### Updating settings\n\nIdempotent, and doubles as the settings update: only fields present in the body are written.\n\n- Omitting `forwardTo` preserves the current destination.\n- Sending an empty string clears it.\n- For `sip:` forwards that require digest authentication, pass `sipAuthUsername` and `sipAuthPassword` as separate fields (never inline in `forwardTo`). `sipAuthPassword` is stored encrypted and never returned; `sipAuthPasswordConfigured` indicates whether one is set. Omitting either preserves it; `null` or `\"\"` clears it.\n",
         "security": [
           {
             "bearerAuth": []
@@ -183366,6 +183366,23 @@
                   "forwardTo": {
                     "type": "string",
                     "description": "tel:+E164, sip:..., or wss://... destination for inbound calls. Empty string clears the forward (outbound-only); omitted preserves the current one."
+                  },
+                  "sipAuthUsername": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 128,
+                    "description": "Optional SIP digest auth username for a sip: forward destination. Send null or an empty string to clear; omit to preserve the stored value."
+                  },
+                  "sipAuthPassword": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 256,
+                    "writeOnly": true,
+                    "description": "Optional SIP digest auth password for a sip: forward destination. Stored encrypted and never returned by any endpoint. Send null or an empty string to clear; omit to preserve the stored value."
                   },
                   "ringInBrowser": {
                     "type": "boolean",
@@ -183504,6 +183521,17 @@
                         "string",
                         "null"
                       ]
+                    },
+                    "sipAuthUsername": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "SIP digest auth username for a sip: forward destination, or null if not set."
+                    },
+                    "sipAuthPasswordConfigured": {
+                      "type": "boolean",
+                      "description": "True when a SIP digest password is stored. The password itself is never returned."
                     },
                     "ringInBrowser": {
                       "type": "boolean"
