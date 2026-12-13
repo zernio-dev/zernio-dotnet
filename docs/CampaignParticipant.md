@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **CampaignId** | **string** |  | 
 **Creator** | [**CampaignParticipantCreator**](CampaignParticipantCreator.md) |  | 
 **Status** | **string** |  | 
+**PaidOutside** | **bool** | True when the brand pays this creator directly outside Zernio on a treasury campaign. | 
 **JoinedAt** | **DateTime?** |  | 
 **Accounts** | [**List&lt;CampaignParticipantAccountsInner&gt;**](CampaignParticipantAccountsInner.md) | Social accounts the creator connected, verified once Zernio confirmed the creator owns them. | 
 **Balances** | [**CampaignParticipantBalances**](CampaignParticipantBalances.md) |  | 
