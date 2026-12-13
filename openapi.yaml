@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261213.10929",
+    "version": "1.20261213.122017",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -20492,7 +20492,7 @@
         }
       },
       "CreatorCampaignEconomics": {
-        "description": "How the campaign pays, picked by `type`. Amounts are USD cents.\n\nEvery type carries `budgetCents`, the most the campaign can pay out in total. Once earnings reach it, the campaign stops accruing and `creator_campaign.budget_exhausted` fires.\n\n- `cpm`: `ratePer1kCents` per 1,000 of the counted `metric` (views by default), earned once a post reaches `minViewsToEarn` of it, capped per post by `maxPayoutPerClipCents`.\n- `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant over the campaign, or per week with `maxPostsPeriod: week`. Optional `viewBonuses` pay stacked bonuses as each post's own views reach each tier.\n- `pool`: `budgetCents` is split at close among approved posts by eligible views; a post needs `minViewsToQualify` views to share.\n- `ad_performance`: pays on the results of the ads that run each post (see `GET /v1/creator-campaigns/{campaignId}/ad-results`), counted once a day through the previous UTC day. Only Instagram, Facebook and TikTok posts.\n- `retainer`: `amountCents` per `period` once the creator has `requiredApprovedPosts` approved posts in it. `mode: smart` tops the period's commission up to `amountCents`.\n- `commission`: a share of the sales of the linked store (`storeAccountId`) credited to each creator by their discount code or tracking link.\n",
+        "description": "How the campaign pays, picked by `type`. Amounts are USD cents.\n\nEvery type carries `budgetCents`, the most the campaign can pay out in total. Once earnings reach it, the campaign stops accruing and `creator_campaign.budget_exhausted` fires.\n\n- `cpm`: `ratePer1kCents` per 1,000 of the counted `metric` (views by default), earned once a post reaches `minViewsToEarn` of it, capped per post by `maxPayoutPerClipCents`.\n- `per_post`: `perApprovedPostCents` for each approved post (may be `0` when `viewBonuses` is set for view-bonus-only campaigns), at most `maxPostsPerParticipant` per participant over the campaign, or per week with `maxPostsPeriod: week`. Optional `viewBonuses` pay stacked bonuses as each post's own views reach each tier.\n- `pool`: `budgetCents` is split at close among approved posts by eligible views; a post needs `minViewsToQualify` views to share.\n- `ad_performance`: pays on the results of the ads that run each post (see `GET /v1/creator-campaigns/{campaignId}/ad-results`), counted once a day through the previous UTC day. Only Instagram, Facebook and TikTok posts.\n- `retainer`: `amountCents` per `period` once the creator has `requiredApprovedPosts` approved posts in it. `mode: smart` tops the period's commission up to `amountCents`.\n- `commission`: a share of the sales of the linked store (`storeAccountId`) credited to each creator by their discount code or tracking link.\n",
         "oneOf": [
           {
             "$ref": "#/components/schemas/CreatorCampaignEconomicsCpm"
@@ -20712,7 +20712,8 @@
           },
           "perApprovedPostCents": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 0,
+            "description": "Base pay per approved post in cents. May be 0 when `viewBonuses` is set (view-bonus-only per-post campaign)."
           },
           "maxPostsPerParticipant": {
             "type": "integer",
@@ -286326,7 +286327,7 @@
           "Creator Campaigns"
         ],
         "summary": "Create creator campaign",
-        "description": "Creates a campaign in `draft`. Creators are paid for verified performance of the posts they\nsubmit: Zernio tracks each post through a tracking window, scores its authenticity and records\nevery earning in a ledger. Activate the campaign to start accepting submissions.\n\nOn `per_post` and `retainer` economics a budget above zero must cover at least one payout\n(`perApprovedPostCents` or `amountCents`), otherwise 400 `invalid_field_value`.\n\nCreator campaigns run on usage-based billing; a workspace not on it gets 403\n`feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404.\n",
+        "description": "Creates a campaign in `draft`. Creators are paid for verified performance of the posts they\nsubmit: Zernio tracks each post through a tracking window, scores its authenticity and records\nevery earning in a ledger. Activate the campaign to start accepting submissions.\n\nOn `per_post` and `retainer` economics a budget above zero must cover at least one payout\n(`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`,\nor `amountCents`), otherwise 400 `invalid_field_value`.\n\nCreator campaigns run on usage-based billing; a workspace not on it gets 403\n`feature_not_available`. `profileId` must be a profile this key can reach, otherwise 404.\n",
         "security": [
           {
             "bearerAuth": []
@@ -286777,7 +286778,7 @@
           "Creator Campaigns"
         ],
         "summary": "Activate creator campaign",
-        "description": "Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and\ntracked views accrue earnings. Needs at least one platform and a budget above zero; any other\nstarting state answers 409.\n\nOn `per_post` and `retainer` campaigns the budget must cover at least one payout\n(`perApprovedPostCents` or `amountCents`), otherwise 409.\n",
+        "description": "Moves a `draft` or `paused` campaign to `active`, where creators can join and submit posts and\ntracked views accrue earnings. Needs at least one platform and a budget above zero; any other\nstarting state answers 409.\n\nOn `per_post` and `retainer` campaigns the budget must cover at least one payout\n(`perApprovedPostCents`, or the first `viewBonuses` tier when `perApprovedPostCents` is `0`,\nor `amountCents`), otherwise 409.\n",
         "security": [
           {
             "bearerAuth": []
@@ -288721,7 +288722,7 @@
           "Creator Campaigns"
         ],
         "summary": "Approve campaign submission",
-        "description": "Approves a `tracking` or `pending_review` submission of an active campaign and fires `campaign_submission.approved`.\n\nThe Zernio dashboard offers Approve only on `pending_review` (a post that needs a decision) and waits for `tracking` posts to get there. The API accepts `tracking` so an integration can approve early.\n\n### Earnings\n\n- What the post earned so far moves to owed and is held for the campaign's `holdDays`.\n- Later earnings post straight to owed.\n- A per-post campaign pays `perApprovedPostCents` here.\n\n### Errors\n\n- 409: the submission is in any other state.\n- 409 (`invalid_resource_state`, \"This post is already approved in another campaign of yours.\"): the same post was approved in another of your campaigns, so one post never earns twice.\n",
+        "description": "Approves a `tracking` or `pending_review` submission of an active campaign and fires `campaign_submission.approved`.\n\nThe Zernio dashboard offers Approve only on `pending_review` (a post that needs a decision) and waits for `tracking` posts to get there. The API accepts `tracking` so an integration can approve early.\n\n### Earnings\n\n- What the post earned so far moves to owed and is held for the campaign's `holdDays`.\n- Later earnings post straight to owed.\n- A per-post campaign pays `perApprovedPostCents` here when above zero.\n\n### Errors\n\n- 409: the submission is in any other state.\n- 409 (`invalid_resource_state`, \"This post is already approved in another campaign of yours.\"): the same post was approved in another of your campaigns, so one post never earns twice.\n",
         "security": [
           {
             "bearerAuth": []
