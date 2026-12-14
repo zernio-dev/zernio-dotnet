@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261213.122017",
+    "version": "1.20261214.10925",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -101596,7 +101596,7 @@
           "Analytics"
         ],
         "summary": "List an account's synced posts",
-        "description": "Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.\n\nUse `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.\n\nA post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand.\n",
+        "description": "Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.\n\nReturned `_id` values are external-post record IDs (accepted by `GET /v1/analytics?postId=`, not by `GET /v1/posts/{postId}`, which returns `404` `post_not_found`). Use `POST /v1/posts/sync-external` to confirm or import a single post by `postId` or `url`.\n\nUse `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.\n\nA post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand.\n",
         "security": [
           {
             "bearerAuth": []
@@ -101888,7 +101888,7 @@
           "Posts"
         ],
         "summary": "Get post",
-        "description": "Fetch a single post by ID. For published posts, this returns platformPostUrl for each platform.\n\nTo wait for a post to publish, subscribe to the `post.published`, `post.failed` and `post.partial` webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed.\n",
+        "description": "Fetch a single post created through Zernio by ID. For published posts, this returns platformPostUrl for each platform.\n\nPassing a synced external post `_id` (from `GET /v1/external-posts` or `GET /v1/posts?source=external`) returns `404` `post_not_found`. To look up or import a single external post, call `POST /v1/posts/sync-external` with `accountId` and the platform `postId` or post `url` (requires `posts:write`). To read metrics for a stored external post ID, call `GET /v1/analytics?postId=`.\n\nTo wait for a post to publish, subscribe to the `post.published`, `post.failed` and `post.partial` webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed.\n",
         "parameters": [
           {
             "name": "postId",
