@@ -69,6 +69,8 @@ docs/AdInsightsApi.md
 docs/AdIssues.md
 docs/AdIssuesIssuesInfoInner.md
 docs/AdKeyword.md
+docs/AdKeywordListItem.md
+docs/AdKeywordListItemAllOfMetrics.md
 docs/AdKeywordMetrics.md
 docs/AdKeywordQuality.md
 docs/AdLead.md
@@ -4838,6 +4840,8 @@ src/Zernio.Test/Model/AdFieldsTrackingTests.cs
 src/Zernio.Test/Model/AdFunnelCountsTests.cs
 src/Zernio.Test/Model/AdIssuesIssuesInfoInnerTests.cs
 src/Zernio.Test/Model/AdIssuesTests.cs
+src/Zernio.Test/Model/AdKeywordListItemAllOfMetricsTests.cs
+src/Zernio.Test/Model/AdKeywordListItemTests.cs
 src/Zernio.Test/Model/AdKeywordMetricsTests.cs
 src/Zernio.Test/Model/AdKeywordQualityTests.cs
 src/Zernio.Test/Model/AdKeywordTests.cs
@@ -9545,6 +9549,8 @@ src/Zernio/Model/AdFunnelCounts.cs
 src/Zernio/Model/AdIssues.cs
 src/Zernio/Model/AdIssuesIssuesInfoInner.cs
 src/Zernio/Model/AdKeyword.cs
+src/Zernio/Model/AdKeywordListItem.cs
+src/Zernio/Model/AdKeywordListItemAllOfMetrics.cs
 src/Zernio/Model/AdKeywordMetrics.cs
 src/Zernio/Model/AdKeywordQuality.cs
 src/Zernio/Model/AdLead.cs
