@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **DefaultBid** | **decimal** | The ad group&#39;s max cost per tap (CPT), in the ad account currency. | 
 **SearchMatch** | **bool** | Lets Apple match the ad group to searches from the app&#39;s metadata. Off when omitted. | [optional] 
 **Devices** | **List&lt;AppleAdsPlatformData.DevicesEnum&gt;** | The devices the ad group shows on. | [optional] 
+**CustomerType** | **string** | Who the new ad group reaches: &#x60;all&#x60; (the default), &#x60;new&#x60; (people who never downloaded the campaign&#39;s app) or &#x60;returning&#x60; (people who already did). | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
