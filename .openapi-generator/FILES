@@ -300,6 +300,7 @@ docs/AppLovinAdsPlatformDataTracking.md
 docs/AppealSmsRegistration200Response.md
 docs/AppealSmsRegistrationRequest.md
 docs/AppleAdsCampaignPlatformData.md
+docs/AppleAdsInvoiceDetail.md
 docs/AppleAdsPlatformData.md
 docs/ApplyGoogleRecommendations200Response.md
 docs/ApplyGoogleRecommendationsRequest.md
@@ -5069,6 +5070,7 @@ src/Zernio.Test/Model/AppLovinAdsPlatformDataTrackingTests.cs
 src/Zernio.Test/Model/AppealSmsRegistration200ResponseTests.cs
 src/Zernio.Test/Model/AppealSmsRegistrationRequestTests.cs
 src/Zernio.Test/Model/AppleAdsCampaignPlatformDataTests.cs
+src/Zernio.Test/Model/AppleAdsInvoiceDetailTests.cs
 src/Zernio.Test/Model/AppleAdsPlatformDataTests.cs
 src/Zernio.Test/Model/ApplyGoogleRecommendations200ResponseTests.cs
 src/Zernio.Test/Model/ApplyGoogleRecommendationsRequestRecommendationsInnerTests.cs
@@ -9776,6 +9778,7 @@ src/Zernio/Model/AppLovinAdsPlatformDataTracking.cs
 src/Zernio/Model/AppealSmsRegistration200Response.cs
 src/Zernio/Model/AppealSmsRegistrationRequest.cs
 src/Zernio/Model/AppleAdsCampaignPlatformData.cs
+src/Zernio/Model/AppleAdsInvoiceDetail.cs
 src/Zernio/Model/AppleAdsPlatformData.cs
 src/Zernio/Model/ApplyGoogleRecommendations200Response.cs
 src/Zernio/Model/ApplyGoogleRecommendationsRequest.cs
