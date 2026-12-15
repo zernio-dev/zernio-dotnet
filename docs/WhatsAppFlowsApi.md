@@ -373,7 +373,7 @@ namespace Example
             var apiInstance = new WhatsAppFlowsApi(httpClient, config, httpClientHandler);
             var flowId = "flowId_example";  // string | Flow ID
             var accountId = "accountId_example";  // string | WhatsApp account ID
-            var fields = "fields_example";  // string? | Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri) (optional) 
+            var fields = "fields_example";  // string? | Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400. (optional) 
 
             try
             {
@@ -418,7 +418,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **flowId** | **string** | Flow ID |  |
 | **accountId** | **string** | WhatsApp account ID |  |
-| **fields** | **string?** | Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri) | [optional]  |
+| **fields** | **string?** | Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400. | [optional]  |
 
 ### Return type
 
