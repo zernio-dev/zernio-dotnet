@@ -79,7 +79,9 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnCampaignSubmissionReceived**](WebhookEventsApi.md#oncampaignsubmissionreceived) | **POST** /campaign_submission.received | Campaign submission received event |
 | [**OnCampaignSubmissionRejected**](WebhookEventsApi.md#oncampaignsubmissionrejected) | **POST** /campaign_submission.rejected | Campaign submission rejected event |
 | [**OnCampaignUpdated**](WebhookEventsApi.md#oncampaignupdated) | **POST** /campaign.updated | Campaign updated event |
+| [**OnCommentDeleted**](WebhookEventsApi.md#oncommentdeleted) | **POST** /comment.deleted | Comment deleted event |
 | [**OnCommentReceived**](WebhookEventsApi.md#oncommentreceived) | **POST** /comment.received | Comment received event |
+| [**OnCommentUpdated**](WebhookEventsApi.md#oncommentupdated) | **POST** /comment.updated | Comment updated event |
 | [**OnCommerceOrderCreated**](WebhookEventsApi.md#oncommerceordercreated) | **POST** /commerce.order.created | Commerce order created event |
 | [**OnCommerceOrderRefunded**](WebhookEventsApi.md#oncommerceorderrefunded) | **POST** /commerce.order.refunded | Commerce order refunded event |
 | [**OnCommerceOrderUpdated**](WebhookEventsApi.md#oncommerceorderupdated) | **POST** /commerce.order.updated | Commerce order updated event |
@@ -7238,6 +7240,100 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="oncommentdeleted"></a>
+# **OnCommentDeleted**
+> void OnCommentDeleted (WebhookPayloadCommentDeleted webhookPayloadCommentDeleted)
+
+Comment deleted event
+
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. `comment` identifies the comment and its post; it carries no text or author. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnCommentDeletedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadCommentDeleted = new WebhookPayloadCommentDeleted(); // WebhookPayloadCommentDeleted | 
+
+            try
+            {
+                // Comment deleted event
+                apiInstance.OnCommentDeleted(webhookPayloadCommentDeleted);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnCommentDeleted: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnCommentDeletedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Comment deleted event
+    apiInstance.OnCommentDeletedWithHttpInfo(webhookPayloadCommentDeleted);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnCommentDeletedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadCommentDeleted** | [**WebhookPayloadCommentDeleted**](WebhookPayloadCommentDeleted.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="oncommentreceived"></a>
 # **OnCommentReceived**
 > void OnCommentReceived (WebhookPayloadComment webhookPayloadComment)
@@ -7310,6 +7406,100 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **webhookPayloadComment** | [**WebhookPayloadComment**](WebhookPayloadComment.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="oncommentupdated"></a>
+# **OnCommentUpdated**
+> void OnCommentUpdated (WebhookPayloadCommentUpdated webhookPayloadCommentUpdated)
+
+Comment updated event
+
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  `comment` has the shape of a `comment.received` comment, as the comment is after the change, plus `change` (`edited`, `hidden` or `unhidden`) and `isHidden`. After an edit `comment.text` is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnCommentUpdatedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadCommentUpdated = new WebhookPayloadCommentUpdated(); // WebhookPayloadCommentUpdated | 
+
+            try
+            {
+                // Comment updated event
+                apiInstance.OnCommentUpdated(webhookPayloadCommentUpdated);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnCommentUpdated: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnCommentUpdatedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Comment updated event
+    apiInstance.OnCommentUpdatedWithHttpInfo(webhookPayloadCommentUpdated);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnCommentUpdatedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadCommentUpdated** | [**WebhookPayloadCommentUpdated**](WebhookPayloadCommentUpdated.md) |  |  |
 
 ### Return type
 
