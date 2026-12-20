@@ -11,7 +11,7 @@ trap 'rm -rf "$work"' EXIT
 
 jq -f "$root/scripts/normalize-spec.jq" "$spec" > "$work/spec.json"
 
-"$java_bin" ${JAVA_OPTS:--Xmx2500m} -jar "$jar" generate \
+"$java_bin" -Dfile.encoding=UTF-8 ${JAVA_OPTS:--Xmx6g} -jar "$jar" generate \
   -i "$work/spec.json" \
   -g csharp \
   -o "$work/out" \
