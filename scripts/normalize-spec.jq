@@ -14,6 +14,7 @@
     and ((.anyOf // .oneOf) | any(.[]; .format == "date" or .format == "date-time"))
   )) |= (del(.anyOf, .oneOf) + {type: "string"})
 | (.. | objects | select(.type == "boolean" and (has("const") or has("enum")))) |= del(.const, .enum)
+| (.. | objects | select(.properties? | type == "object") | .properties[] | select(type == "object" and .type? == "null")) |= (del(.type) + {nullable: true})
 | if (.components.schemas | type) == "object" then
     .components.schemas |= with_entries(
       if (.value | type) == "object"
