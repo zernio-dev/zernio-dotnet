@@ -114,11 +114,11 @@ catch (ApiException e)
 
 <a id="deleteapikey"></a>
 # **DeleteApiKey**
-> DeleteAccountGroup200Response DeleteApiKey (string keyId)
+> DeleteApiKey200Response DeleteApiKey (string keyId, bool? revokeOnly = null)
 
 Delete key
 
-Permanently revokes and deletes an API key. The team owner can revoke any team member's key; a non-owner member can only revoke their own.
+Permanently deletes an API key (active or already revoked). Deleting an active key revokes it immediately before removing it. Pass `revokeOnly=true` to revoke an active key while keeping its revocation record.  The team owner can delete any team member's key; a non-owner member can only delete their own. Keys outside the caller's team return 404. 
 
 ### Example
 ```csharp
@@ -145,11 +145,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new APIKeysApi(httpClient, config, httpClientHandler);
             var keyId = "keyId_example";  // string | 
+            var revokeOnly = false;  // bool? | When true, revokes an active key and keeps its revocation record instead of deleting the key permanently. (optional)  (default to false)
 
             try
             {
                 // Delete key
-                DeleteAccountGroup200Response result = apiInstance.DeleteApiKey(keyId);
+                DeleteApiKey200Response result = apiInstance.DeleteApiKey(keyId, revokeOnly);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -170,7 +171,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete key
-    ApiResponse<DeleteAccountGroup200Response> response = apiInstance.DeleteApiKeyWithHttpInfo(keyId);
+    ApiResponse<DeleteApiKey200Response> response = apiInstance.DeleteApiKeyWithHttpInfo(keyId, revokeOnly);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -188,10 +189,11 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **keyId** | **string** |  |  |
+| **revokeOnly** | **bool?** | When true, revokes an active key and keeps its revocation record instead of deleting the key permanently. | [optional] [default to false] |
 
 ### Return type
 
-[**DeleteAccountGroup200Response**](DeleteAccountGroup200Response.md)
+[**DeleteApiKey200Response**](DeleteApiKey200Response.md)
 
 ### Authorization
 
@@ -206,7 +208,8 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Deleted |  -  |
+| **200** | Deleted permanently, or revoked when &#x60;revokeOnly&#x3D;true&#x60; |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | The API key, OAuth grant or team member may not perform this operation. Seven cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard. 6. The key has read-only permission and the operation writes (POST, PATCH, PUT or DELETE, or one of the few GETs that bill per call). The error reads \&quot;This API key has read-only permission. Use a read-write key to perform this action.\&quot; Fix: a read-write key. 7. The member behind the key has read-only access (viewer or approver) and the operation writes: the error reads \&quot;Your access is read-only.\&quot; An approver can only approve or reject the posts of their profiles. Fix: a key of a member with write access.  Cases 1 to 5 are restricted keys (zrk_ prefix). An OAuth grant is refused the same way when its scopes do not cover the resource group. &#x60;required_group&#x60; is set when a resource group is the reason.  An AI app&#39;s connection (OAuth) is refused in one line that names the area it lacks and where to get it: reconnecting Zernio in the app when that grants the area, otherwise the Zernio dashboard or an API key with the area enabled.  |  -  |
@@ -217,11 +220,11 @@ catch (ApiException e)
 
 <a id="listapikeys"></a>
 # **ListApiKeys**
-> ListApiKeys200Response ListApiKeys ()
+> ListApiKeys200Response ListApiKeys (string? status = null, bool? includeRevoked = null)
 
 List keys
 
-Returns API keys with a preview only, not the full key value. For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.
+Returns API keys with a preview only, not the full key value. By default revoked keys are omitted; pass `includeRevoked=true`, `status=revoked`, or `status=all` to include them.  For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field. 
 
 ### Example
 ```csharp
@@ -247,11 +250,13 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new APIKeysApi(httpClient, config, httpClientHandler);
+            var status = "active";  // string? | Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked. (optional) 
+            var includeRevoked = false;  // bool? | When true, includes revoked keys alongside active keys. Ignored when status is set. (optional)  (default to false)
 
             try
             {
                 // List keys
-                ListApiKeys200Response result = apiInstance.ListApiKeys();
+                ListApiKeys200Response result = apiInstance.ListApiKeys(status, includeRevoked);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -272,7 +277,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List keys
-    ApiResponse<ListApiKeys200Response> response = apiInstance.ListApiKeysWithHttpInfo();
+    ApiResponse<ListApiKeys200Response> response = apiInstance.ListApiKeysWithHttpInfo(status, includeRevoked);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -286,7 +291,12 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **status** | **string?** | Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked. | [optional]  |
+| **includeRevoked** | **bool?** | When true, includes revoked keys alongside active keys. Ignored when status is set. | [optional] [default to false] |
+
 ### Return type
 
 [**ListApiKeys200Response**](ListApiKeys200Response.md)
@@ -305,6 +315,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | API keys |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | The API key, OAuth grant or team member may not perform this operation. Seven cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard. 6. The key has read-only permission and the operation writes (POST, PATCH, PUT or DELETE, or one of the few GETs that bill per call). The error reads \&quot;This API key has read-only permission. Use a read-write key to perform this action.\&quot; Fix: a read-write key. 7. The member behind the key has read-only access (viewer or approver) and the operation writes: the error reads \&quot;Your access is read-only.\&quot; An approver can only approve or reject the posts of their profiles. Fix: a key of a member with write access.  Cases 1 to 5 are restricted keys (zrk_ prefix). An OAuth grant is refused the same way when its scopes do not cover the resource group. &#x60;required_group&#x60; is set when a resource group is the reason.  An AI app&#39;s connection (OAuth) is refused in one line that names the area it lacks and where to get it: reconnecting Zernio in the app when that grants the area, otherwise the Zernio dashboard or an API key with the area enabled.  |  -  |

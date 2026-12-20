@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261220.175437",
+    "version": "1.20261220.191351",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -45180,6 +45180,57 @@
               },
               "email": {
                 "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the key can currently authenticate requests."
+          },
+          "revokedReason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "user",
+              "left",
+              "removed",
+              "admin",
+              "security",
+              null
+            ],
+            "description": "Why the key was revoked, or null if not revoked."
+          },
+          "revokedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Timestamp when the key was revoked, or null if not revoked."
+          },
+          "revokedBy": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "User who revoked the key when revoked manually, or null.",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             }
           }
@@ -109836,7 +109887,33 @@
           "API Keys"
         ],
         "summary": "List keys",
-        "description": "Returns API keys with a preview only, not the full key value. For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.",
+        "description": "Returns API keys with a preview only, not the full key value. By default revoked keys are omitted; pass `includeRevoked=true`, `status=revoked`, or `status=all` to include them.\n\nFor a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.\n",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "revoked",
+                "all"
+              ]
+            },
+            "description": "Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked."
+          },
+          {
+            "name": "includeRevoked",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "When true, includes revoked keys alongside active keys. Ignored when status is set."
+          }
+        ],
         "responses": {
           "200": {
             "description": "API keys",
@@ -109893,6 +109970,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -110064,7 +110144,7 @@
           "API Keys"
         ],
         "summary": "Delete key",
-        "description": "Permanently revokes and deletes an API key. The team owner can revoke any team member's key; a non-owner member can only revoke their own.",
+        "description": "Permanently deletes an API key (active or already revoked). Deleting an active key revokes it immediately before removing it. Pass `revokeOnly=true` to revoke an active key while keeping its revocation record.\n\nThe team owner can delete any team member's key; a non-owner member can only delete their own. Keys outside the caller's team return 404.\n",
         "parameters": [
           {
             "name": "keyId",
@@ -110073,26 +110153,51 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "revokeOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "When true, revokes an active key and keeps its revocation record instead of deleting the key permanently."
           }
         ],
         "responses": {
           "200": {
-            "description": "Deleted",
+            "description": "Deleted permanently, or revoked when `revokeOnly=true`",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "\"API key deleted successfully\" by default, or \"API key revoked successfully\" when `revokeOnly=true`."
                     }
                   }
                 },
-                "example": {
-                  "message": "API key deleted successfully"
+                "examples": {
+                  "deleted": {
+                    "summary": "Permanently deleted",
+                    "value": {
+                      "message": "API key deleted successfully"
+                    }
+                  },
+                  "revoked": {
+                    "summary": "Soft-revoked with revokeOnly=true",
+                    "value": {
+                      "message": "API key revoked successfully"
+                    }
+                  }
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"

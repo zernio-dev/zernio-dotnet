@@ -292,6 +292,7 @@ docs/ApiKeyCreatedBy.md
 docs/ApiKeyProfileIdsInner.md
 docs/ApiKeyRateLimitError.md
 docs/ApiKeyRateLimitErrorDetails.md
+docs/ApiKeyRevokedBy.md
 docs/AppLovinAdsPlatformData.md
 docs/AppLovinAdsPlatformDataAssetsInner.md
 docs/AppLovinAdsPlatformDataAssetsInnerOneOf.md
@@ -1422,6 +1423,7 @@ docs/DeleteAdNegativeKeywordList200Response.md
 docs/DeleteAdSet200Response.md
 docs/DeleteAdVideo200Response.md
 docs/DeleteAiProviderKey200Response.md
+docs/DeleteApiKey200Response.md
 docs/DeleteAutomationTemplate200Response.md
 docs/DeleteBrandedCallingEnterprise200Response.md
 docs/DeleteCommerceCatalogSync200Response.md
@@ -5066,6 +5068,7 @@ src/Zernio.Test/Model/ApiKeyCreatedByTests.cs
 src/Zernio.Test/Model/ApiKeyProfileIdsInnerTests.cs
 src/Zernio.Test/Model/ApiKeyRateLimitErrorDetailsTests.cs
 src/Zernio.Test/Model/ApiKeyRateLimitErrorTests.cs
+src/Zernio.Test/Model/ApiKeyRevokedByTests.cs
 src/Zernio.Test/Model/ApiKeyTests.cs
 src/Zernio.Test/Model/AppLovinAdsPlatformDataAssetsInnerOneOfTests.cs
 src/Zernio.Test/Model/AppLovinAdsPlatformDataAssetsInnerTests.cs
@@ -6176,6 +6179,7 @@ src/Zernio.Test/Model/DeleteAdNegativeKeywordList200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAdSet200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAdVideo200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAiProviderKey200ResponseTests.cs
+src/Zernio.Test/Model/DeleteApiKey200ResponseTests.cs
 src/Zernio.Test/Model/DeleteAutomationTemplate200ResponseTests.cs
 src/Zernio.Test/Model/DeleteBrandedCallingEnterprise200ResponseTests.cs
 src/Zernio.Test/Model/DeleteCommerceCatalogSync200ResponseTests.cs
@@ -9780,6 +9784,7 @@ src/Zernio/Model/ApiKeyCreatedBy.cs
 src/Zernio/Model/ApiKeyProfileIdsInner.cs
 src/Zernio/Model/ApiKeyRateLimitError.cs
 src/Zernio/Model/ApiKeyRateLimitErrorDetails.cs
+src/Zernio/Model/ApiKeyRevokedBy.cs
 src/Zernio/Model/AppLovinAdsPlatformData.cs
 src/Zernio/Model/AppLovinAdsPlatformDataAssetsInner.cs
 src/Zernio/Model/AppLovinAdsPlatformDataAssetsInnerOneOf.cs
@@ -10889,6 +10894,7 @@ src/Zernio/Model/DeleteAdNegativeKeywordList200Response.cs
 src/Zernio/Model/DeleteAdSet200Response.cs
 src/Zernio/Model/DeleteAdVideo200Response.cs
 src/Zernio/Model/DeleteAiProviderKey200Response.cs
+src/Zernio/Model/DeleteApiKey200Response.cs
 src/Zernio/Model/DeleteAutomationTemplate200Response.cs
 src/Zernio/Model/DeleteBrandedCallingEnterprise200Response.cs
 src/Zernio/Model/DeleteCommerceCatalogSync200Response.cs
