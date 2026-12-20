@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261220.191351
+  version: 1.20261220.193101
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -135161,9 +135161,12 @@ components:
             errorCategory: auth_expired
             errorSource: user
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishedUrl: publishedUrl
             error: error
             platform: platform
@@ -135173,9 +135176,12 @@ components:
             errorCategory: auth_expired
             errorSource: user
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishedUrl: publishedUrl
             error: error
             platform: platform
@@ -135264,9 +135270,12 @@ components:
             errorCategory: auth_expired
             errorSource: user
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishedUrl: publishedUrl
             error: error
             platform: platform
@@ -135276,9 +135285,12 @@ components:
             errorCategory: auth_expired
             errorSource: user
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishedUrl: publishedUrl
             error: error
             platform: platform
@@ -147733,9 +147745,12 @@ components:
         platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
         publishAttempts: 6
         platformError:
+          reason: reason
           code: 5
+          requestId: requestId
           subcode: 5
           message: message
+          publishId: publishId
         publishRetries: 1
         customMedia:
         - subtitles:
@@ -147938,23 +147953,43 @@ components:
       description: |
         The platform's own error for this target, so you can see what the platform said (access tokens are redacted). errorMessage stays the human-readable summary; this block is for diagnostics and support tickets.
 
-        **Lifecycle**: set when the last attempt failed with an error the platform described (currently Instagram and Facebook). Kept while an automatic retry of that failure is pending or running; cleared when the target publishes or is retried manually.
+        **Lifecycle**: set when the last attempt failed with an error the platform described (currently Instagram, Facebook and TikTok). Kept while an automatic retry of that failure is pending or running; cleared when the target publishes or is retried manually.
 
         **Instagram**:
 
         - Media processing failures carry no code or subcode, only Meta's status text in message.
         - On a publish whose outcome is uncertain (for example errorMessage starting "Instagram did not confirm"), carries the last media_publish error Meta returned, when it returned one. errorMessage stays the verdict, so do not read this block as a confirmed failure.
+
+        **TikTok**:
+
+        - Both developer and Business lanes populate `reason` with TikTok's raw `fail_reason` (such as `spam_risk`, `spam_risk_text`, `file_format_check_failed`, `duration_check_failed`, `auth_removed`, `internal`) or developer API error code, `code` with a Business API numeric code when returned, `publishId` with the TikTok `publish_id` / `share_id`, and `requestId` with TikTok's `request_id` / `X-Tt-Logid` when available.
       example:
+        reason: reason
         code: 5
+        requestId: requestId
         subcode: 5
         message: message
+        publishId: publishId
       properties:
         code:
-          description: "Meta error code, when Meta sent one."
+          description: "Numeric platform error code, when the platform sent one (Meta\
+            \ error code or TikTok Business API code)."
           type: integer
         subcode:
           description: "Meta error_subcode, when Meta sent one."
           type: integer
+        reason:
+          description: Machine-readable failure reason returned by the platform (for
+            example TikTok fail_reason such as spam_risk or file_format_check_failed).
+          type: string
+        publishId:
+          description: "Platform publish or upload id for the failed attempt (TikTok\
+            \ publish_id / share_id), when available."
+          type: string
+        requestId:
+          description: "Platform request or log id (TikTok request_id / X-Tt-Logid)\
+            \ to quote in platform support tickets, when available."
+          type: string
         message:
           description: The platform's raw error message or media processing status
             text.
@@ -148007,9 +148042,12 @@ components:
           platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
           publishAttempts: 6
           platformError:
+            reason: reason
             code: 5
+            requestId: requestId
             subcode: 5
             message: message
+            publishId: publishId
           publishRetries: 1
           customMedia:
           - subtitles:
@@ -148076,9 +148114,12 @@ components:
           platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
           publishAttempts: 6
           platformError:
+            reason: reason
             code: 5
+            requestId: requestId
             subcode: 5
             message: message
+            publishId: publishId
           publishRetries: 1
           customMedia:
           - subtitles:
@@ -157101,9 +157142,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -157170,9 +157214,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -157328,9 +157375,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -157397,9 +157447,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -157565,9 +157618,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -157634,9 +157690,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158071,9 +158130,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158140,9 +158202,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158318,9 +158383,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158387,9 +158455,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158564,9 +158635,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158633,9 +158707,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158912,9 +158989,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -158981,9 +159061,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -191505,9 +191588,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -191574,9 +191660,12 @@ components:
             platformPostUrl: https://twitter.com/acmecorp/status/1234567890123456789
             publishAttempts: 6
             platformError:
+              reason: reason
               code: 5
+              requestId: requestId
               subcode: 5
               message: message
+              publishId: publishId
             publishRetries: 1
             customMedia:
             - subtitles:
@@ -208073,6 +208162,9 @@ components:
         error_message:
           type: string
         error_code:
+          description: "Stable machine-readable error code. On failed publishing logs,\
+            \ carries the platform error code or fail_reason (for example TikTok spam_risk\
+            \ or file_format_check_failed) when the platform returned one."
           type: string
         duration_ms:
           type: integer
@@ -290219,9 +290311,12 @@ components:
         errorCategory: auth_expired
         errorSource: user
         platformError:
+          reason: reason
           code: 5
+          requestId: requestId
           subcode: 5
           message: message
+          publishId: publishId
         publishedUrl: publishedUrl
         error: error
         platform: platform
@@ -290286,9 +290381,12 @@ components:
           errorCategory: auth_expired
           errorSource: user
           platformError:
+            reason: reason
             code: 5
+            requestId: requestId
             subcode: 5
             message: message
+            publishId: publishId
           publishedUrl: publishedUrl
           error: error
           platform: platform
@@ -290298,9 +290396,12 @@ components:
           errorCategory: auth_expired
           errorSource: user
           platformError:
+            reason: reason
             code: 5
+            requestId: requestId
             subcode: 5
             message: message
+            publishId: publishId
           publishedUrl: publishedUrl
           error: error
           platform: platform
@@ -290346,9 +290447,12 @@ components:
         errorCategory: auth_expired
         errorSource: user
         platformError:
+          reason: reason
           code: 5
+          requestId: requestId
           subcode: 5
           message: message
+          publishId: publishId
         publishedUrl: publishedUrl
         error: error
         platform: platform
@@ -290411,9 +290515,12 @@ components:
           errorCategory: auth_expired
           errorSource: user
           platformError:
+            reason: reason
             code: 5
+            requestId: requestId
             subcode: 5
             message: message
+            publishId: publishId
           publishedUrl: publishedUrl
           error: error
           platform: platform
@@ -290423,9 +290530,12 @@ components:
           errorCategory: auth_expired
           errorSource: user
           platformError:
+            reason: reason
             code: 5
+            requestId: requestId
             subcode: 5
             message: message
+            publishId: publishId
           publishedUrl: publishedUrl
           error: error
           platform: platform

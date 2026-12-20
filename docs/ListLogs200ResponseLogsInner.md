@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Status** | **string** |  | [optional] 
 **StatusCode** | **int** |  | [optional] 
 **ErrorMessage** | **string** |  | [optional] 
-**ErrorCode** | **string** |  | [optional] 
+**ErrorCode** | **string** | Stable machine-readable error code. On failed publishing logs, carries the platform error code or fail_reason (for example TikTok spam_risk or file_format_check_failed) when the platform returned one. | [optional] 
 **DurationMs** | **int** |  | [optional] 
 **Endpoint** | **string** | The API endpoint that triggered this log | [optional] 
 **RequestBody** | **string** | Request JSON (truncated to 5KB) | [optional] 

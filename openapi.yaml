@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261220.191351",
+    "version": "1.20261220.193101",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -34665,15 +34665,27 @@
         "required": [
           "message"
         ],
-        "description": "The platform's own error for this target, so you can see what the platform said (access tokens are redacted). errorMessage stays the human-readable summary; this block is for diagnostics and support tickets.\n\n**Lifecycle**: set when the last attempt failed with an error the platform described (currently Instagram and Facebook). Kept while an automatic retry of that failure is pending or running; cleared when the target publishes or is retried manually.\n\n**Instagram**:\n\n- Media processing failures carry no code or subcode, only Meta's status text in message.\n- On a publish whose outcome is uncertain (for example errorMessage starting \"Instagram did not confirm\"), carries the last media_publish error Meta returned, when it returned one. errorMessage stays the verdict, so do not read this block as a confirmed failure.\n",
+        "description": "The platform's own error for this target, so you can see what the platform said (access tokens are redacted). errorMessage stays the human-readable summary; this block is for diagnostics and support tickets.\n\n**Lifecycle**: set when the last attempt failed with an error the platform described (currently Instagram, Facebook and TikTok). Kept while an automatic retry of that failure is pending or running; cleared when the target publishes or is retried manually.\n\n**Instagram**:\n\n- Media processing failures carry no code or subcode, only Meta's status text in message.\n- On a publish whose outcome is uncertain (for example errorMessage starting \"Instagram did not confirm\"), carries the last media_publish error Meta returned, when it returned one. errorMessage stays the verdict, so do not read this block as a confirmed failure.\n\n**TikTok**:\n\n- Both developer and Business lanes populate `reason` with TikTok's raw `fail_reason` (such as `spam_risk`, `spam_risk_text`, `file_format_check_failed`, `duration_check_failed`, `auth_removed`, `internal`) or developer API error code, `code` with a Business API numeric code when returned, `publishId` with the TikTok `publish_id` / `share_id`, and `requestId` with TikTok's `request_id` / `X-Tt-Logid` when available.\n",
         "properties": {
           "code": {
             "type": "integer",
-            "description": "Meta error code, when Meta sent one."
+            "description": "Numeric platform error code, when the platform sent one (Meta error code or TikTok Business API code)."
           },
           "subcode": {
             "type": "integer",
             "description": "Meta error_subcode, when Meta sent one."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Machine-readable failure reason returned by the platform (for example TikTok fail_reason such as spam_risk or file_format_check_failed)."
+          },
+          "publishId": {
+            "type": "string",
+            "description": "Platform publish or upload id for the failed attempt (TikTok publish_id / share_id), when available."
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Platform request or log id (TikTok request_id / X-Tt-Logid) to quote in platform support tickets, when available."
           },
           "message": {
             "type": "string",
@@ -146206,7 +146218,8 @@
                             "type": "string"
                           },
                           "error_code": {
-                            "type": "string"
+                            "type": "string",
+                            "description": "Stable machine-readable error code. On failed publishing logs, carries the platform error code or fail_reason (for example TikTok spam_risk or file_format_check_failed) when the platform returned one."
                           },
                           "duration_ms": {
                             "type": "integer"
