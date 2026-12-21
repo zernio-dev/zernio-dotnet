@@ -64,7 +64,7 @@ Name | Type | Description | Notes
 **CallToAction** | [**GoogleBusinessPlatformDataCallToAction**](GoogleBusinessPlatformDataCallToAction.md) |  | [optional] 
 **Event** | [**GoogleBusinessPlatformDataEvent**](GoogleBusinessPlatformDataEvent.md) |  | [optional] 
 **Offer** | [**GoogleBusinessPlatformDataOffer**](GoogleBusinessPlatformDataOffer.md) |  | [optional] 
-**Draft** | **bool** | When true, sends the media to the creator&#39;s TikTok inbox (drafts) instead of publishing. The creator finishes the post in the TikTok app.  Video drafts carry the video only: TikTok&#39;s video draft APIs do not apply the caption, cover, privacy or interaction settings, so the creator adds them in the app.  publish_type is not supported; use this field.  | [optional] 
+**Draft** | **bool** | Sends media as a draft (not publish_type). Business app drafts land in mobile Inbox &gt; System notifications (not Profile &gt; Drafts or desktop Studio; do not resend). Content Posting API drafts land in Creator Inbox. Creator finishes in TikTok 31.8+ (requires video.upload); video drafts ignore post settings. | [optional] 
 **PrivacyLevel** | **string** | One of the values returned by the TikTok creator info API for the account. Accounts connected through the TikTok for Business app publish videos as public only: a non-public value on a video post is rejected at creation unless draft is true (photo posts keep every level). | [optional] 
 **AllowComment** | **bool** | Allow comments on the post | [optional] 
 **AllowDuet** | **bool** | Allow duets (required for video posts) | [optional] 
