@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **Status** | **ManagedAdAccountStatus** |  | 
 **Currency** | **string** |  | 
 **VarTimeZone** | **string** |  | 
-**FeeBps** | **int** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). | 
+**FeeBps** | **int** | The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee. | 
 **CreatedAt** | **DateTime** |  | 
 **PageConnection** | [**ManagedPageConnection**](ManagedPageConnection.md) |  | 
 
