@@ -4385,6 +4385,9 @@ docs/WebhookPayloadAutomationAlert.md
 docs/WebhookPayloadAutomationAlertAlert.md
 docs/WebhookPayloadAutomationCheckCompleted.md
 docs/WebhookPayloadAutomationCheckCompletedCheck.md
+docs/WebhookPayloadBalanceAutoRechargeFailed.md
+docs/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.md
+docs/WebhookPayloadBalanceAutoRechargeFailedBalance.md
 docs/WebhookPayloadBalanceCharged.md
 docs/WebhookPayloadBalanceChargedBalance.md
 docs/WebhookPayloadBalanceChargedTopup.md
@@ -9090,6 +9093,9 @@ src/Zernio.Test/Model/WebhookPayloadAutomationAlertAlertTests.cs
 src/Zernio.Test/Model/WebhookPayloadAutomationAlertTests.cs
 src/Zernio.Test/Model/WebhookPayloadAutomationCheckCompletedCheckTests.cs
 src/Zernio.Test/Model/WebhookPayloadAutomationCheckCompletedTests.cs
+src/Zernio.Test/Model/WebhookPayloadBalanceAutoRechargeFailedAutoRechargeTests.cs
+src/Zernio.Test/Model/WebhookPayloadBalanceAutoRechargeFailedBalanceTests.cs
+src/Zernio.Test/Model/WebhookPayloadBalanceAutoRechargeFailedTests.cs
 src/Zernio.Test/Model/WebhookPayloadBalanceChargedBalanceTests.cs
 src/Zernio.Test/Model/WebhookPayloadBalanceChargedTests.cs
 src/Zernio.Test/Model/WebhookPayloadBalanceChargedTopupCardTests.cs
@@ -13806,6 +13812,9 @@ src/Zernio/Model/WebhookPayloadAutomationAlert.cs
 src/Zernio/Model/WebhookPayloadAutomationAlertAlert.cs
 src/Zernio/Model/WebhookPayloadAutomationCheckCompleted.cs
 src/Zernio/Model/WebhookPayloadAutomationCheckCompletedCheck.cs
+src/Zernio/Model/WebhookPayloadBalanceAutoRechargeFailed.cs
+src/Zernio/Model/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.cs
+src/Zernio/Model/WebhookPayloadBalanceAutoRechargeFailedBalance.cs
 src/Zernio/Model/WebhookPayloadBalanceCharged.cs
 src/Zernio/Model/WebhookPayloadBalanceChargedBalance.cs
 src/Zernio/Model/WebhookPayloadBalanceChargedTopup.cs

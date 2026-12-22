@@ -34,6 +34,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnAutomationAlertOpened**](WebhookEventsApi.md#onautomationalertopened) | **POST** /automation.alert.opened | Automation alert opened event |
 | [**OnAutomationAlertResolved**](WebhookEventsApi.md#onautomationalertresolved) | **POST** /automation.alert.resolved | Automation alert resolved event |
 | [**OnAutomationCheckCompleted**](WebhookEventsApi.md#onautomationcheckcompleted) | **POST** /automation.check.completed | Automation check completed event |
+| [**OnBalanceAutoRechargeFailed**](WebhookEventsApi.md#onbalanceautorechargefailed) | **POST** /balance.auto_recharge.failed | Auto top-up failed event |
 | [**OnBalanceCharged**](WebhookEventsApi.md#onbalancecharged) | **POST** /balance.charged | Balance charged event |
 | [**OnBalanceEmpty**](WebhookEventsApi.md#onbalanceempty) | **POST** /balance.empty | Balance empty event |
 | [**OnBalanceLow**](WebhookEventsApi.md#onbalancelow) | **POST** /balance.low | Balance low event |
@@ -3007,6 +3008,100 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Webhook received |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onbalanceautorechargefailed"></a>
+# **OnBalanceAutoRechargeFailed**
+> void OnBalanceAutoRechargeFailed (WebhookPayloadBalanceAutoRechargeFailed webhookPayloadBalanceAutoRechargeFailed)
+
+Auto top-up failed event
+
+Balance billing only. An automatic top-up card charge failed.  ### When it fires  Once per failed auto top-up attempt. For soft declines (insufficient funds, velocity limits, `do_not_honor`, generic declines, transient issuer errors), Zernio retries with backoff (1 hour, 6 hours, 24 hours) and sends this event with `autoRecharge.disabled: false` and `autoRecharge.nextRetryAt` set.  When retries are exhausted, or on a hard decline, 3D Secure challenge, or missing card, it fires with `autoRecharge.disabled: true` and `autoRecharge.nextRetryAt: null`.  ### Who receives it  The billing owner's endpoints, like `balance.low`. Restricted keys need the `money` resource group.  ### How to act  Update the saved payment method or add funds at `fundingUrl` before auto top-up disables or the balance runs out. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnBalanceAutoRechargeFailedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadBalanceAutoRechargeFailed = new WebhookPayloadBalanceAutoRechargeFailed(); // WebhookPayloadBalanceAutoRechargeFailed | 
+
+            try
+            {
+                // Auto top-up failed event
+                apiInstance.OnBalanceAutoRechargeFailed(webhookPayloadBalanceAutoRechargeFailed);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnBalanceAutoRechargeFailed: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnBalanceAutoRechargeFailedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Auto top-up failed event
+    apiInstance.OnBalanceAutoRechargeFailedWithHttpInfo(webhookPayloadBalanceAutoRechargeFailed);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnBalanceAutoRechargeFailedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadBalanceAutoRechargeFailed** | [**WebhookPayloadBalanceAutoRechargeFailed**](WebhookPayloadBalanceAutoRechargeFailed.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -348,6 +348,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-accounts/{managedAdAccountId}/page", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-accounts/{managedAdAccountId}/page", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-accounts/{managedAdAccountId}/page/checks", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-accounts/{managedAdAccountId}/page/instagram-refreshes", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-accounts/{managedAdAccountId}/page/portfolios", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-ad-accounts", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-ad-accounts", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
