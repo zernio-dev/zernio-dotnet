@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.203836
+  version: 1.20261222.214412
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -13476,7 +13476,9 @@ paths:
   /v1/posts:
     get:
       description: |
-        Returns a paginated list of posts. Published posts include platformPostUrl with the public URL on each platform. A query parameter that is not listed here returns 400 naming it and the accepted parameters, so a misspelled filter never silently returns the unfiltered list.
+        Returns a paginated list of posts. Published posts include platformPostUrl with the public URL on each platform. A platform draft (such as Facebook or TikTok) reads `published` with an empty or missing URL.
+
+        A query parameter that is not listed here returns 400 naming it and the accepted parameters, so a misspelled filter never silently returns the unfiltered list.
 
         To learn when posts publish or fail, subscribe to the `post.published`, `post.failed` and `post.partial` webhooks instead of re-reading this list.
       operationId: listPosts
@@ -13836,7 +13838,7 @@ paths:
       - posts:write
     post:
       description: |
-        Create a post, and optionally publish it in the same request. A post published immediately (`publishNow: true`) comes back with `platformPostUrl` in the response.
+        Create a post, and optionally publish it in the same request. A post published immediately (`publishNow: true`) comes back with `platformPostUrl` in the response, empty for a Facebook draft (`facebookSettings.draft`).
 
         On prepaid-balance billing, X posts are paid from the balance ($0.015 per post, $0.20 with a link). At a $0 balance, publishing to X now returns 402 `insufficient_balance` with `funding_url`, and a post saved for later waits for funds (202).
 
@@ -14933,7 +14935,7 @@ paths:
       - posts:write
     get:
       description: |
-        Fetch a single post created through Zernio by ID. For published posts, this returns platformPostUrl for each platform.
+        Fetch a single post created through Zernio by ID. For published posts, this returns platformPostUrl for each platform. A platform draft (such as Facebook or TikTok) reads `published` with an empty or missing URL.
 
         Passing a synced external post `_id` (from `GET /v1/external-posts` or `GET /v1/posts?source=external`) returns `404` `post_not_found`. To look up or import a single external post, call `POST /v1/posts/sync-external` with `accountId` and the platform `postId` or post `url` (requires `posts:write`). To read metrics for a stored external post ID, call `GET /v1/analytics?postId=`.
 
@@ -89372,7 +89374,7 @@ paths:
         - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB).
         - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.
         - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved.
-        - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): the latest application of this workspace, or of the caller in any workspace, was rejected. A new application goes through support.
+        - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support.
         - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.
 
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.
@@ -147917,6 +147919,8 @@ components:
           description: |
             Public URL of the published post. Included in the response for immediate posts; for scheduled posts, fetch via GET /v1/posts/{postId} after publish time.
 
+            Stays empty for a Facebook draft (facebookSettings.draft).
+
             Empty when the platform confirmed the publish without returning an id a permalink can be built from (TikTok returns a publish id for some uploads). The TikTok reconcile cron backfills it later. If TikTok never returns one, /v1/analytics reports that entry as syncStatus unavailable.
           example: https://twitter.com/acmecorp/status/1234567890123456789
           nullable: true
@@ -148850,10 +148854,11 @@ components:
       properties:
         draft:
           default: false
-          description: "When true, creates the post as a draft in Facebook Publishing\
-            \ Tools instead of publishing immediately. Supported for feed posts (text,\
-            \ link, image, video) and reels. Not supported for stories. Drafts expire\
-            \ after ~30 days."
+          description: "When true, saves the post as a draft in Facebook Publishing\
+            \ Tools instead of publishing. Feed posts (text, link, image, video) and\
+            \ reels, not stories. Drafts expire after ~30 days. A saved draft reads\
+            \ status published with an empty platformPostUrl, and is not public until\
+            \ someone publishes it on Facebook."
           type: boolean
         carouselCards:
           description: |
@@ -190977,9 +190982,9 @@ components:
         publishNow:
           default: false
           description: "Publish to every platform synchronously in this request instead\
-            \ of scheduling; the response then carries each platform result and `platformPostUrl`,\
-            \ with HTTP 207 when some platforms failed. Takes precedence over `scheduledFor`;\
-            \ ignored when `isDraft` is true."
+            \ of scheduling; the response then carries each platform result and `platformPostUrl`\
+            \ (empty for a Facebook draft), with HTTP 207 when some platforms failed.\
+            \ Takes precedence over `scheduledFor`; ignored when `isDraft` is true."
           type: boolean
         isDraft:
           default: false
@@ -311988,7 +311993,7 @@ x-documentation:
 
     ## Rate Limits
 
-    API request throughput is rate-limited per minute on a sliding window. Limits scale with your team's total connected accounts:
+    API request throughput is rate-limited per minute on a sliding window. Limits scale with your team's total connected accounts (including active ad accounts by Zernio):
 
     - **0 to 2 accounts** (free tier): 60 req/min
     - **3 to 1,000 accounts**: 600 req/min
