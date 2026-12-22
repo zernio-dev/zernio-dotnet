@@ -1,5 +1,5 @@
 # Zernio.Model.StartSmsRegistrationRequestTollFree
-Required for toll_free.
+Required for toll_free. Text fields take up to 500 characters.
 
 ## Properties
 
@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **BusinessName** | **string** |  | 
 **CorporateWebsite** | **string** |  | 
 **PhoneNumbers** | **List&lt;string&gt;** |  | 
-**UseCase** | **string** |  | 
+**UseCase** | **string** | Toll-free use case category, such as 2FA, Order Notifications, Appointments, General Marketing or Mixed. Any other value answers 400 with the full list. | 
 **UseCaseSummary** | **string** |  | 
 **ProductionMessageContent** | **string** |  | 
 **OptInWorkflow** | **string** | How recipients opt in to your messages. | 
