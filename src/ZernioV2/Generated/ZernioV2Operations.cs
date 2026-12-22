@@ -830,6 +830,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/creator-campaigns/{campaignId}/participants", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/approve", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/deny", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/move", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
