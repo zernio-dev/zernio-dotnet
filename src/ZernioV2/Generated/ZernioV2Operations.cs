@@ -101,6 +101,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/catalogs", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/collaboration-invites", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/collaboration-invites/{mediaId}/responses", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/collaborative-media", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/contact-properties", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/contact-tags", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/conversation-labels", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
