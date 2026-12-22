@@ -960,6 +960,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/ad-accounts", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/ad-accounts/conversion-actions", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/ad-accounts/conversion-goals", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/ad-accounts/creative-assets", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/ad-accounts/landing-pages", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/ad-sets", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/ads", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
