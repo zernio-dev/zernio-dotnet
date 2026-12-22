@@ -857,6 +857,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/creator-portal/{token}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "DELETE", PathTemplate = "/creator-portal/{token}/accounts/{accountId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-portal/{token}/connections", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/creator-portal/{token}/connections/{connectionId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-portal/{token}/connections/{connectionId}/complete", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-portal/{token}/draft-uploads", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-portal/{token}/drafts", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-portal/{token}/joins", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
