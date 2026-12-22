@@ -1042,6 +1042,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "POST", PathTemplate = "/phone-numbers/sip-trunks", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "DELETE", PathTemplate = "/phone-numbers/sip-trunks/{sipTrunkId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/phone-numbers/sip-trunks/{sipTrunkId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/phone-numbers/sip-trunks/{sipTrunkId}/carrier-calls", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/phone-numbers/sip-trunks/{sipTrunkId}/credentials", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/phone-numbers/stock-watches", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/phone-numbers/stock-watches", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
