@@ -997,6 +997,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/webhook-deliveries/breakdown", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/webhook-deliveries/per-webhook", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/metrics/webhook-deliveries/timeseries", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/notification-settings", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/notification-settings", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/operations", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/payouts/balances", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/payouts/batch-previews", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
@@ -1312,6 +1314,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/workspaces/{workspaceId}/ad-change-approval", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/workspaces/{workspaceId}/inbox-sync", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/workspaces/{workspaceId}/inbox-sync", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/workspaces/{workspaceId}/notification-settings", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/workspaces/{workspaceId}/notification-settings", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
         };
     }
 }

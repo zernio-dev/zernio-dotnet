@@ -146,6 +146,10 @@ namespace Zernio.V2
 
         public Zernio.V2.Api.MetricsApi Metrics => _MetricsApi ??= new Zernio.V2.Api.MetricsApi(HttpClient, Configuration);
 
+        private Zernio.V2.Api.NotificationsApi _NotificationsApi;
+
+        public Zernio.V2.Api.NotificationsApi Notifications => _NotificationsApi ??= new Zernio.V2.Api.NotificationsApi(HttpClient, Configuration);
+
         private Zernio.V2.Api.OperationsApi _OperationsApi;
 
         public Zernio.V2.Api.OperationsApi Operations => _OperationsApi ??= new Zernio.V2.Api.OperationsApi(HttpClient, Configuration);
