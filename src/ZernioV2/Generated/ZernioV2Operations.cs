@@ -204,6 +204,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/app-authorizations/{appId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/apple-impression-share", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/apple-low-volume-search-terms", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/apple-product-pages", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/apple-search-term-popularity", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/audiences", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ad-accounts/{adAccountId}/audiences", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },

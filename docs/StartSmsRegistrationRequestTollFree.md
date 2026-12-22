@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **BusinessRegistrationNumber** | **string** |  | 
 **BusinessRegistrationType** | **string** | e.g. EIN (US), Companies House (UK), ABN (AU). | 
 **BusinessRegistrationCountry** | **string** | ISO 3166-1 alpha-2. | 
+**EntityType** | **string** | Type of organisation. The toll-free registry refuses a request without it, so leaving it out answers 400. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
