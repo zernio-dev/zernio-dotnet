@@ -837,6 +837,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/reinstate", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/remove", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/resend-invite", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/rotate-token", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/settlements", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/participants/{participantId}/suspend", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/creator-campaigns/{campaignId}/pause", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
