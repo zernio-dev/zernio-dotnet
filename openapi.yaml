@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261221.194819",
+    "version": "1.20261222.14413",
     "description": "Marketing infrastructure for agents: posting, DMs and comments inbox, ads,\nanalytics, SMS/WhatsApp/calls and conversions, through one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -206334,7 +206334,7 @@
           "google"
         ],
         "summary": "Confirm a staged ad change",
-        "description": "Applies a staged change and returns what the direct write returns: the response body of the route the change was staged on.\n\nThe caller needs the same access to the object as for the direct write, and the checks of that write run here, including the live ads allowance.\n\n### Changed since staging\n\nBefore writing, the object is read from the ad network again and compared with what it held when the change was staged.\n\nIf it changed in between, nothing is written and the answer is `409` `change_target_changed` with the current values in `details.current`. The change stays `staged` and reads `stale: true`. Refresh it with PATCH /v1/ads/changes/{changeId}, or discard it and stage the change again from those values.\n\nA change of type `operation` has no such check: its request is sent through its own route as it was stored.\n\nAfter a confirm, the other staged changes on the same object are read again, so confirming one of two changes on an object does not refuse the other.\n\n### Retrying\n\nA change is applied at most once. Confirming a change that is already `confirmed` returns its stored result again. A change that failed answers `409` `change_not_staged`: stage a new one.\n\nA refusal before anything is written leaves the change `staged`, so the confirm can be sent again: `403` `ads_allowance_exceeded`, or on a one-field change a `429` from Zernio's own limits. Any other failed write ends the change as `failed`.\n\n### Creates\n\nA staged create is sent once. The ad network checks at confirm whatever it did not check at staging, and media is fetched here. A create that fails ends as `failed` and is not retried: `error.details` keeps what the create reported about objects it had already made.\n",
+        "description": "Applies a staged change and returns what the direct write returns: the response body of the route the change was staged on.\n\nThe caller needs the same access to the object as for the direct write, and the checks of that write run here, including the live ads allowance.\n\n### Changed since staging\n\nBefore writing, the object is read from the ad network again and compared with what it held when the change was staged.\n\nIf it changed in between, nothing is written and the answer is `409` `change_target_changed` with the current values in `details.current`. The change stays `staged` and reads `stale: true`. Refresh it with PATCH /v1/ads/changes/{changeId}, or discard it and stage the change again from those values.\n\nA change of type `operation` has no such check: its request is sent through its own route as it was stored.\n\nAfter a confirm, the other staged changes on the same object are read again, so confirming one of two changes on an object does not refuse the other.\n\n### Retrying\n\nA change is applied at most once. Confirming a change that is already `confirmed` returns its stored result again. A change that failed answers `409` `change_not_staged`: stage a new one.\n\nA refusal before anything is written leaves the change `staged`, so the confirm can be sent again: `403` `ads_allowance_exceeded`, a `429` from Zernio's own limits, or a read that got no answer.\n\nA write that was sent and got no answer ends the change as `failed` with `change_outcome_unknown`: check the object on the ad network before you stage it again. Any other failed write ends the change as `failed` with its error.\n\n### Creates\n\nA staged create is sent once. The ad network checks at confirm whatever it did not check at staging, and media is fetched here. A create that fails ends as `failed` and is not retried: `error.details` keeps what the create reported about objects it had already made.\n",
         "security": [
           {
             "bearerAuth": []
@@ -206395,7 +206395,7 @@
           },
           "409": {
             "x-summary": "The object changed on the ad network since staging, or the change is no longer staged.",
-            "description": "The change was not applied. The code says why:\n\n- `change_target_changed`: the object changed on the ad network after the change was staged. `details.current` carries its current values.\n- `change_not_staged`: the change has already failed.\n- `change_outcome_unknown`: another confirm of this change is running, or one started and never recorded how it ended. Read the change, and check the object on the ad network before staging a new one.\n- `change_partly_applied`: a write on a list was sent and some items failed. The change ends as `failed`, and `details` holds the result of each item.\n- `invalid_resource_state`: the change was edited while this confirm started. Nothing was sent and it is still staged. Read it and confirm again.\n",
+            "description": "The change was not applied. The code says why:\n\n- `change_target_changed`: the object changed on the ad network after the change was staged. `details.current` carries its current values.\n- `change_not_staged`: the change has already failed.\n- `change_outcome_unknown`: a write was sent and nothing confirmed how it ended, or another confirm of this change is running or never recorded its end. Do not retry: read the change, and check the object on the ad network before staging a new one.\n- `change_partly_applied`: a write on a list was sent and some items failed. The change ends as `failed`, and `details` holds the result of each item.\n- `invalid_resource_state`: the change was edited while this confirm started. Nothing was sent and it is still staged. Read it and confirm again.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -206417,7 +206417,7 @@
           },
           "429": {
             "x-summary": "A rate limit refused the write: retry after the Retry-After delay if the change is still staged.",
-            "description": "Code `rate_limited`. A refusal by Zernio's own limit (`details.reason` on Meta, `details.budgetScope` on Google) on a change of one field wrote nothing and leaves the change `staged`. Any other `429`, including one from the ad network, ends the change as `failed`.\n\nAlso sent when the request is over this API key's own request limit (see `ApiKeyRateLimited`): the body is then `ApiKeyRateLimitError`, with `Retry-After` and `X-RateLimit-*` headers.",
+            "description": "Code `rate_limited`. A refusal by Zernio's own limit (`details.reason` on Meta, `details.budgetScope` on Google) before any write was sent leaves the change `staged`. Any other `429`, including one from the ad network, ends the change as `failed`.\n\nAlso sent when the request is over this API key's own request limit (see `ApiKeyRateLimited`): the body is then `ApiKeyRateLimitError`, with `Retry-After` and `X-RateLimit-*` headers.",
             "content": {
               "application/json": {
                 "schema": {
@@ -263898,6 +263898,9 @@
           },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailure"
           }
         }
       },
@@ -264021,6 +264024,9 @@
           },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailure"
           }
         }
       }
@@ -266551,6 +266557,9 @@
           },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailure"
           }
         }
       },
@@ -266667,6 +266676,9 @@
           },
           "429": {
             "$ref": "#/components/responses/ApiKeyRateLimited"
+          },
+          "502": {
+            "$ref": "#/components/responses/UpstreamFailure"
           }
         }
       }
