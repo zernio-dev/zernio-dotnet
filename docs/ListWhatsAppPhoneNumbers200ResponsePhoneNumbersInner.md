@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **VerifiedName** | **string** | Meta-verified business name | [optional] 
 **QualityRating** | **string** | GREEN, YELLOW, RED, or UNKNOWN | [optional] 
 **NameStatus** | **string** | APPROVED, PENDING_REVIEW, DECLINED, or NONE | [optional] 
-**MessagingLimitTier** | **string** | TIER_250, TIER_1K, TIER_10K, TIER_100K, or TIER_UNLIMITED | [optional] 
+**MessagingLimitTier** | **string** | TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K | [optional] 
 **WabaId** | **string** | WhatsApp Business Account ID (Zernio enrichment) | [optional] 
 **WabaName** | **string** | WABA display name (Zernio enrichment) | [optional] 
 

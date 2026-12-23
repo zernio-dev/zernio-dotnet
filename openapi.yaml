@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261223.125556",
+    "version": "1.20261223.145416",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -16072,9 +16072,44 @@
           }
         }
       },
+      "CommentAutomationSendCheckoutAction": {
+        "type": "object",
+        "description": "Send a product checkout card DM using the connected store's untouched checkout URL. Mutually exclusive with buttons, template, and quickReplies.",
+        "required": [
+          "storeAccountId",
+          "productId"
+        ],
+        "properties": {
+          "storeAccountId": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{24}$",
+            "description": "Connected commerce store account ID (Shopify or WooCommerce) on the same profile."
+          },
+          "productId": {
+            "type": "string",
+            "description": "Product ID from the connected store."
+          },
+          "variantId": {
+            "type": "string",
+            "description": "Optional variant ID. Defaults to the product's first available variant."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99,
+            "default": 1,
+            "description": "Quantity to add to the checkout cart."
+          },
+          "buttonLabel": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "Checkout button label on the DM card (max 20 characters, defaults to Checkout)."
+          }
+        }
+      },
       "CommentAutomationActions": {
         "type": "object",
-        "description": "Actions taken on the matched comment itself (comment trigger only; ignored on the\nstory-reply and DM doors). They never block or fail the DM: when one cannot run,\nthe log row says why (`likeSkipped`, `hideSkipped`).\n",
+        "description": "Actions taken when a comment automation fires. `likeComment` and `hideComment` act on the matched comment (comment trigger only); `sendCheckout` builds a live checkout from a connected store and DMs the untouched checkout link card.\n",
         "properties": {
           "likeComment": {
             "type": "boolean",
@@ -16083,8 +16118,178 @@
           "hideComment": {
             "type": "boolean",
             "description": "Hide the comment once the first DM has been attempted, so the private reply is never sent to an already hidden comment."
+          },
+          "sendCheckout": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommentAutomationSendCheckoutAction"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Build a live product checkout from a connected store and DM the untouched checkout link card. Pass null on PATCH to clear."
           }
         }
+      },
+      "CommerceMessageRef": {
+        "description": "Connected-store product, cart, or checkout reference. On WhatsApp renders a native product or product_list when a Meta catalog is linked, otherwise a cta_url interactive card (or media carousel). On Instagram and Facebook renders a DM link card with the untouched store or checkout URL.",
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "storeAccountId"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "product"
+                ]
+              },
+              "storeAccountId": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{24}$",
+                "description": "Connected commerce store account ID (Shopify or WooCommerce)."
+              },
+              "productId": {
+                "type": "string",
+                "description": "Single product ID from the connected store. Mutually exclusive with productIds."
+              },
+              "productIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to 10 product IDs for a WhatsApp product_list or carousel, or an Instagram/Facebook link-card carousel. Mutually exclusive with productId."
+              },
+              "variantId": {
+                "type": "string",
+                "description": "Optional variant ID for single-product sends. Defaults to the first available variant."
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99,
+                "description": "Quantity used when creating a checkout for a single product (defaults to 1)."
+              },
+              "createCheckout": {
+                "type": "boolean",
+                "description": "When true on a single-product send, creates a live cart and checkout and links directly to the untouched checkoutUrl."
+              },
+              "headerText": {
+                "type": "string",
+                "maxLength": 60,
+                "description": "WhatsApp product_list header text (max 60 characters)."
+              },
+              "sectionTitle": {
+                "type": "string",
+                "maxLength": 24,
+                "description": "WhatsApp product_list section title (max 24 characters)."
+              },
+              "ctaLabel": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Button label shown on the card (max 20 characters)."
+              },
+              "catalogId": {
+                "type": "string",
+                "description": "WhatsApp only: Meta Commerce Catalog ID linked to the WABA. When omitted, Zernio matches catalogs synced from the store and linked to the WABA."
+              },
+              "preferNativeCatalog": {
+                "type": "boolean",
+                "default": true,
+                "description": "WhatsApp only: when true, renders a native product or product_list message when a Meta catalog is linked; set false to always render a cta_url card."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "storeAccountId",
+              "cartId"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "cart"
+                ]
+              },
+              "storeAccountId": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{24}$",
+                "description": "Connected commerce store account ID (Shopify or WooCommerce)."
+              },
+              "cartId": {
+                "type": "string",
+                "description": "Cart ID from the store UCP cart endpoint. Zernio creates a checkout and renders a link card with the untouched checkoutUrl."
+              },
+              "ctaLabel": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Button label shown on the card (max 20 characters)."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "storeAccountId"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "checkout"
+                ]
+              },
+              "storeAccountId": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{24}$",
+                "description": "Connected commerce store account ID (Shopify or WooCommerce)."
+              },
+              "cartId": {
+                "type": "string",
+                "description": "Cart ID to convert into a checkout when checkoutUrl is not already provided."
+              },
+              "checkoutId": {
+                "type": "string",
+                "description": "Optional checkout identifier from the store."
+              },
+              "checkoutUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Direct checkout or continue URL returned by the store. Sent verbatim, never rewritten or wrapped."
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Optional card headline (max 80 characters)."
+              },
+              "subtitle": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "Optional card subtitle or total summary (max 80 characters)."
+              },
+              "imageUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "Optional product or checkout header image URL."
+              },
+              "ctaLabel": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "Button label shown on the card (max 20 characters)."
+              }
+            }
+          }
+        ]
       },
       "CommentAutomationDmMedia": {
         "type": "object",
@@ -45245,7 +45450,7 @@
           },
           "metadata": {
             "type": "object",
-            "description": "Platform-specific metadata. Fields vary by platform.\n\n**WhatsApp accounts:**\n\n- qualityRating: phone number quality rating from Meta (GREEN, YELLOW, RED, or UNKNOWN).\n- nameStatus: display name review status (APPROVED, PENDING_REVIEW, DECLINED, or NONE). A declined or pending name does not by itself block sending; sendability is reported separately via health_status (can_send_message).\n- messagingLimitTier: maximum unique business-initiated conversations per 24h rolling window (TIER_250, TIER_1K, TIER_10K, TIER_100K, or TIER_UNLIMITED). Scales automatically as quality rating improves.\n- verifiedName: Meta-verified business display name.\n- displayPhoneNumber: formatted phone number (e.g., \"+1 555-123-4567\").\n- wabaId: WhatsApp Business Account ID.\n- phoneNumberId: Meta phone number ID.\n\n**Meta ads business-login accounts:**\n\n- tokenType: system-user.\n- businessId: the owning Business Manager ID when there is one owner; null for multiple owners.\n- businessIds: owning Business Manager IDs discovered from granted ad accounts.\n- grantedAdAccountIds: ad-account IDs granted to the token.\n- adAccountBusinesses: map from ad-account ID to its owning business ID or null.\n- availablePages: granted Page IDs and names. No Page tokens are exposed.\n- selectedPageId: the Page selected for creatives and lead forms, or null.\n- scopedAdAccountIds: existing sync scope preserved on reconnect.\n\nNon-expiring tokens have no tokenExpiresAt field. Parent posting reconnects do not replace this token.\n\n**Facebook Page accounts:** userProfile names the Facebook user who last connected or reconnected the Page.\n\n- userProfile.id: that user's Facebook ID.\n- userProfile.displayName: that user's Facebook name, as recorded at connect. Absent when none was recorded.\n\n**LinkedIn accounts:** profileData carries profile details refreshed on each daily snapshot.\n\n- profileData.bio: the member's headline (personal accounts) or the organization description (organization accounts). null when not set.\n- profileData.extraData.vanityName: the member's profile slug, the /in/{vanityName} segment of profileUrl. Personal accounts only; an organization's slug is in metadata.organizationInfo.vanityName.\n\n**Instagram accounts:**\n\n- loginMethod: \"facebook_login\" when connected through Facebook Login; absent for Instagram Login. On facebook_login accounts, comment reads leave hidden comments out entirely instead of returning them with isHidden true.\n- instagramScopedId: the Instagram professional account id (`17841...`). On Instagram Login accounts it is the same whichever app connected the account, while platformUserId is app-scoped. Facebook Login accounts hold this id as platformUserId.\n\n**LINE accounts:** channelId, basicId (also in username) and webhookUrl.\n\n**WeChat accounts:** appId (also in username and platformUserId).\n\n**X (Twitter) accounts:**\n\n- profileData.extraData.isPremium: whether X reports a paid subscription (Basic, Premium, Premium+, or a blue verified badge), which raises the post length limit from 280 to 25,000 characters. Read live at connect and reconnect, refreshed by the daily follower snapshot.\n- Because X intermittently reports no subscription for subscribed accounts, a cancellation is stored on the fourth consecutive daily snapshot reporting it (about four days). Accounts connected before the extraData layout carry the flag at profileData.isPremium.\n"
+            "description": "Platform-specific metadata. Fields vary by platform.\n\n**WhatsApp accounts:**\n\n- qualityRating: phone number quality rating from Meta (GREEN, YELLOW, RED, or UNKNOWN).\n- nameStatus: display name review status (APPROVED, PENDING_REVIEW, DECLINED, or NONE). A declined or pending name does not by itself block sending; sendability is reported separately via health_status (can_send_message).\n- messagingLimitTier: maximum unique business-initiated conversations per 24h rolling window (TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K). Leaving TIER_250 requires a Meta scaling path, such as business verification, and Meta's approval. From TIER_2K up, Meta may raise it automatically.\n- verifiedName: Meta-verified business display name.\n- displayPhoneNumber: formatted phone number (e.g., \"+1 555-123-4567\").\n- wabaId: WhatsApp Business Account ID.\n- phoneNumberId: Meta phone number ID.\n\n**Meta ads business-login accounts:**\n\n- tokenType: system-user.\n- businessId: the owning Business Manager ID when there is one owner; null for multiple owners.\n- businessIds: owning Business Manager IDs discovered from granted ad accounts.\n- grantedAdAccountIds: ad-account IDs granted to the token.\n- adAccountBusinesses: map from ad-account ID to its owning business ID or null.\n- availablePages: granted Page IDs and names. No Page tokens are exposed.\n- selectedPageId: the Page selected for creatives and lead forms, or null.\n- scopedAdAccountIds: existing sync scope preserved on reconnect.\n\nNon-expiring tokens have no tokenExpiresAt field. Parent posting reconnects do not replace this token.\n\n**Facebook Page accounts:** userProfile names the Facebook user who last connected or reconnected the Page.\n\n- userProfile.id: that user's Facebook ID.\n- userProfile.displayName: that user's Facebook name, as recorded at connect. Absent when none was recorded.\n\n**LinkedIn accounts:** profileData carries profile details refreshed on each daily snapshot.\n\n- profileData.bio: the member's headline (personal accounts) or the organization description (organization accounts). null when not set.\n- profileData.extraData.vanityName: the member's profile slug, the /in/{vanityName} segment of profileUrl. Personal accounts only; an organization's slug is in metadata.organizationInfo.vanityName.\n\n**Instagram accounts:**\n\n- loginMethod: \"facebook_login\" when connected through Facebook Login; absent for Instagram Login. On facebook_login accounts, comment reads leave hidden comments out entirely instead of returning them with isHidden true.\n- instagramScopedId: the Instagram professional account id (`17841...`). On Instagram Login accounts it is the same whichever app connected the account, while platformUserId is app-scoped. Facebook Login accounts hold this id as platformUserId.\n\n**LINE accounts:** channelId, basicId (also in username) and webhookUrl.\n\n**WeChat accounts:** appId (also in username and platformUserId).\n\n**X (Twitter) accounts:**\n\n- profileData.extraData.isPremium: whether X reports a paid subscription (Basic, Premium, Premium+, or a blue verified badge), which raises the post length limit from 280 to 25,000 characters. Read live at connect and reconnect, refreshed by the daily follower snapshot.\n- Because X intermittently reports no subscription for subscribed accounts, a cancellation is stored on the fourth consecutive daily snapshot reporting it (about four days). Accounts connected before the extraData layout carry the flag at profileData.isPremium.\n"
           }
         }
       },
@@ -83721,7 +83926,7 @@
           "Metrics"
         ],
         "summary": "Read follower and post totals per account, platform or scope over time",
-        "description": "Reads followers, the account counters the platform reports (media count, video count...) and the totals of the posts each account published, per account, per platform or for the whole scope, for the whole window or by day, week or month.\n\n- Scope: exactly one of `accountId` (up to 25) or `profileId` (one, with an optional `platform`).\n- `groupBy`: `account` (the default, one row per account and period), `platform` or `none`.\n- `granularity`: `total` (the default), `day`, `week` (rows start on Monday) or `month`. A row's `date` is the start of its period, never before `fromDate`.\n- `attribution`: `publish` (the default) counts each post on the day it was published; `received` counts each interaction on the day it arrived, for windows up to 92 days.\n- `granularity=week&groupBy=platform&metrics=postCount,engagementRate`: how many posts each platform got per week and their pooled engagement rate. The newer way to read `GET /v1/analytics/posting-frequency`.\n\nWithout `fromDate` and `toDate` it reads the last 90 days; the window is at most 366 days. Followers are one value per day, taken at 02:00 UTC. `GET /v1/metrics/catalog?entity=accounts` lists every metric with the platforms that report it.\n\nEach team has an analytics compute budget of 24 seconds per 30-second window across these reads: a request that would pass it is refused with 429 `details.scope: team_budget` before it runs.",
+        "description": "Reads followers, the account counters the platform reports (media count, video count...) and the totals of the posts each account published, per account, per platform or for the whole scope, for the whole window or by day, week or month.\n\n- Scope: exactly one of `accountId` (up to 25) or `profileId` (one, with an optional `platform`).\n- `groupBy`: `account` (the default, one row per account and period), `platform` or `none`.\n- `granularity`: `total` (the default), `day`, `week` (rows start on Monday) or `month`. A row's `date` is the start of its period, never before `fromDate`.\n- `attribution`: `publish` (the default) counts each post on the day it was published; `received` counts each interaction on the day it arrived, for windows up to 92 days.\n- With `received`, a post's first reading counts on its publish day and later readings count the increase on the day it arrived, so days before tracking started show only that first credit, for the posts published on them.\n- Days of `received` computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish day.\n- `granularity=week&groupBy=platform&metrics=postCount,engagementRate`: how many posts each platform got per week and their pooled engagement rate. The newer way to read `GET /v1/analytics/posting-frequency`.\n\nWithout `fromDate` and `toDate` it reads the last 90 days; the window is at most 366 days. Followers are one value per day, taken at 02:00 UTC. `GET /v1/metrics/catalog?entity=accounts` lists every metric with the platforms that report it.\n\nEach team has an analytics compute budget of 24 seconds per 30-second window across these reads: a request that would pass it is refused with 429 `details.scope: team_budget` before it runs.",
         "parameters": [
           {
             "name": "accountId",
@@ -89452,7 +89657,7 @@
           "Analytics"
         ],
         "summary": "Get daily aggregated metrics",
-        "description": "Returns daily aggregated analytics metrics and a per-platform breakdown.\nEach day includes post count, platform distribution, and summed metrics (impressions, reach, likes, comments, shares, saves, clicks, views).\nDefaults to the last 180 days.\n\n`totals` sums the whole range for the applied filters (pass `accountId` for one account). With attribution \"publish\" they are the lifetime metrics of posts published in the range, with \"received\" the engagement that arrived in the range.\n\nThe newer way to read this is `GET /v1/metrics/accounts` with `granularity=day`, grouped by `account`, `platform` or `none`.\n",
+        "description": "Returns daily aggregated analytics metrics and a per-platform breakdown.\nEach day includes post count, platform distribution, and summed metrics (impressions, reach, likes, comments, shares, saves, clicks, views).\nDefaults to the last 180 days.\n\n`totals` sums the whole range for the applied filters (pass `accountId` for one account). With attribution \"publish\" they are the lifetime metrics of posts published in the range, with \"received\" the engagement that arrived in the range.\n\nWith \"received\", a post's first reading is the exception: it counts in `totals` only when the range holds the post's publish date.\n\nThe newer way to read this is `GET /v1/metrics/accounts` with `granularity=day`, grouped by `account`, `platform` or `none`.\n",
         "parameters": [
           {
             "name": "platform",
@@ -89521,7 +89726,7 @@
               ],
               "default": "publish"
             },
-            "description": "How each post's engagement is attributed to a day.\n\n- \"publish\" (default): sums each post's lifetime total on its publish date.\n- \"received\": buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post's publish date.\n"
+            "description": "How each post's engagement is attributed to a day.\n\n- \"publish\" (default): sums each post's lifetime total on its publish date.\n- \"received\": buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post's publish date.\n\nWith \"received\", a post's first reading is the exception: everything it had gained by then counts on its publish date, along with the post in `postCount`. Days before tracking started therefore show only that credit, for the posts published on them.\n\nDays computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish date.\n"
           }
         ],
         "responses": {
@@ -89767,7 +89972,7 @@
           "Analytics"
         ],
         "summary": "Get an analytics dashboard",
-        "description": "Everything an analytics dashboard needs in one call: window totals, follower growth, a per-day series, top posts, recent posts and, optionally, the same figures for the previous period.\n\nAll dates are UTC days.\n\n### Daily and total metrics\n\nDaily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post. So `totals` is always the sum of `daily`.\n\n### Post lists\n\n`topPosts` and `recentPosts` list posts published in the window with their lifetime metrics. A post cross-posted to several platforms appears once per platform.\n",
+        "description": "Everything an analytics dashboard needs in one call: window totals, follower growth, a per-day series, top posts, recent posts and, optionally, the same figures for the previous period.\n\nAll dates are UTC days.\n\n### Daily and total metrics\n\nDaily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post, and a post's first reading counts on its publish day. So `totals` is always the sum of `daily`.\n\nDays computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish day.\n\n### Post lists\n\n`topPosts` and `recentPosts` list posts published in the window with their lifetime metrics. A post cross-posted to several platforms appears once per platform.\n",
         "parameters": [
           {
             "name": "profileId",
@@ -128366,7 +128571,7 @@
                           },
                           "messaging_limit_tier": {
                             "type": "string",
-                            "description": "TIER_250, TIER_1K, TIER_10K, TIER_100K, or TIER_UNLIMITED"
+                            "description": "TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K"
                           },
                           "wabaId": {
                             "type": "string",
@@ -156869,6 +157074,9 @@
                         }
                       }
                     }
+                  },
+                  "commerce": {
+                    "$ref": "#/components/schemas/CommerceMessageRef"
                   }
                 }
               },
@@ -177847,7 +178055,7 @@
                         },
                         "messaging_limit_tier": {
                           "type": "string",
-                          "description": "e.g. TIER_250, TIER_1K, TIER_UNLIMITED"
+                          "description": "TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K"
                         },
                         "throughput": {
                           "type": "object",
@@ -238466,7 +238674,7 @@
           "google"
         ],
         "summary": "Apply for ad accounts by Zernio",
-        "description": "Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.\n\nOne application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.\n\nNo email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).\n\nAd accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.\n\n- Only `legalName`, `website`, and `vatId` (tax ID) are required.\n- A tax ID with a known country format that is malformed is rejected with HTTP 400, `invalid_field_value`, and `param: vatId`. VIES validity is different: a VIES-invalid or temporarily unverifiable number is returned as an enrollment warning.\n- When omitted, `entityType`, `country`, `industry`, `contactName`, and `contactEmail` are derived automatically from the VAT ID, website, and workspace.\n- Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.\n\n### Errors\n\n- 400 `missing_required_field` on `vatId`: a tax ID (VAT ID or EIN) is required.\n- 400 `missing_required_field` on `country`: `country` was omitted and could not be inferred from `vatId`, address, website ccTLD or workspace billing.\n- 400 `invalid_field_value` on `country`: sanctioned/blocked country (Cuba, Iran, North Korea, Russia).\n- 400 `invalid_field_value` on `vatId`: malformed tax ID for the resolved country. Fix the format before applying.\n- 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.\n- 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved.\n- 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support.\n- 409 `usage_billing_required`: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and `switchBilling` was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. `details.action` explains the required next step and `details.pricing` compares the plan with usage-based billing.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.\n",
+        "description": "Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.\n\nOne application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.\n\nNo email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).\n\nIn the dashboard, unfunded workspaces add a first top-up or save a card for auto-recharge on the final step (skipped for already-funded owners and internal-billing workspaces).\n\nUnfunded workspaces can still create an enrollment through the API. Its `201` response includes `next_action` with a hosted link for a first top-up. The owner can follow it to fund the balance before approval opens the account.\n\nAd accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.\n\n- Only `legalName`, `website`, and `vatId` (tax ID) are required.\n- A tax ID with a known country format that is malformed is rejected with HTTP 400, `invalid_field_value`, and `param: vatId`. VIES validity is different: a VIES-invalid or temporarily unverifiable number is returned as an enrollment warning.\n- When omitted, `entityType`, `country`, `industry`, `contactName`, and `contactEmail` are derived automatically from the VAT ID, website, and workspace.\n- Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.\n\n### Errors\n\n- 400 `missing_required_field` on `vatId`: a tax ID (VAT ID or EIN) is required.\n- 400 `missing_required_field` on `country`: `country` was omitted and could not be inferred from `vatId`, address, website ccTLD or workspace billing.\n- 400 `invalid_field_value` on `country`: sanctioned/blocked country (Cuba, Iran, North Korea, Russia).\n- 400 `invalid_field_value` on `vatId`: malformed tax ID for the resolved country. Fix the format before applying.\n- 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so.\n- 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved.\n- 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support.\n- 409 `usage_billing_required`: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and `switchBilling` was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. `details.action` explains the required next step and `details.pricing` compares the plan with usage-based billing.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session.\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -238691,6 +238899,33 @@
                           ],
                           "additionalProperties": true,
                           "description": "The plan paid today compared with usage-based billing. Null when it cannot be read."
+                        }
+                      }
+                    },
+                    "next_action": {
+                      "type": "object",
+                      "description": "Returned when funding is needed before the approved account can open. Omitted for already-funded owners, internal-billing workspaces, and rejected applications. The one-day link is bound to the enrollment and billing owner; one top-up is accepted, with same-payment retries safe.",
+                      "required": [
+                        "type",
+                        "url",
+                        "reason"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "fund_account"
+                          ],
+                          "description": "Action needed so the ad account opens straight away on approval."
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "Hosted Zernio Billing funding link. Expires after 24 hours, is bound to this enrollment and billing owner, and accepts one top-up attempt."
+                        },
+                        "reason": {
+                          "type": "string",
+                          "description": "Plain-English explanation of why funding is needed and the refund-if-not-approved guarantee."
                         }
                       }
                     }
@@ -241483,7 +241718,7 @@
           "google"
         ],
         "summary": "Resume an ad account by Zernio",
-        "description": "Ends your pause of an ad account by Zernio (`canResume`): the campaigns that were running when you paused it switch back on within about 30 minutes, once the balance allows. An account that is running or paused for its budget (balance or spend limit) is returned as it stands.\n\n### Errors\n\n- 400 `invalid_field_value` on `accountId`: not an ad account by Zernio.\n- 409 `invalid_resource_state`: the account is not paused by you and not running (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.\n\nAnswers 404 unless ad accounts by Zernio are enabled for the account's workspace.\n\nAds access is included on usage-based plans; on a legacy plan, switch to usage-based billing.\n",
+        "description": "Ends your pause of an ad account by Zernio (`canResume`): the campaigns that were running when you paused it switch back on immediately in the background, once the balance allows. An account that is running or paused for its budget (balance or spend limit) is returned as it stands.\n\n### Errors\n\n- 400 `invalid_field_value` on `accountId`: not an ad account by Zernio.\n- 409 `invalid_resource_state`: the account is not paused by you and not running (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.\n\nAnswers 404 unless ad accounts by Zernio are enabled for the account's workspace.\n\nAds access is included on usage-based plans; on a legacy plan, switch to usage-based billing.\n",
         "parameters": [
           {
             "name": "accountId",

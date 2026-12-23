@@ -738,6 +738,7 @@ docs/CommentAutomationLog.md
 docs/CommentAutomationLogPlatformError.md
 docs/CommentAutomationQuickReply.md
 docs/CommentAutomationRepeatPolicy.md
+docs/CommentAutomationSendCheckoutAction.md
 docs/CommentAutomationStats.md
 docs/CommentAutomationTemplate.md
 docs/CommentAutomationTemplateElement.md
@@ -768,6 +769,10 @@ docs/CommerceMarket.md
 docs/CommerceMenu.md
 docs/CommerceMenuItem.md
 docs/CommerceMenuItemInput.md
+docs/CommerceMessageRef.md
+docs/CommerceMessageRefOneOf.md
+docs/CommerceMessageRefOneOf1.md
+docs/CommerceMessageRefOneOf2.md
 docs/CommerceMetafield.md
 docs/CommerceMetaobject.md
 docs/CommerceMetaobjectDefinition.md
@@ -1176,6 +1181,7 @@ docs/CreateManagedAdsDocumentUpload201Response.md
 docs/CreateManagedAdsDocumentUploadRequest.md
 docs/CreateManagedAdsEnrollment201Response.md
 docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/CreateManagedAdsEnrollment201ResponseNextAction.md
 docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
@@ -5514,6 +5520,7 @@ src/Zernio.Test/Model/CommentAutomationLogPlatformErrorTests.cs
 src/Zernio.Test/Model/CommentAutomationLogTests.cs
 src/Zernio.Test/Model/CommentAutomationQuickReplyTests.cs
 src/Zernio.Test/Model/CommentAutomationRepeatPolicyTests.cs
+src/Zernio.Test/Model/CommentAutomationSendCheckoutActionTests.cs
 src/Zernio.Test/Model/CommentAutomationStatsTests.cs
 src/Zernio.Test/Model/CommentAutomationTemplateElementButtonsInnerTests.cs
 src/Zernio.Test/Model/CommentAutomationTemplateElementTests.cs
@@ -5541,6 +5548,10 @@ src/Zernio.Test/Model/CommerceMarketTests.cs
 src/Zernio.Test/Model/CommerceMenuItemInputTests.cs
 src/Zernio.Test/Model/CommerceMenuItemTests.cs
 src/Zernio.Test/Model/CommerceMenuTests.cs
+src/Zernio.Test/Model/CommerceMessageRefOneOf1Tests.cs
+src/Zernio.Test/Model/CommerceMessageRefOneOf2Tests.cs
+src/Zernio.Test/Model/CommerceMessageRefOneOfTests.cs
+src/Zernio.Test/Model/CommerceMessageRefTests.cs
 src/Zernio.Test/Model/CommerceMetafieldTests.cs
 src/Zernio.Test/Model/CommerceMetaobjectDefinitionFieldsInnerTests.cs
 src/Zernio.Test/Model/CommerceMetaobjectDefinitionTests.cs
@@ -5942,6 +5953,7 @@ src/Zernio.Test/Model/CreateManagedAdAccountPagePortfolioRequestTests.cs
 src/Zernio.Test/Model/CreateManagedAdsDocumentUpload201ResponseTests.cs
 src/Zernio.Test/Model/CreateManagedAdsDocumentUploadRequestTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseBillingSwitchTests.cs
+src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseNextActionTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseWarningsInnerTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment202ResponseBillingSwitchTests.cs
@@ -10237,6 +10249,7 @@ src/Zernio/Model/CommentAutomationLog.cs
 src/Zernio/Model/CommentAutomationLogPlatformError.cs
 src/Zernio/Model/CommentAutomationQuickReply.cs
 src/Zernio/Model/CommentAutomationRepeatPolicy.cs
+src/Zernio/Model/CommentAutomationSendCheckoutAction.cs
 src/Zernio/Model/CommentAutomationStats.cs
 src/Zernio/Model/CommentAutomationTemplate.cs
 src/Zernio/Model/CommentAutomationTemplateElement.cs
@@ -10264,6 +10277,10 @@ src/Zernio/Model/CommerceMarket.cs
 src/Zernio/Model/CommerceMenu.cs
 src/Zernio/Model/CommerceMenuItem.cs
 src/Zernio/Model/CommerceMenuItemInput.cs
+src/Zernio/Model/CommerceMessageRef.cs
+src/Zernio/Model/CommerceMessageRefOneOf.cs
+src/Zernio/Model/CommerceMessageRefOneOf1.cs
+src/Zernio/Model/CommerceMessageRefOneOf2.cs
 src/Zernio/Model/CommerceMetafield.cs
 src/Zernio/Model/CommerceMetaobject.cs
 src/Zernio/Model/CommerceMetaobjectDefinition.cs
@@ -10666,6 +10683,7 @@ src/Zernio/Model/CreateManagedAdsDocumentUpload201Response.cs
 src/Zernio/Model/CreateManagedAdsDocumentUploadRequest.cs
 src/Zernio/Model/CreateManagedAdsEnrollment201Response.cs
 src/Zernio/Model/CreateManagedAdsEnrollment201ResponseBillingSwitch.cs
+src/Zernio/Model/CreateManagedAdsEnrollment201ResponseNextAction.cs
 src/Zernio/Model/CreateManagedAdsEnrollment201ResponseWarningsInner.cs
 src/Zernio/Model/CreateManagedAdsEnrollment202Response.cs
 src/Zernio/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.cs

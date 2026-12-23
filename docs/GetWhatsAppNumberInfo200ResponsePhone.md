@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **VerifiedName** | **string** |  | [optional] 
 **NameStatus** | **string** | APPROVED, AVAILABLE_WITHOUT_REVIEW, PENDING_REVIEW, DECLINED, EXPIRED, NONE | [optional] 
 **QualityRating** | **string** | GREEN, YELLOW, RED, UNKNOWN | [optional] 
-**MessagingLimitTier** | **string** | e.g. TIER_250, TIER_1K, TIER_UNLIMITED | [optional] 
+**MessagingLimitTier** | **string** | TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K | [optional] 
 **Throughput** | [**GetWhatsAppNumberInfo200ResponsePhoneThroughput**](GetWhatsAppNumberInfo200ResponsePhoneThroughput.md) |  | [optional] 
 **Status** | **string** | e.g. CONNECTED | [optional] 
 **IsOfficialBusinessAccount** | **bool** |  | [optional] 
