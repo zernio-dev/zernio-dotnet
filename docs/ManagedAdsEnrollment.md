@@ -19,8 +19,8 @@ Name | Type | Description | Notes
 **ContactName** | **string** |  | 
 **ContactEmail** | **string** | Contact email for the application, defaulting to the workspace email when omitted; null when neither is available. | 
 **ContactEmailVerified** | **bool** |  | 
-**ContactEmailVerificationSentAt** | **string** | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. | 
-**ContactEmailVerificationExpiresAt** | **string** | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. | 
+**ContactEmailVerificationSentAt** | **string** | Legacy field; always null for new enrollments (no email verification code is sent). | 
+**ContactEmailVerificationExpiresAt** | **string** | Legacy field; always null for new enrollments (no email verification code is sent). | 
 **ContactPhone** | **string** |  | 
 **RegisteredAddress** | **string** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. | 
 **RegistrationDocumentUploaded** | **bool** | Whether the company registration document is on file. | 
