@@ -241,6 +241,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/ad-accounts/{adAccountId}/data-exclusions/{exclusionId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/dsa-defaults", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/dsa-recommendations", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/exclusions", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/ad-accounts/{adAccountId}/exclusions", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/experiments", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/experiments/{experimentId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/extension-assets", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
