@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **Currency** | **string** | Account billing currency (&#x60;USD&#x60;, &#x60;EUR&#x60;, or &#x60;GBP&#x60;). | 
 **PlatformAdAccountId** | **string** |  | 
 **Status** | **ManagedAdAccountStatus** |  | 
+**ReplacementStatus** | **string** | Progress of an automatic replacement for this account, when one was started. | [optional] 
 **Pause** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md) |  | 
 **MonthlyCapCents** | **int?** | Your own monthly cap on the account, in USD cents. Null when none. | 
 **SpendMonthCents** | **int** | The account&#39;s media spend charged this calendar month (UTC), in USD cents. | 

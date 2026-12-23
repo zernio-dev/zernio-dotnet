@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.201133
+  version: 1.20261223.202326
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -185389,6 +185389,7 @@ components:
         decidedAt: 2000-01-23T04:56:07.000+00:00
         contactPhone: contactPhone
         representativeIdUploaded: true
+        replaceOnSuspension: true
         status: awaiting_email_verification
       properties:
         id:
@@ -185492,6 +185493,10 @@ components:
           - null
           nullable: true
           type: string
+        replaceOnSuspension:
+          description: Whether a Meta or Google account closed for inactivity should
+            be replaced automatically.
+          type: boolean
         clientNote:
           description: "With `applyingFor: client`: how the applicant works with that\
             \ client."
@@ -185542,6 +185547,7 @@ components:
       - legalName
       - registeredAddress
       - registrationDocumentUploaded
+      - replaceOnSuspension
       - representativeIdUploaded
       - status
       - vatId
@@ -259229,6 +259235,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
         - applyingFor: own
           country: country
@@ -259265,6 +259272,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -259554,6 +259562,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -259646,6 +259655,10 @@ components:
             \ ads."
           maxLength: 200
           type: string
+        replaceOnSuspension:
+          description: Whether a Meta or Google account closed for inactivity should
+            be replaced automatically.
+          type: boolean
     updateManagedAdsEnrollment_200_response:
       example:
         enrollment:
@@ -259684,6 +259697,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -259783,6 +259797,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -260455,6 +260470,19 @@ components:
             type: string
           status:
             $ref: "#/components/schemas/ManagedAdAccountStatus"
+          replacementStatus:
+            description: "Progress of an automatic replacement for this account, when\
+              \ one was started."
+            enum:
+            - opening
+            - migrating
+            - cloning
+            - live
+            - blocked
+            - failed
+            - null
+            nullable: true
+            type: string
           pause:
             $ref: "#/components/schemas/getAdBudget_200_response_adBudget_accounts_inner_allOf_pause"
           monthlyCapCents:
@@ -260546,6 +260574,7 @@ components:
         nativeSpendMonthCents: 5
         name: name
         resumedAt: 2000-01-23T04:56:07.000+00:00
+        replacementStatus: opening
         platformAdAccountId: platformAdAccountId
         status: requested
     getAdBudget_200_response_adBudget:
@@ -260609,6 +260638,7 @@ components:
           nativeSpendMonthCents: 5
           name: name
           resumedAt: 2000-01-23T04:56:07.000+00:00
+          replacementStatus: opening
           platformAdAccountId: platformAdAccountId
           status: requested
         - takingLonger: true
@@ -260642,6 +260672,7 @@ components:
           nativeSpendMonthCents: 5
           name: name
           resumedAt: 2000-01-23T04:56:07.000+00:00
+          replacementStatus: opening
           platformAdAccountId: platformAdAccountId
           status: requested
         lowBalance: low
@@ -260842,6 +260873,7 @@ components:
             nativeSpendMonthCents: 5
             name: name
             resumedAt: 2000-01-23T04:56:07.000+00:00
+            replacementStatus: opening
             platformAdAccountId: platformAdAccountId
             status: requested
           - takingLonger: true
@@ -260875,6 +260907,7 @@ components:
             nativeSpendMonthCents: 5
             name: name
             resumedAt: 2000-01-23T04:56:07.000+00:00
+            replacementStatus: opening
             platformAdAccountId: platformAdAccountId
             status: requested
           lowBalance: low
