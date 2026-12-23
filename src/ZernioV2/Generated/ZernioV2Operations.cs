@@ -366,6 +366,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-businesses/{enrollmentId}/resend-verification", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-businesses/{enrollmentId}/verify-email", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-capabilities", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-changes/{changeId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-document-uploads", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-onboardings", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-owner-requests", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **RequestedAt** | **DateTime?** |  | 
 **Answer** | **string** | Your answer, once sent. | 
 **AnsweredAt** | **DateTime?** |  | 
+**DocumentCount** | **int** | Number of files attached to your answer (omitted when none). | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.181018
+  version: 1.20261223.185314
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -185360,6 +185360,7 @@ components:
         industry: industry
         infoRequest:
           request: request
+          documentCount: 1
           answer: answer
           requestedAt: 2000-01-23T04:56:07.000+00:00
           answeredAt: 2000-01-23T04:56:07.000+00:00
@@ -185382,7 +185383,7 @@ components:
         contactName: contactName
         contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
         clientNote: clientNote
-        feeBps: 0
+        feeBps: 6
         registrationDocumentUploaded: true
         profileId: profileId
         decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -259199,6 +259200,7 @@ components:
           industry: industry
           infoRequest:
             request: request
+            documentCount: 1
             answer: answer
             requestedAt: 2000-01-23T04:56:07.000+00:00
             answeredAt: 2000-01-23T04:56:07.000+00:00
@@ -259221,7 +259223,7 @@ components:
           contactName: contactName
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
-          feeBps: 0
+          feeBps: 6
           registrationDocumentUploaded: true
           profileId: profileId
           decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -259234,6 +259236,7 @@ components:
           industry: industry
           infoRequest:
             request: request
+            documentCount: 1
             answer: answer
             requestedAt: 2000-01-23T04:56:07.000+00:00
             answeredAt: 2000-01-23T04:56:07.000+00:00
@@ -259256,7 +259259,7 @@ components:
           contactName: contactName
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
-          feeBps: 0
+          feeBps: 6
           registrationDocumentUploaded: true
           profileId: profileId
           decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -259522,6 +259525,7 @@ components:
           industry: industry
           infoRequest:
             request: request
+            documentCount: 1
             answer: answer
             requestedAt: 2000-01-23T04:56:07.000+00:00
             answeredAt: 2000-01-23T04:56:07.000+00:00
@@ -259544,7 +259548,7 @@ components:
           contactName: contactName
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
-          feeBps: 0
+          feeBps: 6
           registrationDocumentUploaded: true
           profileId: profileId
           decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -259651,6 +259655,7 @@ components:
           industry: industry
           infoRequest:
             request: request
+            documentCount: 1
             answer: answer
             requestedAt: 2000-01-23T04:56:07.000+00:00
             answeredAt: 2000-01-23T04:56:07.000+00:00
@@ -259673,7 +259678,7 @@ components:
           contactName: contactName
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
-          feeBps: 0
+          feeBps: 6
           registrationDocumentUploaded: true
           profileId: profileId
           decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -259749,6 +259754,7 @@ components:
           industry: industry
           infoRequest:
             request: request
+            documentCount: 1
             answer: answer
             requestedAt: 2000-01-23T04:56:07.000+00:00
             answeredAt: 2000-01-23T04:56:07.000+00:00
@@ -259771,7 +259777,7 @@ components:
           contactName: contactName
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
-          feeBps: 0
+          feeBps: 6
           registrationDocumentUploaded: true
           profileId: profileId
           decidedAt: 2000-01-23T04:56:07.000+00:00
@@ -312268,6 +312274,7 @@ components:
         \ Null when there is none."
       example:
         request: request
+        documentCount: 1
         answer: answer
         requestedAt: 2000-01-23T04:56:07.000+00:00
         answeredAt: 2000-01-23T04:56:07.000+00:00
@@ -312292,6 +312299,11 @@ components:
           format: date-time
           nullable: true
           type: string
+        documentCount:
+          description: Number of files attached to your answer (omitted when none).
+          maximum: 3
+          minimum: 1
+          type: integer
       required:
       - answer
       - answeredAt
