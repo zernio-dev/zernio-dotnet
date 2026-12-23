@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261223.51541",
+    "version": "1.20261223.54314",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -12870,7 +12870,7 @@
         "required": [
           "id"
         ],
-        "description": "A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through GET /v1/ads/lead-forms/{formId}.\n\nEvery setting POST /v1/ads/lead-forms writes is present here, so you can diff a form against what was created and detect drift from edits made in Meta's form builder.\n\nA compound field is omitted entirely when the form has no value for it, and `fields` narrows the selection.\n",
+        "description": "A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through GET /v1/ads/lead-forms/{formId}.\n\nYou can diff a form against what was created and detect drift from edits made in Meta's form builder. Meta does not return two create settings: SMS phone verification and the work email requirement.\n\nA compound field is omitted entirely when the form has no value for it, and `fields` narrows the selection.\n",
         "properties": {
           "id": {
             "type": "string"
@@ -12903,6 +12903,23 @@
           "expired_leads_count": {
             "type": "integer",
             "description": "Leads Meta has aged out of the retention window."
+          },
+          "privacy_policy": {
+            "type": "object",
+            "description": "Only when `fields` asks for it by this name. The default answer has it inside `legal_content`.",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "link_text": {
+                "type": "string"
+              }
+            }
+          },
+          "custom_disclaimer": {
+            "type": "object",
+            "description": "Only when `fields` asks for it by this name. The default answer has it inside `legal_content`."
           },
           "privacy_policy_url": {
             "type": "string",
@@ -12964,7 +12981,7 @@
               },
               "custom_disclaimer": {
                 "type": "object",
-                "description": "Set in Meta form builder only; there is no create parameter for it."
+                "description": "The disclaimer set on create with `platformSpecificData.customDisclaimer`, or in the Meta form builder."
               }
             }
           },
@@ -247621,7 +247638,7 @@
               "type": "string",
               "maxLength": 2000
             },
-            "description": "Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.\n\n- Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400.\n- Unknown field names are rejected by Meta as a 400.\n- Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages.\n",
+            "description": "Meta only. A Graph field selection for GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.\n\n- Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400.\n- `privacy_policy` and `custom_disclaimer` work as you named them on create: they are read from `legal_content` and returned under that name, unless `fields` also names `legal_content`.\n- A name Meta cannot read is a 400 `invalid_field_value` on `fields`, saying what to use instead when there is a known name. `is_phone_sms_verify_enabled` and `should_enforce_work_email` can be set on create but never read.\n- Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages.\n",
             "example": "name,thank_you_page{title,body,button_type,website_url}"
           }
         ],

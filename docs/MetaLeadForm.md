@@ -1,5 +1,5 @@
 # Zernio.Model.MetaLeadForm
-A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through GET /v1/ads/lead-forms/{formId}.  Every setting POST /v1/ads/lead-forms writes is present here, so you can diff a form against what was created and detect drift from edits made in Meta's form builder.  A compound field is omitted entirely when the form has no value for it, and `fields` narrows the selection. 
+A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through GET /v1/ads/lead-forms/{formId}.  You can diff a form against what was created and detect drift from edits made in Meta's form builder. Meta does not return two create settings: SMS phone verification and the work email requirement.  A compound field is omitted entirely when the form has no value for it, and `fields` narrows the selection. 
 
 ## Properties
 
@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **LeadsCount** | **int** |  | [optional] 
 **OrganicLeadsCount** | **int** |  | [optional] 
 **ExpiredLeadsCount** | **int** | Leads Meta has aged out of the retention window. | [optional] 
+**PrivacyPolicy** | [**MetaLeadFormPrivacyPolicy**](MetaLeadFormPrivacyPolicy.md) |  | [optional] 
+**CustomDisclaimer** | **Object** | Only when &#x60;fields&#x60; asks for it by this name. The default answer has it inside &#x60;legal_content&#x60;. | [optional] 
 **PrivacyPolicyUrl** | **string** |  | [optional] 
 **FollowUpActionUrl** | **string** |  | [optional] 
 **FollowUpActionText** | **string** |  | [optional] 

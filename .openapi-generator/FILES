@@ -3089,6 +3089,7 @@ docs/MetaLeadFormPlatformData.md
 docs/MetaLeadFormPlatformDataContextCard.md
 docs/MetaLeadFormPlatformDataCustomDisclaimer.md
 docs/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md
+docs/MetaLeadFormPrivacyPolicy.md
 docs/MetaLeadFormQuestionsInner.md
 docs/MetaLeadFormThankYouPage.md
 docs/MetaMessageExtensionsInner.md
@@ -7825,6 +7826,7 @@ src/Zernio.Test/Model/MetaLeadFormPlatformDataContextCardTests.cs
 src/Zernio.Test/Model/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInnerTests.cs
 src/Zernio.Test/Model/MetaLeadFormPlatformDataCustomDisclaimerTests.cs
 src/Zernio.Test/Model/MetaLeadFormPlatformDataTests.cs
+src/Zernio.Test/Model/MetaLeadFormPrivacyPolicyTests.cs
 src/Zernio.Test/Model/MetaLeadFormQuestionsInnerTests.cs
 src/Zernio.Test/Model/MetaLeadFormTests.cs
 src/Zernio.Test/Model/MetaLeadFormThankYouPageTests.cs
@@ -12546,6 +12548,7 @@ src/Zernio/Model/MetaLeadFormPlatformData.cs
 src/Zernio/Model/MetaLeadFormPlatformDataContextCard.cs
 src/Zernio/Model/MetaLeadFormPlatformDataCustomDisclaimer.cs
 src/Zernio/Model/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.cs
+src/Zernio/Model/MetaLeadFormPrivacyPolicy.cs
 src/Zernio/Model/MetaLeadFormQuestionsInner.cs
 src/Zernio/Model/MetaLeadFormThankYouPage.cs
 src/Zernio/Model/MetaMessageExtensionsInner.cs

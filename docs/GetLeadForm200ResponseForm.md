@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **LeadsCount** | **int** |  | [optional] 
 **OrganicLeadsCount** | **int** |  | [optional] 
 **ExpiredLeadsCount** | **int** | Leads Meta has aged out of the retention window. | [optional] 
+**PrivacyPolicy** | [**MetaLeadFormPrivacyPolicy**](MetaLeadFormPrivacyPolicy.md) |  | [optional] 
+**CustomDisclaimer** | **Object** | Only when &#x60;fields&#x60; asks for it by this name. The default answer has it inside &#x60;legal_content&#x60;. | [optional] 
 **PrivacyPolicyUrl** | **string** |  | [optional] 
 **FollowUpActionUrl** | **string** |  | [optional] 
 **FollowUpActionText** | **string** |  | [optional] 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | [optional] 
 **PrivacyPolicy** | [**MetaLeadFormLegalContentPrivacyPolicy**](MetaLeadFormLegalContentPrivacyPolicy.md) |  | [optional] 
-**CustomDisclaimer** | **Object** | Set in Meta form builder only; there is no create parameter for it. | [optional] 
+**CustomDisclaimer** | **Object** | The disclaimer set on create with &#x60;platformSpecificData.customDisclaimer&#x60;, or in the Meta form builder. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
