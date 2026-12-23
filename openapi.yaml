@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261223.203954",
+    "version": "1.20261223.211347",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -211411,7 +211411,7 @@
           "meta"
         ],
         "summary": "Get live campaign details",
-        "description": "Shows a Meta campaign's current settings straight from Meta, such as its objective, budget, bid strategy, schedule and delivery issues.\n\nIt reads one campaign live from Meta, returned verbatim, so a caller that knows a campaign id no longer has to page `GET /v1/ads/campaigns` to find it.\n\nThe default projection covers name, status, objective, buying type, bid strategy, budgets, spend cap, schedule and `issues_info`.\n\n### Fields and errors\n\n- `fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim.\n- A campaign the resolved connection cannot see comes back as Meta's own 400, not a 404.\n",
+        "description": "Shows a Meta campaign's current settings straight from Meta, such as its objective, budget, bid strategy, schedule and delivery issues.\n\nIt reads one campaign live from Meta, returned verbatim, so a caller that knows a campaign id no longer has to page `GET /v1/ads/campaigns` to find it.\n\nThe default projection covers name, status, objective, buying type, bid strategy, budgets, spend cap, schedule and `issues_info`.\n\n### Fields and errors\n\n- `fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change.\n- A campaign the resolved connection cannot see comes back as Meta's own 400, not a 404.\n",
         "security": [
           {
             "bearerAuth": []
@@ -215050,7 +215050,7 @@
           "meta"
         ],
         "summary": "Get live ad-set details",
-        "description": "Shows a Meta ad set's current settings straight from Meta, including its learning phase, budget, schedule and targeting.\n\nThe ad set is read live from Meta and returned verbatim. The default projection includes:\n\n- `learning_stage_info`: learning-phase status, LEARNING / SUCCESS / FAIL / WAIVING. Meta omits its `status` key on paused ad sets.\n- delivery settings, budgets and schedule\n- dayparting (`adset_schedule`, `pacing_type`)\n- targeting\n\n`fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim.\n",
+        "description": "Shows a Meta ad set's current settings straight from Meta, including its learning phase, budget, schedule and targeting.\n\nThe ad set is read live from Meta and returned verbatim. The default projection includes:\n\n- `learning_stage_info`: learning-phase status, LEARNING / SUCCESS / FAIL / WAIVING. Meta omits its `status` key on paused ad sets.\n- delivery settings, budgets and schedule\n- dayparting (`adset_schedule`, `pacing_type`)\n- targeting\n\n`fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change.\n",
         "security": [
           {
             "bearerAuth": []
