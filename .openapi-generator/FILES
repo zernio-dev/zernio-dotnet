@@ -690,6 +690,7 @@ docs/ChangeCommerceProductStateRequest.md
 docs/ChangeCommerceProductTags200Response.md
 docs/ChangeCommerceProductTags200ResponseFailedInner.md
 docs/ChangeCommerceProductTagsRequest.md
+docs/ChangeManagedAdsContactEmail200Response.md
 docs/ChangeManagedAdsContactEmailRequest.md
 docs/ChangelogApi.md
 docs/ChannelPicker.md
@@ -3441,7 +3442,7 @@ docs/RequestSmsSenderIdLimitIncreaseRequest.md
 docs/RequestWhatsAppVerificationCode200Response.md
 docs/RequestWhatsAppVerificationCodeRequest.md
 docs/ResendBrandedCallingAuthorizerCode200Response.md
-docs/ResendManagedAdsVerificationRequest.md
+docs/ResendManagedAdsVerification200Response.md
 docs/ResendSmsRegistrationOtp200Response.md
 docs/ReserveImessageAvailableNumber200Response.md
 docs/ReserveRfPrediction201Response.md
@@ -4300,7 +4301,7 @@ docs/Verification.md
 docs/VerifyApi.md
 docs/VerifyCredential200Response.md
 docs/VerifyGohighlevelFunnelTrackingRequest.md
-docs/VerifyManagedAdsContactEmailRequest.md
+docs/VerifyManagedAdsContactEmail200Response.md
 docs/VerifyOrgConnectionRequest.md
 docs/VerifySmsRegistrationOtp200Response.md
 docs/VerifySmsRegistrationOtpRequest.md
@@ -5463,6 +5464,7 @@ src/Zernio.Test/Model/ChangeCommerceProductStateRequestTests.cs
 src/Zernio.Test/Model/ChangeCommerceProductTags200ResponseFailedInnerTests.cs
 src/Zernio.Test/Model/ChangeCommerceProductTags200ResponseTests.cs
 src/Zernio.Test/Model/ChangeCommerceProductTagsRequestTests.cs
+src/Zernio.Test/Model/ChangeManagedAdsContactEmail200ResponseTests.cs
 src/Zernio.Test/Model/ChangeManagedAdsContactEmailRequestTests.cs
 src/Zernio.Test/Model/ChannelPickerChannelsInnerTests.cs
 src/Zernio.Test/Model/ChannelPickerTeamTests.cs
@@ -8166,7 +8168,7 @@ src/Zernio.Test/Model/RequestSmsSenderIdLimitIncreaseRequestTests.cs
 src/Zernio.Test/Model/RequestWhatsAppVerificationCode200ResponseTests.cs
 src/Zernio.Test/Model/RequestWhatsAppVerificationCodeRequestTests.cs
 src/Zernio.Test/Model/ResendBrandedCallingAuthorizerCode200ResponseTests.cs
-src/Zernio.Test/Model/ResendManagedAdsVerificationRequestTests.cs
+src/Zernio.Test/Model/ResendManagedAdsVerification200ResponseTests.cs
 src/Zernio.Test/Model/ResendSmsRegistrationOtp200ResponseTests.cs
 src/Zernio.Test/Model/ReserveImessageAvailableNumber200ResponseTests.cs
 src/Zernio.Test/Model/ReserveRfPrediction201ResponseTests.cs
@@ -9012,7 +9014,7 @@ src/Zernio.Test/Model/ValueRuleTests.cs
 src/Zernio.Test/Model/VerificationTests.cs
 src/Zernio.Test/Model/VerifyCredential200ResponseTests.cs
 src/Zernio.Test/Model/VerifyGohighlevelFunnelTrackingRequestTests.cs
-src/Zernio.Test/Model/VerifyManagedAdsContactEmailRequestTests.cs
+src/Zernio.Test/Model/VerifyManagedAdsContactEmail200ResponseTests.cs
 src/Zernio.Test/Model/VerifyOrgConnectionRequestTests.cs
 src/Zernio.Test/Model/VerifySmsRegistrationOtp200ResponseTests.cs
 src/Zernio.Test/Model/VerifySmsRegistrationOtpRequestTests.cs
@@ -10182,6 +10184,7 @@ src/Zernio/Model/ChangeCommerceProductStateRequest.cs
 src/Zernio/Model/ChangeCommerceProductTags200Response.cs
 src/Zernio/Model/ChangeCommerceProductTags200ResponseFailedInner.cs
 src/Zernio/Model/ChangeCommerceProductTagsRequest.cs
+src/Zernio/Model/ChangeManagedAdsContactEmail200Response.cs
 src/Zernio/Model/ChangeManagedAdsContactEmailRequest.cs
 src/Zernio/Model/ChannelPicker.cs
 src/Zernio/Model/ChannelPickerChannelsInner.cs
@@ -12885,7 +12888,7 @@ src/Zernio/Model/RequestSmsSenderIdLimitIncreaseRequest.cs
 src/Zernio/Model/RequestWhatsAppVerificationCode200Response.cs
 src/Zernio/Model/RequestWhatsAppVerificationCodeRequest.cs
 src/Zernio/Model/ResendBrandedCallingAuthorizerCode200Response.cs
-src/Zernio/Model/ResendManagedAdsVerificationRequest.cs
+src/Zernio/Model/ResendManagedAdsVerification200Response.cs
 src/Zernio/Model/ResendSmsRegistrationOtp200Response.cs
 src/Zernio/Model/ReserveImessageAvailableNumber200Response.cs
 src/Zernio/Model/ReserveRfPrediction201Response.cs
@@ -13731,7 +13734,7 @@ src/Zernio/Model/ValueRuleSet.cs
 src/Zernio/Model/Verification.cs
 src/Zernio/Model/VerifyCredential200Response.cs
 src/Zernio/Model/VerifyGohighlevelFunnelTrackingRequest.cs
-src/Zernio/Model/VerifyManagedAdsContactEmailRequest.cs
+src/Zernio/Model/VerifyManagedAdsContactEmail200Response.cs
 src/Zernio/Model/VerifyOrgConnectionRequest.cs
 src/Zernio/Model/VerifySmsRegistrationOtp200Response.cs
 src/Zernio/Model/VerifySmsRegistrationOtpRequest.cs

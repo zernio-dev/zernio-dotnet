@@ -6,7 +6,7 @@ One business's application for ad accounts by Zernio (Zernio-managed ad accounts
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
-**Status** | **string** | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. | 
+**Status** | **string** | &#x60;approved&#x60; when the checks passed, &#x60;pending&#x60; while Zernio reviews it, or &#x60;rejected&#x60; with &#x60;decisionReason&#x60;. &#x60;awaiting_email_verification&#x60; is a legacy status only. | 
 **Review** | **string** | While pending: &#x60;automatic&#x60; (the automatic check, usually a few minutes) or &#x60;person&#x60; (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided. | [optional] 
 **EntityType** | **string** | Who applied: a business, or a person (a sole trader, for example). | 
 **VerifiesWithGoogle** | **bool** | True when the applicant verifies their own identity at Google through a client link Zernio shares: an individual, or a sole trader who applied as a business. False otherwise: Zernio sets up the payments profile. | [optional] 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **Country** | **string** | Two-letter country code. | 
 **Currency** | **string** | Always &#x60;USD&#x60; for now. | 
 **ContactName** | **string** |  | 
-**ContactEmail** | **string** |  | 
+**ContactEmail** | **string** | Contact email for the application, defaulting to the workspace email when omitted; null when neither is available. | 
 **ContactEmailVerified** | **bool** |  | 
 **ContactEmailVerificationSentAt** | **string** | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. | 
 **ContactEmailVerificationExpiresAt** | **string** | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. | 
