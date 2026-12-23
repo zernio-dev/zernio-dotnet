@@ -601,6 +601,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/exclusions", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/exclusions", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/live-status", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/location-bid-adjustments", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/location-bid-adjustments", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/negative-keyword-lists", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/negative-keyword-lists", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/negative-keywords", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
