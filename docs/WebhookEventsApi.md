@@ -112,10 +112,15 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnFilePicked**](WebhookEventsApi.md#onfilepicked) | **POST** /file.picked | Files picked |
 | [**OnFileUpdated**](WebhookEventsApi.md#onfileupdated) | **POST** /file.updated | File updated |
 | [**OnLeadReceived**](WebhookEventsApi.md#onleadreceived) | **POST** /lead.received | Lead received event |
+| [**OnManagedAdsAccountBudgetDownsized**](WebhookEventsApi.md#onmanagedadsaccountbudgetdownsized) | **POST** /managed_ads.account.budget_downsized | Ad account Google daily budget downsized event |
+| [**OnManagedAdsAccountClosed**](WebhookEventsApi.md#onmanagedadsaccountclosed) | **POST** /managed_ads.account.closed | Ad account closed event |
+| [**OnManagedAdsAccountFailed**](WebhookEventsApi.md#onmanagedadsaccountfailed) | **POST** /managed_ads.account.failed | Ad account failed event |
 | [**OnManagedAdsAccountOpened**](WebhookEventsApi.md#onmanagedadsaccountopened) | **POST** /managed_ads.account.opened | Ad account opened event |
 | [**OnManagedAdsAccountPaused**](WebhookEventsApi.md#onmanagedadsaccountpaused) | **POST** /managed_ads.account.paused | Ad account paused event |
 | [**OnManagedAdsAccountReady**](WebhookEventsApi.md#onmanagedadsaccountready) | **POST** /managed_ads.account.ready | Ad account ready event |
 | [**OnManagedAdsAccountResumed**](WebhookEventsApi.md#onmanagedadsaccountresumed) | **POST** /managed_ads.account.resumed | Ad account resumed event |
+| [**OnManagedAdsAccountSettling**](WebhookEventsApi.md#onmanagedadsaccountsettling) | **POST** /managed_ads.account.settling | Ad account settling event |
+| [**OnManagedAdsAccountUnusedWarned**](WebhookEventsApi.md#onmanagedadsaccountunusedwarned) | **POST** /managed_ads.account.unused_warned | Ad account unused warning event |
 | [**OnManagedAdsAdReview**](WebhookEventsApi.md#onmanagedadsadreview) | **POST** /managed_ads.ad.review | Ad review event |
 | [**OnManagedAdsApplicationApproved**](WebhookEventsApi.md#onmanagedadsapplicationapproved) | **POST** /managed_ads.application.approved | Application approved event |
 | [**OnManagedAdsApplicationNeedsInfo**](WebhookEventsApi.md#onmanagedadsapplicationneedsinfo) | **POST** /managed_ads.application.needs_info | Application needs info event |
@@ -123,6 +128,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**OnManagedAdsApplicationSubmitted**](WebhookEventsApi.md#onmanagedadsapplicationsubmitted) | **POST** /managed_ads.application.submitted | Application submitted event |
 | [**OnManagedAdsBalanceLow**](WebhookEventsApi.md#onmanagedadsbalancelow) | **POST** /managed_ads.balance.low | Ads balance low event |
 | [**OnManagedAdsVerificationActionNeeded**](WebhookEventsApi.md#onmanagedadsverificationactionneeded) | **POST** /managed_ads.verification.action_needed | Verification action needed event |
+| [**OnManagedAdsVerificationFailed**](WebhookEventsApi.md#onmanagedadsverificationfailed) | **POST** /managed_ads.verification.failed | Verification failed event |
+| [**OnManagedAdsVerificationInReview**](WebhookEventsApi.md#onmanagedadsverificationinreview) | **POST** /managed_ads.verification.in_review | Verification in review event |
 | [**OnManagedAdsVerificationVerified**](WebhookEventsApi.md#onmanagedadsverificationverified) | **POST** /managed_ads.verification.verified | Verification verified event |
 | [**OnMentionReceived**](WebhookEventsApi.md#onmentionreceived) | **POST** /mention.received | Mention received event |
 | [**OnMessageDeleted**](WebhookEventsApi.md#onmessagedeleted) | **POST** /message.deleted | Message deleted event |
@@ -10343,6 +10350,288 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="onmanagedadsaccountbudgetdownsized"></a>
+# **OnManagedAdsAccountBudgetDownsized**
+> void OnManagedAdsAccountBudgetDownsized (WebhookPayloadManagedAds webhookPayloadManagedAds)
+
+Ad account Google daily budget downsized event
+
+Zernio lowered one or more live Google campaign daily budgets on the ad account so combined exposure fits the workspace ads balance. `dailyBudgetLimit.appliedCents` is the combined daily amount now active on Google against `dailyBudgetLimit.requestedCents`.  ### When it fires  When spend sync lowers a Google campaign budget on the account below its requested daily amount.  ### Deduplication  The event `id` follows the ad account and downsize episode (stable across retries within an episode; a new episode after budgets return to the requested amounts gets a fresh `id`). Deduplicate on it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnManagedAdsAccountBudgetDownsizedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+
+            try
+            {
+                // Ad account Google daily budget downsized event
+                apiInstance.OnManagedAdsAccountBudgetDownsized(webhookPayloadManagedAds);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountBudgetDownsized: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnManagedAdsAccountBudgetDownsizedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ad account Google daily budget downsized event
+    apiInstance.OnManagedAdsAccountBudgetDownsizedWithHttpInfo(webhookPayloadManagedAds);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountBudgetDownsizedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onmanagedadsaccountclosed"></a>
+# **OnManagedAdsAccountClosed**
+> void OnManagedAdsAccountClosed (WebhookPayloadManagedAds webhookPayloadManagedAds)
+
+Ad account closed event
+
+An ad account by Zernio closed (`status: closed`). For accounts that opened at the network, `settled` is `true` and `finalSpendCents` and `finalFeeCents` carry the final settled totals in US cents. For unopened requests closed directly, `settled` is `false` and totals are `0`.  ### When it fires  Once per ad account when it transitions to `closed`.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnManagedAdsAccountClosedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+
+            try
+            {
+                // Ad account closed event
+                apiInstance.OnManagedAdsAccountClosed(webhookPayloadManagedAds);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountClosed: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnManagedAdsAccountClosedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ad account closed event
+    apiInstance.OnManagedAdsAccountClosedWithHttpInfo(webhookPayloadManagedAds);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountClosedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onmanagedadsaccountfailed"></a>
+# **OnManagedAdsAccountFailed**
+> void OnManagedAdsAccountFailed (WebhookPayloadManagedAds webhookPayloadManagedAds)
+
+Ad account failed event
+
+An ad account by Zernio could not be created at the network (`status: failed`). `failureReason` carries the customer-safe reason code (`provisioning_failed`).  ### When it fires  Once per ad account, when provisioning marks the account failed.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnManagedAdsAccountFailedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+
+            try
+            {
+                // Ad account failed event
+                apiInstance.OnManagedAdsAccountFailed(webhookPayloadManagedAds);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountFailed: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnManagedAdsAccountFailedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ad account failed event
+    apiInstance.OnManagedAdsAccountFailedWithHttpInfo(webhookPayloadManagedAds);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountFailedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="onmanagedadsaccountopened"></a>
 # **OnManagedAdsAccountOpened**
 > void OnManagedAdsAccountOpened (WebhookPayloadManagedAds webhookPayloadManagedAds)
@@ -10687,6 +10976,194 @@ try
 catch (ApiException e)
 {
     Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountResumedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onmanagedadsaccountsettling"></a>
+# **OnManagedAdsAccountSettling**
+> void OnManagedAdsAccountSettling (WebhookPayloadManagedAds webhookPayloadManagedAds)
+
+Ad account settling event
+
+An ad account by Zernio began closing (`status: settling`). Running campaigns are paused while late-reported spend settles before final close.  ### When it fires  Once per ad account when it enters `settling` (customer close or unused close).  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnManagedAdsAccountSettlingExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+
+            try
+            {
+                // Ad account settling event
+                apiInstance.OnManagedAdsAccountSettling(webhookPayloadManagedAds);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountSettling: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnManagedAdsAccountSettlingWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ad account settling event
+    apiInstance.OnManagedAdsAccountSettlingWithHttpInfo(webhookPayloadManagedAds);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountSettlingWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onmanagedadsaccountunusedwarned"></a>
+# **OnManagedAdsAccountUnusedWarned**
+> void OnManagedAdsAccountUnusedWarned (WebhookPayloadManagedAds webhookPayloadManagedAds)
+
+Ad account unused warning event
+
+An ad account by Zernio has had no campaigns and no spend for 60 days and is scheduled to close on `closesUnusedAt` (7 days later) unless a campaign launches or `POST /v1/ads/accounts/{accountId}/keep` is called.  ### When it fires  Once when the 60-day idle warning is recorded on the account.  ### Deduplication  The event `id` follows the ad account and warning timestamp. Deduplicate on it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnManagedAdsAccountUnusedWarnedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+
+            try
+            {
+                // Ad account unused warning event
+                apiInstance.OnManagedAdsAccountUnusedWarned(webhookPayloadManagedAds);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountUnusedWarned: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnManagedAdsAccountUnusedWarnedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Ad account unused warning event
+    apiInstance.OnManagedAdsAccountUnusedWarnedWithHttpInfo(webhookPayloadManagedAds);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsAccountUnusedWarnedWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }
@@ -11345,6 +11822,194 @@ try
 catch (ApiException e)
 {
     Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsVerificationActionNeededWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onmanagedadsverificationfailed"></a>
+# **OnManagedAdsVerificationFailed**
+> void OnManagedAdsVerificationFailed (WebhookPayloadManagedAds webhookPayloadManagedAds)
+
+Verification failed event
+
+Google did not accept the advertiser verification submission for an ad account by Zernio (`verification.state: failed`).  ### When it fires  When Zernio observes Google's verification state move to `failed`.  ### Deduplication  The event `id` follows the ad account and the read timestamp. Deduplicate on it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnManagedAdsVerificationFailedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+
+            try
+            {
+                // Verification failed event
+                apiInstance.OnManagedAdsVerificationFailed(webhookPayloadManagedAds);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsVerificationFailed: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnManagedAdsVerificationFailedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Verification failed event
+    apiInstance.OnManagedAdsVerificationFailedWithHttpInfo(webhookPayloadManagedAds);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsVerificationFailedWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="onmanagedadsverificationinreview"></a>
+# **OnManagedAdsVerificationInReview**
+> void OnManagedAdsVerificationInReview (WebhookPayloadManagedAds webhookPayloadManagedAds)
+
+Verification in review event
+
+Google received the advertiser verification submission for an ad account by Zernio and is reviewing it.  ### When it fires  When Zernio observes Google's verification state move to `in_review`.  ### Deduplication  The event `id` follows the ad account and the read timestamp. Deduplicate on it. 
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using Zernio.Api;
+using Zernio.Client;
+using Zernio.Model;
+
+namespace Example
+{
+    public class OnManagedAdsVerificationInReviewExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://zernio.com/api";
+            // Configure Bearer token for authorization: bearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new WebhookEventsApi(httpClient, config, httpClientHandler);
+            var webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+
+            try
+            {
+                // Verification in review event
+                apiInstance.OnManagedAdsVerificationInReview(webhookPayloadManagedAds);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsVerificationInReview: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the OnManagedAdsVerificationInReviewWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Verification in review event
+    apiInstance.OnManagedAdsVerificationInReviewWithHttpInfo(webhookPayloadManagedAds);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling WebhookEventsApi.OnManagedAdsVerificationInReviewWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }

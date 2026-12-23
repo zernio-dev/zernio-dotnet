@@ -4515,6 +4515,7 @@ docs/WebhookPayloadManagedAdsAccount.md
 docs/WebhookPayloadManagedAdsAd.md
 docs/WebhookPayloadManagedAdsApplication.md
 docs/WebhookPayloadManagedAdsBalance.md
+docs/WebhookPayloadManagedAdsDailyBudgetLimit.md
 docs/WebhookPayloadManagedAdsReview.md
 docs/WebhookPayloadManagedAdsVerification.md
 docs/WebhookPayloadManagedAdsWorkspace.md
@@ -9225,6 +9226,7 @@ src/Zernio.Test/Model/WebhookPayloadManagedAdsAccountTests.cs
 src/Zernio.Test/Model/WebhookPayloadManagedAdsAdTests.cs
 src/Zernio.Test/Model/WebhookPayloadManagedAdsApplicationTests.cs
 src/Zernio.Test/Model/WebhookPayloadManagedAdsBalanceTests.cs
+src/Zernio.Test/Model/WebhookPayloadManagedAdsDailyBudgetLimitTests.cs
 src/Zernio.Test/Model/WebhookPayloadManagedAdsReviewTests.cs
 src/Zernio.Test/Model/WebhookPayloadManagedAdsTests.cs
 src/Zernio.Test/Model/WebhookPayloadManagedAdsVerificationTests.cs
@@ -13948,6 +13950,7 @@ src/Zernio/Model/WebhookPayloadManagedAdsAccount.cs
 src/Zernio/Model/WebhookPayloadManagedAdsAd.cs
 src/Zernio/Model/WebhookPayloadManagedAdsApplication.cs
 src/Zernio/Model/WebhookPayloadManagedAdsBalance.cs
+src/Zernio/Model/WebhookPayloadManagedAdsDailyBudgetLimit.cs
 src/Zernio/Model/WebhookPayloadManagedAdsReview.cs
 src/Zernio/Model/WebhookPayloadManagedAdsVerification.cs
 src/Zernio/Model/WebhookPayloadManagedAdsWorkspace.cs
