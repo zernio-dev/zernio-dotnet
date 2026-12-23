@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261223.72802",
+    "version": "1.20261223.75704",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -240103,6 +240103,7 @@
                                   "profileId",
                                   "platform",
                                   "name",
+                                  "currency",
                                   "platformAdAccountId",
                                   "status",
                                   "pause",
@@ -240148,6 +240149,10 @@
                                   "name": {
                                     "type": "string"
                                   },
+                                  "currency": {
+                                    "type": "string",
+                                    "description": "Account billing currency (`USD`, `EUR`, or `GBP`)."
+                                  },
                                   "platformAdAccountId": {
                                     "type": [
                                       "string",
@@ -240190,11 +240195,15 @@
                                       "integer",
                                       "null"
                                     ],
-                                    "description": "Your own monthly cap on the account, in cents. Null when none."
+                                    "description": "Your own monthly cap on the account, in USD cents. Null when none."
                                   },
                                   "spendMonthCents": {
                                     "type": "integer",
-                                    "description": "The account's media spend charged this calendar month (UTC), in cents."
+                                    "description": "The account's media spend charged this calendar month (UTC), in USD cents."
+                                  },
+                                  "nativeSpendMonthCents": {
+                                    "type": "integer",
+                                    "description": "Non-USD accounts only: media spend charged this calendar month in the account's native currency cents."
                                   },
                                   "resumedAt": {
                                     "type": [
@@ -240328,7 +240337,7 @@
           "google"
         ],
         "summary": "Get the ad spend statement",
-        "description": "What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.\n\nA day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.\n\nWith `currency: usd`, `owedCents` and `owedExplanation` say what the balance owes now.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 `feature_not_available` otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) of the workspace's owner, an admin or a billing admin.\n",
+        "description": "What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.\n\nNon-USD accounts (`EUR`, `GBP`) settle against your USD balance at 0% pass-through using the daily European Central Bank (ECB) reference rate locked on each day's first charge, and include `accountCurrency`, `nativeSpendCents`, `fxRate`, and `fxRateDate`.\n\nA day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.\n\nWith `currency: usd`, `owedCents` and `owedExplanation` say what the balance owes now.\n\nAnswers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 `feature_not_available` otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) of the workspace's owner, an admin or a billing admin.\n",
         "parameters": [
           {
             "name": "from",
@@ -240475,6 +240484,14 @@
                           "feeCents": {
                             "type": "integer"
                           },
+                          "accountCurrency": {
+                            "type": "string",
+                            "description": "Non-USD accounts only: ISO 4217 currency of the ad account (`EUR` or `GBP`)."
+                          },
+                          "nativeSpendCents": {
+                            "type": "integer",
+                            "description": "Non-USD accounts only: total media spend in the period in the account's native currency cents."
+                          },
                           "days": {
                             "type": "array",
                             "items": {
@@ -240504,6 +240521,23 @@
                                 "heldSpendCents": {
                                   "type": "integer",
                                   "description": "Google: spend Google served above what can be billed so far. Cost above 2x the daily budget is never charged; other excess may be charged later in the month."
+                                },
+                                "accountCurrency": {
+                                  "type": "string",
+                                  "description": "Non-USD accounts only: ISO 4217 currency of the ad account (`EUR` or `GBP`)."
+                                },
+                                "nativeSpendCents": {
+                                  "type": "integer",
+                                  "description": "Non-USD accounts only: cumulative day spend in the account's native currency cents."
+                                },
+                                "fxRate": {
+                                  "type": "number",
+                                  "description": "Non-USD accounts only: locked daily ECB reference rate (USD per 1 unit of `accountCurrency`, 0% pass-through)."
+                                },
+                                "fxRateDate": {
+                                  "type": "string",
+                                  "format": "date",
+                                  "description": "Non-USD accounts only: ECB publication date in force on the day."
                                 }
                               }
                             }

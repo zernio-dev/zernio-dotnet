@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.72802
+  version: 1.20261223.75704
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -90382,6 +90382,8 @@ paths:
     get:
       description: |
         What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.
+
+        Non-USD accounts (`EUR`, `GBP`) settle against your USD balance at 0% pass-through using the daily European Central Bank (ECB) reference rate locked on each day's first charge, and include `accountCurrency`, `nativeSpendCents`, `fxRate`, and `fxRateDate`.
 
         A day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.
 
@@ -260048,7 +260050,7 @@ components:
         \ at your amounts."
       example:
         requestedCents: 9
-        appliedCents: 5
+        appliedCents: 9
       properties:
         appliedCents:
           description: "Daily budgets running on Google now, summed."
@@ -260081,6 +260083,9 @@ components:
             type: string
           name:
             type: string
+          currency:
+            description: "Account billing currency (`USD`, `EUR`, or `GBP`)."
+            type: string
           platformAdAccountId:
             nullable: true
             type: string
@@ -260089,13 +260094,17 @@ components:
           pause:
             $ref: "#/components/schemas/getAdBudget_200_response_adBudget_accounts_inner_allOf_pause"
           monthlyCapCents:
-            description: "Your own monthly cap on the account, in cents. Null when\
-              \ none."
+            description: "Your own monthly cap on the account, in USD cents. Null\
+              \ when none."
             nullable: true
             type: integer
           spendMonthCents:
             description: "The account's media spend charged this calendar month (UTC),\
-              \ in cents."
+              \ in USD cents."
+            type: integer
+          nativeSpendMonthCents:
+            description: "Non-USD accounts only: media spend charged this calendar\
+              \ month in the account's native currency cents."
             type: integer
           resumedAt:
             description: When Zernio last switched the account's campaigns back on
@@ -260128,6 +260137,7 @@ components:
         - accountId
         - conversions
         - createdAt
+        - currency
         - id
         - monthlyCapCents
         - name
@@ -260146,12 +260156,13 @@ components:
         conversions: ""
         dailyBudgetLimit:
           requestedCents: 9
-          appliedCents: 5
+          appliedCents: 9
         spendMonthCents: 4
         platform: metaads
         monthlyCapCents: 1
         createdAt: 2000-01-23T04:56:07.000+00:00
         waitingFor: enrollment
+        currency: currency
         id: id
         state: requested
         canPause: true
@@ -260168,6 +260179,7 @@ components:
         canResume: true
         canKeep: true
         profileId: profileId
+        nativeSpendMonthCents: 5
         name: name
         resumedAt: 2000-01-23T04:56:07.000+00:00
         platformAdAccountId: platformAdAccountId
@@ -260207,12 +260219,13 @@ components:
           conversions: ""
           dailyBudgetLimit:
             requestedCents: 9
-            appliedCents: 5
+            appliedCents: 9
           spendMonthCents: 4
           platform: metaads
           monthlyCapCents: 1
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
+          currency: currency
           id: id
           state: requested
           canPause: true
@@ -260229,6 +260242,7 @@ components:
           canResume: true
           canKeep: true
           profileId: profileId
+          nativeSpendMonthCents: 5
           name: name
           resumedAt: 2000-01-23T04:56:07.000+00:00
           platformAdAccountId: platformAdAccountId
@@ -260238,12 +260252,13 @@ components:
           conversions: ""
           dailyBudgetLimit:
             requestedCents: 9
-            appliedCents: 5
+            appliedCents: 9
           spendMonthCents: 4
           platform: metaads
           monthlyCapCents: 1
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
+          currency: currency
           id: id
           state: requested
           canPause: true
@@ -260260,6 +260275,7 @@ components:
           canResume: true
           canKeep: true
           profileId: profileId
+          nativeSpendMonthCents: 5
           name: name
           resumedAt: 2000-01-23T04:56:07.000+00:00
           platformAdAccountId: platformAdAccountId
@@ -260436,12 +260452,13 @@ components:
             conversions: ""
             dailyBudgetLimit:
               requestedCents: 9
-              appliedCents: 5
+              appliedCents: 9
             spendMonthCents: 4
             platform: metaads
             monthlyCapCents: 1
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
+            currency: currency
             id: id
             state: requested
             canPause: true
@@ -260458,6 +260475,7 @@ components:
             canResume: true
             canKeep: true
             profileId: profileId
+            nativeSpendMonthCents: 5
             name: name
             resumedAt: 2000-01-23T04:56:07.000+00:00
             platformAdAccountId: platformAdAccountId
@@ -260467,12 +260485,13 @@ components:
             conversions: ""
             dailyBudgetLimit:
               requestedCents: 9
-              appliedCents: 5
+              appliedCents: 9
             spendMonthCents: 4
             platform: metaads
             monthlyCapCents: 1
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
+            currency: currency
             id: id
             state: requested
             canPause: true
@@ -260489,6 +260508,7 @@ components:
             canResume: true
             canKeep: true
             profileId: profileId
+            nativeSpendMonthCents: 5
             name: name
             resumedAt: 2000-01-23T04:56:07.000+00:00
             platformAdAccountId: platformAdAccountId
@@ -260506,10 +260526,14 @@ components:
       - adBudget
     getAdSpendStatement_200_response_accounts_inner_days_inner:
       example:
-        feeCents: 7
+        fxRate: 4.145608029883936
+        feeCents: 9
+        fxRateDate: 2000-01-23
+        nativeSpendCents: 2
         final: true
-        heldSpendCents: 9
-        spendCents: 2
+        heldSpendCents: 3
+        accountCurrency: accountCurrency
+        spendCents: 7
         day: 2000-01-23
       properties:
         day:
@@ -260529,6 +260553,23 @@ components:
             \ Cost above 2x the daily budget is never charged; other excess may be\
             \ charged later in the month."
           type: integer
+        accountCurrency:
+          description: "Non-USD accounts only: ISO 4217 currency of the ad account\
+            \ (`EUR` or `GBP`)."
+          type: string
+        nativeSpendCents:
+          description: "Non-USD accounts only: cumulative day spend in the account's\
+            \ native currency cents."
+          type: integer
+        fxRate:
+          description: "Non-USD accounts only: locked daily ECB reference rate (USD\
+            \ per 1 unit of `accountCurrency`, 0% pass-through)."
+          type: number
+        fxRateDate:
+          description: "Non-USD accounts only: ECB publication date in force on the\
+            \ day."
+          format: date
+          type: string
       required:
       - day
       - feeCents
@@ -260538,16 +260579,26 @@ components:
       example:
         enrollmentId: enrollmentId
         feeCents: 5
+        nativeSpendCents: 2
+        accountCurrency: accountCurrency
         days:
-        - feeCents: 7
+        - fxRate: 4.145608029883936
+          feeCents: 9
+          fxRateDate: 2000-01-23
+          nativeSpendCents: 2
           final: true
-          heldSpendCents: 9
-          spendCents: 2
+          heldSpendCents: 3
+          accountCurrency: accountCurrency
+          spendCents: 7
           day: 2000-01-23
-        - feeCents: 7
+        - fxRate: 4.145608029883936
+          feeCents: 9
+          fxRateDate: 2000-01-23
+          nativeSpendCents: 2
           final: true
-          heldSpendCents: 9
-          spendCents: 2
+          heldSpendCents: 3
+          accountCurrency: accountCurrency
+          spendCents: 7
           day: 2000-01-23
         spendCents: 5
         managedAdAccountId: managedAdAccountId
@@ -260561,6 +260612,14 @@ components:
         spendCents:
           type: integer
         feeCents:
+          type: integer
+        accountCurrency:
+          description: "Non-USD accounts only: ISO 4217 currency of the ad account\
+            \ (`EUR` or `GBP`)."
+          type: string
+        nativeSpendCents:
+          description: "Non-USD accounts only: total media spend in the period in\
+            \ the account's native currency cents."
           type: integer
         days:
           items:
@@ -260579,8 +260638,8 @@ components:
         managedAdAccountIds:
         - managedAdAccountIds
         - managedAdAccountIds
-        feeCents: 2
-        spendCents: 3
+        feeCents: 1
+        spendCents: 7
       properties:
         enrollmentId:
           description: Null for accounts that name no business.
@@ -260611,7 +260670,7 @@ components:
         pagination:
           nextCursor: nextCursor
           hasMore: true
-        owedCents: 4
+        owedCents: 1
         owedCurrency: usd
         currency: usd
         from: 2000-01-23T04:56:07.000+00:00
@@ -260620,31 +260679,51 @@ components:
         accounts:
         - enrollmentId: enrollmentId
           feeCents: 5
+          nativeSpendCents: 2
+          accountCurrency: accountCurrency
           days:
-          - feeCents: 7
+          - fxRate: 4.145608029883936
+            feeCents: 9
+            fxRateDate: 2000-01-23
+            nativeSpendCents: 2
             final: true
-            heldSpendCents: 9
-            spendCents: 2
+            heldSpendCents: 3
+            accountCurrency: accountCurrency
+            spendCents: 7
             day: 2000-01-23
-          - feeCents: 7
+          - fxRate: 4.145608029883936
+            feeCents: 9
+            fxRateDate: 2000-01-23
+            nativeSpendCents: 2
             final: true
-            heldSpendCents: 9
-            spendCents: 2
+            heldSpendCents: 3
+            accountCurrency: accountCurrency
+            spendCents: 7
             day: 2000-01-23
           spendCents: 5
           managedAdAccountId: managedAdAccountId
         - enrollmentId: enrollmentId
           feeCents: 5
+          nativeSpendCents: 2
+          accountCurrency: accountCurrency
           days:
-          - feeCents: 7
+          - fxRate: 4.145608029883936
+            feeCents: 9
+            fxRateDate: 2000-01-23
+            nativeSpendCents: 2
             final: true
-            heldSpendCents: 9
-            spendCents: 2
+            heldSpendCents: 3
+            accountCurrency: accountCurrency
+            spendCents: 7
             day: 2000-01-23
-          - feeCents: 7
+          - fxRate: 4.145608029883936
+            feeCents: 9
+            fxRateDate: 2000-01-23
+            nativeSpendCents: 2
             final: true
-            heldSpendCents: 9
-            spendCents: 2
+            heldSpendCents: 3
+            accountCurrency: accountCurrency
+            spendCents: 7
             day: 2000-01-23
           spendCents: 5
           managedAdAccountId: managedAdAccountId
@@ -260654,15 +260733,15 @@ components:
           managedAdAccountIds:
           - managedAdAccountIds
           - managedAdAccountIds
-          feeCents: 2
-          spendCents: 3
+          feeCents: 1
+          spendCents: 7
         - legalName: legalName
           enrollmentId: enrollmentId
           managedAdAccountIds:
           - managedAdAccountIds
           - managedAdAccountIds
-          feeCents: 2
-          spendCents: 3
+          feeCents: 1
+          spendCents: 7
       properties:
         currency:
           enum:
