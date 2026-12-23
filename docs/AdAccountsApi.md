@@ -4029,7 +4029,7 @@ catch (ApiException e)
 
 <a id="getadbudget"></a>
 # **GetAdBudget**
-> GetAdBudget200Response GetAdBudget ()
+> GetAdBudget200Response GetAdBudget (string? enrollmentId = null, string? accountId = null, string? profileId = null, ManagedAdAccountStatus? status = null, int? limit = null, string? cursor = null)
 
 Get the ad budget of ad accounts by Zernio
 
@@ -4059,11 +4059,17 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var enrollmentId = "enrollmentId_example";  // string? | Only accounts belonging to this business (enrollmentId). (optional) 
+            var accountId = "accountId_example";  // string? | Only this account (matches managedAdAccountId or the connected ads accountId). (optional) 
+            var profileId = "profileId_example";  // string? | Only accounts in this profile. (optional) 
+            var status = new ManagedAdAccountStatus?(); // ManagedAdAccountStatus? | Only accounts with this lifecycle status. (optional) 
+            var limit = 50;  // int? |  (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Opaque cursor from the previous response's pagination.nextCursor. (optional) 
 
             try
             {
                 // Get the ad budget of ad accounts by Zernio
-                GetAdBudget200Response result = apiInstance.GetAdBudget();
+                GetAdBudget200Response result = apiInstance.GetAdBudget(enrollmentId, accountId, profileId, status, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -4084,7 +4090,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get the ad budget of ad accounts by Zernio
-    ApiResponse<GetAdBudget200Response> response = apiInstance.GetAdBudgetWithHttpInfo();
+    ApiResponse<GetAdBudget200Response> response = apiInstance.GetAdBudgetWithHttpInfo(enrollmentId, accountId, profileId, status, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -4098,7 +4104,16 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **enrollmentId** | **string?** | Only accounts belonging to this business (enrollmentId). | [optional]  |
+| **accountId** | **string?** | Only this account (matches managedAdAccountId or the connected ads accountId). | [optional]  |
+| **profileId** | **string?** | Only accounts in this profile. | [optional]  |
+| **status** | [**ManagedAdAccountStatus?**](ManagedAdAccountStatus?.md) | Only accounts with this lifecycle status. | [optional]  |
+| **limit** | **int?** |  | [optional] [default to 50] |
+| **cursor** | **string?** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional]  |
+
 ### Return type
 
 [**GetAdBudget200Response**](GetAdBudget200Response.md)
@@ -4117,6 +4132,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The ad budget |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
@@ -4357,7 +4373,7 @@ catch (ApiException e)
 
 <a id="getadspendstatement"></a>
 # **GetAdSpendStatement**
-> GetAdSpendStatement200Response GetAdSpendStatement (DateTime from, DateTime to, string? currency = null)
+> GetAdSpendStatement200Response GetAdSpendStatement (DateTime from, DateTime to, string? currency = null, string? enrollmentId = null, string? accountId = null, int? limit = null, string? cursor = null)
 
 Get the ad spend statement
 
@@ -4390,11 +4406,15 @@ namespace Example
             var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime | Start, included (ISO 8601).
             var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime | End, excluded (ISO 8601). After `from`.
             var currency = "usd";  // string? |  (optional)  (default to usd)
+            var enrollmentId = "enrollmentId_example";  // string? | Only charges for accounts belonging to this business (enrollmentId). (optional) 
+            var accountId = "accountId_example";  // string? | Only charges for this account (matches managedAdAccountId or the connected ads accountId). (optional) 
+            var limit = 50;  // int? |  (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Opaque cursor from the previous response's pagination.nextCursor. (optional) 
 
             try
             {
                 // Get the ad spend statement
-                GetAdSpendStatement200Response result = apiInstance.GetAdSpendStatement(from, to, currency);
+                GetAdSpendStatement200Response result = apiInstance.GetAdSpendStatement(from, to, currency, enrollmentId, accountId, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -4415,7 +4435,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get the ad spend statement
-    ApiResponse<GetAdSpendStatement200Response> response = apiInstance.GetAdSpendStatementWithHttpInfo(from, to, currency);
+    ApiResponse<GetAdSpendStatement200Response> response = apiInstance.GetAdSpendStatementWithHttpInfo(from, to, currency, enrollmentId, accountId, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -4435,6 +4455,10 @@ catch (ApiException e)
 | **from** | **DateTime** | Start, included (ISO 8601). |  |
 | **to** | **DateTime** | End, excluded (ISO 8601). After &#x60;from&#x60;. |  |
 | **currency** | **string?** |  | [optional] [default to usd] |
+| **enrollmentId** | **string?** | Only charges for accounts belonging to this business (enrollmentId). | [optional]  |
+| **accountId** | **string?** | Only charges for this account (matches managedAdAccountId or the connected ads accountId). | [optional]  |
+| **limit** | **int?** |  | [optional] [default to 50] |
+| **cursor** | **string?** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional]  |
 
 ### Return type
 
@@ -5111,7 +5135,7 @@ This endpoint does not need any parameter.
 
 <a id="getmanagedadsenrollment"></a>
 # **GetManagedAdsEnrollment**
-> GetManagedAdsEnrollment200Response GetManagedAdsEnrollment ()
+> GetManagedAdsEnrollment200Response GetManagedAdsEnrollment (string? enrollmentId = null, string? accountId = null, string? profileId = null, string? status = null, int? limit = null, string? cursor = null)
 
 Get the application for ad accounts by Zernio
 
@@ -5141,11 +5165,17 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var enrollmentId = "enrollmentId_example";  // string? | Only this business (enrollmentId). (optional) 
+            var accountId = "accountId_example";  // string? | Only the business owning this account (matches managedAdAccountId or the connected ads accountId). (optional) 
+            var profileId = "profileId_example";  // string? | Only businesses linked to this profile. (optional) 
+            var status = "awaiting_email_verification";  // string? | Only businesses with this application status. (optional) 
+            var limit = 50;  // int? |  (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Opaque cursor from the previous response's pagination.nextCursor. (optional) 
 
             try
             {
                 // Get the application for ad accounts by Zernio
-                GetManagedAdsEnrollment200Response result = apiInstance.GetManagedAdsEnrollment();
+                GetManagedAdsEnrollment200Response result = apiInstance.GetManagedAdsEnrollment(enrollmentId, accountId, profileId, status, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -5166,7 +5196,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get the application for ad accounts by Zernio
-    ApiResponse<GetManagedAdsEnrollment200Response> response = apiInstance.GetManagedAdsEnrollmentWithHttpInfo();
+    ApiResponse<GetManagedAdsEnrollment200Response> response = apiInstance.GetManagedAdsEnrollmentWithHttpInfo(enrollmentId, accountId, profileId, status, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -5180,7 +5210,16 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **enrollmentId** | **string?** | Only this business (enrollmentId). | [optional]  |
+| **accountId** | **string?** | Only the business owning this account (matches managedAdAccountId or the connected ads accountId). | [optional]  |
+| **profileId** | **string?** | Only businesses linked to this profile. | [optional]  |
+| **status** | **string?** | Only businesses with this application status. | [optional]  |
+| **limit** | **int?** |  | [optional] [default to 50] |
+| **cursor** | **string?** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional]  |
+
 ### Return type
 
 [**GetManagedAdsEnrollment200Response**](GetManagedAdsEnrollment200Response.md)
@@ -5199,6 +5238,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The application and the verification follow-ups |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
@@ -7847,7 +7887,7 @@ catch (ApiException e)
 
 <a id="listmanagedadreviews"></a>
 # **ListManagedAdReviews**
-> ListManagedAdReviews200Response ListManagedAdReviews (int? limit = null)
+> ListManagedAdReviews200Response ListManagedAdReviews (string? accountId = null, string? enrollmentId = null, string? status = null, int? limit = null, string? cursor = null)
 
 List the Zernio check of ads
 
@@ -7877,12 +7917,16 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var accountId = "accountId_example";  // string? | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). (optional) 
+            var enrollmentId = "enrollmentId_example";  // string? | Only reviews for accounts belonging to this business (enrollmentId). (optional) 
+            var status = "pending";  // string? | Only reviews with this status. (optional) 
             var limit = 50;  // int? |  (optional)  (default to 50)
+            var cursor = "cursor_example";  // string? | Opaque cursor from the previous response's pagination.nextCursor. (optional) 
 
             try
             {
                 // List the Zernio check of ads
-                ListManagedAdReviews200Response result = apiInstance.ListManagedAdReviews(limit);
+                ListManagedAdReviews200Response result = apiInstance.ListManagedAdReviews(accountId, enrollmentId, status, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -7903,7 +7947,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List the Zernio check of ads
-    ApiResponse<ListManagedAdReviews200Response> response = apiInstance.ListManagedAdReviewsWithHttpInfo(limit);
+    ApiResponse<ListManagedAdReviews200Response> response = apiInstance.ListManagedAdReviewsWithHttpInfo(accountId, enrollmentId, status, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -7920,7 +7964,11 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
+| **accountId** | **string?** | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional]  |
+| **enrollmentId** | **string?** | Only reviews for accounts belonging to this business (enrollmentId). | [optional]  |
+| **status** | **string?** | Only reviews with this status. | [optional]  |
 | **limit** | **int?** |  | [optional] [default to 50] |
+| **cursor** | **string?** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional]  |
 
 ### Return type
 
