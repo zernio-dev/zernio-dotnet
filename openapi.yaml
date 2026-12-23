@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261223.94340",
+    "version": "1.20261223.102242",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -662,7 +662,7 @@
           "type": "boolean",
           "default": false
         },
-        "description": "Read the on/off switches live from the platform instead of returning synced values. See \"Status freshness\" in the operation description.\n\n- The fresh values are stored (later reads return them too), and the response carries `statusReadAt`, the time of the read.\n- At most 20 platform objects are read per request.\n- Where a read fails (credentials, platform error, no reader on that platform), stored values come back with `statusReadAt: null`.\n\n**On GET /v1/ads/{adId} for a TikTok ad** the creative is read live too: ad text, call to action, landing page, video, format and identity, returned over the stored creative and never stored. See \"Status freshness\" in GET /v1/ads/{adId}.\n\n**On X** the budget is read live too:\n\n- GET /v1/ads/{adId}: `budget`, `adSetBudget`, `campaignBudget` and `budgetLevel` are the line item and campaign budgets X holds now (stored like the switches).\n- Ad set and campaign listings: `budget` is what that line item or campaign holds now (returned, not stored). A row whose budget the other level holds keeps its synced `budget`.\n"
+        "description": "Read the on/off switches live from the platform instead of returning synced values. See \"Status freshness\" in the operation description.\n\n- The fresh values are stored (later reads return them too), and the response carries `statusReadAt`, the time of the read.\n- `GET /v1/ads/campaigns` needs `limit` of 20 or less, or it answers 400.\n- `GET /v1/ads/ad-sets` needs `campaignId`, or up to 20 ids in `adSetId`, or it answers 400. Its first 20 ad sets are read live.\n- For a whole Meta, Pinterest or TikTok ad account, use GET /v1/ads/accounts/live.\n- Where a read fails (credentials, platform error, no reader on that platform), stored values come back with `statusReadAt: null`.\n\n**On GET /v1/ads/{adId} for a TikTok ad** the creative is read live too: ad text, call to action, landing page, video, format and identity, returned over the stored creative and never stored. See \"Status freshness\" in GET /v1/ads/{adId}.\n\n**On X** the budget is read live too:\n\n- GET /v1/ads/{adId}: `budget`, `adSetBudget`, `campaignBudget` and `budgetLevel` are the line item and campaign budgets X holds now (stored like the switches).\n- Ad set and campaign listings: `budget` is what that line item or campaign holds now (returned, not stored). A row whose budget the other level holds keeps its synced `budget`.\n"
       },
       "UnsyncedMetaAdAccountId": {
         "name": "accountId",
@@ -18573,6 +18573,14 @@
           },
           "phoneNumber": {
             "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64,
+            "description": "Optional label set by the user to organize numbers (up to 64 characters). Absent when unset."
           },
           "requestedPhoneNumber": {
             "type": "string",
@@ -178634,6 +178642,14 @@
                         "phoneNumber": {
                           "type": "string"
                         },
+                        "label": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 64,
+                          "description": "Optional label set by the user to organize numbers (up to 64 characters). Absent when unset."
+                        },
                         "status": {
                           "type": "string",
                           "enum": [
@@ -186844,6 +186860,14 @@
                         },
                         "phoneNumber": {
                           "type": "string"
+                        },
+                        "label": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 64,
+                          "description": "Optional label set by the user to organize numbers (up to 64 characters). Absent when unset."
                         },
                         "status": {
                           "type": "string",
@@ -214669,7 +214693,7 @@
                             "PLACEMENT_GLOBAL_APP_BUNDLE"
                           ]
                         },
-                        "description": "TikTok only. Changes the ad group's placements with TikTok's `/adgroup/update/`.\n\n- **A list:** the ad group delivers only on those apps (`placement_type: PLACEMENT_TYPE_NORMAL`). Send `[\"PLACEMENT_TIKTOK\", \"PLACEMENT_GLOBAL_APP_BUNDLE\"]` to drop TikTok Ad Network (Pangle).\n- **`null`:** returns the ad group to automatic placements.\n- **Omitted:** placements are left as they are.\n\nA 400 on a Smart+ ad group, which picks its own placements. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?live=true`.\n"
+                        "description": "TikTok only. Changes the ad group's placements with TikTok's `/adgroup/update/`.\n\n- **A list:** the ad group delivers only on those apps (`placement_type: PLACEMENT_TYPE_NORMAL`). Send `[\"PLACEMENT_TIKTOK\", \"PLACEMENT_GLOBAL_APP_BUNDLE\"]` to drop TikTok Ad Network (Pangle).\n- **`null`:** returns the ad group to automatic placements.\n- **Omitted:** placements are left as they are.\n\nA 400 on a Smart+ ad group, which picks its own placements. The response echoes it as `placements`. TikTok refuses placements other than TikTok alone on an ad group with behavior targeting; its error is returned as is. Read the current value from `nativeSettings` on `GET /v1/ads/ad-sets?adSetId=...&live=true`.\n"
                       },
                       "optimizationGoal": {
                         "type": "string",
