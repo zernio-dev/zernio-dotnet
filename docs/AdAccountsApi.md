@@ -7887,7 +7887,7 @@ catch (ApiException e)
 
 <a id="listmanagedadreviews"></a>
 # **ListManagedAdReviews**
-> ListManagedAdReviews200Response ListManagedAdReviews (string? accountId = null, string? enrollmentId = null, string? status = null, int? limit = null, string? cursor = null)
+> ListManagedAdReviews200Response ListManagedAdReviews (string? adId = null, string? accountId = null, string? enrollmentId = null, string? status = null, int? limit = null, string? cursor = null)
 
 List the Zernio check of ads
 
@@ -7917,6 +7917,7 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdAccountsApi(httpClient, config, httpClientHandler);
+            var adId = "adId_example";  // string? | Only the review for this ad (adId). (optional) 
             var accountId = "accountId_example";  // string? | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). (optional) 
             var enrollmentId = "enrollmentId_example";  // string? | Only reviews for accounts belonging to this business (enrollmentId). (optional) 
             var status = "pending";  // string? | Only reviews with this status. (optional) 
@@ -7926,7 +7927,7 @@ namespace Example
             try
             {
                 // List the Zernio check of ads
-                ListManagedAdReviews200Response result = apiInstance.ListManagedAdReviews(accountId, enrollmentId, status, limit, cursor);
+                ListManagedAdReviews200Response result = apiInstance.ListManagedAdReviews(adId, accountId, enrollmentId, status, limit, cursor);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -7947,7 +7948,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List the Zernio check of ads
-    ApiResponse<ListManagedAdReviews200Response> response = apiInstance.ListManagedAdReviewsWithHttpInfo(accountId, enrollmentId, status, limit, cursor);
+    ApiResponse<ListManagedAdReviews200Response> response = apiInstance.ListManagedAdReviewsWithHttpInfo(adId, accountId, enrollmentId, status, limit, cursor);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -7964,6 +7965,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
+| **adId** | **string?** | Only the review for this ad (adId). | [optional]  |
 | **accountId** | **string?** | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional]  |
 | **enrollmentId** | **string?** | Only reviews for accounts belonging to this business (enrollmentId). | [optional]  |
 | **status** | **string?** | Only reviews with this status. | [optional]  |
