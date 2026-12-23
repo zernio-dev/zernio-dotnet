@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.111027
+  version: 1.20261223.113827
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -44532,6 +44532,7 @@ paths:
           - sms
           - line
           - wechat
+          - googlechat
           type: string
         style: form
       - description: "ISO 8601 date-time with a timezone (e.g. `2026-11-19T10:00:00Z`).\
@@ -44976,6 +44977,7 @@ paths:
           - imessage
           - line
           - wechat
+          - googlechat
           - google
           - microsoft
           - imap
@@ -45111,6 +45113,7 @@ paths:
           - imessage
           - line
           - wechat
+          - googlechat
           type: string
         style: form
       - description: Filter by specific account ID
@@ -142372,6 +142375,7 @@ components:
           - imessage
           - line
           - wechat
+          - googlechat
           type: string
         platformConversationId:
           description: Same value as `id`.
@@ -294620,6 +294624,7 @@ components:
           - imessage
           - line
           - wechat
+          - googlechat
           type: string
         platformMessageId:
           description: Platform's message ID
@@ -295366,6 +295371,7 @@ components:
           - imessage
           - line
           - wechat
+          - googlechat
           type: string
         platformMessageId:
           description: Platform's message ID
