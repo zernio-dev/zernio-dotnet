@@ -380,6 +380,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-budget", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-businesses", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-businesses", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "DELETE", PathTemplate = "/ads/managed-businesses/{enrollmentId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-businesses/{enrollmentId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/ads/managed-businesses/{enrollmentId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-businesses/{enrollmentId}/contact-email", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
