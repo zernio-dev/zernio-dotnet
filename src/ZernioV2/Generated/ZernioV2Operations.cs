@@ -1324,6 +1324,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/workspaces/{workspaceId}/ad-change-approval", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/workspaces/{workspaceId}/inbox-sync", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/workspaces/{workspaceId}/inbox-sync", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/workspaces/{workspaceId}/managed-ads-white-label", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/workspaces/{workspaceId}/managed-ads-white-label", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/workspaces/{workspaceId}/notification-settings", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/workspaces/{workspaceId}/notification-settings", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
         };
