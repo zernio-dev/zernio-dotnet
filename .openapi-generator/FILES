@@ -1176,6 +1176,7 @@ docs/CreateManagedAdsDocumentUpload201Response.md
 docs/CreateManagedAdsDocumentUploadRequest.md
 docs/CreateManagedAdsEnrollment201Response.md
 docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
 docs/CreateManagedAdsEnrollmentRequest.md
@@ -5942,6 +5943,7 @@ src/Zernio.Test/Model/CreateManagedAdsDocumentUpload201ResponseTests.cs
 src/Zernio.Test/Model/CreateManagedAdsDocumentUploadRequestTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseBillingSwitchTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseTests.cs
+src/Zernio.Test/Model/CreateManagedAdsEnrollment201ResponseWarningsInnerTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment202ResponseBillingSwitchTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollment202ResponseTests.cs
 src/Zernio.Test/Model/CreateManagedAdsEnrollmentRequestTests.cs
@@ -10664,6 +10666,7 @@ src/Zernio/Model/CreateManagedAdsDocumentUpload201Response.cs
 src/Zernio/Model/CreateManagedAdsDocumentUploadRequest.cs
 src/Zernio/Model/CreateManagedAdsEnrollment201Response.cs
 src/Zernio/Model/CreateManagedAdsEnrollment201ResponseBillingSwitch.cs
+src/Zernio/Model/CreateManagedAdsEnrollment201ResponseWarningsInner.cs
 src/Zernio/Model/CreateManagedAdsEnrollment202Response.cs
 src/Zernio/Model/CreateManagedAdsEnrollment202ResponseBillingSwitch.cs
 src/Zernio/Model/CreateManagedAdsEnrollmentRequest.cs
