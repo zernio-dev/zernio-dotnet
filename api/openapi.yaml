@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.180647
+  version: 1.20261223.181018
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -260156,10 +260156,20 @@ components:
             type: string
           managedAdAccountId:
             type: string
+          canEdit:
+            description: Whether customer edits to reviewed fields are allowed on
+              this ad.
+            type: boolean
           createdAt:
             format: date-time
             type: string
           decidedAt:
+            format: date-time
+            nullable: true
+            type: string
+          disputedAt:
+            description: When the customer asked a person to review a rejection. Null
+              otherwise.
             format: date-time
             nullable: true
             type: string
@@ -260185,6 +260195,8 @@ components:
       example:
         reason: reason
         expectedBy: 2000-01-23T04:56:07.000+00:00
+        canEdit: true
+        disputedAt: 2000-01-23T04:56:07.000+00:00
         pendingChange:
           reason: reason
           submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -260207,6 +260219,8 @@ components:
         reviews:
         - reason: reason
           expectedBy: 2000-01-23T04:56:07.000+00:00
+          canEdit: true
+          disputedAt: 2000-01-23T04:56:07.000+00:00
           pendingChange:
             reason: reason
             submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -260223,6 +260237,8 @@ components:
           status: pending
         - reason: reason
           expectedBy: 2000-01-23T04:56:07.000+00:00
+          canEdit: true
+          disputedAt: 2000-01-23T04:56:07.000+00:00
           pendingChange:
             reason: reason
             submittedAt: 2000-01-23T04:56:07.000+00:00
