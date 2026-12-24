@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OpenDay** | **string** |  | [optional] 
-**OpenTime** | **string** | Opening time in HH:MM format | [optional] 
+**OpenTime** | **string** | Sent as an object, see &#x60;regularHours&#x60; | [optional] 
 **CloseDay** | **string** |  | [optional] 
 **CloseTime** | **string** |  | [optional] 
 
