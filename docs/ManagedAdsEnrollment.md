@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **ReplaceOnSuspension** | **bool** | Whether a Meta or Google account closed for inactivity should be replaced automatically. | 
 **ClientNote** | **string** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. | [optional] 
 **InfoRequest** | [**ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  | [optional] 
+**DnsProof** | [**ManagedAdsEnrollmentDnsProof**](ManagedAdsEnrollmentDnsProof.md) |  | [optional] 
 **FeeBps** | **int** | The Zernio fee on media spend the applicant accepted, in basis points. Current managed ad spend has no platform fee. | 
 **FeeAcceptedAt** | **DateTime** |  | 
 **DecisionReason** | **string** | Why the application was rejected. Null otherwise. | 

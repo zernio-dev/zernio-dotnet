@@ -3056,6 +3056,7 @@ docs/ManagedAdAccountStatus.md
 docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
+docs/ManagedAdsEnrollmentDnsProof.md
 docs/ManagedAdsEnrollmentInfoRequest.md
 docs/ManagedConversions.md
 docs/ManagedConversionsDestinationsInner.md
@@ -7822,6 +7823,7 @@ src/Zernio.Test/Model/ManagedAdAccountStatusTests.cs
 src/Zernio.Test/Model/ManagedAdAccountTests.cs
 src/Zernio.Test/Model/ManagedAdReviewStateTests.cs
 src/Zernio.Test/Model/ManagedAdReviewTests.cs
+src/Zernio.Test/Model/ManagedAdsEnrollmentDnsProofTests.cs
 src/Zernio.Test/Model/ManagedAdsEnrollmentInfoRequestTests.cs
 src/Zernio.Test/Model/ManagedAdsEnrollmentTests.cs
 src/Zernio.Test/Model/ManagedConversionsDestinationsInnerTests.cs
@@ -12569,6 +12571,7 @@ src/Zernio/Model/ManagedAdAccountStatus.cs
 src/Zernio/Model/ManagedAdReview.cs
 src/Zernio/Model/ManagedAdReviewState.cs
 src/Zernio/Model/ManagedAdsEnrollment.cs
+src/Zernio/Model/ManagedAdsEnrollmentDnsProof.cs
 src/Zernio/Model/ManagedAdsEnrollmentInfoRequest.cs
 src/Zernio/Model/ManagedConversions.cs
 src/Zernio/Model/ManagedConversionsDestinationsInner.cs
