@@ -616,6 +616,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/assets", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/campaigns/{campaignId}/assets", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/bidding", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/brand-lists", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/brand-lists", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/conversion-goals", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/conversion-goals", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/campaigns/{campaignId}/copies", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
