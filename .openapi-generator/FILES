@@ -2467,6 +2467,7 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject10.md
+docs/InlineObject11.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -7237,6 +7238,7 @@ src/Zernio.Test/Model/InitiateTelegramConnectRequestTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCall200ResponseTests.cs
 src/Zernio.Test/Model/InitiateWhatsAppCallRequestTests.cs
 src/Zernio.Test/Model/InlineObject10Tests.cs
+src/Zernio.Test/Model/InlineObject11Tests.cs
 src/Zernio.Test/Model/InlineObject1Tests.cs
 src/Zernio.Test/Model/InlineObject2Tests.cs
 src/Zernio.Test/Model/InlineObject3DataTests.cs
@@ -11984,6 +11986,7 @@ src/Zernio/Model/InitiateWhatsAppCallRequest.cs
 src/Zernio/Model/InlineObject.cs
 src/Zernio/Model/InlineObject1.cs
 src/Zernio/Model/InlineObject10.cs
+src/Zernio/Model/InlineObject11.cs
 src/Zernio/Model/InlineObject2.cs
 src/Zernio/Model/InlineObject3.cs
 src/Zernio/Model/InlineObject3Data.cs
