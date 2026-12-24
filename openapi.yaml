@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261224.145810",
+    "version": "1.20261224.205329",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -199218,7 +199218,7 @@
           "Comment Automations"
         ],
         "summary": "Update automation settings",
-        "description": "Update an automation's keywords, DM message, inline buttons, comment reply, post binding, or active status.\n\n### Buttons\n\n- Pass `buttons: []` to clear all buttons.\n- When `buttons` is non-empty, `dmMessage` (the new one if you're changing it, otherwise the stored one) must be 640 characters or less.\n\n### Public-reply-only platforms\n\nOn a TikTok, Threads, LinkedIn or YouTube automation (public reply only):\n\n- The DM fields are rejected with a 400 naming the field (`code` invalid_field_value, `param` the field).\n- `commentReply` cannot be cleared.\n",
+        "description": "Update an automation's keywords, DM message, inline buttons, comment reply, post binding, or active status.\n\nAn edit also applies to people already waiting for their DM: their next step uses the new settings. A DM delay already started keeps its length, and an added `audience` may not be checked.\n\n### Buttons\n\n- Pass `buttons: []` to clear all buttons.\n- When `buttons` is non-empty, `dmMessage` (the new one if you're changing it, otherwise the stored one) must be 640 characters or less.\n\n### Public-reply-only platforms\n\nOn a TikTok, Threads, LinkedIn or YouTube automation (public reply only):\n\n- The DM fields are rejected with a 400 naming the field (`code` invalid_field_value, `param` the field).\n- `commentReply` cannot be cleared.\n",
         "security": [
           {
             "bearerAuth": []
@@ -204144,7 +204144,7 @@
           "Automations"
         ],
         "summary": "Edit an automation",
-        "description": "Replaces the top-level fields you send and keeps the rest: to change one step, send all of `steps`. The result is checked as a whole automation, so problems carry the same paths as on create.\n\nAn automation keeps its kind, and an ad rule stays on its ad account. Send `alert: null` to remove an ad rule's alert.\n\nSend the `version` you read as `If-Match`: if the automation was saved since, the edit is refused with a 409 (`automation_stale`). An edit is also refused with a 409 when another save lands while it is being applied.\n",
+        "description": "Replaces the top-level fields you send and keeps the rest: to change one step, send all of `steps`. The result is checked as a whole automation, so problems carry the same paths as on create.\n\nAn automation keeps its kind, and an ad rule stays on its ad account. Send `alert: null` to remove an ad rule's alert.\n\nSend the `version` you read as `If-Match`: if the automation was saved since, the edit is refused with a 409 (`automation_stale`). An edit is also refused with a 409 when another save lands while it is being applied.\n\nAn edit to a flow or a comment to DM automation also applies to runs already in progress: their next step uses the saved version.\n",
         "security": [
           {
             "bearerAuth": []
