@@ -632,6 +632,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/negative-keywords", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/targeting", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/targeting", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/campaigns/{campaignId}/text-guidelines", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/campaigns/{campaignId}/text-guidelines", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "DELETE", PathTemplate = "/catalogs/{catalogId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/catalogs/{catalogId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/catalogs/{catalogId}/batches/{handle}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
