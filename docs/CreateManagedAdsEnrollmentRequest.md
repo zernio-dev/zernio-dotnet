@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **LegalName** | **string** | The business&#39;s registered name, or the person&#39;s full legal name with &#x60;entityType: individual&#x60;. | 
 **Website** | **string** | The business&#39;s website (http or https). | 
 **Industry** | **string** | Optional: inferred from the website when omitted. Network-certified verticals (&#x60;crypto&#x60;, &#x60;gambling&#x60;, &#x60;finance&#x60;, &#x60;health&#x60;) require Meta or Google advertiser certification before ad launch. | [optional] 
-**VatId** | **string** | Required: the business&#39;s VAT ID, EIN, or national tax ID. | 
+**VatId** | **string** | Optional VAT ID, EIN or national tax ID. Add it later with &#x60;PATCH /v2/ads/managed-businesses/{enrollmentId}&#x60;, even after approval. If Google asks and we cannot retrieve the document without it, send the number or a registration document by the deadline when Google provides one (usually about 30 days). | [optional] 
 **Country** | **string** | Optional: two-letter country code of the business. Derived from &#x60;vatId&#x60; prefix, address, website ccTLD or workspace billing when omitted. | [optional] 
 **Currency** | **string** | Only USD for now (the default). | [optional] 
 **ContactName** | **string** | Optional: defaults to the workspace owner&#39;s name when omitted. | [optional] 
