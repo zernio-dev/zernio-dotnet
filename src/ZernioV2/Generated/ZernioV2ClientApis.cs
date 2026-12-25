@@ -22,6 +22,10 @@ namespace Zernio.V2
 
         public Zernio.V2.Api.AdsApi Ads => _AdsApi ??= new Zernio.V2.Api.AdsApi(HttpClient, Configuration);
 
+        private Zernio.V2.Api.AppStoreApi _AppStoreApi;
+
+        public Zernio.V2.Api.AppStoreApi AppStore => _AppStoreApi ??= new Zernio.V2.Api.AppStoreApi(HttpClient, Configuration);
+
         private Zernio.V2.Api.AuthApi _AuthApi;
 
         public Zernio.V2.Api.AuthApi Auth => _AuthApi ??= new Zernio.V2.Api.AuthApi(HttpClient, Configuration);

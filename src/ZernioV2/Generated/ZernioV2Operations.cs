@@ -24,6 +24,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/approved-creators", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "DELETE", PathTemplate = "/accounts/{accountId}/approved-creators/{username}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/accounts/{accountId}/approved-creators/{username}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/apps/{appId}/listing", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/accounts/{accountId}/apps/{appId}/listing", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/audience-syncs", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/audience-syncs", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "DELETE", PathTemplate = "/accounts/{accountId}/audience-syncs/{syncId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
