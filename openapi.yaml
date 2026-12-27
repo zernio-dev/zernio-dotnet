@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261227.10344",
+    "version": "1.20261227.15540",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -30008,21 +30008,24 @@
                 "type": "number"
               },
               "transcriptionCostUSD": {
-                "type": "number"
+                "type": "number",
+                "description": "Component amount. Read billableCostUSD for the Zernio charge."
               },
               "metaCostUSD": {
                 "type": "number",
                 "description": "WhatsApp channel only. Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio."
               },
               "telnyxCostUSD": {
-                "type": "number"
+                "type": "number",
+                "description": "Component amount. Read billableCostUSD for the Zernio charge."
               },
               "recordingCostUSD": {
-                "type": "number"
+                "type": "number",
+                "description": "Component amount. Read billableCostUSD for the Zernio charge."
               },
               "billableCostUSD": {
                 "type": "number",
-                "description": "Amount Zernio bills you = telephony leg + recording + transcription (excludes any Meta portion)."
+                "description": "The amount Zernio charges you. Meta bills its fees separately."
               },
               "totalCostUSD": {
                 "type": "number",
@@ -30278,18 +30281,20 @@
                     "description": "Meta per-minute charge. Billed by Meta DIRECTLY to your WhatsApp Business Account payment method (your separate Meta invoice). Zernio does NOT charge this. Display only."
                   },
                   "telnyxCostUSD": {
-                    "type": "number"
+                    "type": "number",
+                    "description": "Component amount. Read billableCostUSD for the Zernio charge."
                   },
                   "recordingCostUSD": {
-                    "type": "number"
+                    "type": "number",
+                    "description": "Component amount. Read billableCostUSD for the Zernio charge."
                   },
                   "billableCostUSD": {
                     "type": "number",
-                    "description": "The amount Zernio bills you = Telnyx leg + recording. Excludes Meta (billed by Meta directly)."
+                    "description": "The amount Zernio charges you. Meta bills its fees separately."
                   },
                   "totalCostUSD": {
                     "type": "number",
-                    "description": "Full economic cost incl. the Meta portion you pay directly (Meta + Telnyx + recording). Display only, not the Zernio-billed amount."
+                    "description": "Combined total of the Zernio charge and any fees billed directly by Meta."
                   }
                 }
               }
@@ -101623,7 +101628,7 @@
           "Usage"
         ],
         "summary": "SMS usage (volumes)",
-        "description": "Aggregated SMS/MMS volumes across your numbers: sent, received, and\ntotal message counts, with an optional breakdown by UTC day or by\nnumber. Defaults to the last 30 days.\n\nVolumes only, deliberately: SMS cost is carrier-rated asynchronously\nand billed to your invoice, so per-message cost is not available here.\nCalling usage (GET /v1/usage/calls) does include billable cost.\n\n### Per profile\n\nA message belongs to the profile of the SMS number it went through.\n\n- `profileId` or `externalId` scopes the counts to one profile. Combined with `number`, only that number's messages on that profile count.\n- `groupBy=profile` returns one group per profile carrying its `profileId` and `externalId`.\n- Alphanumeric sender IDs sit on no profile, so their messages count in `totals` but in no group.\n- A profile-scoped API key or member only ever sees its own profiles' messages, with or without a filter (since 1.630.0). Full-access keys and sessions see every number.\n",
+        "description": "Aggregated SMS/MMS volumes across your numbers: sent, received, and\ntotal message counts, with an optional breakdown by UTC day or by\nnumber. Defaults to the last 30 days.\n\nThis endpoint returns message counts only.\nCalling usage (GET /v1/usage/calls) does include billable cost.\n\n### Per profile\n\nA message belongs to the profile of the SMS number it went through.\n\n- `profileId` or `externalId` scopes the counts to one profile. Combined with `number`, only that number's messages on that profile count.\n- `groupBy=profile` returns one group per profile carrying its `profileId` and `externalId`.\n- Alphanumeric sender IDs sit on no profile, so their messages count in `totals` but in no group.\n- A profile-scoped API key or member only ever sees its own profiles' messages, with or without a filter (since 1.630.0). Full-access keys and sessions see every number.\n",
         "security": [
           {
             "bearerAuth": []
@@ -168164,14 +168169,16 @@
                                 "description": "Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio."
                               },
                               "telnyxCostUSD": {
-                                "type": "number"
+                                "type": "number",
+                                "description": "Component amount. Read billableCostUSD for the Zernio charge."
                               },
                               "recordingCostUSD": {
-                                "type": "number"
+                                "type": "number",
+                                "description": "Component amount. Read billableCostUSD for the Zernio charge."
                               },
                               "billableCostUSD": {
                                 "type": "number",
-                                "description": "Amount Zernio bills you = Telnyx leg + recording (excludes Meta)."
+                                "description": "The amount Zernio charges you. Meta bills its fees separately."
                               },
                               "totalCostUSD": {
                                 "type": "number",
@@ -168475,14 +168482,16 @@
                           "description": "Estimated Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio."
                         },
                         "telnyxCostUSD": {
-                          "type": "number"
+                          "type": "number",
+                          "description": "Component amount. Read billableCostUSD for the Zernio charge."
                         },
                         "recordingCostUSD": {
-                          "type": "number"
+                          "type": "number",
+                          "description": "Component amount. Read billableCostUSD for the Zernio charge."
                         },
                         "billableCostUSD": {
                           "type": "number",
-                          "description": "Estimated amount Zernio bills you = Telnyx leg + recording (excludes Meta)."
+                          "description": "Estimated Zernio charge for the requested minutes. Meta bills its fees separately."
                         },
                         "totalCostUSD": {
                           "type": "number",
@@ -169732,10 +169741,12 @@
                           "description": "Call control component of the connection subtotal. Zero on SIP trunks."
                         },
                         "recordingCostUSD": {
-                          "type": "number"
+                          "type": "number",
+                          "description": "Component amount. Read billableCostUSD for the Zernio charge."
                         },
                         "transcriptionCostUSD": {
-                          "type": "number"
+                          "type": "number",
+                          "description": "Component amount. Read billableCostUSD for the Zernio charge."
                         },
                         "brandedCallUSD": {
                           "type": "number",
@@ -173064,7 +173075,7 @@
           "SMS"
         ],
         "summary": "Look up carrier + line type",
-        "description": "Carrier name and line type (mobile / landline / voip / toll-free) for a\nnumber, plus `smsReachable`. Use it to\nvalidate recipients before sending. Each lookup is billed by the\ncarrier-data provider, so call it explicitly (e.g. pre-validating an\nopt-in list), not on every send.\n",
+        "description": "Carrier name and line type (mobile / landline / voip / toll-free) for a\nnumber, plus `smsReachable`. Zernio does not charge for lookups.\nUse this endpoint to validate an opt-in list before sending.\n",
         "security": [
           {
             "bearerAuth": []
