@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261226.183125",
+    "version": "1.20261227.10344",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -449,7 +449,7 @@
     },
     {
       "name": "RCS",
-      "description": "Branded, verified RCS messaging. Each agent is a sender with your name, logo, banner and verified tick, owned by a vetted company (brand). The US is self-serve end to end; in other markets our team files with the carriers after review.\n\n**Lifecycle:** `requested` (our review, nothing filed or billed) -> `brand_vetting` -> `agent_review` -> `testing` (invite test phones, then send the launch filing) -> `launch_review` (our review) -> `launching` (carrier review) -> `live`.\n\nSide exits: `changes_requested`, `rejected`, `deactivated`. Status changes fire `rcs.agent.status_updated`.\n\n**Pricing per agent:**\n\n- US: $150 when we submit it to the carriers, $750 when it goes live, then $160/mo month to month from go-live (nothing monthly during carrier review).\n- Other markets: $150 when filed, then $75/mo from go-live.\n- Messages (sent and received): 1.5x carrier cost.\n\nSet `smsFallbackFrom` to one of your SMS-enabled numbers and phones without RCS get the message as SMS.\n"
+      "description": "Branded, verified RCS messaging. Each agent is a sender with your name, logo, banner and verified tick, owned by a vetted company (brand). The US is self-serve end to end; in other markets our team files with the carriers after review.\n\n**Lifecycle:** `requested` (our review, nothing filed or billed) -> `brand_vetting` -> `agent_review` -> `testing` (invite test phones, then send the launch filing) -> `launch_review` (our review) -> `launching` (carrier review) -> `live`.\n\nSide exits: `changes_requested`, `rejected`, `deactivated`. Status changes fire `rcs.agent.status_updated`.\n\n**Pricing per agent:**\n\n- US: $150 when we submit it to the carriers, $750 when it goes live, then $160/mo month to month from go-live (nothing monthly during carrier review).\n- Other markets: $150 when filed, then $75/mo from go-live.\n- Messages cost the same to send and receive. US prices start at $0.0098 per rich text and $0.024 per rich media message. Other markets vary by destination.\n\nSet `smsFallbackFrom` to one of your SMS-enabled numbers and phones without RCS get the message as SMS.\n"
     },
     {
       "name": "iMessage",
@@ -29922,7 +29922,7 @@
               "string",
               "null"
             ],
-            "description": "Raw carrier hangup cause behind endReason (e.g. normal_clearing, not_found, time_limit). The actual motive when endReason is a coarse bucket."
+            "description": "The specific reason the call ended, such as normal_clearing, not_found or time_limit. Use it when endReason is too general."
           },
           "sipHangupCause": {
             "type": [
@@ -29985,6 +29985,18 @@
           },
           "billing": {
             "type": "object",
+            "example": {
+              "billableCostUSD": 0,
+              "totalCostUSD": 0,
+              "currency": "USD"
+            },
+            "examples": [
+              {
+                "billableCostUSD": 0,
+                "totalCostUSD": 0,
+                "currency": "USD"
+              }
+            ],
             "properties": {
               "metaMinutes": {
                 "type": "number"
@@ -30135,7 +30147,7 @@
       },
       "WebhookPayloadCallEnded": {
         "type": "object",
-        "description": "Webhook payload for the `call.ended` event. Fires on call hangup\nwith the duration and a zero-markup billing breakdown.\n",
+        "description": "Webhook payload for the `call.ended` event. Fires on call hangup\nwith the duration and a breakdown of call charges.\n",
         "required": [
           "id",
           "event",
@@ -30223,7 +30235,7 @@
                   "string",
                   "null"
                 ],
-                "description": "Raw carrier hangup cause behind endReason (e.g. normal_clearing, call_rejected, not_found). Null when the carrier reported none."
+                "description": "The specific reason the call ended, such as normal_clearing, call_rejected or not_found. Null when no reason was reported."
               },
               "sipHangupCause": {
                 "type": [
@@ -73791,7 +73803,7 @@
       "post": {
         "operationId": "onCallEnded",
         "summary": "Call ended event",
-        "description": "A phone or WhatsApp call ended; carries duration, end reason and a zero-markup cost breakdown.\n\n### Payload notes\n\n`durationSeconds`; `endReason` is `hangup`, `no_answer`, `rejected` or `error`; `call.billing` holds Meta cost, Telnyx cost, recording surcharge and total. Costs are pass-through, with no margin.\n\n### When it fires\n\nUnanswered, busy and rejected calls end here too. Branch on `endReason`; `call.failed` is for hard errors.\n\n### Recordings\n\nWith recording enabled, the payload carries `recordingUrl`, a signed URL expiring at `recordingExpiresAt`. Fetch a fresh one with `GET /v1/calls/{id}/recording` and `call.id`.\n\n### Missed-call follow-up\n\nCheck for `endReason: \"no_answer\"`, then text the caller over the linked `conversationId`.\n",
+        "description": "A phone or WhatsApp call ended. Includes duration, end reason and call charges.\n\n### Payload notes\n\nRead `durationSeconds` and `endReason` (`hangup`, `no_answer`, `rejected` or `error`). `call.billing.billableCostUSD` is the Zernio charge. Meta bills its WhatsApp fees separately.\n\n### When it fires\n\nUnanswered, busy and rejected calls end here too. Branch on `endReason`; `call.failed` is for hard errors.\n\n### Recordings\n\nWith recording enabled, the payload carries `recordingUrl`, a signed URL expiring at `recordingExpiresAt`. Fetch a fresh one with `GET /v1/calls/{id}/recording` and `call.id`.\n\n### Missed-call follow-up\n\nCheck for `endReason: \"no_answer\"`, then text the caller over the linked `conversationId`.\n",
         "tags": [
           "Webhook Events"
         ],
@@ -73813,7 +73825,7 @@
                   "to": "+15555550100",
                   "contactId": "507f1f77bcf86cd799439016",
                   "conversationId": "507f1f77bcf86cd799439014",
-                  "startedAt": "2026-01-14T10:00:00.000Z",
+                  "startedAt": "2026-01-15T09:57:55.000Z",
                   "endedAt": "2026-01-15T10:00:00.000Z",
                   "durationSeconds": 125,
                   "endReason": "hangup",
@@ -73822,11 +73834,9 @@
                   "isVoicemail": false,
                   "callErrors": [],
                   "billing": {
-                    "metaCostUSD": 0.01,
-                    "telnyxCostUSD": 0.02,
-                    "recordingCostUSD": 0,
-                    "billableCostUSD": 0.02,
-                    "totalCostUSD": 0.03
+                    "metaCostUSD": 0,
+                    "billableCostUSD": 0.0252,
+                    "totalCostUSD": 0.0252
                   }
                 },
                 "account": {
@@ -168387,7 +168397,7 @@
           "WhatsApp Calling"
         ],
         "summary": "Estimate per-minute cost",
-        "description": "Returns a zero-markup estimated cost for an outbound call to the\ngiven destination, broken down by Meta + Telnyx + recording line\nitems. Costs are pass-through, no margin applied.\n",
+        "description": "Estimates an outbound WhatsApp call. Use `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.\n",
         "security": [
           {
             "bearerAuth": []
@@ -168432,6 +168442,16 @@
             "description": "Estimate",
             "content": {
               "application/json": {
+                "example": {
+                  "destinationCountry": "IN",
+                  "perMinuteUsd": 0.0453,
+                  "breakdown": {
+                    "metaMinutes": 10,
+                    "metaCostUSD": 0.053,
+                    "billableCostUSD": 0.4,
+                    "totalCostUSD": 0.453
+                  }
+                },
                 "schema": {
                   "type": "object",
                   "properties": {
@@ -169464,7 +169484,7 @@
           "Voice"
         ],
         "summary": "Estimate call cost",
-        "description": "Pre-call cost estimate for an outbound phone call, placed through the Voice API or through a [SIP trunk](/platforms/voice/integrations/elevenlabs).\n\nRates come from the carrier's live price list. The carrier prices a route by the caller ID, so pass the number you will call from (`from` or `fromNumberId`).\n\n- **Caller-ID rates.** A caller in the destination country gets local rates. EEA callers get cheaper rates to EEA destinations, and some caller prefixes pay a surcharge. `rates.*.origination` names the band used.\n- **Mobile and landline.** `rates.mobile` and `rates.landline` are quoted separately, with every network the carrier lists. `lineType` says which one `to` is, and `perMinuteUsd` follows it.\n- **Trunk or Voice API.** Trunk calls bill twice the carrier rate. Voice API calls add a $0.002/min call-control fee before the markup, plus optional forward, recording and transcription legs.\n\n`via` defaults to `trunk` when the caller number is attached to a SIP trunk (or `trunkId` is passed), and to `voice` otherwise. For trunk calls, `trunk` reports whether the trunk's limits would refuse the call.\n\n`trunk.maxDestinationRateUsd` is compared with the carrier's rate for the route, which is half the billed rate. Isle of Man, Jersey and Guernsey numbers on +44 count as their own countries for the whitelist.\n\nThe dialed network cannot be known from the number, so the invoice can differ within the `minPerMinuteUsd` to `maxPerMinuteUsd` range. The real cost comes from the settled carrier record after the call.\n\nPSTN calls have no separate Meta bill, so `totalCostUSD` equals `billableCostUSD`.\n",
+        "description": "Quote an outbound call with `to` and `from` or `fromNumberId`. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.\n",
         "security": [
           {
             "bearerAuth": []
@@ -169486,7 +169506,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Caller ID the call would present, E.164. Picks the carrier's caller-ID rates, and prices a trunk call when the number is attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge."
+            "description": "Caller ID in E.164 format. Determines the route price and selects trunk pricing when attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge."
           },
           {
             "name": "fromNumberId",
@@ -169522,7 +169542,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Voice API only. Destination the call bridges to: `tel:+E164`, `sip:...` or `wss://...`. Defaults to the dialing number's configured forward. A `tel:` destination adds a second carrier leg to the quote. Encode the `+` as `%2B`."
+            "description": "Voice API only. Overrides the number's forwarding setting. A `sip:` leg adds $0.004 per minute. A `tel:` leg adds its route rate plus $0.004 per minute. A `wss://` stream adds no leg. Encode `+` as `%2B`."
           },
           {
             "name": "minutes",
@@ -169556,6 +169576,16 @@
             "description": "Estimate",
             "content": {
               "application/json": {
+                "example": {
+                  "via": "voice",
+                  "destinationCountry": "US",
+                  "minutes": 1,
+                  "perMinuteUsd": 0.014,
+                  "breakdown": {
+                    "billableCostUSD": 0.014,
+                    "totalCostUSD": 0.014
+                  }
+                },
                 "schema": {
                   "type": "object",
                   "properties": {
@@ -169648,7 +169678,7 @@
                             "number",
                             "null"
                           ],
-                          "description": "Per-minute cap, compared with the carrier's rate for the route (half the billed rate). Default 0.30, null when the trunk has no cap."
+                          "description": "Route limit in USD per minute. Default 0.30, null for no cap. Check `rateCheck` for the result and `perMinuteUsd` for the price."
                         },
                         "destinationWhitelisted": {
                           "type": "boolean",
@@ -169691,15 +169721,15 @@
                       "properties": {
                         "telnyxCostUSD": {
                           "type": "number",
-                          "description": "Raw Telnyx cost: carrierCostUSD plus callControlCostUSD."
+                          "description": "Connection subtotal for reference. Use billableCostUSD for the quoted charge."
                         },
                         "carrierCostUSD": {
                           "type": "number",
-                          "description": "Raw carrier cost of the legs, without call control."
+                          "description": "Routing component of the connection subtotal, excluding call control."
                         },
                         "callControlCostUSD": {
                           "type": "number",
-                          "description": "Voice API call-control fee, part of telnyxCostUSD. 0 on trunk calls."
+                          "description": "Call control component of the connection subtotal. Zero on SIP trunks."
                         },
                         "recordingCostUSD": {
                           "type": "number"
@@ -180583,7 +180613,7 @@
                           },
                           "monthlyCents": {
                             "type": "integer",
-                            "description": "Price a NEW number in this country costs per month, in cents, for the default (first) type. 1.5x the carrier's monthly cost, rounded up to a whole dollar, minimum $3."
+                            "description": "Monthly price in cents for a new number of the default (first) type. See types for each option. Prices range from $3 to $30 per month."
                           },
                           "needsKyc": {
                             "type": "boolean"
@@ -181639,7 +181669,7 @@
                           },
                           "monthlyCents": {
                             "type": "integer",
-                            "description": "Price a NEW number in this country costs per month, in cents, for the default (first) type. 1.5x the carrier's monthly cost, rounded up to a whole dollar, minimum $3."
+                            "description": "Monthly price in cents for a new number of the default (first) type. See types for each option. Prices range from $3 to $30 per month."
                           },
                           "needsKyc": {
                             "type": "boolean"
