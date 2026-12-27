@@ -552,7 +552,7 @@ catch (ApiException e)
 
 Estimate per-minute cost
 
-Estimates an outbound WhatsApp call. Use `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately. 
+Estimate an outbound WhatsApp call. Each amount shows your price. Read `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately. 
 
 ### Example
 ```csharp

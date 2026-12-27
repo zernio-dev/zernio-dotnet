@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MetaMinutes** | **int** |  | [optional] 
-**MetaCostUSD** | **decimal** | Estimated Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio. | [optional] 
-**TelnyxCostUSD** | **decimal** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] 
-**RecordingCostUSD** | **decimal** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] 
+**MetaCostUSD** | **decimal** | Estimated amount Meta bills separately to your WhatsApp Business Account. | [optional] 
+**TelnyxCostUSD** | **decimal** | Your price for the connection. | [optional] 
+**RecordingCostUSD** | **decimal** | Your price for recording. | [optional] 
 **BillableCostUSD** | **decimal** | Estimated Zernio charge for the requested minutes. Meta bills its fees separately. | [optional] 
 **TotalCostUSD** | **decimal** | Estimated full cost incl. the Meta portion you pay directly. Display only. | [optional] 
 

@@ -1,5 +1,5 @@
 # Zernio.Model.WebhookPayloadCallEnded
-Webhook payload for the `call.ended` event. Fires on call hangup with the duration and a breakdown of call charges. 
+Webhook payload for the `call.ended` event. Fires on call hangup with the duration and a breakdown of what you pay. 
 
 ## Properties
 
