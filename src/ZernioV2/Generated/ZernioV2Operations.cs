@@ -113,6 +113,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/destinations", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "PATCH", PathTemplate = "/accounts/{accountId}/destinations/default", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/destinations/validations", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "PATCH", PathTemplate = "/accounts/{accountId}/destinations/{destinationId}", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/external-posts", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/external-posts/syncs", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/funnel-tracking", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
