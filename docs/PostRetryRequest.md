@@ -1,5 +1,5 @@
 # Zernio.Model.PostRetryRequest
-Optional. Omit the body to retry every failed or pending platform of the post.
+Optional. Omit the body to retry every failed or pending platform of the post, or only the failed ones while the post is `publishing`.
 
 ## Properties
 
