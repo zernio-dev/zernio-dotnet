@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261229.83952
+  version: 1.20261229.90956
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -55310,10 +55310,14 @@ paths:
       - messaging:read
     patch:
       description: |
-        Allowed while the identity is `requested`, `changes_requested` or `rejected`.
+        Edit the identity while it is `requested`, `changes_requested` or `rejected`.
         Answering a change request (send `reviewAnswers` keyed by point id, and any
         edited fields) puts it back in review. On a carrier rejection the edits are
         applied at the carrier and the identity is resubmitted straight away.
+
+        If the identity is `expired`, send only `{"resubmit": true}`. The carrier
+        reviews the same identity and eligible attached numbers again. The identity
+        returns to `in_review`. You cannot edit it during resubmission.
       operationId: updateBrandedCallingIdentity
       parameters:
       - explode: false
@@ -222239,7 +222243,13 @@ components:
           format: uri
           type: string
     updateBrandedCallingIdentity_request:
+      example:
+        resubmit: true
       properties:
+        resubmit:
+          description: "Send only `true`, with no other fields, to resubmit an expired\
+            \ identity without edits."
+          type: boolean
         displayName:
           description: Shown on the callee's screen. No emoji.
           maxLength: 35
