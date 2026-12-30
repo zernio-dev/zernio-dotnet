@@ -182,6 +182,10 @@ namespace Zernio.V2
 
         public Zernio.V2.Api.RCSApi RCS => _RCSApi ??= new Zernio.V2.Api.RCSApi(HttpClient, Configuration);
 
+        private Zernio.V2.Api.RedditApi _RedditApi;
+
+        public Zernio.V2.Api.RedditApi Reddit => _RedditApi ??= new Zernio.V2.Api.RedditApi(HttpClient, Configuration);
+
         private Zernio.V2.Api.ReviewsApi _ReviewsApi;
 
         public Zernio.V2.Api.ReviewsApi Reviews => _ReviewsApi ??= new Zernio.V2.Api.ReviewsApi(HttpClient, Configuration);
