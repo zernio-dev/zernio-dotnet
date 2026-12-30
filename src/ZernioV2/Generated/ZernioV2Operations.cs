@@ -442,6 +442,8 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/checks", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "DELETE", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/page", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/page", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ads/managed-ad-accounts/{managedAdAccountId}/page", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
