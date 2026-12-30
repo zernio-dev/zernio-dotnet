@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Name** | **string** | The ad&#39;s name. | 
 **Platform** | **string** |  | 
 **ManagedAdAccountId** | **string** |  | 
+**PauseReason** | **string** | Set when a vehicle ad is paused for something you fix in Merchant Center: &#x60;merchant_link_gone&#x60;, &#x60;vehicle_store_changed&#x60;, &#x60;vehicle_store_unreadable&#x60; or &#x60;vehicle_store_empty&#x60;. Null for any other pause and stage. | [optional] 
 **CanEdit** | **bool** | Whether customer edits to reviewed fields are allowed on this ad. | [optional] 
 **CreatedAt** | **DateTime** |  | 
 **DecidedAt** | **DateTime?** |  | 
