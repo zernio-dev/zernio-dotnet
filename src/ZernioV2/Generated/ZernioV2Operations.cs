@@ -270,6 +270,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/campaigns", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ad-accounts/{adAccountId}/campaigns", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ad-accounts/{adAccountId}/campaigns/validations", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/charges", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/ad-accounts/{adAccountId}/close", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/conversion-actions", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/ad-accounts/{adAccountId}/conversion-value-rule-sets", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
