@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Zernio API",
-    "version": "1.20261231.81758",
+    "version": "1.20261231.93501",
     "description": "Marketing infrastructure for products and agents: posting, DMs and comments inbox,\nads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,\nthrough one API and MCP.\n\nAPI reference for Zernio. Authenticate with a Bearer API key, or with an\nOAuth 2.1 access token when your app acts on another Zernio user's workspace\n(see the OAuth Server operations and https://docs.zernio.com/oauth).\nBase URL: https://zernio.com/api\n\nVersioning and deprecation: all endpoints are versioned in the URL path\n(current version: /v1). Breaking changes only ship in a new path version;\nexisting versions keep working. Deprecated operations are marked\n'deprecated: true' in this spec and announced in the changelog\n(https://zernio.com/changelog) before removal.\n\nErrors: every 4xx/5xx response is application/json with a machine-readable\n'code' and a human-readable 'error' message (see the ErrorResponse schema).\n\nGates that run before an operation: 402 'PAYMENT_REQUIRED' while the\naccount is paused, 402 'workspace_billing_required' on a write by an API\nkey or OAuth token in a workspace with no billing set up, and 403\n'insufficient_permissions' when the key, OAuth grant or member may not do it.\n\nA missing payment method answers 402 with 'code' spelled either\n'PAYMENT_REQUIRED' or 'payment_required', depending on the check that\nrefused it. Compare it case-insensitively.\n\nRequest ids: responses carry an X-Request-Id header with the id we log the\nrequest under. Quote it when reporting a problem. A valid x-request-id you\nsend is reused as that id.\n",
     "termsOfService": "https://zernio.com/tos",
     "contact": {
@@ -178760,7 +178760,7 @@
           "WhatsApp Phone Numbers"
         ],
         "summary": "Get pricing analytics",
-        "description": "Message volume and approximate cost for one connected WhatsApp number. Read live from Meta's `pricing_analytics` on the WhatsApp Business Account and scoped to that account's phone number.\n\nMeta's figures are approximate and can lag; Meta bills from its own invoice.\n\nMeta limits how far back and how fine the data goes (for example HALF_HOUR only over short ranges), and answers out-of-range requests with an error.\n",
+        "description": "Message volume and approximate cost for one connected WhatsApp number. Read live from Meta's `pricing_analytics` on the WhatsApp Business Account and scoped to that account's phone number.\n\nMeta withholds the cost of most numbers connected through Embedded Signup. `cost` is then null, and a query with COST in `metricTypes` can be refused with a 400.\n\nMeta's figures are approximate and can lag; Meta bills from its own invoice.\n\nMeta limits how far back and how fine the data goes (for example HALF_HOUR only over short ranges), and answers out-of-range requests with an error.\n",
         "security": [
           {
             "bearerAuth": []
@@ -178979,7 +178979,7 @@
                               "number",
                               "null"
                             ],
-                            "description": "Approximate charge, in the currency given by `currency`."
+                            "description": "Approximate charge, in the currency given by `currency`. Null when Meta withholds it."
                           }
                         }
                       }
@@ -179012,7 +179012,7 @@
           },
           "400": {
             "x-summary": "Meta refused the query and retrying fails the same way: change it, for example widen the date range for monthly granularity.",
-            "description": "Invalid query, or Meta refused it. Retrying the same query fails the same way.\n\nWhen Meta refuses:\n\n- `error` carries Meta's own reason (for example \"Too small time window to get monthly granularity data.\" or that COST is not shown for businesses billed through a partner).\n- `code` is `invalid_field_value` and `platformError` holds Meta's raw error.\n- `param` is `granularity` when the range is too short for MONTHLY.\n",
+            "description": "Invalid query, or Meta refused it. Retrying the same query fails the same way.\n\nWhen Meta refuses:\n\n- `error` carries Meta's own reason (for example \"Too small time window to get monthly granularity data.\" or that COST is not shown for businesses billed through a partner, which alone does not prove that another company pays for the messages).\n- `code` is `invalid_field_value` and `platformError` holds Meta's raw error.\n- `param` is `granularity` when the range is too short for MONTHLY.\n",
             "content": {
               "application/json": {
                 "schema": {
