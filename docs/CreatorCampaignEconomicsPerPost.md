@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CountPinImpressions** | **bool** | Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false. | [optional] 
 **Type** | **string** |  | 
 **PerApprovedPostCents** | **int** | Base pay per approved post in cents. May be 0 when &#x60;viewBonuses&#x60; is set (view-bonus-only per-post campaign). | 
 **MaxPostsPerParticipant** | **int** | The most posts per participant that earn &#x60;perApprovedPostCents&#x60;. Posts past it can still be approved: they earn no base pay, but still earn view bonuses. | [optional] 

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CountPinImpressions** | **bool** | Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false. | [optional] 
 **Type** | **string** |  | 
 **BudgetCents** | **int** |  | 
 **MinViewsToQualify** | **int** |  | 

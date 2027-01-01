@@ -5,6 +5,7 @@ How the campaign pays, picked by `type`. Amounts are USD cents.  Every type carr
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CountPinImpressions** | **bool** | Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false. | [optional] 
 **Type** | **string** |  | 
 **Metric** | **string** |  | 
 **EngagementTypes** | **List&lt;CreatorCampaignEconomics.EngagementTypesEnum&gt;** | With &#x60;metric: engagements&#x60;, the engagements that count. Missing means all four, and sending it on a views campaign answers 400. YouTube reports likes and comments only, Facebook and Threads have no saves, and Pinterest reports saves only. | [optional] 

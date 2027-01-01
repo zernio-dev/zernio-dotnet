@@ -670,6 +670,7 @@ docs/CampaignSubmissionCounts.md
 docs/CampaignSubmissionDetail.md
 docs/CampaignSubmissionDetailAllOfSamples.md
 docs/CampaignSubmissionFlag.md
+docs/CampaignSubmissionImpressions.md
 docs/CampaignSubmissionPost.md
 docs/CampaignSubmissionWindow.md
 docs/CancelBroadcast200Response.md
@@ -5470,6 +5471,7 @@ src/Zernio.Test/Model/CampaignSubmissionCountsTests.cs
 src/Zernio.Test/Model/CampaignSubmissionDetailAllOfSamplesTests.cs
 src/Zernio.Test/Model/CampaignSubmissionDetailTests.cs
 src/Zernio.Test/Model/CampaignSubmissionFlagTests.cs
+src/Zernio.Test/Model/CampaignSubmissionImpressionsTests.cs
 src/Zernio.Test/Model/CampaignSubmissionPostTests.cs
 src/Zernio.Test/Model/CampaignSubmissionTests.cs
 src/Zernio.Test/Model/CampaignSubmissionWindowTests.cs
@@ -10218,6 +10220,7 @@ src/Zernio/Model/CampaignSubmissionCounts.cs
 src/Zernio/Model/CampaignSubmissionDetail.cs
 src/Zernio/Model/CampaignSubmissionDetailAllOfSamples.cs
 src/Zernio/Model/CampaignSubmissionFlag.cs
+src/Zernio/Model/CampaignSubmissionImpressions.cs
 src/Zernio/Model/CampaignSubmissionPost.cs
 src/Zernio/Model/CampaignSubmissionWindow.cs
 src/Zernio/Model/CancelBroadcast200Response.cs

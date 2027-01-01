@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**PinMetric** | **string** | Pinterest counting unit. Unknown counts zero until Pinterest confirms the type. | [optional] 
+**Impressions** | [**CampaignSubmissionImpressions**](CampaignSubmissionImpressions.md) |  | [optional] 
 **Id** | **string** |  | 
 **CampaignId** | **string** |  | 
 **ParticipantId** | **string** |  | 
