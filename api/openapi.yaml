@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20270101.105440
+  version: 1.20270101.172138
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -176456,6 +176456,7 @@ components:
         notification:
           reason: reason
           status: done
+        oldNumbersFrom: 2000-01-23T04:56:07.000+00:00
         checkedAt: 2000-01-23T04:56:07.000+00:00
         subjects:
         - subject:
@@ -176533,6 +176534,13 @@ components:
         evaluated:
           description: Objects judged.
           type: integer
+        oldNumbersFrom:
+          description: "When the numbers were last read from the ad network. Present\
+            \ only when that was over 24 hours before the check: such numbers count\
+            \ as unknown, except for a pause on spend, impressions or clicks already\
+            \ past their limit."
+          format: date-time
+          type: string
         subjects:
           items:
             $ref: "#/components/schemas/AdRuleAutomationCheck_subjects_inner"
@@ -177003,6 +177011,7 @@ components:
         What an ad rule would do if it ran now. Nothing is changed. Cooldowns and daily caps are left out, so a run right after can act on fewer objects.
       example:
         hourlyThrough: 2000-01-23T04:56:07.000+00:00
+        oldNumbersFrom: 2000-01-23T04:56:07.000+00:00
         timezone: timezone
         today: 2000-01-23
         subjects:
@@ -177137,6 +177146,13 @@ components:
             \ Null when the rule has none or they could not be read."
           format: date-time
           nullable: true
+          type: string
+        oldNumbersFrom:
+          description: "When the numbers were last read from the ad network. Present\
+            \ only when that was over 24 hours ago: such numbers count as unknown,\
+            \ except for a pause on spend, impressions or clicks already past their\
+            \ limit."
+          format: date-time
           type: string
         evaluated:
           type: integer
@@ -237952,6 +237968,7 @@ components:
           notification:
             reason: reason
             status: done
+          oldNumbersFrom: 2000-01-23T04:56:07.000+00:00
           checkedAt: 2000-01-23T04:56:07.000+00:00
           subjects:
           - subject:
@@ -238013,6 +238030,7 @@ components:
           notification:
             reason: reason
             status: done
+          oldNumbersFrom: 2000-01-23T04:56:07.000+00:00
           checkedAt: 2000-01-23T04:56:07.000+00:00
           subjects:
           - subject:

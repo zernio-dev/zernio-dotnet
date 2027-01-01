@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **TimezoneAssumed** | **bool** | True when the ad account timezone is unknown and UTC was used. | 
 **Currency** | **string** |  | 
 **HourlyThrough** | **DateTime?** | Where the hourly windows (&#x60;last_complete_hour&#x60;, &#x60;last_3h&#x60;, &#x60;today_so_far&#x60;) ended: the end of the latest hour a sync has settled. Null when the rule has none or they could not be read. | [optional] 
+**OldNumbersFrom** | **DateTime** | When the numbers were last read from the ad network. Present only when that was over 24 hours ago: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit. | [optional] 
 **Evaluated** | **int** |  | 
 **Matched** | **int** |  | 
 **Truncated** | **bool** | True when more subjects were judged than &#x60;limit&#x60; lists. | 

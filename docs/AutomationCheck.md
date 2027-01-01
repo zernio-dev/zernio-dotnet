@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **CheckedAt** | **DateTime** |  | 
 **Outcome** | **string** | &#x60;paused&#x60;: the team used its free automation runs with no payment method on file, so the check did not run. &#x60;error&#x60; says why. | 
 **Evaluated** | **int** | Posts judged. | 
+**OldNumbersFrom** | **DateTime** | When the numbers were last read from the ad network. Present only when that was over 24 hours before the check: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit. | [optional] 
 **Subjects** | [**List&lt;AdRuleAutomationCheckSubjectsInner&gt;**](AdRuleAutomationCheckSubjectsInner.md) |  | 
 **Actions** | [**List&lt;ScheduledAutomationCheckActionsInner&gt;**](ScheduledAutomationCheckActionsInner.md) |  | 
 **Notification** | [**AdRuleAutomationCheckNotification**](AdRuleAutomationCheckNotification.md) |  | 

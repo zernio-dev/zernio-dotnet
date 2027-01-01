@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **CheckedAt** | **DateTime** |  | 
 **Outcome** | **string** |  | 
 **Evaluated** | **int** | Objects judged. | 
+**OldNumbersFrom** | **DateTime** | When the numbers were last read from the ad network. Present only when that was over 24 hours before the check: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit. | [optional] 
 **Subjects** | [**List&lt;AdRuleAutomationCheckSubjectsInner&gt;**](AdRuleAutomationCheckSubjectsInner.md) |  | 
 **Actions** | [**List&lt;AdRuleAutomationCheckActionsInner&gt;**](AdRuleAutomationCheckActionsInner.md) |  | 
 **Notification** | [**AdRuleAutomationCheckNotification**](AdRuleAutomationCheckNotification.md) |  | 
