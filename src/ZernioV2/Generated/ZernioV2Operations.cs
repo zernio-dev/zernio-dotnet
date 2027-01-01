@@ -134,6 +134,7 @@ namespace Zernio.V2
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/businesses", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/businesses/{businessId}/users", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/capabilities", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
+            new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/catalog-access", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/catalogs", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "POST", PathTemplate = "/accounts/{accountId}/catalogs", IdempotencyRequired = true, Cursor = ZernioV2CursorLocation.None },
             new ZernioV2Operation { Method = "GET", PathTemplate = "/accounts/{accountId}/collaboration-invites", IdempotencyRequired = false, Cursor = ZernioV2CursorLocation.Query },
