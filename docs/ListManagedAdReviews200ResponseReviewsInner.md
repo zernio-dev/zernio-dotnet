@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **DisputedAt** | **DateTime?** | When the customer asked a person to review a rejection. Null otherwise. | [optional] 
 **RequestedStatus** | **string** | What the create asked for: &#x60;active&#x60; switches the ad on when the Zernio check passes; &#x60;paused&#x60; (\&quot;Create as paused\&quot;) leaves it off. Null on older reviews. | [optional] 
 **PendingChange** | [**ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange**](ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md) |  | 
+**NetworkIssues** | [**List&lt;ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner&gt;**](ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner.md) | What Meta holds against an ad it did not refuse: why it does not show everywhere, or does not run. A problem outside the ad itself reads \&quot;We&#39;re looking into it\&quot;: Zernio is checking it. Empty when there is nothing, and on other networks. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

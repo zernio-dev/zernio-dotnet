@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20270102.123755
+  version: 1.20270102.154633
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -261099,6 +261099,28 @@ components:
         submittedAt:
           format: date-time
           type: string
+    listManagedAdReviews_200_response_reviews_inner_allOf_networkIssues_inner:
+      example:
+        detail: detail
+        placement: placement
+        title: title
+      properties:
+        title:
+          description: "The problem, in the network's words."
+          type: string
+        detail:
+          description: The network's explanation. Null when it gave none.
+          nullable: true
+          type: string
+        placement:
+          description: "The placement the problem is about, such as `instagram`. Null\
+            \ when it is not about one placement."
+          nullable: true
+          type: string
+      required:
+      - detail
+      - placement
+      - title
     listManagedAdReviews_200_response_reviews_inner:
       allOf:
       - $ref: "#/components/schemas/ManagedAdReviewState"
@@ -261155,6 +261177,14 @@ components:
             type: string
           pendingChange:
             $ref: "#/components/schemas/listManagedAdReviews_200_response_reviews_inner_allOf_pendingChange"
+          networkIssues:
+            description: "What Meta holds against an ad it did not refuse: why it\
+              \ does not show everywhere, or does not run. A problem outside the ad\
+              \ itself reads \"We're looking into it\": Zernio is checking it. Empty\
+              \ when there is nothing, and on other networks."
+            items:
+              $ref: "#/components/schemas/listManagedAdReviews_200_response_reviews_inner_allOf_networkIssues_inner"
+            type: array
         required:
         - createdAt
         - decidedAt
@@ -261181,6 +261211,13 @@ components:
         pauseReason: merchant_link_gone
         decidedAt: 2000-01-23T04:56:07.000+00:00
         name: name
+        networkIssues:
+        - detail: detail
+          placement: placement
+          title: title
+        - detail: detail
+          placement: placement
+          title: title
         status: pending
     listManagedAdReviews_200_response:
       example:
@@ -261206,6 +261243,13 @@ components:
           pauseReason: merchant_link_gone
           decidedAt: 2000-01-23T04:56:07.000+00:00
           name: name
+          networkIssues:
+          - detail: detail
+            placement: placement
+            title: title
+          - detail: detail
+            placement: placement
+            title: title
           status: pending
         - reason: reason
           expectedBy: 2000-01-23T04:56:07.000+00:00
@@ -261225,6 +261269,13 @@ components:
           pauseReason: merchant_link_gone
           decidedAt: 2000-01-23T04:56:07.000+00:00
           name: name
+          networkIssues:
+          - detail: detail
+            placement: placement
+            title: title
+          - detail: detail
+            placement: placement
+            title: title
           status: pending
       properties:
         reviews:

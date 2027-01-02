@@ -2903,6 +2903,7 @@ docs/ListLogs200ResponseLogsInner.md
 docs/ListLogs200ResponsePagination.md
 docs/ListManagedAdReviews200Response.md
 docs/ListManagedAdReviews200ResponseReviewsInner.md
+docs/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner.md
 docs/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md
 docs/ListMetaBusinessUsers200Response.md
 docs/ListMetaBusinesses200Response.md
@@ -7671,6 +7672,7 @@ src/Zernio.Test/Model/ListLocalServicesLeads200ResponseTests.cs
 src/Zernio.Test/Model/ListLogs200ResponseLogsInnerTests.cs
 src/Zernio.Test/Model/ListLogs200ResponsePaginationTests.cs
 src/Zernio.Test/Model/ListLogs200ResponseTests.cs
+src/Zernio.Test/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInnerTests.cs
 src/Zernio.Test/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChangeTests.cs
 src/Zernio.Test/Model/ListManagedAdReviews200ResponseReviewsInnerTests.cs
 src/Zernio.Test/Model/ListManagedAdReviews200ResponseTests.cs
@@ -12421,6 +12423,7 @@ src/Zernio/Model/ListLogs200ResponseLogsInner.cs
 src/Zernio/Model/ListLogs200ResponsePagination.cs
 src/Zernio/Model/ListManagedAdReviews200Response.cs
 src/Zernio/Model/ListManagedAdReviews200ResponseReviewsInner.cs
+src/Zernio/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner.cs
 src/Zernio/Model/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.cs
 src/Zernio/Model/ListMetaBusinessUsers200Response.cs
 src/Zernio/Model/ListMetaBusinesses200Response.cs
