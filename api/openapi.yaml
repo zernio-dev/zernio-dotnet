@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20270102.91545
+  version: 1.20270102.123755
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -261462,6 +261462,11 @@ components:
             description: When the account was asked for.
             format: date-time
             type: string
+          openedAt:
+            description: When the ad network opened the account. Null until then.
+            format: date-time
+            nullable: true
+            type: string
           conversions:
             allOf:
             - $ref: "#/components/schemas/ManagedConversions"
@@ -261504,6 +261509,7 @@ components:
         spendMonthCents: 4
         platform: metaads
         monthlyCapCents: 1
+        openedAt: 2000-01-23T04:56:07.000+00:00
         createdAt: 2000-01-23T04:56:07.000+00:00
         waitingFor: enrollment
         currency: currency
@@ -261568,6 +261574,7 @@ components:
           spendMonthCents: 4
           platform: metaads
           monthlyCapCents: 1
+          openedAt: 2000-01-23T04:56:07.000+00:00
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           currency: currency
@@ -261602,6 +261609,7 @@ components:
           spendMonthCents: 4
           platform: metaads
           monthlyCapCents: 1
+          openedAt: 2000-01-23T04:56:07.000+00:00
           createdAt: 2000-01-23T04:56:07.000+00:00
           waitingFor: enrollment
           currency: currency
@@ -261803,6 +261811,7 @@ components:
             spendMonthCents: 4
             platform: metaads
             monthlyCapCents: 1
+            openedAt: 2000-01-23T04:56:07.000+00:00
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             currency: currency
@@ -261837,6 +261846,7 @@ components:
             spendMonthCents: 4
             platform: metaads
             monthlyCapCents: 1
+            openedAt: 2000-01-23T04:56:07.000+00:00
             createdAt: 2000-01-23T04:56:07.000+00:00
             waitingFor: enrollment
             currency: currency
