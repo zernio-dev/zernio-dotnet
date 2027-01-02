@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **MissingDetails** | **List&lt;GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.MissingDetailsEnum&gt;** | With &#x60;handled&#x60;: what the application still lacks for Google to verify the business. Send it with &#x60;PATCH /v1/ads/managed/enrollment&#x60;, as &#x60;registeredAddress&#x60; and &#x60;registrationDocumentKey&#x60;. Absent when nothing is missing. | [optional] 
 **Link** | **string** | With &#x60;verify_with_google&#x60;: Google&#39;s verification page. | [optional] 
 **Needs** | **List&lt;GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.NeedsEnum&gt;** | With &#x60;documents_needed&#x60;: the documents still missing. | [optional] 
-**Deadline** | **DateTime?** | With &#x60;documents_needed&#x60; or &#x60;verify_with_google&#x60;: Google&#39;s deadline. | [optional] 
+**Deadline** | **DateTime?** | Google&#39;s deadline while the verification is not finished. Null when there is none. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
