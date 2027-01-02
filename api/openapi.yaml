@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20270102.175549
+  version: 1.20270102.181826
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -21474,13 +21474,13 @@ paths:
   /v1/connect/{platform}/zernio-managed:
     post:
       description: |
-        "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your USD balance. Reuse your `Idempotency-Key` for retries.
+        "Create an ad account with Zernio": opens a Google ad account that Zernio owns and pays for, in the profile, funded from your USD balance. Reuse your `Idempotency-Key` for retries.
 
         For 24 hours after a funding wait, a keyless retry for the same workspace, business, profile, platform and account name returns the same account, even after it opens. Use a new key or a different name to request another account.
 
         Accounts default to `USD`. Workspaces enabled for multi-currency can also open `EUR` or `GBP` accounts (immutable after creation, settled against your USD balance at 0% pass-through using the locked daily ECB reference rate).
 
-        Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
+        Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not available yet and answers 404.
 
         - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints.
         - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (queued, nothing needed now) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
@@ -185758,8 +185758,8 @@ components:
           nullable: true
           type: string
         replaceOnSuspension:
-          description: Whether a Meta or Google account closed for inactivity should
-            be replaced automatically.
+          description: Whether a Google account closed for inactivity should be replaced
+            automatically. Meta is not available yet.
           type: boolean
         clientNote:
           description: "With `applyingFor: client`: how the applicant works with that\
@@ -260582,8 +260582,8 @@ components:
           maxLength: 200
           type: string
         replaceOnSuspension:
-          description: Whether a Meta or Google account closed for inactivity should
-            be replaced automatically.
+          description: Whether a Google account closed for inactivity should be replaced
+            automatically. Meta is not available yet.
           type: boolean
     updateManagedAdsEnrollment_200_response:
       example:
@@ -314441,7 +314441,7 @@ x-documentation:
     - `managed_ads.application.needs_info` - An application waits on the business (`application.needs`), such as a review question to answer via `POST /v1/ads/managed/enrollment/info-answer`.
     - `managed_ads.application.approved` - An application for ad accounts by Zernio is approved.
     - `managed_ads.application.rejected` - An application for ad accounts by Zernio is rejected, with the reason.
-    - `managed_ads.account.opened` - Google or Meta created an ad account Zernio owns for the business.
+    - `managed_ads.account.opened` - The ad network created an ad account Zernio owns for the business.
     - `managed_ads.account.ready` - The ad account is open and billing is set up. Google may still request advertiser verification.
     - `managed_ads.account.failed` - An ad account by Zernio could not be created at the network (`failureReason: provisioning_failed`).
     - `managed_ads.account.paused` - An ad account by Zernio stopped delivering; `pauseReason` is `balance`, `cap`, `instant_ramp`, `fleet_limit`, `guard`, `policy`, `customer` or `suspended`.
